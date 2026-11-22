@@ -74,8 +74,8 @@ HRESULT CObject3D::Init(const Vector3 &pos,
 	}
 
 	// 引数の保存
-	m_pos = pos;
-	m_rot = rot;
+	SetPosition(pos);
+	SetRotation(rot);
 	m_size = size;
 	m_bXYPlane = bXYPlane;
 
@@ -170,14 +170,8 @@ void CObject3D::Draw(const ManagerContext::RenderContext &context)
 	LPDIRECT3DDEVICE9 pDevice = context.pDevice;		// デバイスへのポインタ
 	CTexture *pTexture = context.pTexture;		// テクスチャへのポインタ
 
-	// ワールドマトリックスの初期化
-	D3DXMatrixIdentity(&m_mtxWorld);
-
-	// ワールドマトリックスの計算
-	Mtx::CalcWorld(&m_mtxWorld, m_pMtxParent, m_pos, m_rot);
-
-	// ワールドマトリックスの設定
-	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
+	// ワールドマトリックスの設定 (親はトランスフォームが掛け合わせる)
+	pDevice->SetTransform(D3DTS_WORLD, GetMatrix());
 
 	// 頂点バッファをストリームに設定
 	pDevice->SetStreamSource(0, m_pVtxBuff, 0, sizeof(VERTEX_3D));
@@ -192,22 +186,6 @@ void CObject3D::Draw(const ManagerContext::RenderContext &context)
 	pDevice->DrawPrimitive(D3DPT_TRIANGLESTRIP,
 		0,
 		2);
-}
-
-//==================================================================================
-// --- 位置の変更処理 ---
-//==================================================================================
-void CObject3D::SetPosition(const Vector3 &position)
-{ // 位置の変更及び変更フラグを立てる
-	m_pos = position;
-}
-
-//==================================================================================
-// --- 角度の変更処理 ---
-//==================================================================================
-void CObject3D::SetRotation(const Vector3 &rotation)
-{ // 角度の変更及び変更フラグを立てる
-	m_rot = rotation;
 }
 
 //==================================================================================
@@ -240,21 +218,6 @@ void CObject3D::SetSize(const Vector2& size)
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
-}
-
-//==================================================================================
-// --- マトリックスの取得処理 ---
-//==================================================================================
-const Matrix *CObject3D::GetMatrix(void)
-{
-	if (m_bMtxInitialize == false)
-	{ // マトリックスの計算がされていなければ、計算
-		Mtx::Identity(&m_mtxWorld);
-		Mtx::CalcWorld(&m_mtxWorld, m_pMtxParent, m_pos, m_rot);
-		m_bMtxInitialize = true;	// マトリックスの計算フラグを立てる
-	}
-
-	return &m_mtxWorld;
 }
 
 //==================================================================================

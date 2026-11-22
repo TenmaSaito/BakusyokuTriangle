@@ -100,7 +100,7 @@ std::vector<CItem*> CItemSpawner::Generate(const int nNumItem,
 			nextType);
 
 		// 監視と親を設定
-		pItem->SetParent(pField->GetMatrix());
+		pItem->SetParent(pField->GetTransform());
 
 		// ポインタ登録
 		vpItem.push_back(pItem);

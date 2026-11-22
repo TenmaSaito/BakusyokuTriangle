@@ -25,6 +25,9 @@
     <Filter Include="include\game\stage">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000008}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\foundation">
+      <UniqueIdentifier>{7c1f0000-0000-4000-8000-00000000002b}</UniqueIdentifier>
+    </Filter>
     <Filter Include="include\input">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000009}</UniqueIdentifier>
     </Filter>
@@ -223,6 +226,9 @@
       <Filter>src\math</Filter>
     </ClCompile>
     <ClCompile Include="src\math\ray.cpp">
+      <Filter>src\math</Filter>
+    </ClCompile>
+    <ClCompile Include="src\math\transform.cpp">
       <Filter>src\math</Filter>
     </ClCompile>
     <ClCompile Include="src\math\vec2math.cpp">
@@ -479,8 +485,11 @@
     <ClInclude Include="include\input\joypad.h">
       <Filter>include\input</Filter>
     </ClInclude>
-    <ClInclude Include="include\math\constVector.h">
-      <Filter>include\math</Filter>
+    <ClInclude Include="include\foundation\constMatrix.h">
+      <Filter>include\foundation</Filter>
+    </ClInclude>
+    <ClInclude Include="include\foundation\constVector.h">
+      <Filter>include\foundation</Filter>
     </ClInclude>
     <ClInclude Include="include\math\color.h">
       <Filter>include\math</Filter>
@@ -551,7 +560,7 @@
     <ClInclude Include="include\object\base\object.h">
       <Filter>include\object\base</Filter>
     </ClInclude>
-    <ClInclude Include="include\object\base\parentable.h">
+    <ClInclude Include="include\object\base\transformable.h">
       <Filter>include\object\base</Filter>
     </ClInclude>
     <ClInclude Include="include\render\camera.h">
@@ -667,6 +676,9 @@
     </ClInclude>
     <ClInclude Include="include\object\3d\meshRing.h">
       <Filter>include\object\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\math\transform.h">
+      <Filter>include\math</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -12,6 +12,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "object/base/object.h"
+#include "math/transform.h"
 
 //**********************************************************************************
 // *** パーティクルクラス ***
@@ -48,14 +49,15 @@ public:
 	void Uninit(void);
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
-	void SetParent(const Matrix *pMtxParent) { m_pMtxParent = pMtxParent; }
-	const Matrix *GetParent(void) const { return &m_mtxWorld; }
+	void SetParent(CTransform *pParent) { m_parentLink.SetParent(pParent); }	// nullptr で親を外す
+	CTransform *GetParent(void) const { return m_parentLink.GetParent(); }
+	const Matrix *GetMatrix(void) const { return &m_mtxWorld; }
 	void BindTexture(const int nIdxTexture) { m_nIdxTexture = nIdxTexture; }
 	void SetEnable(const bool bEnable) { m_bEnable = bEnable; }
 
 private:
 	int m_nIdxTexture = -1;					// テクスチャインデックス
-	const Matrix *m_pMtxParent = nullptr;	// 親マトリックスへのポインタ
+	CTransform m_parentLink;	// 親への接続用 (親が先に破棄されても自動で外れる)
 	Setting m_setting = {};		// 設定
 	Matrix m_mtxWorld;			// ワールドマトリックス
 	bool m_bEnable = false;		// 一時的に生成をやめるか

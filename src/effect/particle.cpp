@@ -213,8 +213,9 @@ void CParticle::Draw(const ManagerContext::RenderContext &context)
 	m_mtxWorld._42 = 0.0f;
 	m_mtxWorld._43 = 0.0f;
 
-	if (m_pMtxParent != nullptr)
+	const Matrix *pMtxParent = m_parentLink.GetParentMatrix();		// 親のワールドマトリックス
+	if (pMtxParent != nullptr)
 	{ // 親が存在する場合、マトリックスを掛け合わせる
-		D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, m_pMtxParent);
+		D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, pMtxParent);
 	}
 }

@@ -12,12 +12,12 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "object/base/object.h"
-#include "object/base/parentable.h"
+#include "object/base/transformable.h"
 
 //**********************************************************************************
 // *** オブジェクト3Dクラス ***
 //**********************************************************************************
-class CObject3D : public CObject, public IParentable
+class CObject3D : public CObject, public CTransformable
 {
 public:
 	CObject3D(const int nPriority = DEFAULT_OBJ3D_PRIORITY);
@@ -36,16 +36,10 @@ public:
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
 	void BindTexture(const int nIdxTexture) { m_nIdxTexture = nIdxTexture; }
-	void SetPosition(const Vector3 &position);
-	const Vector3 *GetPosition(void) const { return &m_pos; }
-	void SetRotation(const Vector3 &rotation);
-	const Vector3 *GetRotation(void) const { return &m_rot; }
 	void SetSize(const Vector2 &size);
 	const Vector2 *GetSize(void) const { return &m_size; }
-	const Matrix *GetMatrix(void);
+	const Matrix *GetMatrix(void) const { return GetTransformMatrix(); }	// ワールドマトリックス (親を含む)
 	void SetColor(const Color &col);
-	void SetParent(const Matrix *pMtxParent) { m_pMtxParent = pMtxParent; }
-	const Matrix *GetParent(void) const { return &m_mtxWorld; }
 
 protected:
 	static constexpr int DEFAULT_OBJ3D_PRIORITY = DEFAULT_OBJ_PRIORITY;	// obj3Dの基本優先順位	
@@ -58,12 +52,7 @@ private:
 
 	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff = nullptr;	// 頂点バッファへのポインタ
 	int m_nIdxTexture = -1;					// テクスチャのインデックス
-	Matrix m_mtxWorld;						// ワールドマトリックス
-	const Matrix *m_pMtxParent = nullptr;	// 親マトリックスへのポインタ
-	Vector3 m_pos = VECTOR3_NULL;			// 位置
-	Vector3 m_rot = VECTOR3_NULL;			// 角度
 	Vector2 m_size = VECTOR2_NULL;			// サイズ
 	bool m_bXYPlane = false;				// XYポリゴンのフラグ
-	bool m_bMtxInitialize = false;			// マトリックスの計算フラグ
 };
 #endif

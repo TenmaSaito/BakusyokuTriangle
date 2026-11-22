@@ -41,7 +41,7 @@ HRESULT CMapLoader::Load(std::string_view path)
 {
 	HRESULT hr = S_OK;		// 読み込み結果
 	std::optional<std::string> line;		// 読み込んだ文字列
-	std::vector<IParentable*> vpParentable;		// 親マトリックスの設定可能なオブジェクト
+	std::vector<CTransformable*> vpParentable;		// 親トランスフォームを設定可能なオブジェクト
 	CStage *pStage = nullptr;				// ステージへのポインタ
 
 	if (Open(path) == false)
@@ -230,7 +230,7 @@ HRESULT CMapLoader::Load(std::string_view path)
 	{ // ステージがnullでなければ、各オブジェクトの親に設定
 		for (auto &pParentable : vpParentable)
 		{
-			pParentable->SetParent(pStage->GetMatrix());
+			pParentable->SetParent(pStage->GetTransform());
 		}
 	}
 

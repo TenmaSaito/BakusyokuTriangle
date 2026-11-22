@@ -65,7 +65,7 @@ HRESULT CNumber3D::Init(const Vector3 &pos,
 	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();		// デバイスへのポインタ
 
 	// 各引数を保存
-	m_pos = pos;
+	SetPosition(pos);
 	m_size = size;
 	m_nNumber = nNumber;
 	m_col = COLOR_ONE;
@@ -154,9 +154,8 @@ void CNumber3D::Draw(void)
 	CRenderer *pRenderer = CManager::GetInstance()->GetRenderer();			// レンダラーへのポインタ
 	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();		// デバイスへのポインタ
 
-	// マトリックス計算
-	Mtx::Identity(&m_mtxWorld);
-	Mtx::CalcWorld(&m_mtxWorld, m_pMtxParent, m_pos, m_rot);
+	// トランスフォームのワールドマトリックス (親を含む) を取得
+	m_mtxWorld = *GetTransformMatrix();
 
 	// ワールドマトリックスの設定
 	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);

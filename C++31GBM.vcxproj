@@ -202,6 +202,7 @@
     <ClCompile Include="src\math\matrix.cpp" />
     <ClCompile Include="src\math\rand.cpp" />
     <ClCompile Include="src\math\ray.cpp" />
+    <ClCompile Include="src\math\transform.cpp" />
     <ClCompile Include="src\math\vec2math.cpp" />
     <ClCompile Include="src\math\vec3math.cpp" />
     <ClCompile Include="src\network\rankingClient.cpp" />
@@ -289,11 +290,13 @@
     <ClInclude Include="include\input\inputProcessor.h" />
     <ClInclude Include="include\input\inputSystem.h" />
     <ClInclude Include="include\input\joypad.h" />
-    <ClInclude Include="include\math\constVector.h" />
+    <ClInclude Include="include\foundation\constMatrix.h" />
+    <ClInclude Include="include\foundation\constVector.h" />
     <ClInclude Include="include\math\color.h" />
     <ClInclude Include="include\math\matrix.h" />
     <ClInclude Include="include\math\rand.h" />
     <ClInclude Include="include\math\ray.h" />
+    <ClInclude Include="include\math\transform.h" />
     <ClInclude Include="include\math\vec2math.h" />
     <ClInclude Include="include\math\vec3math.h" />
     <ClInclude Include="include\network\protocol_ranking.h" />
@@ -314,7 +317,7 @@
     <ClInclude Include="include\object\3d\shadow.h" />
     <ClInclude Include="include\object\3d\shadows.h" />
     <ClInclude Include="include\object\base\object.h" />
-    <ClInclude Include="include\object\base\parentable.h" />
+    <ClInclude Include="include\object\base\transformable.h" />
     <ClInclude Include="include\object\shadowSt.h" />
     <ClInclude Include="include\render\camera.h" />
     <ClInclude Include="include\render\cameraShot.h" />

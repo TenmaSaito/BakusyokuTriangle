@@ -60,9 +60,9 @@ HRESULT CObjectX::Init(std::string_view pFilename,
 	LoadXFile(pFilename);
 
 	// 引数の値を保存
-	m_pos = pos;
-	m_rot = rot;
-	
+	SetPosition(pos);
+	SetRotation(rot);
+
 	// 初期化結果を返す
 	return S_OK;
 }
@@ -95,43 +95,8 @@ void CObjectX::Update(const ManagerContext::RenderContext &context)
 // --- 描画処理 ---
 //==================================================================================
 void CObjectX::Draw(const ManagerContext::RenderContext &context)
-{
-	LPDIRECT3DDEVICE9 pDevice = context.pDevice;		// デバイスへのポインタ
-	CTexture *pTexture = context.pTexture;			// テクスチャへのポインタ
-	D3DMATERIAL9 matDef;				// 現在のマテリアル保存用
-	D3DXMATERIAL *pMat = nullptr;		// マテリアルデータへのポインタ
-
-	// ワールドマトリックスの初期化
-	D3DXMatrixIdentity(&m_mtxWorld);
-
-	// ワールドマトリックスの設定
-	Mtx::CalcWorld(&m_mtxWorld, m_pMtxParent, m_pos, m_rot);
-	m_bMtxInitialize = true;		// マトリックスの計算フラグを立てる
-
-	//  ワールドマトリックスの設定
-	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
-
-	//  現在のマテリアルを保存
-	pDevice->GetMaterial(&matDef);
-
-	// マテリアルを取得
-	pMat = static_cast<D3DXMATERIAL*>(m_pBuffMat->GetBufferPointer());
-
-	// 各マテリアルを描画
-	for (int nCntMat = 0; nCntMat < static_cast<int>(m_dwNumMat); nCntMat++)
-	{
-		// マテリアルの設定
-		pDevice->SetMaterial(&pMat[nCntMat].MatD3D);
-
-		// テクスチャの設定
-		pDevice->SetTexture(0, pTexture->GetAddress(m_vIdx[nCntMat]));
-
-		// モデル(パーツ)の描画
-		m_pMesh->DrawSubset(nCntMat);
-	}
-
-	// 保存していたマテリアルを戻す
-	pDevice->SetMaterial(&matDef);
+{ // トランスフォームのワールドマトリックス (親を含む) で描画
+	Draw(*GetMatrix(), context);
 }
 
 //==================================================================================
@@ -144,11 +109,11 @@ void CObjectX::Draw(const Matrix &mtx, const ManagerContext::RenderContext &cont
 	D3DMATERIAL9 matDef;				// 現在のマテリアル保存用
 	D3DXMATERIAL *pMat = nullptr;		// マテリアルデータへのポインタ
 
-	m_mtxWorld = mtx;			// ワールドマトリックスの代入
-	m_bMtxInitialize = true;	// マトリックスの計算フラグを立てる
+	m_mtxDraw = mtx;		// 描画したマトリックスを保存
+	m_bDrawn = true;
 
 	//  ワールドマトリックスの設定
-	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
+	pDevice->SetTransform(D3DTS_WORLD, &m_mtxDraw);
 
 	//  現在のマテリアルを保存
 	pDevice->GetMaterial(&matDef);
@@ -213,18 +178,11 @@ void CObjectX::DrawShadow(const Matrix &mtxShadow, const ManagerContext::RenderC
 }
 
 //==================================================================================
-// --- マトリックスの計算後取得処理 ---
+// --- 最後に描画したマトリックスの取得処理 ---
 //==================================================================================
-const Matrix *CObjectX::GetMatrix(void)
-{
-	if (m_bMtxInitialize == false)
-	{ // マトリックスの計算がされていなければ、計算
-		Mtx::Identity(&m_mtxWorld);
-		Mtx::CalcWorld(&m_mtxWorld, m_pMtxParent, m_pos, m_rot);
-		m_bMtxInitialize = true;	// マトリックスの計算フラグを立てる
-	}
-
-	return &m_mtxWorld;
+const Matrix *CObjectX::GetDrawMatrix(void) const
+{ // まだ描画していなければ、トランスフォームのマトリックスを返す
+	return m_bDrawn ? &m_mtxDraw : GetMatrix();
 }
 
 //==================================================================================
@@ -238,9 +196,8 @@ bool CObjectX::IsHitByRay(const Vector3 &start, const Vector3 &vec, const float 
 	FLOAT fLengthToStart;		// 衝突座標との距離
 	Matrix mtxInv;				// 逆行列
 
-	// スケーリングを無視する為、マトリックスを再計算
-	Mtx::Identity(&mtxInv);
-	Mtx::CalcWorld(&mtxInv, m_pMtxParent, m_pos, m_rot);
+	// スケーリングを無視する為、描画マトリックスではなくトランスフォームのマトリックスを使う
+	mtxInv = *GetMatrix();
 
 	// ワールド座標系を自身のローカル座標系に逆変換するマトリックスを求める
 	Mtx::Inverse(&mtxInv, mtxInv);

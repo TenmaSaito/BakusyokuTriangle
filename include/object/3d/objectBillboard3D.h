@@ -12,10 +12,12 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "object/base/object.h"
+#include "math/transform.h"
 #include <functional>
 
 //**********************************************************************************
 // *** オブジェクトビルボードクラス ***
+// 親を設定した場合、親の回転・スケールは無視し、親のワールド位置にだけ追従する。
 //**********************************************************************************
 class CObjectBillboard3D : public CObject
 {
@@ -48,7 +50,8 @@ public:
 	void SetColor(const Color &color);
 	void SetColor(const std::array<Color, DEFAULT_VERTEX_NUM> &aColor);
 	const Color *GetColor(void) const { return &m_col; }
-	void SetParent(const Matrix *pMtxParent) { m_pMtxParent = pMtxParent; }
+	void SetParent(CTransform *pParent) { m_parentLink.SetParent(pParent); }	// nullptr で親を外す
+	CTransform *GetParent(void) const { return m_parentLink.GetParent(); }
 	void SetDisp(const bool bDisp) { m_bDisp = bDisp; }
 	bool GetDisp(void) const { return m_bDisp; }
 	void SetAlpha(const bool bAlpha) { m_bAlpha = bAlpha; }
@@ -63,7 +66,7 @@ private:
 	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff = nullptr;	// 頂点バッファへのポインタ
 	int m_nIdxTexture = -1;		// テクスチャインデックス
 	Matrix m_mtxWorld;		// ワールドマトリックス
-	const Matrix *m_pMtxParent = nullptr;		// 親ワールドマトリックスへのポインタ
+	CTransform m_parentLink;	// 親への接続用 (親が先に破棄されても自動で外れる)
 	Vector3 m_pos = VECTOR3_NULL;			// 位置
 	Vector3 m_rot = VECTOR3_NULL;			// 角度
 	Vector3 m_move = VECTOR3_NULL;			// 移動量

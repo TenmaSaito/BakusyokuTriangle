@@ -179,7 +179,7 @@ void CItemGenerator::Update(const ManagerContext::RenderContext &context)
 
 		// 監視と親を設定
 		pItem->AddObserver(this);
-		pItem->SetParent(m_pField->GetMatrix());
+		pItem->SetParent(m_pField->GetTransform());
 		m_nNumItem++;		// アイテムの総数増加
 
 		// ポインタ登録

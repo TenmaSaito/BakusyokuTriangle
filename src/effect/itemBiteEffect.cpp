@@ -29,12 +29,12 @@ namespace
 //==================================================================================
 // --- 生成処理 ---
 //==================================================================================
-CItemBiteEffect *CItemBiteEffect::Create(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent)
+CItemBiteEffect *CItemBiteEffect::Create(const Vector3 &pos, const float fWidth, const int nTime, CTransform *pParent)
 {
 	CItemBiteEffect *pEffect = new CItemBiteEffect;	// 生成した演出
 	if (pEffect != nullptr)
 	{ // nullでなければ初期化
-		pEffect->Init(pos, fWidth, nTime, pMtxParent);
+		pEffect->Init(pos, fWidth, nTime, pParent);
 	}
 
 	return pEffect;
@@ -58,7 +58,7 @@ CItemBiteEffect::~CItemBiteEffect()
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
-HRESULT CItemBiteEffect::Init(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent)
+HRESULT CItemBiteEffect::Init(const Vector3 &pos, const float fWidth, const int nTime, CTransform *pParent)
 {
 	CTexture *pTexture = CTexture::GetInstance();	// テクスチャ管理
 
@@ -77,14 +77,14 @@ HRESULT CItemBiteEffect::Init(const Vector3 &pos, const float fWidth, const int 
 	if (FAILED(m_pUpper->Init(pos, VECTOR3_NULL, size, INT_MAX))) return E_FAIL;
 	m_pUpper->BindTexture(static_cast<int>(uTask));
 	m_pUpper->SetAlpha(false);
-	m_pUpper->SetParent(pMtxParent);
+	m_pUpper->SetParent(pParent);
 
 	m_pLower = new CObjectBillboard3D(ITEM_BITE_EFFECT_PRIORITY);
 	if (FAILED(m_pLower->Init(pos, VECTOR3_NULL, size, INT_MAX))) return E_FAIL;
 	m_pLower->BindTexture(static_cast<int>(uTask));
 	m_pLower->SetRotation(Vector3(0.0f, D3DX_PI, 0.0f));
 	m_pLower->SetAlpha(false);
-	m_pLower->SetParent(pMtxParent);
+	m_pLower->SetParent(pParent);
 
 	// 各ビルボードの描画前後にレンダーステートを設定
 	CObjectBillboard3D *apJaw[] = { m_pUpper, m_pLower };

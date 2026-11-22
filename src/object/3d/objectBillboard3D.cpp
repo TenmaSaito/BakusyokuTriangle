@@ -201,20 +201,10 @@ void CObjectBillboard3D::Draw(const ManagerContext::RenderContext &context)
 	// 位置の計算
 	Mtx::CalcPosition(&m_mtxWorld, m_pos);
 
-	if (m_pMtxParent != nullptr)
-	{ // 親が存在するならマトリックスを掛け合わせる
-		Matrix mtxParentUnRotate;	// 回転を考慮しない親マトリックス
-
-		// マトリックスを初期化
-		D3DXMatrixIdentity(&mtxParentUnRotate);
-
-		// 移動要素のみ取り出す
-		mtxParentUnRotate._41 = m_pMtxParent->_41;
-		mtxParentUnRotate._42 = m_pMtxParent->_42;
-		mtxParentUnRotate._43 = m_pMtxParent->_43;
-
-		// マトリックスを掛け合わせる
-		D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, &mtxParentUnRotate);
+	const CTransform *pParent = m_parentLink.GetParent();		// 親のトランスフォーム
+	if (pParent != nullptr)
+	{ // 親が存在するなら、回転を考慮せず親のワールド位置だけ移動する
+		Mtx::CalcPosition(&m_mtxWorld, pParent->GetWorldPosition());
 	}
 
 	// 描画フラグが立っていなければスキップ

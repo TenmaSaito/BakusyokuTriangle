@@ -12,12 +12,12 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "core/main.h"
-#include "object/base/parentable.h"
+#include "object/base/transformable.h"
 
 //**********************************************************************************
 // *** モデルクラス ***
 //**********************************************************************************
-class CModel : public IParentable
+class CModel : public CTransformable
 {
 public:
 	CModel();
@@ -33,13 +33,7 @@ public:
 	void Uninit(void);
 	void Update(void);
 	void Draw(void);
-	void SetParent(const Matrix *pMtxParent) { m_pMtxParent = pMtxParent; }
-	const Matrix *GetParent(void) const { return m_pMtxParent; }
-	const Matrix *GetMtxWorld(void) const { return &m_mtxWorld; }
-	void SetPosition(const Vector3 &position) { m_pos = position; }
-	const Vector3 *GetPosition(void) const { return &m_pos; }
-	void SetRotation(const Vector3 &rotation) { m_rot = rotation; }
-	const Vector3 *GetRotation(void) const { return &m_rot; }
+	const Matrix *GetMtxWorld(void) const { return GetTransformMatrix(); }	// ワールドマトリックス (親モデルを含む)
 	std::string_view GetFileName(void) const { return m_sFileName; }
 
 private:
@@ -48,9 +42,5 @@ private:
 	std::string m_sFileName;			// ファイル名
 	std::vector<int> m_vIdx;			// テクスチャインデックスの配列
 	DWORD m_dwNumMat = 0U;				// マテリアルの数
-	Vector3 m_pos = VECTOR3_NULL;		// 位置
-	Vector3 m_rot = VECTOR3_NULL;		// 角度
-	Matrix m_mtxWorld;					// ワールドマトリックス
-	const Matrix *m_pMtxParent = nullptr;		// 親マトリックスへのポインタ
 };
 #endif

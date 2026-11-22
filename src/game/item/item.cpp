@@ -121,7 +121,7 @@ HRESULT CItem::Init(const Vector3 &pos,
 		ICON_SIZE);
 
 	// e‚ð“o˜^
-	m_pIcon->SetParent(GetMatrix());
+	m_pIcon->SetParent(GetTransform());
 
 	// •`‰æ‘OÝ’è‚ð’Ç‰Á
 	m_pIcon->AddRenderState({ D3DRS_ZFUNC, D3DCMP_ALWAYS }, false);
@@ -134,7 +134,7 @@ HRESULT CItem::Init(const Vector3 &pos,
 	m_pIcon->AddRenderState({ D3DRS_ZENABLE, TRUE }, false);
 
 	// ‰e¶¬
-	m_pShadowSt = CShadowSt::Create(GetMatrix());
+	m_pShadowSt = CShadowSt::Create(GetTransform());
 	m_pShadowSt->SetScale(ConstVector3(10.0f, 10.0f, 10.0f));
 	m_pShadowSt->SetOffset(ConstVector3(0.0f, 50.0f, 0.0f));
 	return S_OK;

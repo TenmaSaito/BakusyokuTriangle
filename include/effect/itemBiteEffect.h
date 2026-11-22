@@ -16,6 +16,7 @@
 // *** 前方宣言 ***
 //**********************************************************************************
 class CObjectBillboard3D;
+class CTransform;
 
 //**********************************************************************************
 // *** アイテム取得時の噛みつき演出クラス ***
@@ -26,8 +27,8 @@ public:
 	CItemBiteEffect(const int nPriority = ITEM_BITE_EFFECT_PRIORITY);
 	~CItemBiteEffect();
 
-	static CItemBiteEffect *Create(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent);
-	HRESULT Init(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent);
+	static CItemBiteEffect *Create(const Vector3 &pos, const float fWidth, const int nTime, CTransform *pParent);
+	HRESULT Init(const Vector3 &pos, const float fWidth, const int nTime, CTransform *pParent);
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 

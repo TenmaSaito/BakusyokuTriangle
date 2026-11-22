@@ -94,26 +94,15 @@ void CNumber3DBillboard::Draw(void)
 	mtxView._43 = 0.0f;
 
 	// 位置の計算
-	Mtx::CalcPosition(&mtxWorld, GetPosition());
+	Mtx::CalcPosition(&mtxWorld, *GetPosition());
 
 	// マトリックスを掛け合わせる
 	D3DXMatrixMultiply(&mtxWorld, &mtxWorld, &mtxView);
 
-	const Matrix *pMtxParent = GetParent();		// 親マトリックスへのポインタ
-	if (pMtxParent != nullptr)
-	{ // 親が存在するならマトリックスを掛け合わせる
-		Matrix mtxParentUnRotate;	// 回転を考慮しない親マトリックス
-
-		// マトリックスを初期化
-		D3DXMatrixIdentity(&mtxParentUnRotate);
-
-		// 移動要素のみ取り出す
-		mtxParentUnRotate._41 = pMtxParent->_41;
-		mtxParentUnRotate._42 = pMtxParent->_42;
-		mtxParentUnRotate._43 = pMtxParent->_43;
-
-		// マトリックスを掛け合わせる
-		D3DXMatrixMultiply(&mtxWorld, &mtxWorld, &mtxParentUnRotate);
+	const CTransform *pParent = GetParent();		// 親のトランスフォーム
+	if (pParent != nullptr)
+	{ // 親が存在するなら、回転を考慮せず親のワールド位置だけ移動する
+		Mtx::CalcPosition(&mtxWorld, pParent->GetWorldPosition());
 	}
 
 	// 描画

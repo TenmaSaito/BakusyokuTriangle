@@ -11,12 +11,14 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "object/base/object.h"
-#include "object/base/parentable.h"
+#include "math/transform.h"
 
 //**********************************************************************************
 // *** オブジェクトXの残像クラス ***
+// 生成時のワールドマトリックスをそのまま描画する。親を設定した場合は、
+// そのマトリックスを親から見たものとして扱う。
 //**********************************************************************************
-class CObjectXAfterImage : public CObject, public IParentable
+class CObjectXAfterImage : public CObject
 {
 public:
 	CObjectXAfterImage(const int nPriority = DEFAULT_OBJX_AFTERIMAGE_PRIORITY);
@@ -34,13 +36,13 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
-	void SetParent(const Matrix *pMtxParent) { m_pMtxParent = pMtxParent; }
-	const Matrix *GetParent(void) const { return m_pMtxParent; }
+	void SetParent(CTransform *pParent) { m_parentLink.SetParent(pParent); }	// nullptr で親を外す
+	CTransform *GetParent(void) const { return m_parentLink.GetParent(); }
 
 private:
-	static constexpr int DEFAULT_OBJX_AFTERIMAGE_PRIORITY = DEFAULT_OBJ_PRIORITY;		// objXの残像の基本優先順位	
+	static constexpr int DEFAULT_OBJX_AFTERIMAGE_PRIORITY = DEFAULT_OBJ_PRIORITY;		// objXの残像の基本優先順位
 
-	const Matrix *m_pMtxParent = nullptr;	// 親マトリックスへのポインタ
+	CTransform m_parentLink;	// 親への接続用 (親が先に破棄されても自動で外れる)
 	Matrix m_mtxWorld;			// ワールドマトリックス
 	float m_fAlpha = 0.0f;		// α値
 	float m_fDecrease = 0.0f;	// α値の一フレーム当たりの減少値

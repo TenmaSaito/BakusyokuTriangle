@@ -149,7 +149,7 @@ HRESULT CPlayer::Init(const std::string_view pFilename,
 	// 吹き出し生成
 	CSpeechBubble *pBubble = CSpeechBubble::Create(ConstVector3(100.0f, 0.0f, 100.0f),
 		ConstVector2(150.0f, 185.0f));
-	pBubble->SetParent(GetMatrix());
+	pBubble->SetParent(GetTransform());
 	pBubble->BindTexture(CTexture::GetInstance()->Register("data/TEXTURE/next.png"));
 
 	// レンダーステートの各種設定
@@ -164,7 +164,7 @@ HRESULT CPlayer::Init(const std::string_view pFilename,
 	pBubble->AddRenderState({ D3DRS_LIGHTING, TRUE }, true);
 
 	// 影生成
-	m_pShadowSt = CShadowSt::Create(GetMatrix());
+	m_pShadowSt = CShadowSt::Create(GetTransform());
 	m_pShadowSt->SetScale(ConstVector3(3.0f, 20.0f, 3.0f));
 	return S_OK;
 }
@@ -273,7 +273,7 @@ void CPlayer::Update(const ManagerContext::RenderContext &context)
 	if (fPower > FLT_MIN || fPower < -FLT_MIN)
 	{ // 動いているなら残像生成
 		CObjectXAfterImage *pAfterImage = CObjectXAfterImage::Create(GetFileName(),
-			*GetMatrix(),
+			*GetDrawMatrix(),		// 転がりとスケールを含む、実際に描画したマトリックス
 			AFTERIMAGE_LIFE,
 			AFTERIMAGE_START_ALPHA);
 
@@ -285,7 +285,7 @@ void CPlayer::Update(const ManagerContext::RenderContext &context)
 	// デバッグ用ライン表示
 	CRay vecPlayer;		// プレイヤーの向き
 	Vector2 vec = Vec2::Direction(Util::FixedRotation(-GetRotation()->y));		// プレイヤーの向き
-	Vector3 posCalc = *D3DXVec3TransformCoord(&posCalc, GetPosition(), GetParent());
+	const Vector3 posCalc = GetWorldPosition();		// 親 (ステージ) から見た位置を絶対座標へ変換
 
 	// プレイヤーの向きの情報を指定し描画
 	vecPlayer.SetStart(posCalc);
@@ -322,7 +322,6 @@ void CPlayer::Update(const ManagerContext::RenderContext &context)
 void CPlayer::Draw(const ManagerContext::RenderContext &context)
 { // 親クラスの描画処理
 	LPDIRECT3DDEVICE9 pDevice = context.pDevice;		// デバイスへのポインタ
-	Matrix *pMtx = GetMatrixPtr();		// マトリックスへのポインタ
 	Matrix mtxWorld;		// ワールドマトリックス
 	Matrix mtxShadow;		// シャドウマトリックス
 
@@ -342,7 +341,7 @@ void CPlayer::Draw(const ManagerContext::RenderContext &context)
 	D3DXMatrixMultiply(&mtxWorld, &mtxWorld, &m_mtxRot);
 
 	// 移動マトリックスを計算
-	Vector3 posCalc = *D3DXVec3TransformCoord(&posCalc, GetPosition(), GetParent());
+	const Vector3 posCalc = GetWorldPosition();		// 親 (ステージ) から見た位置を絶対座標へ変換
 	Mtx::CalcPosition(&mtxWorld, posCalc);
 
 	// 法線ベクトルの再正規化を有効化

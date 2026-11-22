@@ -27,7 +27,7 @@ namespace
 //==================================================================================
 // --- 生成処理 ---
 //==================================================================================
-CShadowSt *CShadowSt::Create(const Matrix *pTarget,
+CShadowSt *CShadowSt::Create(CTransform *pTarget,
 	std::string_view sModelPath)
 {
 	return Util::Create<CShadowSt>(pTarget, sModelPath);
@@ -50,7 +50,7 @@ CShadowSt::~CShadowSt()
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
-HRESULT CShadowSt::Init(const Matrix *pTarget,
+HRESULT CShadowSt::Init(CTransform *pTarget,
 	std::string_view sModelPath)
 { // XFILEを読み込んだのち、2Dポリゴンの生成
 	HRESULT hr = CObjectX::Init(sModelPath, VECTOR3_NULL, VECTOR3_NULL);
@@ -59,8 +59,8 @@ HRESULT CShadowSt::Init(const Matrix *pTarget,
 		return hr;
 	}
 
-	// ターゲットのマトリックスを親に設定
-	CObjectX::SetParent(pTarget);
+	// ターゲットのトランスフォームを親に設定 (オフセットは自身のローカル位置として持つ)
+	SetParent(pTarget);
 
 	// 画面全体を覆うポリゴンを作成
 	m_pPolygon.reset(CPolygon2D::Create(SCREEN_MIDDLE, VECTOR3_NULL, SCREEN_SIZE));
@@ -90,7 +90,7 @@ void CShadowSt::Update(const ManagerContext::RenderContext &context)
 void CShadowSt::Draw(const ManagerContext::RenderContext &context)
 {
 	LPDIRECT3DDEVICE9 pDev = context.pDevice;		// デバイス
-	Vector3 posWorld = *D3DXVec3TransformCoord(&posWorld, &m_offset, GetParent());		// 絶対座標
+	const Vector3 posWorld = GetWorldPosition();		// 絶対座標 (オフセットをターゲットの空間で変換したもの)
 	Matrix mtxWorld;
 
 	// マトリックスを初期化

@@ -86,8 +86,8 @@ HRESULT CModel::Init(const char *pXFileName, const Vector3 &pos, const Vector3 &
 	}
 
 	// 引数の値を保存
-	m_pos = pos;
-	m_rot = rot;
+	SetPosition(pos);
+	SetRotation(rot);
 	m_sFileName.append(pXFileName);
 
 	// 初期化結果を返す
@@ -128,21 +128,13 @@ void CModel::Draw(void)
 	D3DXMATERIAL *pMat = nullptr;	// マテリアルへのポインタ
 	D3DMATERIAL9 matDef;			// 現在のマテリアル保存用
 
-	// ワールドマトリックスの初期化
-	D3DXMatrixIdentity(&m_mtxWorld);
-
-	// ワールドマトリックスの設定
-	Mtx::CalcWorld(&m_mtxWorld, m_pos, m_rot);
-
-	if (m_pMtxParent != nullptr)
-	{ // 親モデルが存在するなら、マトリックスを掛け合わせる
-		D3DXMatrixMultiply(&m_mtxWorld, &m_mtxWorld, m_pMtxParent);
-	}
+	// トランスフォームのワールドマトリックス (親モデルを含む)
+	const Matrix *pMtxWorld = GetMtxWorld();
 
 	Matrix mtxShadow;		// シャドウマトリックス
 
 // シャドウマトリックスを生成
-	Mtx::CreateShadow(&m_mtxWorld,
+	Mtx::CreateShadow(pMtxWorld,
 		SHADOW_PLANE_POS,
 		Vector3(0.0f, 1.0f, 0.0f),
 		*pManager->GetLight()->GetLight(0),
@@ -185,7 +177,7 @@ void CModel::Draw(void)
 		nor.z = -vec.y;
 
 		// シャドウマトリックスを生成
-		Mtx::CreateShadow(&m_mtxWorld,
+		Mtx::CreateShadow(pMtxWorld,
 			Vector3(pWall->GetPosition()->x + nor.x, pWall->GetPosition()->y, pWall->GetPosition()->z + nor.z),
 			nor,
 			*pManager->GetLight()->GetLight(0),
@@ -212,7 +204,7 @@ void CModel::Draw(void)
 	}
 
 	// ワールドマトリックスの設定
-	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
+	pDevice->SetTransform(D3DTS_WORLD, pMtxWorld);
 
 	//  現在のマテリアルを保存
 	pDevice->GetMaterial(&matDef);

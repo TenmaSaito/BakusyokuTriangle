@@ -108,7 +108,7 @@ void CStage::Update(const ManagerContext::RenderContext &context)
 
 		// プレイヤー死亡後にポインタを保持し続けるのを防ぐため、監視
 		m_pPlayer->AddObserver(this);
-		m_pPlayer->SetParent(GetMatrix());		// 親マトリックスを適用
+		m_pPlayer->SetParent(GetTransform());		// 親トランスフォームを適用
 	}
 
 	// 傾き入力処理

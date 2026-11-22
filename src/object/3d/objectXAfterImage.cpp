@@ -104,8 +104,8 @@ void CObjectXAfterImage::Draw(const ManagerContext::RenderContext &context)
 	pInfo = pXFile->GetAddress(m_uIdxXInfo);
 	if (pInfo == nullptr) return;		// 取得に失敗した場合、描画スキップ
 
-	// 親マトリックスを適用
-	Mtx::CalcParent(&mtxWorld, m_pMtxParent);
+	// 親のワールドマトリックスを適用
+	Mtx::CalcParent(&mtxWorld, m_parentLink.GetParentMatrix());
 
 	//  ワールドマトリックスの設定
 	pDevice->SetTransform(D3DTS_WORLD, &mtxWorld);

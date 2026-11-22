@@ -67,8 +67,8 @@ HRESULT CMeshRing::Init(const Vector3 &pos,
 	m_fRadiusInner = fRadiusInner;
 	m_fRingWidth = fRingWidth;
 	m_nNumBlockRing = nNumBlockRing;
-	m_pos = pos;
-	m_rot = rot;
+	SetPosition(pos);
+	SetRotation(rot);
 
 	// 頂点バッファ生成
 	hr = CreateVertex(pDevice);
@@ -114,14 +114,8 @@ void CMeshRing::Draw(const ManagerContext::RenderContext &context)
 	LPDIRECT3DDEVICE9 pDevice = context.pDevice;		// デバイス
 	CTexture *pTexture = context.pTexture;		// テクスチャ
 
-	// マトリックスの初期化
-	Mtx::Identity(&m_mtxWorld);
-
-	// マトリックス計算
-	Mtx::CalcWorld(&m_mtxWorld, m_pMtxParent, m_pos, m_rot);
-
-	// マトリックスの設定
-	pDevice->SetTransform(D3DTS_WORLD, &m_mtxWorld);
+	// トランスフォームのワールドマトリックス (親を含む) を設定
+	pDevice->SetTransform(D3DTS_WORLD, GetTransformMatrix());
 
 	// 頂点バッファをストリームに設定
 	pDevice->SetStreamSource(0, m_pVtxBuff, 0, sizeof(VERTEX_3D));
@@ -214,8 +208,8 @@ HRESULT CMeshRing::CreateVertex(const LPDIRECT3DDEVICE9 pDevice)
 
 			// 頂点情報を設定
 			pVtx[nIdxVtx].pos = posVtx;
-			pVtx[nIdxVtx].nor = ConstVector3::Up;
-			pVtx[nIdxVtx].col = COLOR_ONE;
+			pVtx[nIdxVtx].nor = VECTOR3_UP;
+			pVtx[nIdxVtx].col = Color(COLOR_ONE);
 			pVtx[nIdxVtx].tex.x = (1.0f / static_cast<float>(m_nNumBlockRing)) * nCntH;
 			pVtx[nIdxVtx].tex.y = static_cast<float>(nCntV);
 		}
