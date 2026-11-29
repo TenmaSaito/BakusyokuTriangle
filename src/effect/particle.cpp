@@ -16,7 +16,8 @@
 #include "math/vec2math.h"
 #include "math/vec3math.h"
 #include "math/rand.h"
-#include "object/3d/objectBillboard3DScaling.h"
+#include "effect/particleSystem.h"
+#include "render/instancingEffect.h"
 #include "scene/game.h"
 
 //**********************************************************************************
@@ -86,55 +87,13 @@ void CParticle::Update(const ManagerContext::RenderContext &context)
 {
 	CRand *pRand = CRand::GetInstance();		// 乱数生成インスタンス
 	int nNumEffectVariation = 0;		// 生成数のぶれ
-	
-	auto beforeAlpha = [](LPDIRECT3DDEVICE9 pDevice)		// 加算合成ありの描画前関数
-	{ // ライティングを無効に設定
-		pDevice->SetRenderState(D3DRS_LIGHTING, FALSE);
-
-		// Zテストを無効にする
-		pDevice->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
-		pDevice->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESS);
-
-		// 加算合成開始
-		pDevice->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
-		pDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
-		pDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
-	};
-
-	auto afterAlpha = [](LPDIRECT3DDEVICE9 pDevice)			// 加算合成ありの描画後関数
-	{ // 加算合成終了
-		pDevice->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
-		pDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
-		pDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
-
-		// Zテストを無効にする
-		pDevice->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-		pDevice->SetRenderState(D3DRS_ZWRITEENABLE, TRUE);
-
-		// ライティングを有効に設定
-		pDevice->SetRenderState(D3DRS_LIGHTING, TRUE);
-	};
-
-	auto before = [](LPDIRECT3DDEVICE9 pDevice)		// 加算合成なしの描画前関数
-	{ // ライティングを無効に設定
-		pDevice->SetRenderState(D3DRS_LIGHTING, FALSE);
-
-		// Zテストを無効にする
-		pDevice->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
-		pDevice->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESS);
-	};
-
-	auto after = [](LPDIRECT3DDEVICE9 pDevice)		// 加算合成なしの描画後関数
-	{ // Zテストを無効にする
-		pDevice->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-		pDevice->SetRenderState(D3DRS_ZWRITEENABLE, TRUE);
-
-		// ライティングを有効に設定
-		pDevice->SetRenderState(D3DRS_LIGHTING, TRUE);
-	};
 
 	// 無効化されていればスキップ
 	if (m_bEnable == false) return;
+
+	// テクスチャと合成方法が一致する共有インスタンシングエフェクトを取得 (無ければ生成)
+	CParticleSystem *pSystem = CParticleSystem::GetInstance();		// パーティクル管理
+	CInstancingEffect *pInst = (pSystem != nullptr) ? pSystem->GetRenderer(m_nIdxTexture, m_setting.bEnableAlphaBlending) : nullptr;
 
 	if (m_setting.nNumEffectVariation != 0)
 	{ // 生成数のぶれを計算
@@ -143,6 +102,7 @@ void CParticle::Update(const ManagerContext::RenderContext &context)
 
 	for (int nCntEffect = 0; nCntEffect < m_setting.nNumEffectFrame + nNumEffectVariation; nCntEffect++)
 	{ // エフェクト生成
+		if (pInst == nullptr) break;
 		if (m_setting.nLife < MIN_EFFECT_LIFE) continue;
 		if (m_setting.nPercent != 0 && rand() % PERCENT_MAX >= m_setting.nPercent) continue;
 
@@ -152,35 +112,15 @@ void CParticle::Update(const ManagerContext::RenderContext &context)
 		Vector3 posVariation = Vec3::Random(-m_setting.posVariation * 0.5f, m_setting.posVariation * 0.5f);
 		Vector3 moveVariation = Vec3::Random(-m_setting.moveVariation * 0.5f, m_setting.moveVariation * 0.5f);
 		Vector2 scaleVariation = Vec2::Random(-m_setting.scaleVariation * 0.5f, m_setting.scaleVariation * 0.5f);
-		int nLife = pRand->Generate(1, nLifeMax);
+		float fRadius = (m_setting.scale.x + scaleVariation.x) * 0.5f;		// 半径 (サイズの半分)
 
-		// ビルボードのエフェクトを生成
-		CObjectBillboard3DScaling *pBill = CObjectBillboard3DScaling::Create(m_setting.pos + posVariation,
-			m_setting.scale + scaleVariation,
-			SCALE_DECREASE,
-			pRand->Generate(1, nLifeMax));
-		
-		// 加速度追加
-		pBill->SetForce(m_setting.move + moveVariation);
-
-		// 色を指定
-		pBill->SetColor(m_setting.color);
-
-		// テクスチャインデックスを設定
-		pBill->BindTexture(m_nIdxTexture);
-
-		if (m_setting.bEnableAlphaBlending == true)
-		{ // 加算合成有りの場合
-			// 描画前処理のラムダ式を登録
-			pBill->SetStateFunctionBeforeDraw(beforeAlpha);
-			pBill->SetStateFunctionAfterDraw(afterAlpha);
-		}
-		else
-		{ // 加算合成無しの場合
-			// 描画前処理のラムダ式を登録
-			pBill->SetStateFunctionBeforeDraw(before);
-			pBill->SetStateFunctionAfterDraw(after);
-		}
+		// インスタンシングエフェクトを生成 (半径は毎フレーム元の大きさ * SCALE_DECREASE ずつ縮む)
+		pInst->Set(m_setting.pos + posVariation,
+			m_setting.move + moveVariation,
+			m_setting.color,
+			fRadius,
+			pRand->Generate(1, nLifeMax),
+			fRadius * -SCALE_DECREASE);
 	}
 
 	m_setting.nLife--;		// 寿命を減らす

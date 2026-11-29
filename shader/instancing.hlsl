@@ -7,10 +7,13 @@
 //**********************************************************************************
 // *** パラメータ宣言 ***
 //**********************************************************************************
+float4x4 g_mParent;			// 親行列
 float4x4 g_mViewProj;		// 座標変換行列
-float3 g_vCamUp;		// カメラの上ベクトル
-float3 g_vCamRight;		// カメラの右ベクトル
-texture g_texture;		// テクスチャ
+float3 g_vCamUp;			// カメラの上ベクトル
+float3 g_vCamRight;			// カメラの右ベクトル
+float g_fCurrentFrame;		// インスタンシングを開始してから経過したフレーム数
+bool g_bParent;				// 親がいるか
+texture g_texture;			// テクスチャ
 
 //**********************************************************************************
 // *** テクスチャサンプラー ***
@@ -21,6 +24,8 @@ sampler texSampler = sampler_state
 	MinFilter = LINEAR; 
 	MagFilter = LINEAR; 
 	MipFilter = LINEAR;
+	AddressU = CLAMP; 
+	AddressV = CLAMP;
 };
 
 //**********************************************************************************
@@ -34,8 +39,12 @@ struct VS_INPUT
 
 	// VERTEX_INSTANCE
 	float3 posWorld : POSITION1;	// 絶対座標
-	float fRadius : TEXCOORD1;		// 半径
+	float3 move : TEXCOORD1;		// 移動量
+	float fRadius : TEXCOORD2;		// 半径
+	float fSpawnFrame : TEXCOORD4;	// 出現フレーム
 	float4 col : COLOR0;			// 色
+	float fLife : TEXCOORD5;		// 体力
+	float fRadiusDecrease : TEXCOORD6;	// 半径の減少係数
 };
 
 //**********************************************************************************
@@ -54,15 +63,22 @@ struct VS_OUTPUT
 VS_OUTPUT VS_Main(VS_INPUT input)
 {
 	VS_OUTPUT output;		// 出力するデータ
+	float t = g_fCurrentFrame - input.fSpawnFrame;
+	float fRadius = input.fRadius - (input.fRadiusDecrease * t);		// 半径
+	fRadius *= step(t, input.fLife) * step(0.0f, fRadius);
+	float3 center = input.posWorld + input.move * t;
 
-	// 頂点座標計算
-	float3 posWorld = input.posWorld
-		+ g_vCamRight * (input.posVtx.x * input.fRadius)
-		+ g_vCamUp * (input.posVtx.y * input.fRadius);
-	output.pos = mul(float4(posWorld, 1.0), g_mViewProj);
+	// 頂点計算
+	float3 pos = center
+		+ g_vCamRight * (input.posVtx.x * fRadius)
+		+ g_vCamUp * (input.posVtx.y * fRadius);
+	output.pos = mul(float4(pos, 1.0f), g_mViewProj);
 
 	// 頂点カラー
 	output.col = input.col;
+
+	// 寿命に合わせて透明にする (fLife は Set で 1 以上を保証)
+	output.col.a *= saturate(1.0f - t / input.fLife);
 
 	// テクスチャ座標
 	output.tex = input.tex;
