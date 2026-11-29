@@ -20,17 +20,12 @@ namespace
 	constexpr int TRIANGLE_VERTEX_NUM = 3;		// 三角形の頂点数
 }
 
-//**********************************************************************************
-// *** マクロ定義 ***
-//**********************************************************************************
-#define SQUARE(x)		(x * x)			// 2乗
-
 //==================================================================================
 // --- 3次元ベクトルの長さ取得処理 ---
 //==================================================================================
 float Vec3::Length(const Vector3 &vec)
 {
-	return sqrtf(SQUARE(vec.x) + SQUARE(vec.y) + SQUARE(vec.z));
+	return D3DXVec3Length(&vec);
 }
 
 //==================================================================================
@@ -46,7 +41,7 @@ float Vec3::Length(const Vector3 &To, const Vector3 &From)
 //==================================================================================
 float Vec3::LengthSq(const Vector3 &vec)
 {
-	return SQUARE(vec.x) + SQUARE(vec.y) + SQUARE(vec.z);
+	return D3DXVec3LengthSq(&vec);
 }
 
 //==================================================================================
@@ -70,7 +65,7 @@ float Vec3::L2Norm(const Vector3 &vec)
 //==================================================================================
 float Vec3::Dot(const Vector3 &vec1, const Vector3 &vec2)
 {
-	return (vec1.x * vec2.x) + (vec1.y * vec2.y) + (vec1.z * vec2.z);
+	return D3DXVec3Dot(&vec1, &vec2);
 }
 
 //==================================================================================
@@ -264,14 +259,10 @@ Vector3 Vec3::Nor(const Vector3 &origin,
 //==================================================================================
 Vector3 Vec3::Cross(const Vector3 &vec1, const Vector3 &vec2)
 {
-	Vector3 closs;		// 外積結果
+	Vector3 cross;		// 外積結果
 
-	// 外積を求める
-	closs.x = (vec1.y * vec2.z) - (vec1.z * vec2.y);
-	closs.y = (vec1.z * vec2.x) - (vec1.x * vec2.z);
-	closs.z = (vec1.x * vec2.y) - (vec1.y * vec2.x);
-
-	return closs;
+	// 外積を求めて返す
+	return *D3DXVec3Cross(&cross, &vec1, &vec2);
 }
 
 //==================================================================================
@@ -298,11 +289,8 @@ Vector3 Vec3::Lerp(const Vector3 &start,
 {
 	Vector3 vec;		// 線形補間後のベクトル
 
-	// 二点間の差分を求める
-	vec = end - start;
-
-	// 補間後の値を返す
-	return start + (vec * t);
+	// 線形補間した値を返す
+	return *D3DXVec3Lerp(&vec, &start, &end, t);
 }
 
 //==================================================================================
@@ -336,11 +324,15 @@ Vector3 Vec3::Direction(const Vector3 &angle)
 //==================================================================================
 Vector3 Vec3::Random(void)
 {
-	float fTheta = (D3DX_PI * 2) * (float)rand() / RAND_MAX;	// ランダムな角度1
-	float fPhi = (D3DX_PI * 2) * (float)rand() / RAND_MAX;		// ランダムな角度2
+	CRand *pRand = CRand::GetInstance();		// 乱数生成インスタンス
 
-	// 球面座標を返す
-	return Vector3(sinf(fPhi) * sinf(fTheta), cosf(fPhi), cosf(fPhi) * sinf(fTheta));
+	// 球面上で一様にするため、高さ(cosφ)を[-1, 1]で一様に取る
+	float fY = pRand->Generate(-1.0f, 1.0f);
+	float fRadius = sqrtf(1.0f - fY * fY);	// XZ平面上の半径
+	float fTheta = pRand->Generate(0.0f, D3DX_PI * 2);	// 方位角
+
+	// 単位ベクトルを返す
+	return Vector3(fRadius * sinf(fTheta), fY, fRadius * cosf(fTheta));
 }
 
 //==================================================================================
