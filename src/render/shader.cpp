@@ -150,6 +150,8 @@ UINT CShader::Load(std::string_view path)
 			pErrorStr,
 			"Shader Error",
 			MB_ICONERROR);
+		pError->Release();
+		pError = nullptr;
 	}
 #endif
 	if (FAILED(hr))
