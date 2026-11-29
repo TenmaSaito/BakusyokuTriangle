@@ -197,7 +197,6 @@
     <ClCompile Include="src\effect\particleBatch.cpp" />
     <ClCompile Include="src\render\instancingEffect.cpp" />
     <ClCompile Include="src\effect\particleSystem.cpp" />
-    <ClCompile Include="src\effect\particleVTF.cpp" />
     <ClCompile Include="src\effect\screenEffect.cpp" />
     <ClCompile Include="src\game\item\eatingDirector.cpp" />
     <ClCompile Include="src\game\item\eatingRule.cpp" />
@@ -294,7 +293,6 @@
     <ClInclude Include="include\effect\particleBatch.h" />
     <ClInclude Include="include\render\instancingEffect.h" />
     <ClInclude Include="include\effect\particleSystem.h" />
-    <ClInclude Include="include\effect\particleVTF.h" />
     <ClInclude Include="include\effect\screenEffect.h" />
     <ClInclude Include="include\game\item\eatingDirector.h" />
     <ClInclude Include="include\game\item\eatingRule.h" />
@@ -351,7 +349,6 @@
     <ClInclude Include="include\render\camera.h" />
     <ClInclude Include="include\render\cameraShot.h" />
     <ClInclude Include="include\render\cameraTransition.h" />
-    <ClInclude Include="include\render\instancingModel.h" />
     <ClInclude Include="include\render\light.h" />
     <ClInclude Include="include\render\model.h" />
     <ClInclude Include="include\render\renderer.h" />
@@ -380,7 +377,6 @@
     <ClInclude Include="include\util\util.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="shader\particleVTF.hlsl" />
     <FxCompile Include="shader\instancing.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Effect</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>

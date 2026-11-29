@@ -396,9 +396,6 @@
     <ClCompile Include="src\effect\particleBatch.cpp">
       <Filter>src\object\3d</Filter>
     </ClCompile>
-    <ClCompile Include="src\effect\particleVTF.cpp">
-      <Filter>src\effect</Filter>
-    </ClCompile>
     <ClCompile Include="src\render\instancingEffect.cpp">
       <Filter>src\render</Filter>
     </ClCompile>
@@ -710,9 +707,6 @@
     <ClInclude Include="include\effect\particleBatch.h">
       <Filter>include\effect</Filter>
     </ClInclude>
-    <ClInclude Include="include\effect\particleVTF.h">
-      <Filter>include\effect</Filter>
-    </ClInclude>
     <ClInclude Include="include\render\instancingEffect.h">
       <Filter>include\render</Filter>
     </ClInclude>
@@ -722,14 +716,8 @@
     <ClInclude Include="include\render\shader.h">
       <Filter>include\render</Filter>
     </ClInclude>
-    <ClInclude Include="include\render\instancingModel.h">
-      <Filter>include\render</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="shader\particleVTF.hlsl">
-      <Filter>shader</Filter>
-    </None>
     <FxCompile Include="shader\instancing.hlsl">
       <Filter>shader</Filter>
     </FxCompile>

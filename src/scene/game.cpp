@@ -30,7 +30,6 @@
 #include "game/spring.h"
 #include "effect/particleSystem.h"
 #include "render/instancingEffect.h"
-#include "effect/particleVTF.h"
 #include "util/filestream.h"
 #include "math/vec3math.h"
 #include "debug/debugproc.h"
