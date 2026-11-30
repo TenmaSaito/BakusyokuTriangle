@@ -60,6 +60,9 @@ void CSceneManager::Uninit(void)
 		m_pScene->Uninit();
 		m_pScene.reset();
 	}
+
+	// シーンの設定を破棄
+	m_pSceneSetting.reset();
 }
 
 //==================================================================================
@@ -76,7 +79,7 @@ void CSceneManager::Update(void)
 //==================================================================================
 // --- シーン変更処理 ---
 //==================================================================================
-HRESULT CSceneManager::ChangeScene(const CScene::MODE modeNext)
+HRESULT CSceneManager::ChangeScene(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting)
 {
 	// 現在のシーンの終了
 	Uninit();
@@ -86,6 +89,9 @@ HRESULT CSceneManager::ChangeScene(const CScene::MODE modeNext)
 
 	// カメラの破棄
 	CCamera::ReleaseAll();
+
+	// 次のシーンの設定を保持 (シーンが存在する間は有効)
+	m_pSceneSetting = std::move(pSetting);
 
 	// シーンの生成
 	CScene::Create(CreateSceneContext(), modeNext, m_pScene);
@@ -125,5 +131,6 @@ ManagerContext::SceneContext CSceneManager::CreateSceneContext(void)
 		.pSound = m_pSound,
 		.pTransition = m_pTransition,
 		.TRANSITION_FRAME = m_nTransitionFrame,
+		.pSceneSetting = m_pSceneSetting.get(),
 	};
 }

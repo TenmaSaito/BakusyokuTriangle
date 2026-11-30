@@ -1,12 +1,12 @@
 //==================================================================================
 //
-// マネージャから各所へ渡すコンテキストのヘッダーファイル [managerContext.h]
+// シーンマネージャから各所へ渡すコンテキストのヘッダーファイル [sceneContext.h]
 // Author : TENMA SAITO
 // Date   : 2026/11/22
 //
 //==================================================================================
-#ifndef _MANAGER_CONTEXT_H_		// インクルードガード
-#define _MANAGER_CONTEXT_H_
+#ifndef _SCENE_CONTEXT_H_		// インクルードガード
+#define _SCENE_CONTEXT_H_
 
 //**********************************************************************************
 // *** インクルードファイル ***
@@ -25,6 +25,7 @@ class CInputSystem;
 class CSound;
 class CDebugProc;
 class CSceneTransition;
+class CSceneSetting;
 
 namespace ManagerContext
 {
@@ -48,6 +49,7 @@ namespace ManagerContext
 		CSound *pSound = nullptr;					// サウンド
 		CSceneTransition *pTransition = nullptr;	// 遷移演出
 		const int TRANSITION_FRAME = 0;				// 遷移にかかる時間
+		CSceneSetting *pSceneSetting = nullptr;		// 現在のシーンの設定 (無い場合はnull)
 	};
 }
 #endif

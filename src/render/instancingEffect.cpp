@@ -8,7 +8,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "render/instancingEffect.h"
-#include "core/managerContext.h"
+#include "scene/sceneContext.h"
 #include "core/serviceLocator.h"
 #include "render/texture.h"
 #include "render/shader.h"

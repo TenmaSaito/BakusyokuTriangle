@@ -25,7 +25,9 @@ public:
 	void Uninit(void);
 	void Update(void);
 	void Draw(void);
-	void StartTransition(const int nTransitionTime, const CScene::MODE modeNext);
+	void StartTransition(const int nTransitionTime, 
+		const CScene::MODE modeNext, 
+		std::unique_ptr<CSceneSetting> pSetting);
 	void EndTransition(const int nTransitionTime);
 
 private:

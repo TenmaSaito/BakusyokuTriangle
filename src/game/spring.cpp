@@ -8,7 +8,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/spring.h"
-#include "core/managerContext.h"
+#include "scene/sceneContext.h"
 #include "core/serviceLocator.h"
 #include "input/input.h"
 #include "game/player/player.h"

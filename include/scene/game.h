@@ -12,12 +12,15 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "scene/scene.h"
+#include "game/rule/gamerule.h"
 
 //**********************************************************************************
 // *** タイトルクラス ***
 //**********************************************************************************
 class CGame : public CSceneBase<CGame, CScene::MODE::GAME>
 {
+	friend CGameRule;		// ゲームルールがゲームの内部を参照できるように
+
 public:
 	CGame();
 	~CGame();
@@ -29,5 +32,16 @@ public:
 
 private:
 	void Start(const ManagerContext::SceneContext &sceneContext);
+
+	std::unique_ptr<CGameRule> m_pRule;		// ゲームルール
+};
+
+//**********************************************************************************
+// *** ゲームシーンの設定クラス ***
+//**********************************************************************************
+class CGameSetting : public CSceneSettingBase<CGame>
+{
+public:
+	CGameRule::RULE rule = CGameRule::RULE::POOL;		// 使用するゲームルール
 };
 #endif
