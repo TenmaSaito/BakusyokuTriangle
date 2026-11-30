@@ -429,7 +429,7 @@ bool CManager::GetEnablePause(void)
 //==================================================================================
 // --- モード変更処理 ---
 //==================================================================================
-HRESULT CManager::SetMode(const CScene::MODE modeNext)
+HRESULT CManager::SetMode(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting)
 {
 	// 全音源の再生の停止
 	m_pSound->Stop();
@@ -438,7 +438,7 @@ HRESULT CManager::SetMode(const CScene::MODE modeNext)
 	m_bPause = false;
 
 	// シーンの切り替え (シーン終了 → 全オブジェクト破棄 → カメラ破棄 → シーン生成)
-	HRESULT hr = m_pSceneManager->ChangeScene(modeNext);
+	HRESULT hr = m_pSceneManager->ChangeScene(modeNext, std::move(pSetting));
 	m_pPause->SetDisp(false);
 	return hr;
 }
@@ -446,9 +446,9 @@ HRESULT CManager::SetMode(const CScene::MODE modeNext)
 //==================================================================================
 // --- トランジション設定処理 ---
 //==================================================================================
-void CManager::SetTransition(const CScene::MODE modeNext)
+void CManager::SetTransition(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting)
 {
-	m_pTransition->StartTransition(TRANSITION_FRAME, modeNext);
+	m_pTransition->StartTransition(TRANSITION_FRAME, modeNext, std::move(pSetting));
 }
 
 //==================================================================================

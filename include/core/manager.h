@@ -13,7 +13,7 @@
 //**********************************************************************************
 #include "core/main.h"
 #include "scene/scene.h"
-#include "core/managerContext.h"
+#include "scene/sceneContext.h"
 #include "scene/sceneManager.h"
 #define ENABLE_INPUT_SYSTEM
 #ifdef ENABLE_INPUT_SYSTEM
@@ -61,9 +61,9 @@ public:
 	int GetFPS(void) { return m_nCountFPS; }
 	void SetEnablePause(const bool bEnable);
 	bool GetEnablePause(void);
-	HRESULT SetMode(const CScene::MODE modeNext);
+	HRESULT SetMode(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting = nullptr);
 	CScene::MODE GetMode(void) const { return m_pSceneManager->GetMode(); }
-	void SetTransition(const CScene::MODE modeNext);
+	void SetTransition(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting = nullptr);
 	bool IsTransition(void) const;
 	template<IsScene T> T *GetScene(void) const;
 
