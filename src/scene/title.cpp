@@ -88,7 +88,7 @@ void CTitle::Update(const ManagerContext::SceneContext &sceneContext)
 
 		// ゲームシーンの設定を作成して遷移 (TODO : ルール選択の結果を反映する)
 		auto pSetting = std::make_unique<CGameSetting>();
-		pSetting->rule = CGameRule::RULE::CONVEYER;
+		pSetting->rule = CGameRule::RULE::POOL;
 		sceneContext.pTransition->StartTransition(sceneContext.TRANSITION_FRAME, MODE::GAME, std::move(pSetting));
 	}
 

@@ -42,6 +42,6 @@ private:
 class CGameSetting : public CSceneSettingBase<CGame>
 {
 public:
-	CGameRule::RULE rule = CGameRule::RULE::CONVEYER;		// 使用するゲームルール
+	CGameRule::RULE rule = CGameRule::RULE::POOL;		// 使用するゲームルール
 };
 #endif
