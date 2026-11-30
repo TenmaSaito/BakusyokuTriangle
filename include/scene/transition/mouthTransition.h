@@ -30,7 +30,9 @@ public:
     void Uninit(void) override;
     void Update(void) override;
     void Draw(void) override;
-    void StartTransition(int nTransitionTime, CScene::MODE modeNext) override;
+    void StartTransition(int nTransitionTime,
+        CScene::MODE modeNext,
+        std::unique_ptr<CSceneSetting> pSetting) override;
     void EndTransition(int nTransitionTime) override;
 
 private:

@@ -33,7 +33,7 @@ namespace
 //==================================================================================
 CMouthTransition::CMouthTransition()
 {
-    SetState(STATE::STAY);
+    m_state = STATE::STAY;
 }
 
 //==================================================================================
@@ -68,7 +68,7 @@ HRESULT CMouthTransition::Init(void)
     m_pLower->SetColor(COLOR_ONE);
     m_pLower->BindTexture(CServiceLocator::GetTexture()->Register(TASK_PATH));
     m_pLower->SetUV({ Vector2(LOWER_UV_OFFSET, 0.0f), Vector2(1.0f + LOWER_UV_OFFSET, 0.0f), Vector2(LOWER_UV_OFFSET, 1.0f), Vector2(1.0f + LOWER_UV_OFFSET, 1.0f) });
-    SetState(STATE::STAY);
+    m_state = STATE::STAY;
     return S_OK;
 }
 
@@ -79,7 +79,7 @@ void CMouthTransition::Uninit(void)
 { // 各バッファの破棄
     SafeUniqueUninit(m_pUpper);
     SafeUniqueUninit(m_pLower);
-    SetState(STATE::STAY);
+    m_state = STATE::STAY;
 }
 
 //==================================================================================
@@ -97,14 +97,14 @@ void CMouthTransition::Update(void)
         ApplyPose(t);
         if (m_elapsed >= m_duration)
         { // 口が画面全体を覆ってからシーンを切り替える
-            CManager::GetInstance()->SetMode(GetNextMode());
+            CManager::GetInstance()->SetMode(GetNextMode(), std::move(m_pSetting));
             EndTransition(m_duration);
         }
     }
     else
     { // 口の位置と角度の更新
         ApplyPose(1.0f - t);
-        if (m_elapsed >= m_duration) SetState(STATE::STAY);
+        if (m_elapsed >= m_duration) m_state = STATE::STAY;
     }
 }
 
@@ -121,13 +121,16 @@ void CMouthTransition::Draw(void)
 //==================================================================================
 // --- 遷移演出開始処理 ---
 //==================================================================================
-void CMouthTransition::StartTransition(int nTransitionTime, CScene::MODE modeNext)
+void CMouthTransition::StartTransition(int nTransitionTime, 
+    CScene::MODE modeNext,
+    std::unique_ptr<CSceneSetting> pSetting)
 {
     if (!m_pUpper || !m_pLower) return;
     m_duration = nTransitionTime > 0 ? nTransitionTime : 1;
     m_elapsed = 0;
-    SetModeNext(modeNext);
-    SetState(STATE::WIPE_IN);
+    m_modeNext = modeNext;
+    m_pSetting = std::move(pSetting);     // 次のシーンの設定を預かる
+    m_state = STATE::WIPE_IN;
     ApplyPose(0.0f);
 }
 
@@ -139,7 +142,7 @@ void CMouthTransition::EndTransition(int nTransitionTime)
     if (!m_pUpper || !m_pLower) return;
     m_duration = nTransitionTime > 0 ? nTransitionTime : 1;
     m_elapsed = 0;
-    SetState(STATE::WIPE_OUT);
+    m_state = STATE::WIPE_OUT;
     ApplyPose(1.0f);
 }
 

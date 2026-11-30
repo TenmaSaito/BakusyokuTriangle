@@ -67,17 +67,16 @@ public:
 	virtual void Uninit(void) = 0;
 	virtual void Update(void) = 0;
 	virtual void Draw(void) = 0;
-	virtual void StartTransition(const int nTransitionTime, const CScene::MODE modeNext) = 0;
+	virtual void StartTransition(const int nTransitionTime,
+		const CScene::MODE modeNext,
+		std::unique_ptr<CSceneSetting> pSetting) = 0;
 	virtual void EndTransition(const int nTransitionTime) = 0;
 	STATE GetState(void) const { return m_state; }
 	CScene::MODE GetNextMode(void) const { return m_modeNext; }
 
 protected:
-	void SetState(const STATE state) { m_state = state; }
-	void SetModeNext(CScene::MODE modeNext) { m_modeNext = modeNext; }
-
-private:
 	CScene::MODE m_modeNext = CScene::MODE::NONE;		// éüÇÃÉÇÅ[Éh
 	STATE m_state = STATE::STAY;					// åªç›ÇÃèÛë‘
+	std::unique_ptr<CSceneSetting> m_pSetting;		// ê›íË
 };
 #endif

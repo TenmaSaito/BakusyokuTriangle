@@ -150,10 +150,13 @@ void CFadeTransition::Draw(void)
 //==================================================================================
 // --- 遷移演出開始処理 --
 //==================================================================================
-void CFadeTransition::StartTransition(const int nTransitionTime, const CScene::MODE modeNext)
+void CFadeTransition::StartTransition(const int nTransitionTime,
+	const CScene::MODE modeNext,
+	std::unique_ptr<CSceneSetting> pSetting)
 { // ワイプイン開始
-	SetState(STATE::WIPE_IN);
-	SetModeNext(modeNext);
+	m_state = STATE::WIPE_IN;
+	m_modeNext = modeNext;
+	m_pSetting = std::move(pSetting);		// 次のシーンの設定を預かる
 
 	// 引数の保存
 	m_nTransitionTime = nTransitionTime;
@@ -166,7 +169,7 @@ void CFadeTransition::StartTransition(const int nTransitionTime, const CScene::M
 //==================================================================================
 void CFadeTransition::EndTransition(const int nTransitionTime)
 { // ワイプアウト開始
-	SetState(STATE::WIPE_OUT);
+	m_state = STATE::WIPE_OUT;
 }
 
 //==================================================================================
@@ -182,8 +185,8 @@ void CFadeTransition::UpdateTransitionIn(void)
 	if (m_fAlpha >= 1.0f)
 	{ // α値が1.0fになったら、画面が隠れるため遷移
 		m_fAlphaAdd *= -1;			// α値を下げるため、符号逆転
-		SetState(STATE::WIPE_OUT);
-		CManager::GetInstance()->SetMode(GetNextMode());
+		m_state = STATE::WIPE_OUT;
+		CManager::GetInstance()->SetMode(GetNextMode(), std::move(m_pSetting));
 		return;
 	}
 }
@@ -201,7 +204,7 @@ void CFadeTransition::UpdateTransitionOut(void)
 	if (m_fAlpha <= 0.0f)
 	{ // α値が0.0fになったら、画面が全て現れるため、終了
 		m_fAlphaAdd *= -1;			// α値を上げるため、符号逆転
-		SetState(STATE::STAY);
+		m_state = STATE::STAY;
 	}
 }
 
