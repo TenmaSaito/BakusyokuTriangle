@@ -12,7 +12,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "core/main.h"
-#include "core/managerContext.h"
+#include "scene/sceneContext.h"
 #include "scene/scene.h"
 
 //**********************************************************************************
@@ -22,6 +22,7 @@ class CRenderer;
 class CLight;
 class CSound;
 class CSceneTransition;
+class CSceneSetting;
 
 //**********************************************************************************
 // *** シーンマネージャクラス ***
@@ -40,7 +41,7 @@ public:
 		const int nTransitionFrame);
 	void Uninit(void);
 	void Update(void);
-	HRESULT ChangeScene(const CScene::MODE modeNext);
+	HRESULT ChangeScene(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting = nullptr);
 	CScene::MODE GetMode(void) const { return m_pScene->GetMode(); }
 	template<IsScene T> T *GetScene(void) const;
 	ManagerContext::RenderContext CreateRenderContext(void) const;
@@ -49,6 +50,7 @@ private:
 	ManagerContext::SceneContext CreateSceneContext(void);
 
 	std::unique_ptr<CScene> m_pScene;					// 現在のシーン
+	std::unique_ptr<CSceneSetting> m_pSceneSetting;		// 現在のシーンの設定
 	ManagerContext::RenderContext m_renderContext;		// シーンに渡す描画コンテキスト (使う直前に更新)
 	CRenderer *m_pRenderer = nullptr;					// レンダラー
 	CLight *m_pLight = nullptr;							// ライト
