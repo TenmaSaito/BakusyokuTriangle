@@ -18,6 +18,8 @@
 //**********************************************************************************
 class CGame : public CSceneBase<CGame, CScene::MODE::GAME>
 {
+	friend class CGameRule;		// ゲームルールがゲームの内部を参照できるように
+
 public:
 	CGame();
 	~CGame();
