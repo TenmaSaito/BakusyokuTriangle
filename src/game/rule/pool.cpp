@@ -29,6 +29,7 @@ CPool::~CPool()
 HRESULT CPool::Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
 {
 
+	return S_OK;
 }
 
 //==================================================================================

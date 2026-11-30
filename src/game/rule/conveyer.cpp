@@ -29,6 +29,7 @@ CConveyer::~CConveyer()
 HRESULT CConveyer::Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
 { // ‰Šú‰»ˆ—
 
+	return S_OK;
 }
 
 //==================================================================================
