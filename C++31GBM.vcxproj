@@ -195,6 +195,9 @@
     <ClCompile Include="src\effect\modelParticle.cpp" />
     <ClCompile Include="src\effect\particle.cpp" />
     <ClCompile Include="src\effect\particleBatch.cpp" />
+    <ClCompile Include="src\game\rule\conveyer.cpp" />
+    <ClCompile Include="src\game\rule\gamerule.cpp" />
+    <ClCompile Include="src\game\rule\pool.cpp" />
     <ClCompile Include="src\render\instancingEffect.cpp" />
     <ClCompile Include="src\effect\particleSystem.cpp" />
     <ClCompile Include="src\effect\screenEffect.cpp" />
@@ -291,6 +294,9 @@
     <ClInclude Include="include\effect\modelParticle.h" />
     <ClInclude Include="include\effect\particle.h" />
     <ClInclude Include="include\effect\particleBatch.h" />
+    <ClInclude Include="include\game\rule\conveyer.h" />
+    <ClInclude Include="include\game\rule\gamerule.h" />
+    <ClInclude Include="include\game\rule\pool.h" />
     <ClInclude Include="include\render\instancingEffect.h" />
     <ClInclude Include="include\effect\particleSystem.h" />
     <ClInclude Include="include\effect\screenEffect.h" />

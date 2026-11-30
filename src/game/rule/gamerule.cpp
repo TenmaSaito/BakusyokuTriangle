@@ -1,0 +1,66 @@
+//==================================================================================
+// 
+// ゲームルールのソースファイル [gamerule.cpp]
+// Author : TENMA SAITO
+// 
+//==================================================================================
+//**********************************************************************************
+// *** インクルードファイル ***
+//**********************************************************************************
+#include "game/rule/gamerule.h"
+#include "game/rule/conveyer.h"
+#include "game/rule/pool.h"
+#include "scene/game.h"
+#include "util/util.h"
+
+//==================================================================================
+// --- 生成処理 ---
+//==================================================================================
+CGameRule *CGameRule::Create(CGame *pGame, 
+	const RULE rule,
+	const ManagerContext::SceneContext &sceneContext)
+{ // 無効なルール生成を防止
+	if (pGame == nullptr || !(rule > RULE::NONE && rule < RULE::MAX)) return nullptr;
+
+	CGameRule *pRule = nullptr;		// 生成したルール
+
+	// ルール毎のインスタンスを生成
+	switch (rule)
+	{
+	case RULE::CONVEYER:	// ベルトコンベア式
+		pRule = new CConveyer;
+		break;
+
+	case RULE::POOL:		// プール式
+		pRule = new CPool;
+		break;
+
+	default:
+		assert("未実装のルールを生成しました。" == nullptr);
+		break;
+	}
+
+	if (pRule != nullptr && FAILED(pRule->Init(pGame, sceneContext)))
+	{ // 初期化に失敗した場合、nullを返す
+		pRule->Uninit(pGame);
+		return nullptr;
+	}
+
+	pRule->m_rule = rule;		// ルールを設定
+
+	return pRule;
+}
+
+//==================================================================================
+// --- コンストラクタ ---
+//==================================================================================
+CGameRule::CGameRule()
+{
+}
+
+//==================================================================================
+// --- デストラクタ ---
+//==================================================================================
+CGameRule::~CGameRule()
+{
+}

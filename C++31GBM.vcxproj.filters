@@ -133,6 +133,12 @@
     <Filter Include="shader">
       <UniqueIdentifier>{0e8356f5-4321-4634-9aa1-f59f053f1d1f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\game\rule">
+      <UniqueIdentifier>{1a432d7d-9bfa-4b81-baf5-2fde84e8d87d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\rule">
+      <UniqueIdentifier>{9ef3753a-5e7e-4907-8de9-aba324cdc905}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\core\Coroutine.cpp">
@@ -404,6 +410,15 @@
     </ClCompile>
     <ClCompile Include="src\render\shader.cpp">
       <Filter>src\render</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\rule\conveyer.cpp">
+      <Filter>src\game\rule</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\rule\gamerule.cpp">
+      <Filter>src\game\rule</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\rule\pool.cpp">
+      <Filter>src\game\rule</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -715,6 +730,15 @@
     </ClInclude>
     <ClInclude Include="include\render\shader.h">
       <Filter>include\render</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\rule\conveyer.h">
+      <Filter>include\game\rule</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\rule\pool.h">
+      <Filter>include\game\rule</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\rule\gamerule.h">
+      <Filter>include\game\rule</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
