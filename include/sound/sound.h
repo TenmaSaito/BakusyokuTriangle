@@ -65,6 +65,11 @@ public:
 	bool GetPlay(const LABEL label) const;
 	HRESULT GetError(const LABEL label) const;
 
+	void SetEnable(const bool bEnable);
+	bool GetEnable(void) const { return m_bEnable; }
+	void SetVolume(const float fVolume);
+	float GetVolume(void) const { return m_fVolume; }
+
 private:
 	// オーディオ再生に必要なバッファ構造体
 	struct Buffer
@@ -80,9 +85,8 @@ private:
 
 	IXAudio2 *m_pXAudio2 = nullptr;								// XAudio2オブジェクトへのインターフェイス
 	IXAudio2MasteringVoice *m_pMasteringVoice = nullptr;		// マスターボイス
-	IXAudio2SourceVoice *m_apSourceVoice[EnumUtil::ToIndex(LABEL::MAX)] = {};	// ソースボイス
-	CSoundCallbacker *m_apCallback[EnumUtil::ToIndex(LABEL::MAX)] = {};			// コールバック
-	BYTE *m_apDataAudio[EnumUtil::ToIndex(LABEL::MAX)] = {};						// オーディオデータ
-	DWORD m_aSizeAudio[EnumUtil::ToIndex(LABEL::MAX)] = {};						// オーディオデータサイズ
+	Buffer m_aBuffer[EnumUtil::ToIndex(LABEL::MAX)] = {};							// 各サウンドのバッファ
+	bool m_bEnable = true;		// サウンド有効フラグ
+	float m_fVolume = 1.0f;		// 全体の音量 (マスターボイスの音量)
 };
 #endif

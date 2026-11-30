@@ -264,6 +264,7 @@
     <ClCompile Include="src\scene\transition\fadeTransition.cpp" />
     <ClCompile Include="src\scene\transition\mouthTransition.cpp" />
     <ClCompile Include="src\scene\transition\sceneTransition.cpp" />
+    <ClCompile Include="src\sound\audioLoader.cpp" />
     <ClCompile Include="src\sound\sound.cpp" />
     <ClCompile Include="src\ui\bitePause.cpp" />
     <ClCompile Include="src\ui\nextInfo.cpp" />
@@ -371,6 +372,7 @@
     <ClInclude Include="include\scene\transition\fadeTransition.h" />
     <ClInclude Include="include\scene\transition\mouthTransition.h" />
     <ClInclude Include="include\scene\transition\sceneTransition.h" />
+    <ClInclude Include="include\sound\audioLoader.h" />
     <ClInclude Include="include\sound\sound.h" />
     <ClInclude Include="include\ui\bitePause.h" />
     <ClInclude Include="include\ui\nextInfo.h" />

@@ -333,6 +333,9 @@
     <ClCompile Include="src\scene\transition\sceneTransition.cpp">
       <Filter>src\scene\transition</Filter>
     </ClCompile>
+    <ClCompile Include="src\sound\audioLoader.cpp">
+      <Filter>src\sound</Filter>
+    </ClCompile>
     <ClCompile Include="src\sound\sound.cpp">
       <Filter>src\sound</Filter>
     </ClCompile>
@@ -739,6 +742,9 @@
     </ClInclude>
     <ClInclude Include="include\game\rule\gamerule.h">
       <Filter>include\game\rule</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sound\audioLoader.h">
+      <Filter>include\sound</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
