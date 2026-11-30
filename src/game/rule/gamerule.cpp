@@ -40,13 +40,16 @@ CGameRule *CGameRule::Create(CGame *pGame,
 		break;
 	}
 
-	if (pRule != nullptr && FAILED(pRule->Init(pGame, sceneContext)))
+	if (pRule == nullptr) return nullptr;
+
+	pRule->m_rule = rule;		// ルールを設定 (Init内でも参照できるよう先に設定)
+
+	if (FAILED(pRule->Init(pGame, sceneContext)))
 	{ // 初期化に失敗した場合、nullを返す
 		pRule->Uninit(pGame);
+		delete pRule;
 		return nullptr;
 	}
-
-	pRule->m_rule = rule;		// ルールを設定
 
 	return pRule;
 }
