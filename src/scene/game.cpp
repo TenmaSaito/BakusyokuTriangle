@@ -28,7 +28,8 @@
 #include "ui/timer.h"
 #include "game/stage/foodBackground.h"
 #include "game/spring.h"
-#include "effect/particleInstancing.h"
+#include "effect/particleSystem.h"
+#include "render/instancingEffect.h"
 #include "util/filestream.h"
 #include "math/vec3math.h"
 #include "debug/debugproc.h"
@@ -46,6 +47,7 @@ namespace
 	constexpr ConstVector3 SCORE_POS = ConstVector3(SCREEN_MIDDLE.x * 1.35f, 30.0f, 0.0f);	// スコアの位置 (左上)
 	constexpr ConstVector2 SCORE_SIZE = ConstVector2(350.0f, 70.0f);	// スコアの表示サイズ
 	constexpr int SCORE_DIGIT = 8;			// スコアの桁数
+	constexpr std::string_view TEST_EFFECT_TEXTURE = "data/TEXTURE/effect000.jpg";	// 負荷テスト用エフェクトのテクスチャ
 }
 	
 //==================================================================================
@@ -96,7 +98,16 @@ void CGame::Update(const ManagerContext::SceneContext &sceneContext)
 	}
 
 	// エフェクトの総数表示
-	sceneContext.pRenderContext->pDebugProc->ForcePrint("Effect Num : {}\n", CObject::FindAnyObjectByType<CParticleInstancing>()->GetNumEffect());
+	CParticleSystem *pSystem = CParticleSystem::GetInstance();		// パーティクル管理
+	CInstancingEffect *pInst = pSystem->Find(sceneContext.pRenderContext->pTexture->Register(TEST_EFFECT_TEXTURE), true);
+	sceneContext.pRenderContext->pDebugProc->ForcePrint("Effect Num : {}\n", pSystem->GetNumEffect());
+	for (int i = 0; pInst != nullptr && i < 100000; i++)
+	{
+		pInst->Set(VECTOR3_UP * 50.0f,
+			Vec3::Random() * 1.25f,
+			COLOR_ONE,
+			0.5f);
+	}
 
 #ifdef _DEBUG
 	if (pKeyboard->GetTrigger(DIK_NUMPAD1))
@@ -173,15 +184,9 @@ void CGame::Start(const ManagerContext::SceneContext &sceneContext)
 
 	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_INGAME);
 
-	auto pInst = CParticleInstancing::Create({}, 5000000);
-	pInst->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/effect000.jpg"));
-	for (int i = 0; i < 750000; i++)
-	{
-		pInst->Set(VECTOR3_NULL,
-			Vec3::Random() * 1.5f,
-			COLOR_ONE,
-			5.0f,
-			0.0f,
-			6000);
-	}
+	// 負荷テスト用のインスタンシングエフェクトを生成
+	CParticleSystem::GetInstance()->GetRenderer(sceneContext.pRenderContext->pTexture->Register(TEST_EFFECT_TEXTURE),
+		true,
+		10000000,
+		100000000);
 }

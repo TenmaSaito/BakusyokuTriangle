@@ -396,7 +396,10 @@
     <ClCompile Include="src\effect\particleBatch.cpp">
       <Filter>src\object\3d</Filter>
     </ClCompile>
-    <ClCompile Include="src\effect\particleInstancing.cpp">
+    <ClCompile Include="src\render\instancingEffect.cpp">
+      <Filter>src\render</Filter>
+    </ClCompile>
+    <ClCompile Include="src\effect\particleSystem.cpp">
       <Filter>src\effect</Filter>
     </ClCompile>
     <ClCompile Include="src\render\shader.cpp">
@@ -704,7 +707,10 @@
     <ClInclude Include="include\effect\particleBatch.h">
       <Filter>include\effect</Filter>
     </ClInclude>
-    <ClInclude Include="include\effect\particleInstancing.h">
+    <ClInclude Include="include\render\instancingEffect.h">
+      <Filter>include\render</Filter>
+    </ClInclude>
+    <ClInclude Include="include\effect\particleSystem.h">
       <Filter>include\effect</Filter>
     </ClInclude>
     <ClInclude Include="include\render\shader.h">

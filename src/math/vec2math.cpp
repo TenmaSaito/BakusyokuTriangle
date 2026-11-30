@@ -14,7 +14,6 @@
 //**********************************************************************************
 // *** マクロ定義 ***
 //**********************************************************************************
-#define SQUARE(x)		(x * x)			// 2乗
 constexpr float OX_EPSILON = 0.000001f;		// 浮動小数による判定誤差防止
 
 //==================================================================================
@@ -22,7 +21,7 @@ constexpr float OX_EPSILON = 0.000001f;		// 浮動小数による判定誤差防止
 //==================================================================================
 float Vec2::Length(const Vector2 &vec)
 {
-	return sqrtf(SQUARE(vec.x) + SQUARE(vec.y));
+	return D3DXVec2Length(&vec);
 }
 
 //==================================================================================
@@ -38,7 +37,7 @@ float Vec2::Length(const Vector2 &To, const Vector2 &From)
 //==================================================================================
 float Vec2::LengthSq(const Vector2 &vec)
 {
-	return SQUARE(vec.x) + SQUARE(vec.y);
+	return D3DXVec2LengthSq(&vec);
 }
 
 //==================================================================================
@@ -54,7 +53,7 @@ float Vec2::LengthSq(const Vector2 &To, const Vector2 &From)
 //==================================================================================
 float Vec2::Dot(const Vector2 &vec1, const Vector2 &vec2)
 {
-	return (vec1.x * vec2.x) + (vec1.y * vec2.y);
+	return D3DXVec2Dot(&vec1, &vec2);
 }
 
 //==================================================================================
@@ -62,7 +61,7 @@ float Vec2::Dot(const Vector2 &vec1, const Vector2 &vec2)
 //==================================================================================
 float Vec2::Cross(const Vector2 &vec1, const Vector2 &vec2)
 {
-	return (vec1.x * vec2.y) - (vec1.y * vec2.x);
+	return D3DXVec2CCW(&vec1, &vec2);
 }
 
 //==================================================================================
@@ -132,11 +131,8 @@ Vector2 Vec2::Lerp(const Vector2 &start, const Vector2 &end, const float fT)
 {
 	Vector2 vec;		// 線形補間後のベクトル
 
-	// 2点間の差分を求める
-	vec = end - start;
-
-	// 補間後の値を返す
-	return start + (vec * fT);
+	// 線形補間した値を返す
+	return *D3DXVec2Lerp(&vec, &start, &end, fT);
 }
 
 //==================================================================================

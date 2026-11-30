@@ -56,15 +56,6 @@ namespace
 		"data/MODEL/number/9.x",
 	};
 #endif
-
-	const UINT PARTICLE_XFILE_IDS[static_cast<UINT>(CItem::TYPE::MAX)] =
-	{
-		IResourceable::INVALID_RESOURCE_ID,
-		CXFile::GetInstance()->PreRegister("data/MODEL/food_particle_rice.x"),
-		CXFile::GetInstance()->PreRegister("data/MODEL/food_particle_humbarg.x"),
-		CXFile::GetInstance()->PreRegister("data/MODEL/food_particle_miso_soup.x"),
-	};
-
 	// アイコン
 	constexpr ConstVector3 ICON_OFFSET = ConstVector3(0.0f, 50.0f, 0.0f);	// アイコンの位置 (アイテムからの相対)
 	constexpr ConstVector2 ICON_SIZE = VECTOR2_ONE * 50.0f;			// アイコンのサイズ
