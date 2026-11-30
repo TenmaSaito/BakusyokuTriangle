@@ -17,6 +17,7 @@
 #include "render/texture.h"
 #include "render/camera.h"
 #include "scene/transition/sceneTransition.h"
+#include "scene/game.h"
 #include "game/stage/foodBackground.h"
 #include "sound/sound.h"
 #include "util/util.h"
@@ -84,7 +85,11 @@ void CTitle::Update(const ManagerContext::SceneContext &sceneContext)
 		&& bIsTransition == false)
 	{ // 遷移中でなく、Enterを押されたら遷移
 		CServiceLocator::GetSound()->Play(CSound::LABEL::SE_BITE);
-		sceneContext.pTransition->StartTransition(sceneContext.TRANSITION_FRAME, MODE::GAME);
+
+		// ゲームシーンの設定を作成して遷移 (TODO : ルール選択の結果を反映する)
+		auto pSetting = std::make_unique<CGameSetting>();
+		pSetting->rule = CGameRule::RULE::CONVEYER;
+		sceneContext.pTransition->StartTransition(sceneContext.TRANSITION_FRAME, MODE::GAME, std::move(pSetting));
 	}
 
 	if (m_pCharacter == nullptr) return;
