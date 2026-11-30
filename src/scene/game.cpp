@@ -71,6 +71,12 @@ HRESULT CGame::Init(const ManagerContext::SceneContext &sceneContext)
 { // 開始処理
 	Start(sceneContext);
 
+	// ゲームルールの生成 (設定が無い場合はデフォルトのルール)
+	const CGameSetting *pSetting = CSceneSetting::SettingCast<CGameSetting>(sceneContext.pSceneSetting);
+	const CGameRule::RULE rule = (pSetting != nullptr) ? pSetting->rule : CGameSetting().rule;
+	m_pRule.reset(CGameRule::Create(this, rule, sceneContext));
+	if (m_pRule == nullptr) return E_FAIL;
+
 	return S_OK;
 }
 
@@ -78,7 +84,12 @@ HRESULT CGame::Init(const ManagerContext::SceneContext &sceneContext)
 // --- 終了処理 ---
 //==================================================================================
 void CGame::Uninit(void)
-{
+{ // ゲームルールの破棄
+	if (m_pRule != nullptr)
+	{
+		m_pRule->Uninit(this);
+		m_pRule.reset();
+	}
 }
 
 //==================================================================================
@@ -96,6 +107,9 @@ void CGame::Update(const ManagerContext::SceneContext &sceneContext)
 	{
 		pManager->SetEnablePause(!pManager->GetEnablePause());
 	}
+
+	// ゲームルールの更新
+	if (m_pRule != nullptr) m_pRule->Update(this, sceneContext);
 
 	// エフェクトの総数表示
 	CParticleSystem *pSystem = CParticleSystem::GetInstance();		// パーティクル管理
@@ -147,7 +161,8 @@ void CGame::Update(const ManagerContext::SceneContext &sceneContext)
 // --- 描画処理 ---
 //==================================================================================
 void CGame::Draw(const ManagerContext::SceneContext &sceneContext)
-{
+{ // ゲームルールの描画
+	if (m_pRule != nullptr) m_pRule->Draw(this, sceneContext);
 }
 
 //==================================================================================
