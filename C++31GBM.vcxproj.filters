@@ -437,8 +437,8 @@
     <ClInclude Include="include\core\manager.h">
       <Filter>include\core</Filter>
     </ClInclude>
-    <ClInclude Include="include\core\managerContext.h">
-      <Filter>include\core</Filter>
+    <ClInclude Include="include\scene\sceneContext.h">
+      <Filter>include\scene</Filter>
     </ClInclude>
     <ClInclude Include="include\core\serviceLocator.h">
       <Filter>include\core</Filter>

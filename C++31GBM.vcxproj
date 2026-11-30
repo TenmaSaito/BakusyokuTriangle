@@ -280,7 +280,7 @@
     <ClInclude Include="include\core\directX.h" />
     <ClInclude Include="include\core\main.h" />
     <ClInclude Include="include\core\manager.h" />
-    <ClInclude Include="include\core\managerContext.h" />
+    <ClInclude Include="include\scene\sceneContext.h" />
     <ClInclude Include="include\core\serviceLocator.h" />
     <ClInclude Include="include\core\pch.h" />
     <ClInclude Include="include\core\resourceable.h" />
