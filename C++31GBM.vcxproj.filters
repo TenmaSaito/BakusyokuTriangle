@@ -742,6 +742,7 @@
     </ClInclude>
     <ClInclude Include="include\game\rule\gamerule.h">
       <Filter>include\game\rule</Filter>
+    </ClInclude>
     <ClInclude Include="include\sound\audioLoader.h">
       <Filter>include\sound</Filter>
     </ClInclude>
