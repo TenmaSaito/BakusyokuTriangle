@@ -15,6 +15,7 @@
 #include "input/joypad.h"
 #include "debug/debugproc.h"
 #include "sound/sound.h"
+#include "sound/audioLoader.h"
 #include "object/base/object.h"
 #include "render/camera.h"
 #include "game/player/playerCamera.h"
@@ -42,6 +43,7 @@ namespace
 {
 	constexpr int TRANSITION_FRAME = CManager::SecToFrame(1);	// 遷移にかかる時間
 	constexpr float MOVE_AXIS_PRESS_POINT = 0.1f;	// 移動軸の入力を押下とみなすしきい値
+	constexpr std::string_view AUDIO_SETTING_PATH = "data/SCRIPT/audioSetting.txt";	// サウンド設定スクリプトのパス
 }
 
 //==================================================================================
@@ -230,6 +232,15 @@ HRESULT CManager::Init(const HINSTANCE hInstance, const HWND hWnd, const BOOL bW
 		if (m_pSound == nullptr)
 		{ // 生成失敗
 			MessageBox(hWnd, "サウンドの生成に失敗しました！", "Failed", MB_ICONERROR);
+			return E_FAIL;
+		}
+
+		// サウンド設定スクリプトの読み込み
+		CAudioLoader loader;
+		loader.BindSound(m_pSound.get());
+		if (FAILED(loader.Load(AUDIO_SETTING_PATH)))
+		{ // 読み込み失敗
+			MessageBox(hWnd, "サウンド設定の読み込みに失敗しました！", "Failed", MB_ICONERROR);
 			return E_FAIL;
 		}
 

@@ -81,7 +81,7 @@ CSound::~CSound()
 //==================================================================================
 HRESULT CSound::Init(const HWND hWnd)
 {
-#ifdef ENABLE_SOUND
+	if (!m_bEnable) return S_OK;		// サウンド無効時は何もしない
 	HRESULT hr;
 
 	// COMライブラリの初期化
@@ -124,9 +124,13 @@ HRESULT CSound::Init(const HWND hWnd)
 		return E_FAIL;
 	}
 
+	// 全体の音量を設定
+	m_pMasteringVoice->SetVolume(m_fVolume);
+
 	// サウンドデータの初期化
 	for (int nCntSound = 0; nCntSound < EnumUtil::ToUnderlying(LABEL::MAX); nCntSound++)
 	{
+		Buffer &buf = m_aBuffer[nCntSound];		// 対象のバッファ
 		HANDLE hFile;
 		DWORD dwChunkSize = 0;
 		DWORD dwChunkPosition = 0;
@@ -198,7 +202,7 @@ HRESULT CSound::Init(const HWND hWnd)
 		}
 
 		// データチェック
-		hr = CheckChunk(hFile, 'atad', &m_aSizeAudio[nCntSound], &dwChunkPosition);
+		hr = CheckChunk(hFile, 'atad', &buf.dwSizeAudio, &dwChunkPosition);
 		if (FAILED(hr))
 		{
 			MessageBox(hWnd, "オーディオデータ読み込みに失敗！(1)", "警告！", MB_ICONWARNING);
@@ -207,15 +211,15 @@ HRESULT CSound::Init(const HWND hWnd)
 		}
 
 		// チャンクデータの読み込み
-		m_apDataAudio[nCntSound] = new BYTE[m_aSizeAudio[nCntSound]];
-		if (m_apDataAudio[nCntSound] == nullptr)
+		buf.pDataAudio = new BYTE[buf.dwSizeAudio];
+		if (buf.pDataAudio == nullptr)
 		{
 			MessageBox(hWnd, "オーディオデータ読み込みに失敗！(2-1)", "警告！", MB_ICONWARNING);
 
 			return S_FALSE;
 		}
 
-		hr = ReadChunkData(hFile, m_apDataAudio[nCntSound], m_aSizeAudio[nCntSound], dwChunkPosition);
+		hr = ReadChunkData(hFile, buf.pDataAudio, buf.dwSizeAudio, dwChunkPosition);
 		if (FAILED(hr))
 		{
 			MessageBox(hWnd, "オーディオデータ読み込みに失敗！(2-2)", "警告！", MB_ICONWARNING);
@@ -224,8 +228,8 @@ HRESULT CSound::Init(const HWND hWnd)
 		}
 
 		// コールバックのインスタンス生成
-		m_apCallback[nCntSound] = new CSoundCallbacker;
-		if (m_apCallback[nCntSound] == nullptr)
+		buf.pCallback = new CSoundCallbacker;
+		if (buf.pCallback == nullptr)
 		{
 			MessageBox(hWnd, "コールバックの生成に失敗！", "警告！", MB_ICONWARNING);
 
@@ -233,8 +237,8 @@ HRESULT CSound::Init(const HWND hWnd)
 		}
 
 		// ソースボイスの生成
-		hr = m_pXAudio2->CreateSourceVoice(&m_apSourceVoice[nCntSound], &(wfx.Format), 0, XAUDIO2_DEFAULT_FREQ_RATIO,
-			m_apCallback[nCntSound]);
+		hr = m_pXAudio2->CreateSourceVoice(&buf.pSourceVoice, &(wfx.Format), 0, XAUDIO2_DEFAULT_FREQ_RATIO,
+			buf.pCallback);
 		if (FAILED(hr))
 		{
 			MessageBox(hWnd, "ソースボイスの生成に失敗！", "警告！", MB_ICONWARNING);
@@ -244,21 +248,20 @@ HRESULT CSound::Init(const HWND hWnd)
 
 		// バッファの値設定
 		memset(&buffer, 0, sizeof(XAUDIO2_BUFFER));
-		buffer.AudioBytes = m_aSizeAudio[nCntSound];
-		buffer.pAudioData = m_apDataAudio[nCntSound];
+		buffer.AudioBytes = buf.dwSizeAudio;
+		buffer.pAudioData = buf.pDataAudio;
 		buffer.Flags = XAUDIO2_END_OF_STREAM;
 		buffer.LoopCount = SOUND_INFO[nCntSound].nCntLoop;
 
 		// オーディオバッファの登録
-		m_apSourceVoice[nCntSound]->SubmitSourceBuffer(&buffer);
+		buf.pSourceVoice->SubmitSourceBuffer(&buffer);
 
 		// 音量設定
-		m_apSourceVoice[nCntSound]->SetVolume(SOUND_VOLUME);
+		buf.pSourceVoice->SetVolume(SOUND_VOLUME);
 
 		// ファイルをクローズ
 		CloseHandle(hFile);
 	}
-#endif
 	return S_OK;
 }
 
@@ -267,26 +270,27 @@ HRESULT CSound::Init(const HWND hWnd)
 //==================================================================================
 void CSound::Uninit(void)
 {
-#ifdef ENABLE_SOUND
+	if (m_pXAudio2 == nullptr) return;		// 初期化されていなければ何もしない
 	for (int nCntSound = 0; nCntSound < EnumUtil::ToUnderlying(LABEL::MAX); nCntSound++)
 	{
-		if (m_apSourceVoice[nCntSound] != nullptr)
+		Buffer &buf = m_aBuffer[nCntSound];		// 対象のバッファ
+		if (buf.pSourceVoice != nullptr)
 		{
 			// 一時停止
-			m_apSourceVoice[nCntSound]->Stop(0);
+			buf.pSourceVoice->Stop(0);
 
 			// ソースボイスの破棄
-			m_apSourceVoice[nCntSound]->DestroyVoice();
-			m_apSourceVoice[nCntSound] = nullptr;
-
-			// コールバックインスタンスの破棄
-			delete m_apCallback[nCntSound];
-			m_apCallback[nCntSound] = nullptr;
-
-			// オーディオデータの開放
-			delete[] m_apDataAudio[nCntSound];
-			m_apDataAudio[nCntSound] = nullptr;
+			buf.pSourceVoice->DestroyVoice();
 		}
+
+		// コールバックインスタンスの破棄 (ソースボイス破棄後に行う)
+		delete buf.pCallback;
+
+		// オーディオデータの開放
+		delete[] buf.pDataAudio;
+
+		// バッファを初期状態に戻す
+		buf = {};
 	}
 
 	// マスターボイスの破棄
@@ -305,7 +309,6 @@ void CSound::Uninit(void)
 
 	// COMライブラリの終了処理
 	CoUninitialize();
-#endif
 }
 
 //==================================================================================
@@ -313,36 +316,37 @@ void CSound::Uninit(void)
 //==================================================================================
 void CSound::Play(const LABEL label)
 {
-#ifdef ENABLE_SOUND
+	if (!m_bEnable) return;		// サウンド無効時は何もしない
 	if (!IsValid(label)) return;		// 無効なラベル
+
+	const Buffer &buf = m_aBuffer[EnumUtil::ToIndex(label)];		// 対象のバッファ
 
 	XAUDIO2_VOICE_STATE xa2state;
 	XAUDIO2_BUFFER buffer;
 
 	// バッファの値設定
 	memset(&buffer, 0, sizeof(XAUDIO2_BUFFER));
-	buffer.AudioBytes = m_aSizeAudio[EnumUtil::ToIndex(label)];
-	buffer.pAudioData = m_apDataAudio[EnumUtil::ToIndex(label)];
+	buffer.AudioBytes = buf.dwSizeAudio;
+	buffer.pAudioData = buf.pDataAudio;
 	buffer.Flags = XAUDIO2_END_OF_STREAM;
 	buffer.LoopCount = SOUND_INFO[EnumUtil::ToIndex(label)].nCntLoop;
 
 	// 状態取得
-	m_apSourceVoice[EnumUtil::ToIndex(label)]->GetState(&xa2state);
+	buf.pSourceVoice->GetState(&xa2state);
 	if (xa2state.BuffersQueued != 0)
 	{// 再生中
 		// 一時停止
-		m_apSourceVoice[EnumUtil::ToIndex(label)]->Stop(0);
+		buf.pSourceVoice->Stop(0);
 
 		// オーディオバッファの削除
-		m_apSourceVoice[EnumUtil::ToIndex(label)]->FlushSourceBuffers();
+		buf.pSourceVoice->FlushSourceBuffers();
 	}
 
 	// オーディオバッファの登録
-	m_apSourceVoice[EnumUtil::ToIndex(label)]->SubmitSourceBuffer(&buffer);
+	buf.pSourceVoice->SubmitSourceBuffer(&buffer);
 
 	// 再生
-	m_apSourceVoice[EnumUtil::ToIndex(label)]->Start(0);
-#endif
+	buf.pSourceVoice->Start(0);
 }
 
 //==================================================================================
@@ -350,22 +354,23 @@ void CSound::Play(const LABEL label)
 //==================================================================================
 void CSound::Stop(const LABEL label)
 {
-#ifdef ENABLE_SOUND
+	if (!m_bEnable) return;		// サウンド無効時は何もしない
 	if (!IsValid(label)) return;		// 無効なラベル
+
+	const Buffer &buf = m_aBuffer[EnumUtil::ToIndex(label)];		// 対象のバッファ
 
 	XAUDIO2_VOICE_STATE xa2state;
 
 	// 状態取得
-	m_apSourceVoice[EnumUtil::ToIndex(label)]->GetState(&xa2state);
+	buf.pSourceVoice->GetState(&xa2state);
 	if (xa2state.BuffersQueued != 0)
 	{// 再生中
 		// 一時停止
-		m_apSourceVoice[EnumUtil::ToIndex(label)]->Stop(0);
+		buf.pSourceVoice->Stop(0);
 
 		// オーディオバッファの削除
-		m_apSourceVoice[EnumUtil::ToIndex(label)]->FlushSourceBuffers();
+		buf.pSourceVoice->FlushSourceBuffers();
 	}
-#endif
 }
 
 //==================================================================================
@@ -373,18 +378,18 @@ void CSound::Stop(const LABEL label)
 //==================================================================================
 void CSound::Stop(void)
 { // 停止
-#ifdef ENABLE_SOUND
+	if (!m_bEnable) return;		// サウンド無効時は何もしない
 	for (int nCntSound = 0; nCntSound < EnumUtil::ToUnderlying(LABEL::MAX); nCntSound++)
 	{
-		if (m_apSourceVoice[nCntSound] != nullptr)
+		Buffer &buf = m_aBuffer[nCntSound];		// 対象のバッファ
+		if (buf.pSourceVoice != nullptr)
 		{ // 一時停止
-			m_apSourceVoice[nCntSound]->Stop(0);
+			buf.pSourceVoice->Stop(0);
 
 			// オーディオバッファの削除
-			m_apSourceVoice[nCntSound]->FlushSourceBuffers();
+			buf.pSourceVoice->FlushSourceBuffers();
 		}
 	}
-#endif
 }
 
 //==================================================================================
@@ -392,21 +397,22 @@ void CSound::Stop(void)
 //==================================================================================
 void CSound::Pause(const bool bPause, const LABEL label)
 {
-#ifdef ENABLE_SOUND
+	if (!m_bEnable) return;		// サウンド無効時は何もしない
 	if (!IsValid(label)) return;		// 無効なラベル
 
-	if (m_apSourceVoice[EnumUtil::ToIndex(label)] != nullptr)
+	const Buffer &buf = m_aBuffer[EnumUtil::ToIndex(label)];		// 対象のバッファ
+
+	if (buf.pSourceVoice != nullptr)
 	{ // 一時停止
 		if (bPause == true)
 		{ // 停止
-			m_apSourceVoice[EnumUtil::ToIndex(label)]->Stop(0);
+			buf.pSourceVoice->Stop(0);
 		}
 		else
 		{ // 再生
-			m_apSourceVoice[EnumUtil::ToIndex(label)]->Start(0);
+			buf.pSourceVoice->Start(0);
 		}
 	}
-#endif
 }
 
 //==================================================================================
@@ -414,12 +420,11 @@ void CSound::Pause(const bool bPause, const LABEL label)
 //==================================================================================
 void CSound::Pause(const bool bPause)
 { // 一時停止
-#ifdef ENABLE_SOUND
+	if (!m_bEnable) return;		// サウンド無効時は何もしない
 	for (int nCntSound = 0; nCntSound < EnumUtil::ToUnderlying(LABEL::MAX); nCntSound++)
 	{
 		Pause(bPause, static_cast<LABEL>(nCntSound));
 	}
-#endif
 }
 
 void CSound::CrossFade(const LABEL nextLabel)
@@ -432,11 +437,12 @@ void CSound::CrossFade(const LABEL nextLabel)
 //==================================================================================
 void CSound::SetPitch(const LABEL label, const float fPitch)
 {
-#ifdef ENABLE_SOUND
+	if (!m_bEnable) return;		// サウンド無効時は何もしない
 	if (!IsValid(label)) return;		// 無効なラベル
 
-	m_apSourceVoice[EnumUtil::ToIndex(label)]->SetFrequencyRatio(fPitch);
-#endif
+	const Buffer &buf = m_aBuffer[EnumUtil::ToIndex(label)];		// 対象のバッファ
+
+	buf.pSourceVoice->SetFrequencyRatio(fPitch);
 }
 
 //==================================================================================
@@ -445,14 +451,15 @@ void CSound::SetPitch(const LABEL label, const float fPitch)
 bool CSound::GetPlay(const LABEL label) const
 {
 	bool bPlay = false;		// 再生状態
-#ifdef ENABLE_SOUND
+	if (!m_bEnable) return false;		// サウンド無効時は何もしない
 	if (!IsValid(label)) return false;		// 無効なラベル
 
-	if (m_apCallback[EnumUtil::ToIndex(label)] != nullptr)
+	const Buffer &buf = m_aBuffer[EnumUtil::ToIndex(label)];		// 対象のバッファ
+
+	if (buf.pCallback != nullptr)
 	{ // NULLでなければ
-		bPlay = m_apCallback[EnumUtil::ToIndex(label)]->GetPlay();
+		bPlay = buf.pCallback->GetPlay();
 	}
-#endif
 	return bPlay;
 }
 
@@ -462,15 +469,39 @@ bool CSound::GetPlay(const LABEL label) const
 HRESULT CSound::GetError(const LABEL label) const
 {
 	HRESULT hr = S_OK;		// エラー
-#ifdef ENABLE_SOUND
+	if (!m_bEnable) return S_OK;		// サウンド無効時は何もしない
 	if (!IsValid(label)) return E_INVALIDARG;		// 無効なラベル
 
-	if (m_apCallback[EnumUtil::ToIndex(label)] != nullptr)
+	const Buffer &buf = m_aBuffer[EnumUtil::ToIndex(label)];		// 対象のバッファ
+
+	if (buf.pCallback != nullptr)
 	{ // NULLでなければ
-		hr = m_apCallback[EnumUtil::ToIndex(label)]->GetError();
+		hr = buf.pCallback->GetError();
 	}
-#endif
 	return hr;
+}
+
+//==================================================================================
+// --- サウンド有効フラグ設定処理 (Init前に呼ぶこと) ---
+//==================================================================================
+void CSound::SetEnable(const bool bEnable)
+{
+	if (m_pXAudio2 != nullptr) return;		// 初期化済みなら変更しない
+
+	m_bEnable = bEnable;
+}
+
+//==================================================================================
+// --- 全体の音量設定処理 ---
+//==================================================================================
+void CSound::SetVolume(const float fVolume)
+{
+	m_fVolume = fVolume;
+
+	if (m_pMasteringVoice != nullptr)
+	{ // 初期化済みなら即時反映
+		m_pMasteringVoice->SetVolume(m_fVolume);
+	}
 }
 
 //==================================================================================
