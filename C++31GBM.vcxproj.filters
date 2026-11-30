@@ -381,6 +381,9 @@
     <ClCompile Include="src\game\item\eatingRule.cpp">
       <Filter>src\game\item</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\item\poolEatingRule.cpp">
+      <Filter>src\game\item</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\item\eatingDirector.cpp">
       <Filter>src\game\item</Filter>
     </ClCompile>
@@ -422,6 +425,9 @@
     </ClCompile>
     <ClCompile Include="src\game\rule\pool.cpp">
       <Filter>src\game\rule</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\item\conveyorEatingRule.cpp">
+      <Filter>src\game\item</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -701,6 +707,9 @@
     <ClInclude Include="include\game\item\eatingRule.h">
       <Filter>include\game\item</Filter>
     </ClInclude>
+    <ClInclude Include="include\game\item\poolEatingRule.h">
+      <Filter>include\game\item</Filter>
+    </ClInclude>
     <ClInclude Include="include\game\item\eatingDirector.h">
       <Filter>include\game\item</Filter>
     </ClInclude>
@@ -745,6 +754,9 @@
     </ClInclude>
     <ClInclude Include="include\sound\audioLoader.h">
       <Filter>include\sound</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\item\conveyorEatingRule.h">
+      <Filter>include\game\item</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

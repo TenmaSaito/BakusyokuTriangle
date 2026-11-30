@@ -54,6 +54,5 @@ private:
 	std::vector<CItem*> m_vpItem;		// 生成したアイテム
 	CPlayer *m_pPlayer = nullptr;		// プレイヤー
 	CStage *m_pStage = nullptr;			// 床
-	bool m_bSpawnRequest = false;		// 次のUpdateでアイテムを生成するフラグ
 };
 #endif

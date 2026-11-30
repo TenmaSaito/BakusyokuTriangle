@@ -9,7 +9,7 @@
 //**********************************************************************************
 #include "game/item/mealManager.h"
 #include "game/item/itemSpawner.h"
-#include "game/item/eatingRule.h"
+#include "game/item/poolEatingRule.h"
 #include "game/item/eatingDirector.h"
 #include "game/item/itemLoader.h"
 #include "game/item/item.h"
@@ -63,7 +63,7 @@ HRESULT CMealManager::Init(std::string_view sPath,
 
 	// 各アイテム処理インスタンスを生成
 	m_pItemSpawner = std::make_unique<CItemSpawner>();
-	m_pEatingRule = std::make_unique<CEatingRule>();
+	m_pEatingRule = std::make_unique<CPoolEatingRule>();
 	m_pEatingDirector = std::make_unique<CEatingDirector>();
 
 	// スクリプトを読み込み、スポナーとルールに反映
@@ -76,7 +76,7 @@ HRESULT CMealManager::Init(std::string_view sPath,
 	SetupDirector();
 
 	// 最初のウェーブのアイテムを生成
-	SpawnItems(m_pEatingRule->GetMaxItem());
+	SpawnItems(m_pEatingRule->GetSpawnItem());
 
 	// 予告ポリゴンの生成
 	m_pEatingDirector->Play(CEatingRule::EAT_RESULT::INIT,
@@ -106,11 +106,11 @@ void CMealManager::Uninit(void)
 //==================================================================================
 void CMealManager::Update(const ManagerContext::RenderContext &context)
 { // 生成要求が無い場合スキップ
-	if (m_bSpawnRequest == false) return;
+	if (m_pEatingRule->IsSpawnFlag() == false) return;
 
-	// 次のウェーブのアイテムを生成
-	m_bSpawnRequest = false;
-	SpawnItems(m_pEatingRule->GetMaxItem());
+	// ルールが要求した数のアイテムを生成
+	m_pEatingRule->ResetSpawnFlag();
+	SpawnItems(m_pEatingRule->GetSpawnItem());
 }
 
 //==================================================================================
@@ -135,13 +135,8 @@ void CMealManager::Notified(CObject *pObject,
 		m_pEatingRule->GetCurrentScore());
 
 	if (result == CEatingRule::EAT_RESULT::WRONG)
-	{ // 誤食時、残りのアイテムを全て消して、次のUpdateで最初から生成し直す
+	{ // 誤食時、残りのアイテムを全て消す (再生成はルールのスポーンフラグに従う)
 		DestroyAllItems();
-		m_bSpawnRequest = true;
-	}
-	else if (result == CEatingRule::EAT_RESULT::WAVE_CLEAR)
-	{ // ウェーブクリア時、次のUpdateで生成する
-		m_bSpawnRequest = true;
 	}
 }
 
@@ -178,7 +173,7 @@ void CMealManager::SpawnItems(const int nNumItem)
 	m_vpItem = m_pItemSpawner->Generate(nNumItem, m_pStage, *m_pPlayer->GetPosition());
 	if (m_vpItem.size() != nNumItem)
 	{ // 生成数が異なっていた場合、詰み防止のため総数を修正
-		m_pEatingRule->FixMaxItem(m_vpItem.size());
+		m_pEatingRule->FixSpawnItem((int)m_vpItem.size());
 	}
 
 	for (CItem *pItem : m_vpItem)
