@@ -29,6 +29,7 @@
 #include "object/3d/objectBillboard3D.h"
 #include "game/player/speechBubble.h"
 #include "object/shadowSt.h"
+#include "ui/pause.h"
 #include <bitset>
 
 //**********************************************************************************
@@ -38,12 +39,12 @@ namespace
 {
 	constexpr float PLAYER_SPD = 1.0f;				// プレイヤーの移動速度
 	constexpr float JUMP_FORCE = 7.0f;				// ジャンプの強さ
-	constexpr float RESIST_POW = 0.25f;				// 摩擦
+	constexpr float RESIST_POW = 0.75f;				// 摩擦
 	constexpr float ANGLE_DEST_ACCELE = 0.1f;		// 目標角度への移動速度
 	constexpr float MODEL_RADIUS = 10.0f;			// モデルの半径
 	constexpr float VALUE_ROT = 0.005f;				// 回転速度
-	constexpr float MAX_ROT_VALUE = 0.85f;			// 最大回転速度
-	constexpr float RESIST_ROT = 0.027f;			// 減速速度
+	constexpr float MAX_ROT_VALUE = 0.5f;			// 最大回転速度
+	constexpr float RESIST_ROT = 0.001f;			// 減速速度
 	constexpr float SCALE_VALUE = 1.0f;				// 拡大倍率
 	constexpr float RAY_LENGTH = 50.0f;				// レイの長さ
 	constexpr ConstVector3 VEC_QUAT = ConstVector3(1, 0, 0);		// 初期任意軸
@@ -53,6 +54,7 @@ namespace
 
 	constexpr float DEFAULT_ANGLE_ADD = 0.1f;			// 自動回転時の角度の増加値
 	constexpr float INSTANT_TURN_ANGLE = PI * 0.75f;	// これ以上向きが変わると即時に振り向く角度
+	constexpr float INSTANT_DOWN_ANGLE = PI * 0.5f;		// これ以上向きが変わると速度が減速する角度
 	constexpr float DIAGONAL_FRONT_ANGLE = PI * 1.25f;	// 斜め前方向の入力時の角度 (カメラ基準)
 	constexpr int AFTERIMAGE_LIFE = 15;				// 残像の寿命
 	constexpr float AFTERIMAGE_START_ALPHA = 0.5f;		// 残像の開始α値
@@ -375,7 +377,7 @@ void CPlayer::AddForce(const float fRotDest, const float fValueRot)
 		SetRotation(Vector3(0.0f, Util::FixedRotation(m_rotDest.y), 0.0f));
 	}
 
-	m_fValueRot += fValueRot;
+	m_fValueRot += fValueRot;		// 速度
 
 	// 差分を求める
 	float fValue = m_rotDest.y - GetRotation()->y;
@@ -389,6 +391,14 @@ void CPlayer::AddForce(const float fRotDest, const float fValueRot)
 		// 角度更新
 		SetRotation(Vector3(0.0f, m_rotDest.y, 0.0f));
 	}
+	else if (fValue >= INSTANT_DOWN_ANGLE)
+	{ // 角度が約90度離れていた場合、減速
+		m_fValueRot *= RESIST_POW;
+		float fAngle = m_rotDest.y - GetRotation()->y;
+		fAngle = Util::FixedRotation(fAngle);
+
+		SetRotation(Vector3(0.0f, Util::FixedRotation(GetRotation()->y + (fAngle * ANGLE_DEST_ACCELE)), 0.0f));
+	}
 	else
 	{ // 通常の角度更新
 		float fAngle = m_rotDest.y - GetRotation()->y;
@@ -396,6 +406,8 @@ void CPlayer::AddForce(const float fRotDest, const float fValueRot)
 
 		SetRotation(Vector3(0.0f, Util::FixedRotation(GetRotation()->y + (fAngle * ANGLE_DEST_ACCELE)), 0.0f));
 	}
+
+	CServiceLocator::GetDebugProc()->ForcePrint("fValue {}\n", fValue);
 }
 
 //==================================================================================
@@ -431,147 +443,6 @@ void CPlayer::Eat(void)
 {
 	m_fScaling *= EAT_SCALE_RATE;		// 拡大
 	m_fRotSpeed *= EAT_ROT_SPEED_RATE;		// 速度は少し落とす
-}
-
-//==================================================================================
-// --- 入力関連処理 ---
-//==================================================================================
-void CPlayer::CharactorMovable(void)
-{
-	CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();		// キーボードへのポインタ
-	CJoypad *pJoypad = CServiceLocator::GetJoypad();			// ジョイパッドへのポインタ
-	Vector3 stick = VECTOR3_NULL;						// ジョイパッドのスティック入力
-	float fRotDest = GetRotation()->y;					// 目標角度
-	CDebugProc *pProc = CServiceLocator::GetDebugProc();		// デバッグ表示へのポインタ
-	CCamera *pPlayerCam = CCamera::GetCamera(CCamera::TYPE::PLAYER);		// プレイヤーカメラへのポインタ
-	const Vector3 *pCamRotate = pPlayerCam->GetRotate();				// カメラの角度
-
-	if (pKeyboard->GetPress(DIK_W))
-	{ // Wを押したとき
-		if (pKeyboard->GetPress(DIK_A))
-		{ // Aを押したとき
-			// カメラの角度に合わせて、モデルの目標角度を求める！
-			fRotDest = pCamRotate->y - DIAGONAL_FRONT_ANGLE;
-			m_rotDest.y = Util::FixedRotation(fRotDest);
-		}
-		else if (pKeyboard->GetPress(DIK_D))
-		{ // Dを押したとき
-			// カメラの角度に合わせて、モデルの目標角度を求める！
-			fRotDest = pCamRotate->y + DIAGONAL_FRONT_ANGLE;
-			m_rotDest.y = Util::FixedRotation(fRotDest);
-		}
-		else
-		{ // 純粋なW入力時
-			// カメラの角度に合わせて、モデルの目標角度を求める！
-			fRotDest = pCamRotate->y + D3DX_PI;
-			m_rotDest.y = Util::FixedRotation(fRotDest);
-		}
-
-		if (m_fValueRot <= 0.0f)
-		{ // 回転速度が0.0f以下の場合、角度を目標角度に強制
-			SetRotation(Vector3(0.0f, Util::FixedRotation(m_rotDest.y), 0.0f));
-		}
-
-		m_fValueRot += m_fRotSpeed;		// 回転速度を更新
-	}
-	else if (pKeyboard->GetPress(DIK_S))
-	{ // Sを押したとき
-		if (pKeyboard->GetPress(DIK_A))
-		{ // Aを押したとき
-			// カメラの角度に合わせて、モデルの目標角度を求める！
-			fRotDest = pCamRotate->y + QUARTER_PI;
-			m_rotDest.y = Util::FixedRotation(fRotDest);
-		}
-		else if (pKeyboard->GetPress(DIK_D))
-		{ // Dを押したとき
-			// カメラの角度に合わせて、モデルの目標角度を求める！
-			fRotDest = pCamRotate->y - QUARTER_PI;
-			m_rotDest.y = Util::FixedRotation(fRotDest);
-		}
-		else
-		{ // 純粋なS入力時
-			// カメラの角度に合わせて、モデルの目標角度を求める！
-			fRotDest = pCamRotate->y;
-			m_rotDest.y = Util::FixedRotation(fRotDest);
-		}
-
-		if (m_fValueRot <= 0.0f)
-		{ // 回転速度が0.0f以下の場合、角度を目標角度に強制
-			SetRotation(Vector3(0.0f, Util::FixedRotation(m_rotDest.y), 0.0f));
-		}
-
-		m_fValueRot += m_fRotSpeed;		// 回転速度を更新
-	}
-	else if (pKeyboard->GetPress(DIK_A))
-	{ // Aを押したとき
-		// カメラの角度に合わせて、モデルの目標角度を求める！
-		fRotDest = pCamRotate->y + HALF_PI;
-		m_rotDest.y = Util::FixedRotation(fRotDest);
-		if (m_fValueRot <= 0.0f)
-		{ // 回転速度が0.0f以下の場合、角度を目標角度に強制
-			SetRotation(Vector3(0.0f, Util::FixedRotation(m_rotDest.y), 0.0f));
-		}
-
-		m_fValueRot += m_fRotSpeed;		// 回転速度を更新
-	}
-	else if (pKeyboard->GetPress(DIK_D))
-	{ // Dを押したとき
-		// カメラの角度に合わせて、モデルの目標角度を求める！
-		fRotDest = pCamRotate->y - HALF_PI;
-		m_rotDest.y = Util::FixedRotation(fRotDest);
-		if (m_fValueRot <= 0.0f)
-		{ // 回転速度が0.0f以下の場合、角度を目標角度に強制
-			SetRotation(Vector3(0.0f, Util::FixedRotation(m_rotDest.y), 0.0f));
-		}
-
-		m_fValueRot += m_fRotSpeed;		// 回転速度を更新
-	}
-	else if (pJoypad->GetStick(CJoypad::STICK::LEFT, &stick) && Vec3::Length(stick) > STICK_DEADZONE)
-	{ // ジョイパッドからの入力で一定以上倒されていれば
-		float fAngle = atan2f(stick.x, stick.y);		// スティックの倒された角度
-		float fSpeed = Vec3::Length(stick);				// 倒された強さ
-
-		// カメラの角度に合わせて、モデルの目標角度を求める！
-		fRotDest = (fAngle + D3DX_PI);
-		m_rotDest.y = Util::FixedRotation(fRotDest);
-		if (m_fValueRot <= 0.0f)
-		{ // 回転速度が0.0f以下の場合、角度を目標角度に強制
-			SetRotation(Vector3(0.0f, Util::FixedRotation(m_rotDest.y), 0.0f));
-		}
-
-		m_fValueRot += m_fRotSpeed;		// 回転速度を更新
-	}
-	else if (m_fValueRot > 0.0f)
-	{ // 動いていない時は回転角を減少
-		m_fValueRot -= RESIST_ROT;
-		if (m_fValueRot < 0.0f)
-		{ // 0.0f以下になった場合は、0.0fに戻す
-			m_fValueRot = 0.0f;
-		}
-	}
-
-	// 角度修正
-	fRotDest = Util::FixedRotation(fRotDest);
-
-	// 差分を求める
-	float fValue = fRotDest - GetRotation()->y;
-
-	// 差分を正規化して、絶対値に変換
-	fValue = fabsf(Util::FixedRotation(fValue));
-	if (fValue >= INSTANT_TURN_ANGLE)
-	{ // プレイヤーの向きが前回とπ(+ε)分離れていたら、回転量をマイナスにし、角度即時適用
-		m_fValueRot *= -1;
-
-		// 角度更新
-		SetRotation(Vector3(0.0f, fRotDest, 0.0f));
-	}
-	else
-	{ // 通常の角度更新
-		float fAngle = m_rotDest.y - GetRotation()->y;
-		fAngle = Util::FixedRotation(fAngle);
-
-		SetRotation(Vector3(0.0f, Util::FixedRotation(GetRotation()->y + (fAngle * ANGLE_DEST_ACCELE)), 0.0f));
-	}
 }
 
 //==================================================================================

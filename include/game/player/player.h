@@ -49,7 +49,6 @@ public:
 private:
 	static constexpr int PLAYER_PRIORITY = DEFAULT_OBJX_PRIORITY;		// プレイヤーの優先順位
 
-	void CharactorMovable(void);
 	void StatusChange(void);
 
 	CStage *m_pStage = nullptr;			// ステージへのポインタ
