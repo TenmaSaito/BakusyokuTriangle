@@ -182,7 +182,7 @@ void CMealManager::SetupDirector(void)
 //==================================================================================
 void CMealManager::SpawnItems(const int nNumItem)
 { // ƒAƒCƒeƒ€‚ð¶¬
-	m_vpItem = m_pItemSpawner->Generate(nNumItem, m_pStage, *m_pPlayer->GetPosition());
+	m_vpItem = m_pItemSpawner->Generate(nNumItem, m_pStage, *m_pPlayer->GetPosition(), m_pEatingRule->GetOffset());
 	if (m_vpItem.size() != nNumItem)
 	{ // ¶¬”‚ªˆÙ‚È‚Á‚Ä‚¢‚½ê‡A‹l‚Ý–hŽ~‚Ì‚½‚ß‘”‚ðC³
 		m_pEatingRule->FixSpawnItem((int)m_vpItem.size());

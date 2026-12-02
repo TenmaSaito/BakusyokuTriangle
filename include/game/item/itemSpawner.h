@@ -11,6 +11,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include <functional>
+#include "game/item/item.h"
 
 //**********************************************************************************
 // *** 前方宣言 ***
@@ -29,7 +30,8 @@ public:
 
 	std::vector<CItem*> Generate(const int nNumItem,
 		CField *pField,
-		const Vector3 &posPlayer);
+		const Vector3 &posPlayer,
+		const CItem::TYPE offset = CItem::TYPE::RICE);
 	void SetSpawnFieldMargin(const float fValue) { m_fSpawnFieldMargin = fValue; }
 	void SetDistanceFromPlayer(const float fValue) { m_fDistanceFromPlayer = fValue; }
 	void SetDistanceFromOtherItem(const float fValue) { m_fDistanceFromOtherItem = fValue; }

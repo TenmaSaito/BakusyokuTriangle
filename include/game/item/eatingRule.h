@@ -37,6 +37,7 @@ public:
 	int GetCurrentScore(void) const { return m_nCurrentScore; }
 	int GetSpawnItem(void) const { return m_nSpawnItem; }
 	CItem::TYPE GetNext(void) const { return m_nextType; }
+	CItem::TYPE GetOffset(void) const { return m_nextType; }
 	void FixSpawnItem(const int nSpawnItem) { m_nSpawnItem = nSpawnItem; }
 
 	// ルールによりスポーンタイミングが異なるため、mealManagerではなくruleで管理する
@@ -49,6 +50,7 @@ protected:
 	virtual EAT_RESULT OnSuccess(void) = 0;
 
 	CItem::TYPE m_nextType = CItem::TYPE::RICE;		// 次に取るべき食事の種類
+	CItem::TYPE m_offsetType = CItem::TYPE::RICE;	// 食事生成時のオフセット
 	int m_nScore = 0;			// 現在のスコア
 	int m_nCurrentScore = 0;	// 直近に獲得したスコア
 	int m_nCombo = 0;			// 現在のコンボ数

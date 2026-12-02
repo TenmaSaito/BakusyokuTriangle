@@ -41,9 +41,10 @@ CItemSpawner::~CItemSpawner()
 //==================================================================================
 std::vector<CItem*> CItemSpawner::Generate(const int nNumItem, 
 	CField *pField, 
-	const Vector3 &posPlayer)
+	const Vector3 &posPlayer,
+	const CItem::TYPE offset)
 {
-	CItem::TYPE nextType = EnumUtil::AddEnum(CItem::TYPE::NONE, 1);		// 出現させる食べ物の種類
+	CItem::TYPE nextType = offset;	// 出現させる食べ物の種類
 	std::vector<CItem*> vpItem;		// 生成したアイテム
 	Vector4 boader;		// 境界線
 
