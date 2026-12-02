@@ -76,7 +76,8 @@ HRESULT CPool::Init(CGame *pGame, const ManagerContext::SceneContext &sceneConte
 	// アイテム生成器起動
 	CMealManager::Create("data/SCRIPT/itemSetting.txt",
 		CObject::FindAnyObjectByType<CPlayer>(),
-		CObject::FindAnyObjectByType<CStage>());
+		CObject::FindAnyObjectByType<CStage>(),
+		GetRule());
 
 	// バックの食べ物出現
 	CFoodBackground::Create();

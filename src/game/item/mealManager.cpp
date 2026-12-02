@@ -10,6 +10,7 @@
 #include "game/item/mealManager.h"
 #include "game/item/itemSpawner.h"
 #include "game/item/poolEatingRule.h"
+#include "game/item/conveyorEatingRule.h"
 #include "game/item/eatingDirector.h"
 #include "game/item/itemLoader.h"
 #include "game/item/item.h"
@@ -28,9 +29,10 @@
 //==================================================================================
 CMealManager *CMealManager::Create(std::string_view sPath,
 	CPlayer *pPlayer,
-	CStage *pStage)
+	CStage *pStage,
+	const CGameRule::RULE rule)
 {
-	return Util::Create<CMealManager>(sPath, pPlayer, pStage);
+	return Util::Create<CMealManager>(sPath, pPlayer, pStage, rule);
 }
 
 //==================================================================================
@@ -53,7 +55,8 @@ CMealManager::~CMealManager()
 //==================================================================================
 HRESULT CMealManager::Init(std::string_view sPath,
 	CPlayer *pPlayer,
-	CStage *pStage)
+	CStage *pStage,
+	const CGameRule::RULE rule)
 { // null参照防止
 	if (pPlayer == nullptr || pStage == nullptr) return E_POINTER;
 
@@ -63,8 +66,17 @@ HRESULT CMealManager::Init(std::string_view sPath,
 
 	// 各アイテム処理インスタンスを生成
 	m_pItemSpawner = std::make_unique<CItemSpawner>();
-	m_pEatingRule = std::make_unique<CPoolEatingRule>();
 	m_pEatingDirector = std::make_unique<CEatingDirector>();
+
+	// ゲームのルール次第で取得ルールも変更
+	if (rule == CGameRule::RULE::CONVEYOR)
+	{ // ベルトコンベア式の場合
+		m_pEatingRule = std::make_unique<CConveyorEatingRule>();
+	}
+	else if (rule == CGameRule::RULE::POOL)
+	{ // プール式の場合
+		m_pEatingRule = std::make_unique<CPoolEatingRule>();
+	}
 
 	// スクリプトを読み込み、スポナーとルールに反映
 	CItemLoader loader;
@@ -123,7 +135,7 @@ void CMealManager::Notified(CObject *pObject,
 	if (pObject->GetType() != TYPE::ITEM) return;
 	if (message != NOTIFY_WHEN_DEATH) return;
 
-	CItem *pItem = static_cast<CItem*>(pObject);		// アイテムへキャスト
+	CItem *pItem = static_cast<CItem *>(pObject);		// アイテムへキャスト
 
 	// 管理配列から削除
 	std::erase(m_vpItem, pItem);

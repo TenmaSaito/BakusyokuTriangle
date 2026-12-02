@@ -11,6 +11,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "object/base/object.h"
+#include "game/rule/gamerule.h"
 
 //**********************************************************************************
 // *** 前方宣言 ***
@@ -33,11 +34,13 @@ public:
 
 	static CMealManager *Create(std::string_view sPath,
 		CPlayer *pPlayer,
-		CStage *pStage);
+		CStage *pStage,
+		const CGameRule::RULE rule);
 
 	HRESULT Init(std::string_view sPath, 
 		CPlayer *pPlayer,
-		CStage *pStage);
+		CStage *pStage,
+		const CGameRule::RULE rule);
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Notified(CObject *pObject, std::string_view message, const std::any &args) override;
