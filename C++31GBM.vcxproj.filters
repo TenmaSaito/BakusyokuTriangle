@@ -417,7 +417,7 @@
     <ClCompile Include="src\render\shader.cpp">
       <Filter>src\render</Filter>
     </ClCompile>
-    <ClCompile Include="src\game\rule\conveyer.cpp">
+    <ClCompile Include="src\game\rule\conveyor.cpp">
       <Filter>src\game\rule</Filter>
     </ClCompile>
     <ClCompile Include="src\game\rule\gamerule.cpp">
@@ -743,7 +743,7 @@
     <ClInclude Include="include\render\shader.h">
       <Filter>include\render</Filter>
     </ClInclude>
-    <ClInclude Include="include\game\rule\conveyer.h">
+    <ClInclude Include="include\game\rule\conveyor.h">
       <Filter>include\game\rule</Filter>
     </ClInclude>
     <ClInclude Include="include\game\rule\pool.h">

@@ -1,32 +1,32 @@
 //==================================================================================
 // 
-// コンベアルールのソースファイル [conveyer.cpp]
+// コンベアルールのソースファイル [conveyor.cpp]
 // Author : TENMA SAITO
 // 
 //==================================================================================
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
-#include "game/rule/conveyer.h"
+#include "game/rule/conveyor.h"
 
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
-CConveyer::CConveyer()
+CConveyor::CConveyor()
 {
 }
 
 //==================================================================================
 // --- デストラクタ ---
 //==================================================================================
-CConveyer::~CConveyer()
+CConveyor::~CConveyor()
 {
 }
 
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
-HRESULT CConveyer::Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
+HRESULT CConveyor::Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
 { // 初期化処理
 
 	return S_OK;
@@ -35,7 +35,7 @@ HRESULT CConveyer::Init(CGame *pGame, const ManagerContext::SceneContext &sceneC
 //==================================================================================
 // --- 終了処理 ---
 //==================================================================================
-void CConveyer::Uninit(CGame *pGame)
+void CConveyor::Uninit(CGame *pGame)
 {
 
 }
@@ -43,7 +43,7 @@ void CConveyer::Uninit(CGame *pGame)
 //==================================================================================
 // --- 更新処理 ---
 //==================================================================================
-void CConveyer::Update(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
+void CConveyor::Update(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
 {
 
 }
@@ -51,7 +51,7 @@ void CConveyer::Update(CGame *pGame, const ManagerContext::SceneContext &sceneCo
 //==================================================================================
 // --- 描画処理 ---
 //==================================================================================
-void CConveyer::Draw(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
+void CConveyor::Draw(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
 {
 
 }

@@ -1,11 +1,11 @@
 //==================================================================================
 // 
-// コンベアルールのヘッダーファイル [conveyer.h]
+// コンベアルールのヘッダーファイル [conveyor.h]
 // Author : TENMA SAITO
 // 
 //==================================================================================
-#ifndef _CONVEYER_H_		// インクルードガード
-#define _CONVEYER_H_
+#ifndef _CONVEYOR_H_		// インクルードガード
+#define _CONVEYOR_H_
 
 //**********************************************************************************
 // *** インクルードファイル ***
@@ -15,11 +15,11 @@
 //**********************************************************************************
 // *** コンベアルールクラス ***
 //**********************************************************************************
-class CConveyer : public CGameRule
+class CConveyor : public CGameRule
 {
 public:
-	CConveyer();
-	~CConveyer();
+	CConveyor();
+	~CConveyor();
 
 	HRESULT Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext) override;
 	void Uninit(CGame *pGame) override;
