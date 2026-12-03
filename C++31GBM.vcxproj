@@ -195,7 +195,8 @@
     <ClCompile Include="src\effect\modelParticle.cpp" />
     <ClCompile Include="src\effect\particle.cpp" />
     <ClCompile Include="src\effect\particleBatch.cpp" />
-    <ClCompile Include="src\game\rule\conveyer.cpp" />
+    <ClCompile Include="src\game\item\conveyorEatingRule.cpp" />
+    <ClCompile Include="src\game\rule\conveyor.cpp" />
     <ClCompile Include="src\game\rule\gamerule.cpp" />
     <ClCompile Include="src\game\rule\pool.cpp" />
     <ClCompile Include="src\render\instancingEffect.cpp" />
@@ -203,6 +204,7 @@
     <ClCompile Include="src\effect\screenEffect.cpp" />
     <ClCompile Include="src\game\item\eatingDirector.cpp" />
     <ClCompile Include="src\game\item\eatingRule.cpp" />
+    <ClCompile Include="src\game\item\poolEatingRule.cpp" />
     <ClCompile Include="src\game\item\item.cpp" />
     <ClCompile Include="src\game\item\itemSpawner.cpp" />
     <ClCompile Include="src\game\item\itemLoader.cpp" />
@@ -281,6 +283,7 @@
     <ClInclude Include="include\core\directX.h" />
     <ClInclude Include="include\core\main.h" />
     <ClInclude Include="include\core\manager.h" />
+    <ClInclude Include="include\game\item\conveyorEatingRule.h" />
     <ClInclude Include="include\scene\sceneContext.h" />
     <ClInclude Include="include\core\serviceLocator.h" />
     <ClInclude Include="include\core\pch.h" />
@@ -295,7 +298,7 @@
     <ClInclude Include="include\effect\modelParticle.h" />
     <ClInclude Include="include\effect\particle.h" />
     <ClInclude Include="include\effect\particleBatch.h" />
-    <ClInclude Include="include\game\rule\conveyer.h" />
+    <ClInclude Include="include\game\rule\conveyor.h" />
     <ClInclude Include="include\game\rule\gamerule.h" />
     <ClInclude Include="include\game\rule\pool.h" />
     <ClInclude Include="include\render\instancingEffect.h" />
@@ -303,6 +306,7 @@
     <ClInclude Include="include\effect\screenEffect.h" />
     <ClInclude Include="include\game\item\eatingDirector.h" />
     <ClInclude Include="include\game\item\eatingRule.h" />
+    <ClInclude Include="include\game\item\poolEatingRule.h" />
     <ClInclude Include="include\game\item\item.h" />
     <ClInclude Include="include\game\item\itemSpawner.h" />
     <ClInclude Include="include\game\item\itemLoader.h" />

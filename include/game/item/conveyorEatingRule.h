@@ -1,31 +1,28 @@
 //==================================================================================
-// 
-// コンベアルールのヘッダーファイル [conveyer.h]
+//
+// ベルトコンベア式のアイテム取得ルールクラスのヘッダーファイル [conveyorEatingRule.h]
 // Author : TENMA SAITO
-// 
+//
 //==================================================================================
-#ifndef _CONVEYER_H_		// インクルードガード
-#define _CONVEYER_H_
+#ifndef _CONVEYOR_EATING_RULE_H_		// インクルードガード
+#define _CONVEYOR_EATING_RULE_H_
 
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
-#include "game/rule/gamerule.h"
+#include "game/item/eatingRule.h"
 
 //**********************************************************************************
-// *** コンベアルールクラス ***
+// *** ベルトコンベア式のアイテム取得ルールクラス ***
 //**********************************************************************************
-class CConveyer : public CGameRule
+class CConveyorEatingRule final : public CEatingRule
 {
 public:
-	CConveyer();
-	~CConveyer();
+	CConveyorEatingRule();
+	~CConveyorEatingRule() override;
 
-	HRESULT Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext) override;
-	void Uninit(CGame *pGame) override;
-	void Update(CGame *pGame, const ManagerContext::SceneContext &sceneContext) override;
-	void Draw(CGame *pGame, const ManagerContext::SceneContext &sceneContext) override;
-
-private:
+protected:
+	void OnWrong(void) override;
+	EAT_RESULT OnSuccess(void) override;
 };
 #endif

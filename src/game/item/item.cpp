@@ -32,7 +32,6 @@
 namespace
 {
 	constexpr int ADD_SCORE = 10;		// スコアの加算値
-#if defined(ENABLE_LOOP) || defined(ENABLE_ALL)
 	constexpr std::string_view MODEL_PATHS[static_cast<UINT>(CItem::TYPE::MAX)] =		// 各アイテムのモデルパス
 	{
 		"",
@@ -40,22 +39,6 @@ namespace
 		"data/MODEL/humbarg.x",
 		"data/MODEL/miso_soup.x",
 	};
-#elif defined(ENABLE_ORDER)
-	constexpr std::string_view MODEL_PATHS[static_cast<UINT>(CItem::TYPE::MAX)] =		// 各アイテムのモデルパス
-	{
-		"",
-		"data/MODEL/number/0.x",
-		"data/MODEL/number/1.x",
-		"data/MODEL/number/2.x",
-		"data/MODEL/number/3.x",
-		"data/MODEL/number/4.x",
-		"data/MODEL/number/5.x",
-		"data/MODEL/number/6.x",
-		"data/MODEL/number/7.x",
-		"data/MODEL/number/8.x",
-		"data/MODEL/number/9.x",
-	};
-#endif
 	// アイコン
 	constexpr ConstVector3 ICON_OFFSET = ConstVector3(0.0f, 50.0f, 0.0f);	// アイコンの位置 (アイテムからの相対)
 	constexpr ConstVector2 ICON_SIZE = VECTOR2_ONE * 50.0f;			// アイコンのサイズ
@@ -64,9 +47,9 @@ namespace
 	constexpr ConstVector3 EAT_PARTICLE_MOVE = VECTOR3_ONE * 0.1f;			// 移動量
 	constexpr ConstVector3 EAT_PARTICLE_MOVE_VARIATION = VECTOR3_ONE * 10.0f;	// 移動量のぶれ
 	constexpr ConstVector2 EAT_PARTICLE_SCALE = ConstVector2(50.0f, 50.0f);		// 大きさ
-	constexpr ConstColor EAT_PARTICLE_COLOR = ConstColor(1.0f, 1.0f, 1.0f, 0.5f);	// 色
-	constexpr int EAT_PARTICLE_LIFE = 30;			// 体力
-	constexpr int EAT_PARTICLE_NUM_PER_FRAME = 10;	// 1フレームの生成数
+	constexpr ConstColor EAT_PARTICLE_COLOR = ConstColor(1.0f, 1.0f, 0.7f, 0.5f);	// 色
+	constexpr int EAT_PARTICLE_LIFE = 120;			// 体力
+	constexpr int EAT_PARTICLE_NUM_PER_FRAME = 60;	// 1フレームの生成数
 
 	// 食べ終わった時の演出
 	constexpr float BITE_EFFECT_WIDTH = 160.0f;		// 噛みつきエフェクトの幅
@@ -125,12 +108,10 @@ HRESULT CItem::Init(const Vector3 &pos,
 	m_nLife = nLife;			// 体力保存
 	m_type = type;		// タイプ保存
 
-#if defined(ENABLE_LOOP) || defined(ENABLE_ALL)
 	// 影生成
 	m_pShadowSt = CShadowSt::Create(GetMatrix());
 	m_pShadowSt->SetScale(ConstVector3(10.0f, 10.0f, 10.0f));
 	m_pShadowSt->SetOffset(ConstVector3(0.0f, 50.0f, 0.0f));
-#endif
 
 	// メッシュリング生成
 	m_pRing = CMeshRing::Create(VECTOR3_NULL, VECTOR3_NULL, 100.0f, 50.0f, 10);
@@ -191,7 +172,7 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 			setting.bEnableAlphaBlending = true;
 
 			m_pParticle = CParticle::Create(setting);
-			m_pParticle->BindTexture(context.pTexture->Register("data/TEXTURE/effect000.jpg"));
+			m_pParticle->BindTexture(context.pTexture->Register("data/TEXTURE/effect/effect003.jpg"));
 		}
 
 		// パーティクルを有効化

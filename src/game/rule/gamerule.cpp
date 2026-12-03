@@ -8,7 +8,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/rule/gamerule.h"
-#include "game/rule/conveyer.h"
+#include "game/rule/conveyor.h"
 #include "game/rule/pool.h"
 #include "scene/game.h"
 #include "util/util.h"
@@ -27,8 +27,8 @@ CGameRule *CGameRule::Create(CGame *pGame,
 	// ルール毎のインスタンスを生成
 	switch (rule)
 	{
-	case RULE::CONVEYER:	// ベルトコンベア式
-		pRule = new CConveyer;
+	case RULE::CONVEYOR:	// ベルトコンベア式
+		pRule = new CConveyor;
 		break;
 
 	case RULE::POOL:		// プール式

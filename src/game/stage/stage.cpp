@@ -28,7 +28,7 @@ namespace
 	constexpr float LEAN_MAX = QUARTER_PI * 0.5f;		// ŒX‚«‚ÌÅ‘å
 	constexpr float LEAN_POW = 0.01f;		// ŒX‚¯‚é‹­‚³
 	constexpr float LEAN_RESIST = 0.1f;		// ŒX‚«‚ÌŒ³‚É–ß‚é‹­‚³
-	constexpr float ROLL_FORCE = 0.05f;		// “]‚ª‚·‹­‚³
+	constexpr float ROLL_FORCE = 0.005f;		// “]‚ª‚·‹­‚³
 }
 
 //==================================================================================
