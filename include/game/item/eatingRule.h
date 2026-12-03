@@ -37,7 +37,7 @@ public:
 	int GetCurrentScore(void) const { return m_nCurrentScore; }
 	int GetSpawnItem(void) const { return m_nSpawnItem; }
 	CItem::TYPE GetNext(void) const { return m_nextType; }
-	CItem::TYPE GetOffset(void) const { return m_nextType; }
+	CItem::TYPE GetOffset(void) const { return m_offsetType; }
 	void FixSpawnItem(const int nSpawnItem) { m_nSpawnItem = nSpawnItem; }
 
 	// ルールによりスポーンタイミングが異なるため、mealManagerではなくruleで管理する
