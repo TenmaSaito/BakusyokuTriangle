@@ -16,6 +16,7 @@
 // *** 前方宣言 ***
 //**********************************************************************************
 class CCamera;
+class CCameraHolder;
 
 //**********************************************************************************
 // *** カメラの遷移管理クラス ***
@@ -26,11 +27,13 @@ public:
 	CCameraTransition();
 	~CCameraTransition();
 
-	static CCameraTransition *Create(CCamera *pStart,
+	static CCameraTransition *Create(CCameraHolder *pHolder,
+		CCamera *pStart,
 		CCamera *pEnd,
 		const int nFrame);
 
-	HRESULT Init(CCamera *pStart,
+	HRESULT Init(CCameraHolder *pHolder,
+		CCamera *pStart,
 		CCamera *pEnd, 
 		const int nFrame);
 	void Uninit(void);
@@ -38,6 +41,7 @@ public:
 
 private:
 	static constexpr int CAMERA_TRANS_PRIORITY = FIRST_PRIORITY;		// 遷移の優先順位
+	CCameraHolder *m_pHolder = nullptr;	// カメラの所有者 (フォーカス切り替え用)
 	CCamera *m_pStart = nullptr;		// 開始カメラ
 	CCamera *m_pEnd = nullptr;			// 目標カメラ
 	Vector3 m_posVStart = VECTOR3_NULL;	// 開始視点位置

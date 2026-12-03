@@ -14,13 +14,15 @@
 //==================================================================================
 // --- 生成処理 ---
 //==================================================================================
-CCameraShot *CCameraShot::Create(CCamera *pStart,
+CCameraShot *CCameraShot::Create(CCameraHolder *pHolder,
+	CCamera *pStart,
 	CCamera *pEnd,
 	const int nTransFrameOutbound,
 	const int nTransFrameInbound,
 	const int nWaitFrame)
 {
-	return Util::Create<CCameraShot>(pStart, 
+	return Util::Create<CCameraShot>(pHolder,
+		pStart, 
 		pEnd, 
 		nTransFrameOutbound,
 		nTransFrameInbound,
@@ -45,12 +47,14 @@ CCameraShot::~CCameraShot()
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
-HRESULT CCameraShot::Init(CCamera *pStart,
+HRESULT CCameraShot::Init(CCameraHolder *pHolder,
+	CCamera *pStart,
 	CCamera *pEnd,
 	const int nTransFrameOutbound,
 	const int nTransFrameInbound,
 	const int nWaitFrame)
 { // 引数を保存
+	m_pHolder = pHolder;
 	m_pStart = pStart;
 	m_pEnd = pEnd;
 	m_nTransFrameOutbound = nTransFrameOutbound;
@@ -58,10 +62,10 @@ HRESULT CCameraShot::Init(CCamera *pStart,
 	m_nWaitFrame = nWaitFrame;
 
 	// nullptr参照を防止
-	if (pStart == nullptr || pEnd == nullptr) return E_POINTER;
+	if (pHolder == nullptr || pStart == nullptr || pEnd == nullptr) return E_POINTER;
 
 	// カメラの往路遷移
-	if (CCameraTransition::Create(m_pStart, m_pEnd, m_nTransFrameOutbound) == nullptr)
+	if (CCameraTransition::Create(m_pHolder, m_pStart, m_pEnd, m_nTransFrameOutbound) == nullptr)
 	{ // 生成失敗
 		return E_FAIL;
 	}
@@ -85,7 +89,7 @@ void CCameraShot::Update(const ManagerContext::RenderContext &context)
 {
 	if (m_nCountFrame >= m_nTransFrameOutbound + m_nWaitFrame)
 	{ // フレームカウントが往路 + 待機フレーム分経過した場合、復路遷移開始 + 終了
-		CCameraTransition::Create(m_pEnd, m_pStart, m_nTransFrameInbound);
+		CCameraTransition::Create(m_pHolder, m_pEnd, m_pStart, m_nTransFrameInbound);
 		Uninit();
 		return;
 	}

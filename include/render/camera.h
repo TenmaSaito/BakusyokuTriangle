@@ -12,37 +12,23 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "core/main.h"
-#include "util/enumUtil.h"
 
 //**********************************************************************************
 // *** カメラクラス ***
+// INFO : 所有とフォーカスは各シーンの CCameraHolder が管理する
 //**********************************************************************************
 class CCamera
 {
 public:
-	// カメラの種類
-	enum class TYPE
-	{
-		FREE = 0,		// フリーカメラ
-		PLAYER,		// プレイヤーカメラ
-		MAX
-	};
-
-	// 有効値かどうかの判定
-	static constexpr bool IsValid(const TYPE value) noexcept
-	{
-		return EnumUtil::InRange(value, TYPE::FREE, TYPE::MAX);
-	}
-
-	CCamera(const TYPE type);
+	CCamera();
 	virtual ~CCamera();
 
-	static CCamera *Create(const Vector3 &posV, const Vector3 &posR);
+	static std::unique_ptr<CCamera> Create(const Vector3 &posV, const Vector3 &posR);
 
-	virtual void Init(const Vector3 &posV, const Vector3 &posR);
 	virtual void Uninit(void);
 	virtual void Update(void);
-	virtual void SetCamera(void);
+	void Begin(void);
+	void End(void);
 	bool IsVisible(const Vector3 &pos);
 	void SetPosV(const Vector3 &posV) { m_posV = posV; }
 	const Vector3 *GetPosV(void) const { return &m_posV; }
@@ -58,34 +44,21 @@ public:
 	float GetNear(void) const { return m_fNear; }
 	void SetFar(const float fFar) { m_fFar = fFar; }
 	float GetFar(void) const { return m_fFar; }
-	TYPE GetType(void) const { return m_type; }
 	Vector3 GetRay(void) const;
 	Vector3 GetRayToScreen(const Vector3 &screenPos);
 	void SetViewport(const D3DVIEWPORT9 &vp) { m_vp = vp; }
 	const D3DVIEWPORT9 *GetViewport(void) const { return &m_vp; }
-	void SetFocus(void) { m_focusType = m_type; }
 	void SetPixelFog(Color col, float fStart, float fEnd);
 	void SetEnablePixelFog(const bool bEnable) { m_bEnableFog = bEnable; }
 
-	static void ReleaseAll(void);
-	static void UpdateAll(void);
-	static TYPE GetTarget(void);
-	static void SetFocus(const TYPE type) { m_focusType = type; }
-	static TYPE GetFocus(void) { return m_focusType; }
-	static CCamera *Begin(const TYPE type);
-	static void End(void);
-	static CCamera *GetCamera(const TYPE type) { return IsValid(type) ? m_apCamera[EnumUtil::ToIndex(type)] : nullptr; }
-
 protected:
-	void Release(void);
+	virtual void Init(const Vector3 &posV, const Vector3 &posR);
+	virtual void SetCamera(void);
 
 private:
 	static constexpr D3DVIEWPORT9 DEFAULT_VP = D3DVIEWPORT9{ 0,0,SCREEN_WIDTH, SCREEN_HEIGHT, 0.0f, 1.0f };		// デフォルトのビューポート
 
-	inline static CCamera *m_apCamera[EnumUtil::ToIndex(TYPE::MAX)] = {};			// 現在登録されているカメラへのポインタ
-	inline static D3DVIEWPORT9 m_vpDef = DEFAULT_VP;			// デフォルトのビューポート
-	inline static TYPE m_currentType = CCamera::TYPE::FREE;		// 現在設置されているカメラのタイプ
-	inline static TYPE m_focusType = CCamera::TYPE::MAX;			// フルスクリーンにフォーカスしているカメラのタイプ
+	D3DVIEWPORT9 m_vpDef = DEFAULT_VP;		// 設置前のビューポート (End で戻す)
 	Matrix m_mtxProjection;		// プロジェクションマトリックス
 	Matrix m_mtxView;			// ビューマトリックス
 	Vector3 m_posV = VECTOR3_NULL;			// 視点	
@@ -97,7 +70,6 @@ private:
 	float m_fStart = 0.0f, m_fEnd = 0.0f;	// フォグの開始・終了位置
 	float m_fFovy = 0.0f;					// 視野角
 	float m_fNear = 0.0f, m_fFar = 0.0f;	// カメラの描画最小・最長距離
-	TYPE m_type = TYPE::FREE;				// カメラの種類
 	bool m_bEnableOrtho = false;	// 正射影投影の有効化
 	bool m_bEnableFog = false;		// フォグの有効化
 };

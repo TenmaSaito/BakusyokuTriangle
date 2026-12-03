@@ -26,14 +26,13 @@ public:
 	CPlayerCamera();
 	~CPlayerCamera();
 
-	static CPlayerCamera *Create(CPlayer *pPlayer);
+	static std::unique_ptr<CPlayerCamera> Create(CPlayer *pPlayer);
 
+private:
 	void Init(CPlayer *pPlayer);
-	void Uninit(void) override;
 	void Update(void) override;
 	void SetCamera(void) override;
 
-private:
 	CPlayer *m_pPlayer = nullptr;		// プレイヤーへのポインタ
 	float m_fTheta = 0.0f;		// 上方向ベクトルの角度1
 	float m_fPhi = 0.0f;		// 上方向ベクトルの角度2

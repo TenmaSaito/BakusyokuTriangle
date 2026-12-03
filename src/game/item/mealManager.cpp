@@ -30,9 +30,12 @@
 CMealManager *CMealManager::Create(std::string_view sPath,
 	CPlayer *pPlayer,
 	CStage *pStage,
-	const CGameRule::RULE rule)
+	const CGameRule::RULE rule,
+	CCameraHolder *pCameras,
+	CCamera *pCamPlayer,
+	CCamera *pCamField)
 {
-	return Util::Create<CMealManager>(sPath, pPlayer, pStage, rule);
+	return Util::Create<CMealManager>(sPath, pPlayer, pStage, rule, pCameras, pCamPlayer, pCamField);
 }
 
 //==================================================================================
@@ -56,13 +59,19 @@ CMealManager::~CMealManager()
 HRESULT CMealManager::Init(std::string_view sPath,
 	CPlayer *pPlayer,
 	CStage *pStage,
-	const CGameRule::RULE rule)
+	const CGameRule::RULE rule,
+	CCameraHolder *pCameras,
+	CCamera *pCamPlayer,
+	CCamera *pCamField)
 { // null参照防止
 	if (pPlayer == nullptr || pStage == nullptr) return E_POINTER;
 
 	// 引数代入
 	m_pPlayer = pPlayer;
 	m_pStage = pStage;
+	m_pCameras = pCameras;
+	m_pCamPlayer = pCamPlayer;
+	m_pCamField = pCamField;
 
 	// 各アイテム処理インスタンスを生成
 	m_pItemSpawner = std::make_unique<CItemSpawner>();
@@ -170,8 +179,7 @@ void CMealManager::DestroyAllItems(void)
 //==================================================================================
 void CMealManager::SetupDirector(void)
 { // 各インスタンス割り当て
-	m_pEatingDirector->BindCameras(CCamera::GetCamera(CCamera::TYPE::PLAYER),
-		CCamera::GetCamera(CCamera::TYPE::FREE));
+	m_pEatingDirector->BindCameras(m_pCameras, m_pCamPlayer, m_pCamField);
 	m_pEatingDirector->BindScore(CObject::FindAnyObjectByType<CScore>());
 	m_pEatingDirector->BindScreenEffect(CObject::FindAnyObjectByType<CScreenEffect>());
 	m_pEatingDirector->BindSound(CServiceLocator::GetSound());

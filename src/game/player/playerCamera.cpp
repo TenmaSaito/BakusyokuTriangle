@@ -29,24 +29,16 @@ namespace
 }
 
 //==================================================================================
-// --- プレイヤーカメラ生成 ---
+// --- プレイヤーカメラ生成 (所有権は呼び出し側へ。シーンの CCameraHolder に渡すこと) ---
 //==================================================================================
-CPlayerCamera *CPlayerCamera::Create(CPlayer *pPlayer)
-{
-	CPlayerCamera *pPlayerCam = static_cast<CPlayerCamera*>(GetCamera(TYPE::PLAYER));		// プレイヤーカメラを取得
-	if (pPlayerCam == nullptr)
-	{ // nullで生成されていなければ、生成
-		pPlayerCam = new CPlayerCamera;
-	}
+std::unique_ptr<CPlayerCamera> CPlayerCamera::Create(CPlayer *pPlayer)
+{ // null参照防止
+	if (pPlayer == nullptr) return nullptr;
 
-	// 生成出来ていれば各処理を実行
-	if (pPlayerCam != nullptr)
-	{ // 初期化
-		pPlayerCam->Init(pPlayer);
+	auto pPlayerCam = std::make_unique<CPlayerCamera>();		// 生成したカメラ
 
-		// フォーカスを設定
-		pPlayerCam->SetFocus();
-	}
+	// 初期化
+	pPlayerCam->Init(pPlayer);
 
 	return pPlayerCam;
 }
@@ -54,7 +46,7 @@ CPlayerCamera *CPlayerCamera::Create(CPlayer *pPlayer)
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
-CPlayerCamera::CPlayerCamera() : CCamera(TYPE::PLAYER)
+CPlayerCamera::CPlayerCamera()
 {
 }
 
@@ -91,14 +83,6 @@ void CPlayerCamera::Init(CPlayer *pPlayer)
 	// 位置と角度を適用
 	CCamera::Init(posV, posR);
 	CCamera::SetRotate(rot);
-}
-
-//==================================================================================
-// --- 終了処理 ---
-//==================================================================================
-void CPlayerCamera::Uninit(void)
-{ // カメラの解放
-	CCamera::Release();
 }
 
 //==================================================================================

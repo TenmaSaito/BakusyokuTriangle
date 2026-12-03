@@ -102,7 +102,7 @@ void CRanking::Draw(const ManagerContext::SceneContext &sceneContext)
 //==================================================================================
 void CRanking::Start(const ManagerContext::SceneContext &sceneContext)
 { // ÉJÉÅÉâê›íu
-	CCamera::Create(VECTOR3_ONE, VECTOR3_NULL);
+	GetCameras().Add(CCamera::Create(VECTOR3_ONE, VECTOR3_NULL));
 
 	CObject2D::Info info = {};
 

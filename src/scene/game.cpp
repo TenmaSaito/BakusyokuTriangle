@@ -90,13 +90,15 @@ void CGame::Update(const ManagerContext::SceneContext &sceneContext)
 	if (m_pRule != nullptr) m_pRule->Update(this, sceneContext);
 
 #ifdef _DEBUG
-	if (pKeyboard->GetTrigger(DIK_NUMPAD1))
+	// テンキーの番号で、追加順のカメラにフォーカスを切り替え (1 : フィールド, 2 : プレイヤー)
+	CCameraHolder &cameras = GetCameras();
+	if (pKeyboard->GetTrigger(DIK_NUMPAD1) && cameras.GetCamera(0) != nullptr)
 	{
-		CCamera::SetFocus(CCamera::TYPE::FREE);
+		cameras.SetFocus(cameras.GetCamera(0));
 	}
-	else if (pKeyboard->GetTrigger(DIK_NUMPAD2))
+	else if (pKeyboard->GetTrigger(DIK_NUMPAD2) && cameras.GetCamera(1) != nullptr)
 	{
-		CCamera::SetFocus(CCamera::TYPE::PLAYER);
+		cameras.SetFocus(cameras.GetCamera(1));
 	}
 #endif
 
