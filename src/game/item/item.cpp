@@ -188,7 +188,7 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 		const Vector3 vecOrigin = VECTOR3_NULL;		// ローカル座標の原点
 		Vector3 posWorld = *D3DXVec3TransformCoord(&posWorld, &vecOrigin, GetMatrix());
 		m_pPlayer->Eat();
-		CItemBiteEffect::Create(*GetPosition(), BITE_EFFECT_WIDTH, BITE_EFFECT_TIME, GetParent());
+		CItemBiteEffect::Create(*GetPosition(), BITE_EFFECT_WIDTH, BITE_EFFECT_TIME, GetParent(), context.pFocus);
 		CServiceLocator::GetSound()->Play(CSound::LABEL::SE_BITE);
 
 		CModelParticle::Setting setting = {};

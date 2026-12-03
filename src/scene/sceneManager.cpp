@@ -58,6 +58,10 @@ void CSceneManager::Uninit(void)
 	if (m_pScene != nullptr)
 	{ // シーンが生成されていれば終了処理
 		m_pScene->Uninit();
+
+		// カメラを参照しているオブジェクトを、シーン (カメラの所有者) より先に破棄
+		CObject::ReleaseAll();
+
 		m_pScene.reset();
 	}
 
@@ -77,6 +81,16 @@ void CSceneManager::Update(void)
 }
 
 //==================================================================================
+// --- 現在のシーンのカメラ更新処理 ---
+//==================================================================================
+void CSceneManager::UpdateCamera(void)
+{
+	if (m_pScene == nullptr) return;
+
+	m_pScene->GetCameras().Update();
+}
+
+//==================================================================================
 // --- シーン変更処理 ---
 //==================================================================================
 HRESULT CSceneManager::ChangeScene(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting)
@@ -86,9 +100,6 @@ HRESULT CSceneManager::ChangeScene(const CScene::MODE modeNext, std::unique_ptr<
 
 	// 全オブジェクトの破棄
 	CObject::ReleaseAll();
-
-	// カメラの破棄
-	CCamera::ReleaseAll();
 
 	// 次のシーンの設定を保持 (シーンが存在する間は有効)
 	m_pSceneSetting = std::move(pSetting);
@@ -106,7 +117,7 @@ ManagerContext::RenderContext CSceneManager::CreateRenderContext(void) const
 	ManagerContext::RenderContext renderContext;		// 描画コンテキスト
 
 	renderContext.pDevice = m_pRenderer->GetDevice();
-	renderContext.pFocus = CCamera::GetCamera(CCamera::GetFocus());
+	renderContext.pFocus = (m_pScene != nullptr) ? m_pScene->GetCameras().GetFocus() : nullptr;
 	renderContext.pLight = m_pLight;
 	renderContext.pTexture = CServiceLocator::GetTexture();
 	renderContext.pShader = CServiceLocator::GetShader();

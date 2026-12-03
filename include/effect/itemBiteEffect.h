@@ -16,6 +16,7 @@
 // *** 前方宣言 ***
 //**********************************************************************************
 class CObjectBillboard3D;
+class CCamera;
 
 //**********************************************************************************
 // *** アイテム取得時の噛みつき演出クラス ***
@@ -26,15 +27,15 @@ public:
 	CItemBiteEffect(const int nPriority = ITEM_BITE_EFFECT_PRIORITY);
 	~CItemBiteEffect();
 
-	static CItemBiteEffect *Create(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent);
-	HRESULT Init(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent);
+	static CItemBiteEffect *Create(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent, const CCamera *pCamera);
+	HRESULT Init(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent, const CCamera *pCamera);
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 
 private:
 	static constexpr int ITEM_BITE_EFFECT_PRIORITY = DEFAULT_EFFECT_PRIORITY;	// 描画・更新順位
 
-	void UpdatePose(void);	// 牙の位置と透明度を更新
+	void UpdatePose(const CCamera *pCamera);	// 牙の位置と透明度を更新
 
 	CObjectBillboard3D *m_pUpper = nullptr;	// 上あご
 	CObjectBillboard3D *m_pLower = nullptr;	// 下あご

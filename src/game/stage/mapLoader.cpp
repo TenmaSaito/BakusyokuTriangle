@@ -17,7 +17,6 @@
 #include "game/item/item.h"
 #include "game/stage/stage.h"
 #include "game/stage/wall.h"
-#include "game/player/playerCamera.h"
 #include "util/util.h"
 
 //==================================================================================
@@ -233,9 +232,6 @@ HRESULT CMapLoader::Load(std::string_view path)
 			pParentable->SetParent(pStage->GetMatrix());
 		}
 	}
-
-	// プレイヤーカメラも設置
-	CPlayerCamera::Create(CObject::FindAnyObjectByType<CPlayer>());
 
 	return hr;
 }

@@ -8,6 +8,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "render/cameraTransition.h"
+#include "render/cameraHolder.h"
 #include "render/camera.h"
 #include "core/manager.h"
 #include "math/vec3math.h"
@@ -16,12 +17,13 @@
 //==================================================================================
 // --- 生成処理 ---
 //==================================================================================
-CCameraTransition *CCameraTransition::Create(CCamera *pStart,
+CCameraTransition *CCameraTransition::Create(CCameraHolder *pHolder,
+	CCamera *pStart,
 	CCamera *pEnd,
 	const int nFrame)
 {
 	CCameraTransition *pCameraTrans = new CCameraTransition;		// 生成したオブジェクト
-	if (pCameraTrans != nullptr && FAILED(pCameraTrans->Init(pStart, pEnd, nFrame)))
+	if (pCameraTrans != nullptr && FAILED(pCameraTrans->Init(pHolder, pStart, pEnd, nFrame)))
 	{ // 初期化失敗時、終了
 		pCameraTrans->Uninit();
 		return nullptr;
@@ -48,13 +50,15 @@ CCameraTransition::~CCameraTransition()
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
-HRESULT CCameraTransition::Init(CCamera *pStart,
+HRESULT CCameraTransition::Init(CCameraHolder *pHolder,
+	CCamera *pStart,
 	CCamera *pEnd, 
 	const int nFrame)
 { // null参照防止
-	if (pStart == nullptr || pEnd == nullptr) return E_POINTER;
+	if (pHolder == nullptr || pStart == nullptr || pEnd == nullptr) return E_POINTER;
 
 	// 引数保存
+	m_pHolder = pHolder;
 	m_pStart = pStart;
 	m_pEnd = pEnd;
 	m_nFrame = nFrame;
@@ -103,8 +107,8 @@ void CCameraTransition::Update(const ManagerContext::RenderContext &context)
 
 	if (m_nCounterFrame >= m_nFrame)
 	{ // フレーム数が指定フレーム数に達したなら、変更後終了
-		// カメラのタイプを変更
-		CCamera::SetFocus(m_pEnd->GetType());
+		// フォーカスを目標カメラに変更
+		m_pHolder->SetFocus(m_pEnd);
 
 		// 最初のカメラを元に戻す
 		m_pStart->SetPosV(m_posVStart);

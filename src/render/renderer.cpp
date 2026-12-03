@@ -331,9 +331,11 @@ void CRenderer::Draw(const ManagerContext::RenderContext &context)
 	if (SUCCEEDED(m_pD3DDevice->BeginScene()))
 	{// 描画開始が成功した場合
 		// カメラの設置
-		CCamera *pCurrentCamera = CCamera::Begin(CCamera::GetFocus());
+		CCamera *pCurrentCamera = context.pFocus;		// 現在のシーンのフォーカス中カメラ
 		if (pCurrentCamera != nullptr)
-		{ // カメラが生成済みならビューポート変更
+		{ // カメラが生成済みなら設置してビューポート変更
+			pCurrentCamera->Begin();
+
 			// レンダリングターゲット変更
 			ChangeTarget(pCurrentCamera);
 		}
@@ -347,7 +349,7 @@ void CRenderer::Draw(const ManagerContext::RenderContext &context)
 		CObject::DrawAll(context);
 
 		// カメラの設置終了
-		CCamera::End();
+		if (pCurrentCamera != nullptr) pCurrentCamera->End();
 
 #ifdef ENABLE_MULTI_TARGET_RENDERING
 		if (m_bEnableFeedBack == true)

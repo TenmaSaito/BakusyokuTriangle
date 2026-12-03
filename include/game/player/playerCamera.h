@@ -26,10 +26,9 @@ public:
 	CPlayerCamera();
 	~CPlayerCamera();
 
-	static CPlayerCamera *Create(CPlayer *pPlayer);
+	static std::unique_ptr<CPlayerCamera> Create(CPlayer *pPlayer);
 
 	void Init(CPlayer *pPlayer);
-	void Uninit(void) override;
 	void Update(void) override;
 	void SetCamera(void) override;
 

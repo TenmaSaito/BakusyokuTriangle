@@ -129,7 +129,9 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 		m_pStage->SetInvalidFrame(5);
 	}
 
-	CCamera *pFocus = CCamera::GetCamera(CCamera::GetFocus());
+	CCamera *pFocus = context.pFocus;		// 現在のシーンのフォーカス中カメラ
+	if (pFocus == nullptr) return;
+
 	CInputMouse *pMouse = CServiceLocator::GetInputMouse();
 	Vector3 ray = pFocus->GetRayToScreen(pMouse->GetPositionInClient());
 	if (IsHitByRay(*pFocus->GetPosV(), ray, 10000.0f)

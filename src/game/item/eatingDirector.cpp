@@ -118,7 +118,8 @@ void CEatingDirector::WaveClear(const int nScore)
 	Success(nScore);
 
 	// ƒJƒƒ‰‚ğ‰•œ‘JˆÚ
-	CCameraShot::Create(m_pCamPlayer,
+	CCameraShot::Create(m_pCameras,
+		m_pCamPlayer,
 		m_pCamField,
 		CAMERA_TRANS_FRAME,
 		CAMERA_TRANS_FRAME,
