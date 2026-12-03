@@ -25,8 +25,10 @@ public:
 
 	static std::unique_ptr<CCamera> Create(const Vector3 &posV, const Vector3 &posR);
 
+	virtual void Init(const Vector3 &posV, const Vector3 &posR);
 	virtual void Uninit(void);
 	virtual void Update(void);
+	virtual void SetCamera(void);
 	void Begin(void);
 	void End(void);
 	bool IsVisible(const Vector3 &pos);
@@ -50,10 +52,6 @@ public:
 	const D3DVIEWPORT9 *GetViewport(void) const { return &m_vp; }
 	void SetPixelFog(Color col, float fStart, float fEnd);
 	void SetEnablePixelFog(const bool bEnable) { m_bEnableFog = bEnable; }
-
-protected:
-	virtual void Init(const Vector3 &posV, const Vector3 &posR);
-	virtual void SetCamera(void);
 
 private:
 	static constexpr D3DVIEWPORT9 DEFAULT_VP = D3DVIEWPORT9{ 0,0,SCREEN_WIDTH, SCREEN_HEIGHT, 0.0f, 1.0f };		// デフォルトのビューポート
