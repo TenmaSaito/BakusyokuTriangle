@@ -10,11 +10,6 @@
 #include "scene/transition/fadeTransition.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "render/renderer.h"
-#include "sound/sound.h"
-#include "render/texture.h"
-#include "math/color.h"
-#include "math/rand.h"
 
 //==================================================================================
 // --- コンストラクタ ---

@@ -16,7 +16,6 @@
 #include "render/vertex3D.h"
 #include "math/matrix.h"
 #include "math/vec3math.h"
-#include "render/camera.h"
 
 //**********************************************************************************
 // *** ’è”éŒ¾ ***

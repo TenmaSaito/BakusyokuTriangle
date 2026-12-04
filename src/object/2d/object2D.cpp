@@ -12,7 +12,6 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
-#include "input/input.h"
 #include "render/texture.h"
 #include "render/vertex2D.h"
 #include "math/color.h"

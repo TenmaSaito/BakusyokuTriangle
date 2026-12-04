@@ -11,9 +11,6 @@
 #include "render/light.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "render/renderer.h"
-#include "input/input.h"
-#include "input/joypad.h"
 #include "debug/debugproc.h"
 #include "math/vec3math.h"
 

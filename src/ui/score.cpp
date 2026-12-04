@@ -10,7 +10,6 @@
 //**********************************************************************************
 #include "ui/score.h"
 #include "object/2d/number.h"
-#include "core/manager.h"
 #include "render/renderer.h"
 #include "util/util.h"
 

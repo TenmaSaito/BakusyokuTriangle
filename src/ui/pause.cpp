@@ -11,14 +11,11 @@
 #include "ui/pause.h"
 #include "render/texture.h"
 #include "object/2d/polygon2D.h"
-#include "math/vec3math.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "sound/sound.h"
 #include "input/input.h"
 #include "input/joypad.h"
-#include "scene/transition/sceneTransition.h"
-#include "util/util.h"
 #include "util/enumUtil.h"
 
 //**********************************************************************************

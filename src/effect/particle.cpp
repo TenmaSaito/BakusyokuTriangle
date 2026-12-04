@@ -11,14 +11,11 @@
 #include "effect/particle.h"
 #include "core/manager.h"
 #include "render/renderer.h"
-#include "render/texture.h"
-#include "math/matrix.h"
 #include "math/vec2math.h"
 #include "math/vec3math.h"
 #include "math/rand.h"
 #include "effect/particleSystem.h"
 #include "render/instancingEffect.h"
-#include "scene/game.h"
 
 //**********************************************************************************
 // *** ’è”éŒ¾ ***

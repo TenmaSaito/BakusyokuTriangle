@@ -12,7 +12,6 @@
 #include "object/2d/number.h"
 #include "core/manager.h"
 #include "render/renderer.h"
-#include "render/texture.h"
 #include "util/util.h"
 
 //**********************************************************************************

@@ -10,9 +10,7 @@
 #include "object/shadowSt.h"
 #include "core/manager.h"
 #include "render/renderer.h"
-#include "render/light.h"
 #include "object/2d/polygon2D.h"
-#include "math/vec3math.h"
 #include "math/matrix.h"
 #include "util/util.h"
 

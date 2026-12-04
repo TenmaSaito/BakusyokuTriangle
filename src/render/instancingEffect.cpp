@@ -12,7 +12,6 @@
 #include "core/serviceLocator.h"
 #include "render/texture.h"
 #include "render/shader.h"
-#include "util/util.h"
 #include <algorithm>
 
 const class {

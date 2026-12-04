@@ -15,7 +15,6 @@
 #include "render/vertex3D.h"
 #include "render/texture.h"
 #include "math/matrix.h"
-#include "math/vec3math.h"
 
 //==================================================================================
 // --- ¶¬ˆ— ---

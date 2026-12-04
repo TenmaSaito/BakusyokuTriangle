@@ -14,7 +14,6 @@
 #include "render/renderer.h"
 #include "render/texture.h"
 #include "render/vertex2D.h"
-#include "math/color.h"
 
 //==================================================================================
 // --- ¶¬ˆ— ---

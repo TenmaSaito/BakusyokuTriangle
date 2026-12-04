@@ -12,10 +12,7 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
-#include "input/input.h"
 #include "math/vec3math.h"
-#include "debug/debugproc.h"
-#include "math/ray.h"
 
 //**********************************************************************************
 // *** ’è”éŒ¾ ***

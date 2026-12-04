@@ -17,8 +17,6 @@
 #include "sound/sound.h"
 #include "sound/audioLoader.h"
 #include "object/base/object.h"
-#include "render/camera.h"
-#include "game/player/playerCamera.h"
 #include "render/light.h"
 #include "core/resourceManager.h"
 #include "render/texture.h"
@@ -26,17 +24,10 @@
 #include "render/xfile.h"
 #include "scene/transition/sceneTransition.h"
 #include "ui/bitePause.h"
-#include "util/util.h"
-#include "math/matrix.h"
-#include "game/player/player.h"
-#include "ui/timer.h"
-#include "math/vec2math.h"
-#include "math/vec3math.h"
 #include "input/inputSystem.h"
 #include "input/inputActionMap.h"
 #include "input/inputAction.h"
 #include "input/inputBinding.h"
-#include "input/inputControl.h"
 
 // ’è”éŒ¾
 namespace
