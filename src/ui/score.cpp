@@ -12,6 +12,7 @@
 #include "object/2d/number.h"
 #include "core/manager.h"
 #include "render/renderer.h"
+#include "util/util.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -95,13 +96,21 @@ CScore::~CScore()
 //==================================================================================
 HRESULT CScore::Init(const int nIdxTexture, const D3DXVECTOR3 &pos, const D3DXVECTOR2 &size, const int nNumNumber)
 {
+	return Init(nIdxTexture, pos, size, nNumNumber, INIT_SCORE);
+}
+
+//==================================================================================
+// --- 初期化処理 ---
+//==================================================================================
+HRESULT CScore::Init(const int nIdxTexture, const D3DXVECTOR3 &pos, const D3DXVECTOR2 &size, const int nNumNumber, const int nScore)
+{
 	D3DXVECTOR2 numSize;	// 数値1個当たりのサイズ
 
 	// 引数を保存
-	m_nScore = INIT_SCORE;
+	m_nScore = nScore;
 	m_nNumScore = nNumNumber;
 
-	if (m_nNumScore > MAX_SCORENUM)
+	if (nNumNumber > MAX_SCORENUM)
 	{ // スコアの最大桁数以上の場合
 		// 桁数を最大値に変更
 		m_nNumScore = MAX_SCORENUM;
@@ -122,81 +131,19 @@ HRESULT CScore::Init(const int nIdxTexture, const D3DXVECTOR3 &pos, const D3DXVE
 		posCreate.y = pos.y + (numSize.y * 0.5f);
 
 		// 数値オブジェクトを生成
-		pNumber = CNumber::Create(posCreate, numSize, 0);
+		pNumber = CNumber::Create(posCreate, numSize, Util::GetDigit(m_nScore, m_nNumScore, nCntNumber));
 		if (pNumber != NULL)
 		{ // 生成成功時
 			// テクスチャ割り当て
 			pNumber->BindTexture(nIdxTexture);
 
-			// 生成したポインタを保存 (CObjectによって解放されるためdeleteは禁止)
+			// 生成したポインタを保存 (Uninit で破棄する)
 			m_apNumber[nCntNumber] = pNumber;
 		}
 		else
 		{ // 生成失敗
 			return S_FALSE;
 		}
-	}
-
-	// 初期化結果を返す
-	return S_OK;
-}
-
-//==================================================================================
-// --- 初期化処理 ---
-//==================================================================================
-HRESULT CScore::Init(const int nIdxTexture, const D3DXVECTOR3 &pos, const D3DXVECTOR2 &size, const int nNumNumber, const int nScore)
-{
-	D3DXVECTOR2 numSize;	// 数値1個当たりのサイズ
-	int *pNumValue;			// 各桁の数値
-
-	// 引数を保存
-	m_nScore = nScore;
-	m_nNumScore = nNumNumber;
-
-	if (nNumNumber > MAX_SCORENUM)
-	{ // スコアの最大桁数以上の場合
-		// 桁数を最大値に変更
-		m_nNumScore = MAX_SCORENUM;
-	}
-
-	// 数値のサイズを計算
-	numSize.x = size.x / static_cast<float>(nNumNumber);
-	numSize.y = size.y;
-
-	// 桁数分だけメモリを確保
-	pNumValue = new int[m_nNumScore];
-
-	for (int nCntScore = 0; nCntScore < m_nNumScore; nCntScore++)
-	{ // 各桁の数値を求める
-		pNumValue[nCntScore] = nScore % (int)powf(DECIMAL_BASE_F, (float)(m_nNumScore - nCntScore)) / (int)powf(DECIMAL_BASE_F, (float)(m_nNumScore - nCntScore) - 1.0f);
-	}
-
-	// 数値オブジェクトを作成
-	for (int nCntNumber = 0; nCntNumber < m_nNumScore; nCntNumber++)
-	{
-		CNumber* pNumber = nullptr;		// 生成した数値オブジェクトへのポインタ
-		D3DXVECTOR3 posCreate;			// 生成位置
-
-		// 生成位置(X座標)を修正
-		posCreate.x = pos.x + (numSize.x * nCntNumber) + (numSize.x * 0.5f);
-		posCreate.y = pos.y + (numSize.y * 0.5f);
-
-		// 数値オブジェクトを生成
-		pNumber = CNumber::Create(posCreate, numSize, pNumValue[nCntNumber]);
-		if (pNumber != NULL)
-		{ // 生成成功時
-			// テクスチャ割り当て
-			pNumber->BindTexture(nIdxTexture);
-
-			// 生成したポインタを保存 (CObjectによって解放されるためdeleteは禁止)
-			m_apNumber[nCntNumber] = pNumber;
-		}
-	}
-
-	if (pNumValue != nullptr)
-	{ // メモリ解放
-		delete[] pNumValue;
-		pNumValue = nullptr;
 	}
 
 	// 初期化結果を返す
@@ -265,32 +212,16 @@ void CScore::Draw(const ManagerContext::RenderContext &context)
 //==================================================================================
 void CScore::SetScore(const int nScore)
 {
-	int *pNumValue;			// 各桁の数値
-
-	// スコアを加算
+	// スコアを設定
 	m_nScore = nScore;
-
-	// 桁数分だけメモリを確保
-	pNumValue = new int[m_nNumScore];
-
-	for (int nCntScore = 0; nCntScore < m_nNumScore; nCntScore++)
-	{ // 各桁の数値を求める
-		pNumValue[nCntScore] = m_nScore % (int)powf(DECIMAL_BASE_F, (float)(m_nNumScore - nCntScore)) / (int)powf(DECIMAL_BASE_F, (float)(m_nNumScore - nCntScore) - 1.0f);
-	}
 
 	for (int nCntScore = 0; nCntScore < m_nNumScore; nCntScore++)
 	{ // 各桁の数値オブジェクトに適用
 		if (m_apNumber[nCntScore] != nullptr)
 		{ // NULLじゃなければ
 			// 値を変更
-			m_apNumber[nCntScore]->SetNumber(pNumValue[nCntScore]);
+			m_apNumber[nCntScore]->SetNumber(Util::GetDigit(m_nScore, m_nNumScore, nCntScore));
 		}
-	}
-
-	if (pNumValue != nullptr)
-	{ // メモリ解放
-		delete[] pNumValue;
-		pNumValue = nullptr;
 	}
 }
 

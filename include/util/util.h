@@ -44,6 +44,21 @@ namespace Util
 	}
 
 	//******************************************************************************
+	// *** nNumDigit 桁で表示したときの、上から nIdxDigit 桁目(0始まり)の数値取得処理 ***
+	//******************************************************************************
+	constexpr int GetDigit(const int nValue, const int nNumDigit, const int nIdxDigit)
+	{
+		int nDivisor = 1;		// 取り出す桁の位 (1, 10, 100, ...)
+
+		for (int nCntDigit = nIdxDigit + 1; nCntDigit < nNumDigit; nCntDigit++)
+		{
+			nDivisor *= DECIMAL_BASE;
+		}
+
+		return nValue % (nDivisor * DECIMAL_BASE) / nDivisor;
+	}
+
+	//******************************************************************************
 	// *** 型が指定したうちのどれかであることを要求するコンセプト ***
 	//******************************************************************************
 	template<class T, class... Types>
