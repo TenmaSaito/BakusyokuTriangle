@@ -354,7 +354,6 @@
     <ClInclude Include="include\object\3d\objectX.h" />
     <ClInclude Include="include\object\3d\objectXAfterImage.h" />
     <ClInclude Include="include\object\3d\shadow.h" />
-    <ClInclude Include="include\object\3d\shadows.h" />
     <ClInclude Include="include\object\base\object.h" />
     <ClInclude Include="include\object\base\parentable.h" />
     <ClInclude Include="include\object\shadowSt.h" />

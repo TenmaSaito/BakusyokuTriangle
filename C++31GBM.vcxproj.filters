@@ -602,9 +602,6 @@
     <ClInclude Include="include\object\3d\shadow.h">
       <Filter>include\object\3d</Filter>
     </ClInclude>
-    <ClInclude Include="include\object\3d\shadows.h">
-      <Filter>include\object\3d</Filter>
-    </ClInclude>
     <ClInclude Include="include\object\base\object.h">
       <Filter>include\object\base</Filter>
     </ClInclude>
