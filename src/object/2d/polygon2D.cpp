@@ -13,6 +13,7 @@
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
 #include "render/texture.h"
+#include "render/vertex2D.h"
 #include "math/color.h"
 
 //==================================================================================
@@ -77,40 +78,11 @@ HRESULT CPolygon2D::Init(const Vector3 &pos,
 	// 頂点バッファをロック
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(m_rot.y + D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(m_rot.y + D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(m_rot.y + D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(m_rot.y + D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(m_rot.y - m_fAngle) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(m_rot.y - m_fAngle) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_rot.y + m_fAngle) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_rot.y + m_fAngle) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 座標変換用変数設定
-	pVtx[0].rhw = 1.0f;
-	pVtx[1].rhw = 1.0f;
-	pVtx[2].rhw = 1.0f;
-	pVtx[3].rhw = 1.0f;
-
-	// 頂点カラー設定
-	pVtx[0].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[1].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[2].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[3].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-
-	// テクスチャ座標設定
-	pVtx[0].tex = Vector2(0.0f, 0.0f);
-	pVtx[1].tex = Vector2(1.0f, 0.0f);
-	pVtx[2].tex = Vector2(0.0f, 1.0f);
-	pVtx[3].tex = Vector2(1.0f, 1.0f);
+	// 頂点情報の設定
+	Vertex2D::SetPosition(pVtx, m_pos, m_fAngle, m_fLength, m_rot.y);
+	Vertex2D::SetRhw(pVtx);
+	Vertex2D::SetColor(pVtx, m_col);
+	Vertex2D::SetUV(pVtx, VECTOR2_NULL, VECTOR2_ONE);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -220,24 +192,10 @@ void CPolygon2D::SetPosition(const Vector3 &position)
 	m_pos = position;
 
 	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void **)&pVtx, 0);
+	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
+	Vertex2D::SetPosition(pVtx, m_pos, m_fAngle, m_fLength, m_rot.y);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -254,24 +212,10 @@ void CPolygon2D::SetRotation(const Vector3 &rotation)
 	m_rot = rotation;
 
 	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void **)&pVtx, 0);
+	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
+	Vertex2D::SetPosition(pVtx, m_pos, m_fAngle, m_fLength, m_rot.y);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -295,21 +239,7 @@ void CPolygon2D::SetSize(const Vector2 &size)
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(m_rot.y + D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(m_rot.y + D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(m_rot.y + D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(m_rot.y + D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(m_rot.y - m_fAngle) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(m_rot.y - m_fAngle) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_rot.y + m_fAngle) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_rot.y + m_fAngle) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
+	Vertex2D::SetPosition(pVtx, m_pos, m_fAngle, m_fLength, m_rot.y);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -329,10 +259,7 @@ void CPolygon2D::SetColor(const Color &color)
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点カラー設定
-	pVtx[0].col = m_col;
-	pVtx[1].col = m_col;
-	pVtx[2].col = m_col;
-	pVtx[3].col = m_col;
+	Vertex2D::SetColor(pVtx, m_col);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();

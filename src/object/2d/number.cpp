@@ -13,6 +13,7 @@
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
 #include "render/texture.h"
+#include "render/vertex2D.h"
 #include <string_view>
 
 //**********************************************************************************
@@ -103,41 +104,14 @@ HRESULT CNumber::Init(const Vector3 &pos,
 	// 頂点バッファをロック
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 座標変換用変数設定
-	pVtx[0].rhw = 1.0f;
-	pVtx[1].rhw = 1.0f;
-	pVtx[2].rhw = 1.0f;
-	pVtx[3].rhw = 1.0f;
-
-	// 頂点カラー設定
-	pVtx[0].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[1].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[2].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[3].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
+	// 頂点情報の設定
+	Vertex2D::SetPosition(pVtx, m_pos, m_fAngle, m_fLength, m_rot.y);
+	Vertex2D::SetRhw(pVtx);
+	Vertex2D::SetColor(pVtx, m_col);
 
 	// テクスチャ座標設定
 	int nUV = m_nNumber % DECIMAL_BASE;
-	pVtx[0].tex = Vector2(NUMBER_UV_WIDTH * nUV, 0.0f);
-	pVtx[1].tex = Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 0.0f);
-	pVtx[2].tex = Vector2(NUMBER_UV_WIDTH * nUV, 1.0f);
-	pVtx[3].tex = Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 1.0f);
+	Vertex2D::SetUV(pVtx, Vector2(NUMBER_UV_WIDTH * nUV, 0.0f), Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 1.0f));
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -199,21 +173,7 @@ void CNumber::SetPosition(const Vector3 &position)
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
+	Vertex2D::SetPosition(pVtx, m_pos, m_fAngle, m_fLength, m_rot.y);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -233,21 +193,7 @@ void CNumber::SetRotation(const Vector3 &rotation)
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
+	Vertex2D::SetPosition(pVtx, m_pos, m_fAngle, m_fLength, m_rot.y);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -268,21 +214,7 @@ void CNumber::SetPositionAndRotation(const Vector3 &position, const Vector3 &rot
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
+	Vertex2D::SetPosition(pVtx, m_pos, m_fAngle, m_fLength, m_rot.y);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -306,21 +238,7 @@ void CNumber::SetSize(const Vector2 &size)
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
+	Vertex2D::SetPosition(pVtx, m_pos, m_fAngle, m_fLength, m_rot.y);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -339,10 +257,7 @@ void CNumber::SetColor(const Color &col)
 	m_pVtxBuff->Lock(0, 0, (void **)&pVtx, 0);
 
 	// 色を設定
-	pVtx[0].col = m_col;
-	pVtx[1].col = m_col;
-	pVtx[2].col = m_col;
-	pVtx[3].col = m_col;
+	Vertex2D::SetColor(pVtx, m_col);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -363,10 +278,7 @@ void CNumber::SetNumber(const int nValue)
 
 	// テクスチャ座標設定
 	int nUV = m_nNumber % DECIMAL_BASE;
-	pVtx[0].tex = Vector2(NUMBER_UV_WIDTH * nUV, 0.0f);
-	pVtx[1].tex = Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 0.0f);
-	pVtx[2].tex = Vector2(NUMBER_UV_WIDTH * nUV, 1.0f);
-	pVtx[3].tex = Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 1.0f);
+	Vertex2D::SetUV(pVtx, Vector2(NUMBER_UV_WIDTH * nUV, 0.0f), Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 1.0f));
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
