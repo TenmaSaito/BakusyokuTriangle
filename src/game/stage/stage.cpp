@@ -158,8 +158,6 @@ void CStage::Notified(CObject *pObject, std::string_view message, const std::any
 //==================================================================================
 bool CStage::LeanInput(Vector3 *pRot)
 {
-	CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();		// キーボード
-	CJoypad *pJoypad = CServiceLocator::GetJoypad();						// ジョイパッド
 	CInputSystem *pSystem = CInputSystem::GetInstance();
 	auto pVertical = pSystem->FindAction("Legacy", "Vertical");
 	auto pHorizontal = pSystem->FindAction("Legacy", "Horizontal");
@@ -190,43 +188,6 @@ bool CStage::LeanInput(Vector3 *pRot)
 		pRot->z += (0.0f - pRot->z) * LEAN_RESIST;
 	}
 
-#if 0
-	// 前後の傾き入力
-	if (pKeyboard->GetPress(DIK_W))
-	{ // 台を前に傾ける
-		pRot->x += LEAN_POW;
-		pRot->x = std::clamp(pRot->x, LEAN_MIN, LEAN_MAX);		
-		bPush = true;		// 入力フラグを立てる
-	}
-	else if (pKeyboard->GetPress(DIK_S))
-	{ // 台を後ろに傾ける
-		pRot->x -= LEAN_POW;
-		pRot->x = std::clamp(pRot->x, LEAN_MIN, LEAN_MAX);
-		bPush = true;		// 入力フラグを立てる
-	}
-	else
-	{ // 前後の台の傾きを元に戻す
-		pRot->x += (0.0f - pRot->x) * LEAN_RESIST;
-	}
-
-	// 左右の傾き入力
-	if (pKeyboard->GetPress(DIK_A))
-	{ // 台を左に傾ける
-		pRot->z += LEAN_POW;
-		pRot->z = std::clamp(pRot->z, LEAN_MIN, LEAN_MAX);
-		bPush = true;		// 入力フラグを立てる
-	}
-	else if (pKeyboard->GetPress(DIK_D))
-	{ // 台を右に傾ける
-		pRot->z -= LEAN_POW;
-		pRot->z = std::clamp(pRot->z, LEAN_MIN, LEAN_MAX);
-		bPush = true;		// 入力フラグを立てる
-	}
-	else
-	{ // 左右の台の傾きを元に戻す
-		pRot->z += (0.0f - pRot->z) * LEAN_RESIST;
-	}
-#endif
 
 	// 入力されたかを返す
 	return bPush;

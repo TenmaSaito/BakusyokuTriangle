@@ -29,7 +29,6 @@ namespace
 constexpr ConstVector3 INIT_POS = VECTOR3_NULL;		// 初期位置
 constexpr ConstVector2 INIT_SIZE = ConstVector2(50, 65);		// 初期サイズ
 constexpr int INIT_TIME = 0;					// 初期タイマー
-constexpr std::string_view FRAME_PATH = "data/TEXTURE/frame.png";		// 画面フレームのパス
 constexpr float NUMBER_MARGIN = 6.5f;				// 各桁の余裕
 
 //==================================================================================

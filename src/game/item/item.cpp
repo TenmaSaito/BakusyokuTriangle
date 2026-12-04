@@ -31,7 +31,6 @@
 //**********************************************************************************
 namespace
 {
-	constexpr int ADD_SCORE = 10;		// スコアの加算値
 	constexpr std::string_view MODEL_PATHS[static_cast<UINT>(CItem::TYPE::MAX)] =		// 各アイテムのモデルパス
 	{
 		"",
@@ -40,8 +39,6 @@ namespace
 		"data/MODEL/miso_soup.x",
 	};
 	// アイコン
-	constexpr ConstVector3 ICON_OFFSET = ConstVector3(0.0f, 50.0f, 0.0f);	// アイコンの位置 (アイテムからの相対)
-	constexpr ConstVector2 ICON_SIZE = VECTOR2_ONE * 50.0f;			// アイコンのサイズ
 
 	// 食べている間のパーティクル
 	constexpr ConstVector3 EAT_PARTICLE_MOVE = VECTOR3_ONE * 0.1f;			// 移動量
