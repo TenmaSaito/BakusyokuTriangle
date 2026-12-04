@@ -12,6 +12,7 @@
 //**********************************************************************************
 #include "object/base/object.h"
 #include "game/rule/gamerule.h"
+#include <map>
 
 //**********************************************************************************
 // *** 前方宣言 ***
@@ -62,7 +63,7 @@ private:
 	std::unique_ptr<CItemSpawner> m_pItemSpawner;			// アイテムスポナー
 	std::unique_ptr<CEatingRule> m_pEatingRule;				// 取得ルール
 	std::unique_ptr<CEatingDirector> m_pEatingDirector;		// 演出管理
-	std::vector<CItem*> m_vpItem;		// 生成したアイテム
+	std::vector<std::pair<int, CItem*>> m_vItems;			// 生成したアイテムとインデックス
 	CPlayer *m_pPlayer = nullptr;		// プレイヤー
 	CStage *m_pStage = nullptr;			// 床
 	CCameraHolder *m_pCameras = nullptr;	// カメラの所有者 (演出用)
