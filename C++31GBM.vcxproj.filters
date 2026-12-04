@@ -629,6 +629,9 @@
     <ClInclude Include="include\render\vertex2D.h">
       <Filter>include\render</Filter>
     </ClInclude>
+    <ClInclude Include="include\render\vertex3D.h">
+      <Filter>include\render</Filter>
+    </ClInclude>
     <ClInclude Include="include\render\vtxManager.h">
       <Filter>include\render</Filter>
     </ClInclude>

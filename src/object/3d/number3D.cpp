@@ -12,6 +12,7 @@
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
 #include "render/texture.h"
+#include "render/vertex3D.h"
 #include "math/matrix.h"
 #include <string_view>
 
@@ -87,41 +88,14 @@ HRESULT CNumber3D::Init(const Vector3 &pos,
 	// 頂点バッファをロック
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
-	// 頂点座標設定
-	pVtx[0].pos.x = -m_size.x * 0.5f;
-	pVtx[0].pos.y = m_size.y * 0.5f;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_size.x * 0.5f;
-	pVtx[1].pos.y = m_size.y * 0.5f;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = -m_size.x * 0.5f;
-	pVtx[2].pos.y = -m_size.y * 0.5f;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_size.x * 0.5f;
-	pVtx[3].pos.y = -m_size.y * 0.5f;
-	pVtx[3].pos.z = 0.0f;
-
-	// 法線ベクトル設定
-	pVtx[0].nor = Vector3(0.0f, 0.0f, -1.0f);
-	pVtx[1].nor = Vector3(0.0f, 0.0f, -1.0f);
-	pVtx[2].nor = Vector3(0.0f, 0.0f, -1.0f);
-	pVtx[3].nor = Vector3(0.0f, 0.0f, -1.0f);
-
-	// 頂点カラー設定
-	pVtx[0].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[1].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[2].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[3].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
+	// 頂点情報の設定
+	Vertex3D::SetRectXY(pVtx, m_size);
+	Vertex3D::SetNormal(pVtx, Vector3(0.0f, 0.0f, -1.0f));
+	Vertex3D::SetColor(pVtx, Color(COLOR_ONE));
 
 	// テクスチャ座標設定
 	int nUV = m_nNumber % DECIMAL_BASE;
-	pVtx[0].tex = Vector2(NUMBER_UV_WIDTH * nUV, 0.0f);
-	pVtx[1].tex = Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 0.0f);
-	pVtx[2].tex = Vector2(NUMBER_UV_WIDTH * nUV, 1.0f);
-	pVtx[3].tex = Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 1.0f);
+	Vertex3D::SetUV(pVtx, Vector2(NUMBER_UV_WIDTH * nUV, 0.0f), Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 1.0f));
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -223,21 +197,7 @@ void CNumber3D::SetSize(const Vector2 &size)
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点座標設定
-	pVtx[0].pos.x = -m_size.x * 0.5f;
-	pVtx[0].pos.y = m_size.y * 0.5f;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_size.x * 0.5f;
-	pVtx[1].pos.y = m_size.y * 0.5f;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = -m_size.x * 0.5f;
-	pVtx[2].pos.y = -m_size.y * 0.5f;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_size.x * 0.5f;
-	pVtx[3].pos.y = -m_size.y * 0.5f;
-	pVtx[3].pos.z = 0.0f;
+	Vertex3D::SetRectXY(pVtx, m_size);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -256,10 +216,7 @@ void CNumber3D::SetColor(const Color &col)
 	m_pVtxBuff->Lock(0, 0, (void **)&pVtx, 0);
 
 	// 色を設定
-	pVtx[0].col = m_col;
-	pVtx[1].col = m_col;
-	pVtx[2].col = m_col;
-	pVtx[3].col = m_col;
+	Vertex3D::SetColor(pVtx, m_col);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -280,10 +237,7 @@ void CNumber3D::SetNumber(const int nValue)
 
 	// テクスチャ座標設定
 	int nUV = m_nNumber % DECIMAL_BASE;
-	pVtx[0].tex = Vector2(NUMBER_UV_WIDTH * nUV, 0.0f);
-	pVtx[1].tex = Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 0.0f);
-	pVtx[2].tex = Vector2(NUMBER_UV_WIDTH * nUV, 1.0f);
-	pVtx[3].tex = Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 1.0f);
+	Vertex3D::SetUV(pVtx, Vector2(NUMBER_UV_WIDTH * nUV, 0.0f), Vector2(NUMBER_UV_WIDTH * nUV + NUMBER_UV_WIDTH, 1.0f));
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();

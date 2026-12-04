@@ -367,6 +367,7 @@
     <ClInclude Include="include\render\shader.h" />
     <ClInclude Include="include\render\texture.h" />
     <ClInclude Include="include\render\vertex2D.h" />
+    <ClInclude Include="include\render\vertex3D.h" />
     <ClInclude Include="include\render\vtxManager.h" />
     <ClInclude Include="include\render\xfile.h" />
     <ClInclude Include="include\scene\game.h" />
