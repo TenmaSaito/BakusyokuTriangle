@@ -18,6 +18,7 @@
 #include "sound/sound.h"
 #include "render/texture.h"
 #include "render/camera.h"
+#include "game/player/playerCamera.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "game/stage/foodBackground.h"
@@ -53,9 +54,9 @@ CPool::~CPool()
 // --- 初期化処理 ---
 //==================================================================================
 HRESULT CPool::Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
-{ // カメラを設置
-	CCamera::Create(Vector3(0.0f, 1500.0f, -400.0f), VECTOR3_NULL);
-	CCamera::SetFocus(CCamera::TYPE::PLAYER);
+{ // フィールドカメラを設置 (カメラはゲームシーンが所有する)
+	CCameraHolder &cameras = pGame->GetCameras();
+	CCamera *pCamField = cameras.Add(CCamera::Create(Vector3(0.0f, 1500.0f, -400.0f), VECTOR3_NULL));
 
 	// マップ読み込み
 	auto pMapLoader = std::make_unique<CMapLoader>();		// マップ読み込みインスタンス
@@ -63,6 +64,10 @@ HRESULT CPool::Init(CGame *pGame, const ManagerContext::SceneContext &sceneConte
 	// テクスチャクラスをバインド
 	pMapLoader->BindTextureLoader(sceneContext.pRenderContext->pTexture);
 	auto hr = pMapLoader->Load("data/SCRIPT/system.ini");
+
+	// プレイヤーカメラを設置してフォーカス
+	CPlayerCamera *pCamPlayer = cameras.Add(CPlayerCamera::Create(CObject::FindAnyObjectByType<CPlayer>()));
+	if (pCamPlayer != nullptr) cameras.SetFocus(pCamPlayer);
 
 	// スクリーンエフェクト生成
 	CScreenEffect::Create(DAMAGE_FLASH_COLOR, DAMAGE_FLASH_FRAME);
@@ -77,7 +82,10 @@ HRESULT CPool::Init(CGame *pGame, const ManagerContext::SceneContext &sceneConte
 	CMealManager::Create("data/SCRIPT/itemSetting.txt",
 		CObject::FindAnyObjectByType<CPlayer>(),
 		CObject::FindAnyObjectByType<CStage>(),
-		GetRule());
+		GetRule(),
+		&cameras,
+		pCamPlayer,
+		pCamField);
 
 	// バックの食べ物出現
 	CFoodBackground::Create();

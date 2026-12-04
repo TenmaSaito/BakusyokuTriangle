@@ -291,6 +291,9 @@
     <ClCompile Include="src\render\camera.cpp">
       <Filter>src\render</Filter>
     </ClCompile>
+    <ClCompile Include="src\render\cameraHolder.cpp">
+      <Filter>src\render</Filter>
+    </ClCompile>
     <ClCompile Include="src\render\light.cpp">
       <Filter>src\render</Filter>
     </ClCompile>
@@ -609,6 +612,9 @@
       <Filter>include\object\base</Filter>
     </ClInclude>
     <ClInclude Include="include\render\camera.h">
+      <Filter>include\render</Filter>
+    </ClInclude>
+    <ClInclude Include="include\render\cameraHolder.h">
       <Filter>include\render</Filter>
     </ClInclude>
     <ClInclude Include="include\render\light.h">

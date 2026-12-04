@@ -249,6 +249,7 @@
     <ClCompile Include="src\object\base\object.cpp" />
     <ClCompile Include="src\object\shadowSt.cpp" />
     <ClCompile Include="src\render\camera.cpp" />
+    <ClCompile Include="src\render\cameraHolder.cpp" />
     <ClCompile Include="src\render\cameraShot.cpp" />
     <ClCompile Include="src\render\cameraTransition.cpp" />
     <ClCompile Include="src\render\light.cpp" />
@@ -358,6 +359,7 @@
     <ClInclude Include="include\object\base\parentable.h" />
     <ClInclude Include="include\object\shadowSt.h" />
     <ClInclude Include="include\render\camera.h" />
+    <ClInclude Include="include\render\cameraHolder.h" />
     <ClInclude Include="include\render\cameraShot.h" />
     <ClInclude Include="include\render\cameraTransition.h" />
     <ClInclude Include="include\render\light.h" />

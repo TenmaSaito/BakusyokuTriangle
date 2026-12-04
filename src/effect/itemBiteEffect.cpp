@@ -11,6 +11,7 @@
 #include "core/serviceLocator.h"
 #include "object/3d/objectBillboard3D.h"
 #include "render/camera.h"
+#include "scene/sceneContext.h"
 #include "render/texture.h"
 #include <climits>
 
@@ -30,12 +31,12 @@ namespace
 //==================================================================================
 // --- 生成処理 ---
 //==================================================================================
-CItemBiteEffect *CItemBiteEffect::Create(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent)
+CItemBiteEffect *CItemBiteEffect::Create(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent, const CCamera *pCamera)
 {
 	CItemBiteEffect *pEffect = new CItemBiteEffect;	// 生成した演出
 	if (pEffect != nullptr)
 	{ // nullでなければ初期化
-		pEffect->Init(pos, fWidth, nTime, pMtxParent);
+		pEffect->Init(pos, fWidth, nTime, pMtxParent, pCamera);
 	}
 
 	return pEffect;
@@ -59,7 +60,7 @@ CItemBiteEffect::~CItemBiteEffect()
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
-HRESULT CItemBiteEffect::Init(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent)
+HRESULT CItemBiteEffect::Init(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent, const CCamera *pCamera)
 {
 	CTexture *pTexture = CServiceLocator::GetTexture();	// テクスチャ管理
 
@@ -98,7 +99,7 @@ HRESULT CItemBiteEffect::Init(const Vector3 &pos, const float fWidth, const int 
 		pJaw->AddRenderState({ D3DRS_ZWRITEENABLE, TRUE }, true);
 		pJaw->AddRenderState({ D3DRS_LIGHTING, TRUE }, true);
 	}
-	UpdatePose();	// 最初の描画に備えて初期位置を設定
+	UpdatePose(pCamera);	// 最初の描画に備えて初期位置を設定
 	return S_OK;
 }
 
@@ -136,31 +137,26 @@ void CItemBiteEffect::Update(const ManagerContext::RenderContext &context)
 		return;
 	}
 
-	UpdatePose();	// 牙の位置と透明度を更新
+	UpdatePose(context.pFocus);	// 牙の位置と透明度を更新
 }
 
 //==================================================================================
 // --- 牙の位置と透明度の更新処理 ---
 //==================================================================================
-void CItemBiteEffect::UpdatePose(void)
+void CItemBiteEffect::UpdatePose(const CCamera *pCamera)
 {
 	if (m_bEnded || !m_pUpper || !m_pLower) return;
 	Vector3 up(0.0f, 1.0f, 0.0f);		// カメラがない場合の上方向
 	Vector3 right(1.0f, 0.0f, 0.0f);	// カメラがない場合の右方向
-	const CCamera::TYPE type = CCamera::GetFocus();	// 描画対象のカメラ
 
-	if (CCamera::IsValid(type))
-	{
-		CCamera *pCamera = CCamera::GetCamera(type);
-		if (pCamera)
-		{ // 更新済みのカメラから画面上方向を計算
-			Matrix mtxView, mtxInverse;
-			D3DXMatrixLookAtLH(&mtxView, pCamera->GetPosV(), pCamera->GetPosR(), pCamera->GetVecU());
-			if (D3DXMatrixInverse(&mtxInverse, nullptr, &mtxView))
-			{
-				up = Vector3(mtxInverse._21, mtxInverse._22, mtxInverse._23);
-				right = Vector3(mtxInverse._11, mtxInverse._12, mtxInverse._13);
-			}
+	if (pCamera)
+	{ // 更新済みのカメラ (描画対象) から画面上方向を計算
+		Matrix mtxView, mtxInverse;
+		D3DXMatrixLookAtLH(&mtxView, pCamera->GetPosV(), pCamera->GetPosR(), pCamera->GetVecU());
+		if (D3DXMatrixInverse(&mtxInverse, nullptr, &mtxView))
+		{
+			up = Vector3(mtxInverse._21, mtxInverse._22, mtxInverse._23);
+			right = Vector3(mtxInverse._11, mtxInverse._12, mtxInverse._13);
 		}
 	}
 

@@ -112,7 +112,7 @@ HRESULT CFoodBackground::Init(void)
 	}
 
 	m_bReady = true;
-	UpdateLayout();		// 最初の描画に備えて配置を計算
+	m_bPoseValid = false;		// 配置は最初の更新・描画時にカメラから計算
 
 	return S_OK;
 }
@@ -135,23 +135,19 @@ void CFoodBackground::Uninit(void)
 //==================================================================================
 void CFoodBackground::Update(const ManagerContext::RenderContext &context)
 {
-	UpdateLayout();
+	UpdateLayout(context.pFocus);
 }
 
 //==================================================================================
 // --- 配置の更新処理 ---
 //==================================================================================
-void CFoodBackground::UpdateLayout(void)
+void CFoodBackground::UpdateLayout(const CCamera *pCamera)
 {
 	if (!m_bReady || m_bEnded) return;
 
 	m_bPoseValid = false;		// カメラを取得できないフレームは描画しない
 
-	// 描画対象のカメラを取得
-	const CCamera::TYPE type = CCamera::GetFocus();		// 描画対象のカメラ
-	if (!CCamera::IsValid(type)) return;
-
-	CCamera *pCamera = CCamera::GetCamera(type);
+	// 描画対象のカメラが無ければ配置しない
 	if (pCamera == nullptr) return;
 
 	// カメラのビューマトリックスの逆行列を計算
@@ -223,6 +219,9 @@ void CFoodBackground::UpdateLayout(void)
 //==================================================================================
 void CFoodBackground::Draw(const ManagerContext::RenderContext &context)
 {
+	// 一度も配置していなければ (生成直後など)、描画対象のカメラから計算
+	if (m_bReady && !m_bPoseValid && !m_bEnded) UpdateLayout(context.pFocus);
+
 	if (!m_bReady || !m_bPoseValid || m_bEnded) return;
 
 	LPDIRECT3DDEVICE9 pDevice = context.pDevice;		// デバイス

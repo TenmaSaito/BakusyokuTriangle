@@ -41,6 +41,7 @@ public:
 		const int nTransitionFrame);
 	void Uninit(void);
 	void Update(void);
+	void UpdateCamera(void);
 	HRESULT ChangeScene(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting = nullptr);
 	CScene::MODE GetMode(void) const { return m_pScene->GetMode(); }
 	template<IsScene T> T *GetScene(void) const;

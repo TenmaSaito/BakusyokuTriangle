@@ -13,6 +13,11 @@
 #include "object/base/object.h"
 
 //**********************************************************************************
+// *** 前方宣言 ***
+//**********************************************************************************
+class CCamera;
+
+//**********************************************************************************
 // *** 食べ物の背景演出クラス ***
 //
 // INFO : 食べ物モデルを画面全体にまばらに配置する装飾用オブジェクト
@@ -31,7 +36,7 @@ public:
 	void Draw(const ManagerContext::RenderContext &context) override;
 
 private:
-	void UpdateLayout(void);				// 配置の更新 (Init からも呼ぶ)
+	void UpdateLayout(const CCamera *pCamera);				// 配置の更新 (カメラが無ければ描画しない)
 
 	static constexpr int FOOD_BACKGROUND_PRIORITY = DEFAULT_BG_PRIORITY;	// 描画・更新順位
 	static constexpr int FOOD_BACKGROUND_COLUMN = 7;						// 横の配置数

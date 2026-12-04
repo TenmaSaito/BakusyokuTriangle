@@ -299,9 +299,6 @@ void CManager::Uninit(void)
 	// 全オブジェクトの破棄, 終了処理
 	CObject::ReleaseAll();
 
-	// 全カメラの破棄、終了処理
-	CCamera::ReleaseAll();
-
 	// リソースの破棄
 	CResourceManager::GetInstance()->UnloadAll();
 
@@ -384,8 +381,8 @@ void CManager::Update(void)
 
 	if (m_pPause->GetDisp() != true)
 	{
-		// カメラの更新
-		CCamera::UpdateAll();
+		// 現在のシーンのカメラを更新
+		m_pSceneManager->UpdateCamera();
 
 		// レンダラーの更新処理
 		m_pRenderer->Update(CreateRenderContext());

@@ -35,24 +35,14 @@ constexpr float DEFAULT_ROTSPD = 0.01f;		// 回転速度
 constexpr float DEFAULT_LENGTH = 300.0f;	// 注視点との距離
 
 //==================================================================================
-// --- フリーカメラ生成 (既に存在する場合はそのポインタを返す) ---
+// --- 生成処理 (所有権は呼び出し側へ。シーンの CCameraHolder に渡すこと) ---
 //==================================================================================
-CCamera *CCamera::Create(const Vector3 &posV, const Vector3 &posR)
+std::unique_ptr<CCamera> CCamera::Create(const Vector3 &posV, const Vector3 &posR)
 {
-	CCamera *pCam = GetCamera(TYPE::FREE);		// フリーカメラを取得
-	if (pCam == nullptr)
-	{ // nullで生成されていなければ、生成
-		pCam = new CCamera(TYPE::FREE);
-	}
-	
-	// 生成出来ていれば各処理を実行
-	if (pCam != nullptr)
-	{ // 初期化
-		pCam->Init(posV, posR);
+	auto pCam = std::make_unique<CCamera>();		// 生成したカメラ
 
-		// フォーカスを設定
-		pCam->SetFocus();
-	}
+	// 初期化
+	pCam->Init(posV, posR);
 
 	return pCam;
 }
@@ -60,12 +50,8 @@ CCamera *CCamera::Create(const Vector3 &posV, const Vector3 &posR)
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
-CCamera::CCamera(const TYPE type)
-{ // タイプを保存
-	m_type = type;
-
-	// カメラを登録
-	m_apCamera[EnumUtil::ToIndex(type)] = this;
+CCamera::CCamera()
+{
 }
 
 //==================================================================================
@@ -102,7 +88,6 @@ void CCamera::Init(const Vector3 &posV, const Vector3 &posR)
 //==================================================================================
 void CCamera::Uninit(void)
 {
-	Release();
 }
 
 //==================================================================================
@@ -262,72 +247,20 @@ Vector3 CCamera::GetRayToScreen(const Vector3 &screenPos)
 }
 
 //==================================================================================
-// --- 全カメラの解放処理 ---
-//==================================================================================
-void CCamera::ReleaseAll(void)
-{
-	for (auto &pCamera : m_apCamera)
-	{ // カメラの種類分繰り返す
-		if (pCamera == nullptr) continue;
-
-		// カメラの終了処理
-		pCamera->Uninit();
-	}
-}
-
-//==================================================================================
-// --- 全カメラの更新処理 ---
-//==================================================================================
-void CCamera::UpdateAll(void)
-{
-	for (auto &pCamera : m_apCamera)
-	{ // カメラの種類分繰り返す
-		if (pCamera == nullptr) continue;
-
-		// カメラの更新処理
-		pCamera->Update();
-	}
-}
-
-//==================================================================================
-// --- 現在のカメラのタイプ取得処理 ---
-//==================================================================================
-CCamera::TYPE CCamera::GetTarget(void)
-{
-	return m_currentType;
-}
-
-//==================================================================================
 // --- カメラの設置開始処理 ---
 //==================================================================================
-CCamera *CCamera::Begin(const TYPE type)
+void CCamera::Begin(void)
 {
-	if (!IsValid(type))
-	{
-		assert(false);
-		return nullptr;
-	}
-
-	const size_t nIdx = EnumUtil::ToIndex(type);		// 配列の添え字
-
-	// nullの場合スキップ
-	if (m_apCamera[nIdx] == nullptr) return nullptr;
-
 	LPDIRECT3DDEVICE9 pDevice = CServiceLocator::GetDevice();	// デバイスへのポインタ
 
-	// ビューポートを取得
+	// 設置前のビューポートを取得
 	pDevice->GetViewport(&m_vpDef);
 
 	// ビューポートを設定
-	pDevice->SetViewport(&m_apCamera[nIdx]->m_vp);
+	pDevice->SetViewport(&m_vp);
 
 	// カメラを設置
-	m_apCamera[nIdx]->SetCamera();
-
-	// 設置タイプの更新
-	m_currentType = m_apCamera[nIdx]->m_type;
-
-	return m_apCamera[nIdx];
+	SetCamera();
 }
 
 //==================================================================================
@@ -335,35 +268,14 @@ CCamera *CCamera::Begin(const TYPE type)
 //==================================================================================
 void CCamera::End(void)
 {
-	if (!IsValid(m_currentType))
-	{
-		assert(false);
-		return;
-	}
-	
-	// nullの場合スキップ
-	if (m_apCamera[EnumUtil::ToIndex(m_currentType)] == nullptr) return;
 	LPDIRECT3DDEVICE9 pDevice = CServiceLocator::GetDevice();	// デバイスへのポインタ
 
 	// ビューポートを元に戻す
 	pDevice->SetViewport(&m_vpDef);
 
-	if (m_apCamera[EnumUtil::ToIndex(m_currentType)]->m_bEnableFog == true)
+	if (m_bEnableFog == true)
 	{ // フォグを解除
 		// フォグブレンディングを無効化
 		pDevice->SetRenderState(D3DRS_FOGENABLE, FALSE);
-	}
-}
-
-//==================================================================================
-// --- カメラの解放処理 ---
-//==================================================================================
-void CCamera::Release(void)
-{
-	if (m_apCamera[EnumUtil::ToIndex(m_type)] != nullptr)
-	{ // NULLではなかった場合 (未解放の場合)
-		// NULLを代入し、解放
-		m_apCamera[EnumUtil::ToIndex(m_type)] = nullptr;
-		delete this;
 	}
 }
