@@ -171,7 +171,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="src\core\Coroutine.cpp" />
     <ClCompile Include="src\core\directX.cpp" />
     <ClCompile Include="src\core\main.cpp" />
     <ClCompile Include="src\core\manager.cpp" />
@@ -194,7 +193,6 @@
     <ClCompile Include="src\effect\itemBiteEffect.cpp" />
     <ClCompile Include="src\effect\modelParticle.cpp" />
     <ClCompile Include="src\effect\particle.cpp" />
-    <ClCompile Include="src\effect\particleBatch.cpp" />
     <ClCompile Include="src\game\item\conveyorEatingRule.cpp" />
     <ClCompile Include="src\game\rule\conveyor.cpp" />
     <ClCompile Include="src\game\rule\gamerule.cpp" />
@@ -238,7 +236,6 @@
     <ClCompile Include="src\object\2d\polygon2D.cpp" />
     <ClCompile Include="src\object\3d\meshRing.cpp" />
     <ClCompile Include="src\object\3d\number3D.cpp" />
-    <ClCompile Include="src\object\3d\number3DBillboard.cpp" />
     <ClCompile Include="src\object\3d\object3D.cpp" />
     <ClCompile Include="src\object\3d\objectBillboard3D.cpp" />
     <ClCompile Include="src\object\3d\objectBillboard3DScaling.cpp" />
@@ -279,7 +276,6 @@
     <ClCompile Include="src\util\util.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="include\core\Coroutine.h" />
     <ClInclude Include="include\core\Delegate.h" />
     <ClInclude Include="include\core\directX.h" />
     <ClInclude Include="include\core\main.h" />
@@ -298,7 +294,6 @@
     <ClInclude Include="include\effect\itemBiteEffect.h" />
     <ClInclude Include="include\effect\modelParticle.h" />
     <ClInclude Include="include\effect\particle.h" />
-    <ClInclude Include="include\effect\particleBatch.h" />
     <ClInclude Include="include\game\rule\conveyor.h" />
     <ClInclude Include="include\game\rule\gamerule.h" />
     <ClInclude Include="include\game\rule\pool.h" />
@@ -346,7 +341,6 @@
     <ClInclude Include="include\object\2d\polygon2D.h" />
     <ClInclude Include="include\object\3d\meshRing.h" />
     <ClInclude Include="include\object\3d\number3D.h" />
-    <ClInclude Include="include\object\3d\number3DBillboard.h" />
     <ClInclude Include="include\object\3d\object3D.h" />
     <ClInclude Include="include\object\3d\objectBillboard3D.h" />
     <ClInclude Include="include\object\3d\objectBillboard3DScaling.h" />
@@ -368,7 +362,6 @@
     <ClInclude Include="include\render\texture.h" />
     <ClInclude Include="include\render\vertex2D.h" />
     <ClInclude Include="include\render\vertex3D.h" />
-    <ClInclude Include="include\render\vtxManager.h" />
     <ClInclude Include="include\render\xfile.h" />
     <ClInclude Include="include\scene\game.h" />
     <ClInclude Include="include\scene\ranking.h" />

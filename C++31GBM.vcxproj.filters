@@ -141,9 +141,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\core\Coroutine.cpp">
-      <Filter>src\core</Filter>
-    </ClCompile>
     <ClCompile Include="src\core\directX.cpp">
       <Filter>src\core</Filter>
     </ClCompile>
@@ -259,9 +256,6 @@
       <Filter>src\object\2d</Filter>
     </ClCompile>
     <ClCompile Include="src\object\3d\number3D.cpp">
-      <Filter>src\object\3d</Filter>
-    </ClCompile>
-    <ClCompile Include="src\object\3d\number3DBillboard.cpp">
       <Filter>src\object\3d</Filter>
     </ClCompile>
     <ClCompile Include="src\object\3d\object3D.cpp">
@@ -408,9 +402,6 @@
     <ClCompile Include="src\game\spring.cpp">
       <Filter>src\game</Filter>
     </ClCompile>
-    <ClCompile Include="src\effect\particleBatch.cpp">
-      <Filter>src\object\3d</Filter>
-    </ClCompile>
     <ClCompile Include="src\render\instancingEffect.cpp">
       <Filter>src\render</Filter>
     </ClCompile>
@@ -434,9 +425,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="include\core\Coroutine.h">
-      <Filter>include\core</Filter>
-    </ClInclude>
     <ClInclude Include="include\core\Delegate.h">
       <Filter>include\core</Filter>
     </ClInclude>
@@ -578,9 +566,6 @@
     <ClInclude Include="include\object\3d\number3D.h">
       <Filter>include\object\3d</Filter>
     </ClInclude>
-    <ClInclude Include="include\object\3d\number3DBillboard.h">
-      <Filter>include\object\3d</Filter>
-    </ClInclude>
     <ClInclude Include="include\object\3d\object3D.h">
       <Filter>include\object\3d</Filter>
     </ClInclude>
@@ -630,9 +615,6 @@
       <Filter>include\render</Filter>
     </ClInclude>
     <ClInclude Include="include\render\vertex3D.h">
-      <Filter>include\render</Filter>
-    </ClInclude>
-    <ClInclude Include="include\render\vtxManager.h">
       <Filter>include\render</Filter>
     </ClInclude>
     <ClInclude Include="include\render\xfile.h">
@@ -739,9 +721,6 @@
     </ClInclude>
     <ClInclude Include="include\game\spring.h">
       <Filter>include\game</Filter>
-    </ClInclude>
-    <ClInclude Include="include\effect\particleBatch.h">
-      <Filter>include\effect</Filter>
     </ClInclude>
     <ClInclude Include="include\render\instancingEffect.h">
       <Filter>include\render</Filter>
