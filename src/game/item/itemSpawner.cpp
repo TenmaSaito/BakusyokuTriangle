@@ -26,8 +26,8 @@
 namespace
 {
 	constexpr int ITEM_LIFE = 1;		// アイテムの体力
-	constexpr int DIVIDE_HORIZONTAL = 6;	// フィールド分割(横)
-	constexpr int DIVIDE_VERTICAL = 3;		// フィールド分割(縦)
+	constexpr int DIVIDE_HORIZONTAL = 5;	// フィールド分割(横)
+	constexpr int DIVIDE_VERTICAL = 4;		// フィールド分割(縦)
 }
 
 //==================================================================================
@@ -59,8 +59,8 @@ std::vector<std::pair<int, CItem *>> CItemSpawner::Generate(const int nNumItem,
 	Vector2 fieldSize = *pField->GetSize();		// フィールドのサイズ
 	Vector2 blockSize = Vector2(fieldSize.x / static_cast<float>(DIVIDE_HORIZONTAL),
 		fieldSize.y / static_cast<float>(DIVIDE_VERTICAL));		// 1ブロック当たりのサイズ
-	Vector2 startPosition = Vector2(pField->GetPosition()->x - (fieldSize.x * 0.5f) + m_fSpawnFieldMargin,
-		pField->GetPosition()->y + (fieldSize.y * 0.5f) - m_fSpawnFieldMargin);			// 位置計算開始位置
+	Vector2 startPosition = Vector2(pField->GetPosition()->x - (fieldSize.x * 0.5f) + m_fSpawnFieldMargin + 75.0f,
+		pField->GetPosition()->y + (fieldSize.y * 0.5f) - m_fSpawnFieldMargin - 50.0f);			// 位置計算開始位置
 
 	// 境界線を計算
 	boader.x = pField->GetPosition()->x + (fieldSize.x * 0.5f) - m_fSpawnFieldMargin;		// 右端
@@ -84,27 +84,6 @@ std::vector<std::pair<int, CItem *>> CItemSpawner::Generate(const int nNumItem,
 		{ // 指定の回数失敗するまで繰り返し
 			nCntTry++;		// 試行回数増加
 
-#ifndef FIELD_DIVIDE
-			// 境界線内のどこかにランダムで生成
-			pos.x = pRand->Generate(boader.w, boader.x);
-			pos.y = 0.0f;
-			pos.z = pRand->Generate(boader.z, boader.y);
-
-			// プレイヤーと近すぎた場合はやり直し
-			if (Vec3::Length(pos, posPlayer) < m_fDistanceFromPlayer) continue;
-
-			bool bIsFarOtherItems = true;
-			for (CItem *const &pItem : vpItem)
-			{ // 各アイテムと距離を取れているか
-				if (Vec3::Length(pos, *pItem->GetPosition()) < m_fDistanceFromOtherItem)
-				{ // 一定距離未満の場合、フラグを下ろす
-					bIsFarOtherItems = false;
-				}
-			}
-
-			// フラグが降りていた場合はやり直し
-			if (bIsFarOtherItems == false) continue;
-#else
 			int nIdxHorizontal = pRand->Generate(0, DIVIDE_HORIZONTAL - 1);		// 右から何番目か
 			int nIdxVertical = pRand->Generate(0, DIVIDE_VERTICAL - 1);			// 上から何番目か
 			int nIdxTest = nIdxHorizontal + (nIdxVertical * DIVIDE_HORIZONTAL);		// 検証用インデックス
@@ -135,12 +114,26 @@ std::vector<std::pair<int, CItem *>> CItemSpawner::Generate(const int nNumItem,
 
 			// 位置決め
 			spawnPosition.x += blockSize.x * nIdxHorizontal;
-			spawnPosition.z -= blockSize.y * nIdxVertical;
+
+			if (nIdxVertical == DIVIDE_VERTICAL - 1 && nIdxHorizontal % 2 != 0)
+			{ // 一番下の行かつ、列が奇数なら
+				continue;
+			}
+			else if(nIdxHorizontal % 2 != 0)
+			{ // 一番下の行ではなく、列が奇数の場合
+				spawnPosition.z -= blockSize.y * 0.5f;
+				spawnPosition.z -= blockSize.y * nIdxVertical;
+			}
+			else
+			{ // 一番下の行ではなく、列が偶数の場合
+				spawnPosition.z -= blockSize.y * nIdxVertical;
+			}
+
 			pos = spawnPosition;
 
 			// プレイヤーと近すぎた場合はやり直し
-			if (Vec3::Length(pos, posPlayer) < m_fDistanceFromPlayer) continue;
-#endif
+			//if (Vec3::Length(pos, posPlayer) < m_fDistanceFromPlayer) continue;
+
 			nIdx = nIdxHorizontal + (nIdxVertical * DIVIDE_HORIZONTAL);
 			break;
 		}
