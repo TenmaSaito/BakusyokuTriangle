@@ -10,19 +10,9 @@
 #include "object/shadowSt.h"
 #include "core/manager.h"
 #include "render/renderer.h"
-#include "render/light.h"
 #include "object/2d/polygon2D.h"
-#include "math/vec3math.h"
 #include "math/matrix.h"
 #include "util/util.h"
-
-//**********************************************************************************
-// *** ’è”éŒ¾ ***
-//**********************************************************************************
-namespace
-{
-	constexpr std::string_view SHADOW_MODEL_PATH = "data/MODEL/shadowSt.x";		// ‰e‚Ég‚¤ƒ‚ƒfƒ‹
-}
 
 //==================================================================================
 // --- ¶¬ˆ— ---

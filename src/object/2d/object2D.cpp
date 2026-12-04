@@ -12,8 +12,8 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
-#include "input/input.h"
 #include "render/texture.h"
+#include "render/vertex2D.h"
 #include "math/color.h"
 
 //**********************************************************************************
@@ -21,8 +21,6 @@
 //**********************************************************************************
 constexpr int INIT_WIDTH = 100;			// 初期の幅
 constexpr int INIT_HEIGHT = 100;			// 初期の高さ
-constexpr int INIT_LIFE = 10000000;		// 初期体力
-constexpr float ACCEL_RESIST = 0.003f;		// 加速度の減少係数
 
 //==================================================================================
 // --- オブジェクト2Dの生成処理 ---
@@ -147,78 +145,7 @@ CObject2D::~CObject2D()
 //==================================================================================
 HRESULT CObject2D::Init(void)
 {
-	HRESULT hr;					// テクスチャ読み込みの判定
-	VERTEX_2D *pVtx = NULL;		// 頂点情報へのポインタ
-	CRenderer *pRenderer = CServiceLocator::GetRenderer();			// レンダラーへのポインタ
-	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();		// デバイスへのポインタ
-
-	// 頂点バッファ作成
-	hr = pDevice->CreateVertexBuffer(sizeof(VERTEX_2D) * DEFAULT_VERTEX_NUM,
-		D3DUSAGE_WRITEONLY,
-		FVF_VERTEX_2D,
-		D3DPOOL_MANAGED,
-		&m_pVtxBuff,
-		NULL);
-
-	if (FAILED(hr))
-	{ // 頂点バッファの生成に失敗した場合、エラーを返す
-		return hr;
-	}
-
-	// 変数の初期化
-	m_pos = VECTOR3_NULL;
-	m_rot = VECTOR3_NULL;
-	m_size = Vector2(INIT_WIDTH, INIT_HEIGHT);
-	m_color = Colors::GetColor(Colors::COLOR::WHITE);
-	m_bDisp = true;
-
-	// 対角線の長さと角度を求める
-	m_fLength = sqrtf(powf(INIT_WIDTH, 2) + powf(INIT_HEIGHT, 2)) * 0.5f;
-	m_fAngle = atan2f(INIT_WIDTH, INIT_HEIGHT);
-
-	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 座標変換用変数設定
-	pVtx[0].rhw = 1.0f;
-	pVtx[1].rhw = 1.0f;
-	pVtx[2].rhw = 1.0f;
-	pVtx[3].rhw = 1.0f;
-
-	// 頂点カラー設定
-	pVtx[0].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[1].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[2].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[3].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-
-	// テクスチャ座標設定
-	pVtx[0].tex = Vector2(0.0f, 0.0f);
-	pVtx[1].tex = Vector2(1.0f, 0.0f);
-	pVtx[2].tex = Vector2(0.0f, 1.0f);
-	pVtx[3].tex = Vector2(1.0f, 1.0f);
-
-	// 頂点バッファをアンロック
-	m_pVtxBuff->Unlock();
-
-	// 初期化結果を返す
-	return hr;
+	return Init(VECTOR3_NULL, VECTOR3_NULL, Vector2(INIT_WIDTH, INIT_HEIGHT));
 }
 
 //==================================================================================
@@ -226,80 +153,7 @@ HRESULT CObject2D::Init(void)
 //==================================================================================
 HRESULT CObject2D::Init(const Vector3 &pos)
 {
-	HRESULT hr;					// テクスチャ読み込みの判定
-	VERTEX_2D *pVtx = NULL;		// 頂点情報へのポインタ
-	CRenderer *pRenderer = CServiceLocator::GetRenderer();			// レンダラーへのポインタ
-	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();		// デバイスへのポインタ
-
-	// 頂点バッファ作成
-	hr = pDevice->CreateVertexBuffer(sizeof(VERTEX_2D) * DEFAULT_VERTEX_NUM,
-		D3DUSAGE_WRITEONLY,
-		FVF_VERTEX_2D,
-		D3DPOOL_MANAGED,
-		&m_pVtxBuff,
-		NULL);
-
-	if (FAILED(hr))
-	{ // 頂点バッファの生成に失敗した場合、エラーを返す
-		return hr;
-	}
-
-	// 変数の初期化
-	m_rot = VECTOR3_NULL;
-	m_size = Vector2(INIT_WIDTH, INIT_HEIGHT);
-	m_color = Colors::GetColor(Colors::COLOR::WHITE);
-	m_bDisp = true;
-
-	// 位置を保存
-	m_pos = pos;
-
-	// 対角線の長さと角度を求める
-	m_fLength = sqrtf(powf(INIT_WIDTH, 2) + powf(INIT_HEIGHT, 2)) * 0.5f;
-	m_fAngle = atan2f(INIT_WIDTH, INIT_HEIGHT);
-
-	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 座標変換用変数設定
-	pVtx[0].rhw = 1.0f;
-	pVtx[1].rhw = 1.0f;
-	pVtx[2].rhw = 1.0f;
-	pVtx[3].rhw = 1.0f;
-
-	// 頂点カラー設定
-	pVtx[0].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[1].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[2].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[3].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-
-	// テクスチャ座標設定
-	pVtx[0].tex = Vector2(0.0f, 0.0f);
-	pVtx[1].tex = Vector2(1.0f, 0.0f);
-	pVtx[2].tex = Vector2(0.0f, 1.0f);
-	pVtx[3].tex = Vector2(1.0f, 1.0f);
-
-	// 頂点バッファをアンロック
-	m_pVtxBuff->Unlock();
-
-	// 初期化結果を返す
-	return hr;
+	return Init(pos, VECTOR3_NULL, Vector2(INIT_WIDTH, INIT_HEIGHT));
 }
 
 //==================================================================================
@@ -307,80 +161,7 @@ HRESULT CObject2D::Init(const Vector3 &pos)
 //==================================================================================
 HRESULT CObject2D::Init(const Vector3 &pos, const Vector3 &rot)
 {
-	HRESULT hr;					// テクスチャ読み込みの判定
-	VERTEX_2D* pVtx = NULL;		// 頂点情報へのポインタ
-	CRenderer* pRenderer = CServiceLocator::GetRenderer();			// レンダラーへのポインタ
-	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();		// デバイスへのポインタ
-
-	// 頂点バッファ作成
-	hr = pDevice->CreateVertexBuffer(sizeof(VERTEX_2D) * DEFAULT_VERTEX_NUM,
-		D3DUSAGE_WRITEONLY,
-		FVF_VERTEX_2D,
-		D3DPOOL_MANAGED,
-		&m_pVtxBuff,
-		NULL);
-
-	if (FAILED(hr))
-	{ // 頂点バッファの生成に失敗した場合、エラーを返す
-		return hr;
-	}
-
-	// 変数の初期化
-	m_size = Vector2(INIT_WIDTH, INIT_HEIGHT);
-	m_color = Colors::GetColor(Colors::COLOR::WHITE);
-	m_bDisp = true;
-
-	// 位置と角度を保存
-	m_pos = pos;
-	m_rot = rot;
-
-	// 対角線の長さと角度を求める
-	m_fLength = sqrtf(powf(INIT_WIDTH, 2) + powf(INIT_HEIGHT, 2)) * 0.5f;
-	m_fAngle = atan2f(INIT_WIDTH, INIT_HEIGHT);
-
-	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 座標変換用変数設定
-	pVtx[0].rhw = 1.0f;
-	pVtx[1].rhw = 1.0f;
-	pVtx[2].rhw = 1.0f;
-	pVtx[3].rhw = 1.0f;
-
-	// 頂点カラー設定
-	pVtx[0].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[1].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[2].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[3].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-
-	// テクスチャ座標設定
-	pVtx[0].tex = Vector2(0.0f, 0.0f);
-	pVtx[1].tex = Vector2(1.0f, 0.0f);
-	pVtx[2].tex = Vector2(0.0f, 1.0f);
-	pVtx[3].tex = Vector2(1.0f, 1.0f);
-
-	// 頂点バッファをアンロック
-	m_pVtxBuff->Unlock();
-
-	// 初期化結果を返す
-	return hr;
+	return Init(pos, rot, Vector2(INIT_WIDTH, INIT_HEIGHT));
 }
 
 //==================================================================================
@@ -388,80 +169,7 @@ HRESULT CObject2D::Init(const Vector3 &pos, const Vector3 &rot)
 //==================================================================================
 HRESULT CObject2D::Init(const Vector2 &size)
 {
-	HRESULT hr;					// テクスチャ読み込みの判定
-	VERTEX_2D *pVtx = NULL;		// 頂点情報へのポインタ
-	CRenderer *pRenderer = CServiceLocator::GetRenderer();	// レンダラーへのポインタ
-	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();				// デバイスへのポインタ
-
-	// 頂点バッファ作成
-	hr = pDevice->CreateVertexBuffer(sizeof(VERTEX_2D) * DEFAULT_VERTEX_NUM,
-		D3DUSAGE_WRITEONLY,
-		FVF_VERTEX_2D,
-		D3DPOOL_MANAGED,
-		&m_pVtxBuff,
-		NULL);
-
-	if (FAILED(hr) || m_pVtxBuff == NULL)
-	{ // 頂点バッファの生成に失敗した場合、エラーを返す
-		return hr;
-	}
-
-	// 変数の初期化
-	m_pos = VECTOR3_NULL;
-	m_rot = VECTOR3_NULL;
-	m_color = Colors::GetColor(Colors::COLOR::WHITE);
-	m_bDisp = true;
-
-	// サイズを保存
-	m_size = size;
-
-	// 対角線の長さと角度を求める
-	m_fLength = sqrtf(powf(size.x, 2) + powf(size.y, 2)) * 0.5f;
-	m_fAngle = atan2f(size.x, size.y);
-
-	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 座標変換用変数設定
-	pVtx[0].rhw = 1.0f;
-	pVtx[1].rhw = 1.0f;
-	pVtx[2].rhw = 1.0f;
-	pVtx[3].rhw = 1.0f;
-
-	// 頂点カラー設定
-	pVtx[0].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[1].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[2].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[3].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-
-	// テクスチャ座標設定
-	pVtx[0].tex = Vector2(0.0f, 0.0f);
-	pVtx[1].tex = Vector2(1.0f, 0.0f);
-	pVtx[2].tex = Vector2(0.0f, 1.0f);
-	pVtx[3].tex = Vector2(1.0f, 1.0f);
-
-	// 頂点バッファをアンロック
-	m_pVtxBuff->Unlock();
-
-	// 初期化結果を返す
-	return hr;
+	return Init(VECTOR3_NULL, VECTOR3_NULL, size);
 }
 
 //==================================================================================
@@ -469,80 +177,7 @@ HRESULT CObject2D::Init(const Vector2 &size)
 //==================================================================================
 HRESULT CObject2D::Init(const Vector3 &pos, const Vector2 &size)
 {
-	HRESULT hr;					// テクスチャ読み込みの判定
-	VERTEX_2D *pVtx = NULL;		// 頂点情報へのポインタ
-	CRenderer *pRenderer = CServiceLocator::GetRenderer();	// レンダラーへのポインタ
-	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();				// デバイスへのポインタ
-
-	// 頂点バッファ作成
-	hr = pDevice->CreateVertexBuffer(sizeof(VERTEX_2D) * DEFAULT_VERTEX_NUM,
-		D3DUSAGE_WRITEONLY,
-		FVF_VERTEX_2D,
-		D3DPOOL_MANAGED,
-		&m_pVtxBuff,
-		NULL);
-
-	if (FAILED(hr) || m_pVtxBuff == NULL)
-	{ // 頂点バッファの生成に失敗した場合、エラーを返す
-		return hr;
-	}
-
-	// 変数の初期化
-	m_rot = VECTOR3_NULL;
-	m_color = Colors::GetColor(Colors::COLOR::WHITE);
-	m_bDisp = true;
-
-	// 位置、サイズを保存
-	m_pos = pos;
-	m_size = size;
-
-	// 対角線の長さと角度を求める
-	m_fLength = sqrtf(powf(size.x, 2) + powf(size.y, 2)) * 0.5f;
-	m_fAngle = atan2f(size.x, size.y);
-
-	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 座標変換用変数設定
-	pVtx[0].rhw = 1.0f;
-	pVtx[1].rhw = 1.0f;
-	pVtx[2].rhw = 1.0f;
-	pVtx[3].rhw = 1.0f;
-
-	// 頂点カラー設定
-	pVtx[0].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[1].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[2].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[3].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-
-	// テクスチャ座標設定
-	pVtx[0].tex = Vector2(0.0f, 0.0f);
-	pVtx[1].tex = Vector2(1.0f, 0.0f);
-	pVtx[2].tex = Vector2(0.0f, 1.0f);
-	pVtx[3].tex = Vector2(1.0f, 1.0f);
-
-	// 頂点バッファをアンロック
-	m_pVtxBuff->Unlock();
-
-	// 初期化結果を返す
-	return hr;
+	return Init(pos, VECTOR3_NULL, size);
 }
 
 //==================================================================================
@@ -550,20 +185,18 @@ HRESULT CObject2D::Init(const Vector3 &pos, const Vector2 &size)
 //==================================================================================
 HRESULT CObject2D::Init(const Vector3 &pos, const Vector3 &rot, const Vector2 &size)
 {
-	HRESULT hr;					// テクスチャ読み込みの判定
-	VERTEX_2D* pVtx = NULL;		// 頂点情報へのポインタ
-	CRenderer* pRenderer = CServiceLocator::GetRenderer();	// レンダラーへのポインタ
-	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();				// デバイスへのポインタ
+	VERTEX_2D *pVtx = nullptr;		// 頂点情報へのポインタ
+	LPDIRECT3DDEVICE9 pDevice = CServiceLocator::GetRenderer()->GetDevice();		// デバイスへのポインタ
 
 	// 頂点バッファ作成
-	hr = pDevice->CreateVertexBuffer(sizeof(VERTEX_2D) * DEFAULT_VERTEX_NUM,
+	HRESULT hr = pDevice->CreateVertexBuffer(sizeof(VERTEX_2D) * DEFAULT_VERTEX_NUM,
 		D3DUSAGE_WRITEONLY,
 		FVF_VERTEX_2D,
 		D3DPOOL_MANAGED,
 		&m_pVtxBuff,
 		NULL);
 
-	if (FAILED(hr) || m_pVtxBuff == NULL)
+	if (FAILED(hr) || m_pVtxBuff == nullptr)
 	{ // 頂点バッファの生成に失敗した場合、エラーを返す
 		return hr;
 	}
@@ -584,40 +217,11 @@ HRESULT CObject2D::Init(const Vector3 &pos, const Vector3 &rot, const Vector2 &s
 	// 頂点バッファをロック
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + sinf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + cosf(D3DX_PI + m_fAngle) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + sinf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + cosf(D3DX_PI - m_fAngle) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + sinf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + cosf(-m_fAngle) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + sinf(m_fAngle) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + cosf(m_fAngle) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 座標変換用変数設定
-	pVtx[0].rhw = 1.0f;
-	pVtx[1].rhw = 1.0f;
-	pVtx[2].rhw = 1.0f;
-	pVtx[3].rhw = 1.0f;
-
-	// 頂点カラー設定
-	pVtx[0].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[1].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[2].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-	pVtx[3].col = Color(1.0f, 1.0f, 1.0f, 1.0f);
-
-	// テクスチャ座標設定
-	pVtx[0].tex = Vector2(0.0f, 0.0f);
-	pVtx[1].tex = Vector2(1.0f, 0.0f);
-	pVtx[2].tex = Vector2(0.0f, 1.0f);
-	pVtx[3].tex = Vector2(1.0f, 1.0f);
+	// 頂点情報の設定
+	Vertex2D::SetPosition(pVtx, m_pos + m_offset, m_fAngle, m_fLength, m_rot.y);
+	Vertex2D::SetRhw(pVtx);
+	Vertex2D::SetColor(pVtx, m_color);
+	Vertex2D::SetUV(pVtx, VECTOR2_NULL, VECTOR2_ONE);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -681,33 +285,11 @@ void CObject2D::Draw(const ManagerContext::RenderContext &context)
 //==================================================================================
 void CObject2D::SetPosition(const Vector3 &position)
 {
-	VERTEX_2D *pVtx = NULL;		// 頂点情報へのポインタ
-
 	// 位置を保存
 	m_pos = position;
 
-	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + m_offset.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + m_offset.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + m_offset.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + m_offset.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 頂点バッファをアンロック
-	m_pVtxBuff->Unlock();
+	// 頂点座標を更新
+	UpdateVertexPosition();
 }
 
 //==================================================================================
@@ -715,33 +297,11 @@ void CObject2D::SetPosition(const Vector3 &position)
 //==================================================================================
 void CObject2D::SetOffset(const Vector3 &offset)
 {
-	VERTEX_2D* pVtx = NULL;		// 頂点情報へのポインタ
-
-	// 位置を保存
+	// オフセットを保存
 	m_offset = offset;
 
-	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + m_offset.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + m_offset.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + m_offset.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + m_offset.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 頂点バッファをアンロック
-	m_pVtxBuff->Unlock();
+	// 頂点座標を更新
+	UpdateVertexPosition();
 }
 
 //==================================================================================
@@ -749,33 +309,11 @@ void CObject2D::SetOffset(const Vector3 &offset)
 //==================================================================================
 void CObject2D::SetRotation(const Vector3 &rotation)
 {
-	VERTEX_2D *pVtx = NULL;		// 頂点情報へのポインタ
-
 	// 角度を保存
 	m_rot = rotation;
 
-	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + m_offset.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + m_offset.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + m_offset.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + m_offset.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 頂点バッファをアンロック
-	m_pVtxBuff->Unlock();
+	// 頂点座標を更新
+	UpdateVertexPosition();
 }
 
 //==================================================================================
@@ -783,34 +321,12 @@ void CObject2D::SetRotation(const Vector3 &rotation)
 //==================================================================================
 void CObject2D::SetPositionAndRotation(const Vector3 &position, const Vector3 &rotation)
 {
-	VERTEX_2D *pVtx = NULL;		// 頂点情報へのポインタ
-
 	// 位置+角度を保存
 	m_pos = position;
 	m_rot = rotation;
 
-	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + m_offset.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + m_offset.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + m_offset.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + m_offset.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 頂点バッファをアンロック
-	m_pVtxBuff->Unlock();
+	// 頂点座標を更新
+	UpdateVertexPosition();
 }
 
 //==================================================================================
@@ -818,8 +334,6 @@ void CObject2D::SetPositionAndRotation(const Vector3 &position, const Vector3 &r
 //==================================================================================
 void CObject2D::SetSize(const Vector2 &size)
 {
-	VERTEX_2D *pVtx = NULL;		// 頂点情報へのポインタ
-
 	// サイズを保存
 	m_size = size;
 
@@ -827,28 +341,8 @@ void CObject2D::SetSize(const Vector2 &size)
 	m_fLength = sqrtf(powf(size.x, 2) + powf(size.y, 2)) * 0.5f;
 	m_fAngle = atan2f(size.x, size.y);
 
-	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + m_offset.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + m_offset.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + m_offset.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + m_offset.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 頂点バッファをアンロック
-	m_pVtxBuff->Unlock();
+	// 頂点座標を更新
+	UpdateVertexPosition();
 }
 
 //==================================================================================
@@ -856,36 +350,14 @@ void CObject2D::SetSize(const Vector2 &size)
 //==================================================================================
 void CObject2D::SetLength(const float fLength)
 {
-	VERTEX_2D* pVtx = NULL;		// 頂点情報へのポインタ
-
 	// サイズを調整
 	m_size *= fLength / m_fLength;
 
 	// 対角線の長さと角度を求める
 	m_fLength = fLength * 0.5f;
 
-	// 頂点バッファをロック
-	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
-
-	// 頂点座標設定
-	pVtx[0].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = m_pos.x + m_offset.x + sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = m_pos.y + m_offset.y + cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = m_pos.x + m_offset.x + sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = m_pos.y + m_offset.y + cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = m_pos.x + m_offset.x + sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = m_pos.y + m_offset.y + cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 頂点バッファをアンロック
-	m_pVtxBuff->Unlock();
+	// 頂点座標を更新
+	UpdateVertexPosition();
 }
 
 //==================================================================================
@@ -902,10 +374,24 @@ void CObject2D::SetColor(const Color &color)
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点カラー設定
-	pVtx[0].col = m_color;
-	pVtx[1].col = m_color;
-	pVtx[2].col = m_color;
-	pVtx[3].col = m_color;
+	Vertex2D::SetColor(pVtx, m_color);
+
+	// 頂点バッファをアンロック
+	m_pVtxBuff->Unlock();
+}
+
+//==================================================================================
+// --- 頂点座標の更新処理 (位置・オフセット・角度・サイズを反映) ---
+//==================================================================================
+void CObject2D::UpdateVertexPosition(void)
+{
+	VERTEX_2D *pVtx = nullptr;		// 頂点情報へのポインタ
+
+	// 頂点バッファをロック
+	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
+
+	// 頂点座標設定
+	Vertex2D::SetPosition(pVtx, m_pos + m_offset, m_fAngle, m_fLength, m_rot.y);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();

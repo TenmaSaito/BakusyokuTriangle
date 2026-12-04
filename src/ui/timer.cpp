@@ -12,8 +12,7 @@
 #include "object/2d/number.h"
 #include "core/manager.h"
 #include "render/renderer.h"
-#include "render/texture.h"
-#include <vector>
+#include "util/util.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -29,7 +28,6 @@ namespace
 constexpr ConstVector3 INIT_POS = VECTOR3_NULL;		// 初期位置
 constexpr ConstVector2 INIT_SIZE = ConstVector2(50, 65);		// 初期サイズ
 constexpr int INIT_TIME = 0;					// 初期タイマー
-constexpr std::string_view FRAME_PATH = "data/TEXTURE/frame.png";		// 画面フレームのパス
 constexpr float NUMBER_MARGIN = 6.5f;				// 各桁の余裕
 
 //==================================================================================
@@ -98,13 +96,25 @@ HRESULT CTimer::Init(const Vector3 &pos,
 	const int nNumNumber,
 	const int nIdxTexture)
 {
+	return Init(pos, size, nNumNumber, INIT_TIME, nIdxTexture);
+}
+
+//==================================================================================
+// --- 初期化処理 ---
+//==================================================================================
+HRESULT CTimer::Init(const Vector3 &pos, 
+	const Vector2 &size, 
+	const int nNumNumber, 
+	const int nTime,
+	const int nIdxTexture)
+{
 	Vector2 numSize;	// 数値1個当たりのサイズ
 
 	// 引数を保存
-	m_nTime = INIT_TIME;
+	m_nTime = nTime;
 	m_nNumTime = nNumNumber;
 
-	if (m_nNumTime > MAX_TIMERNUM)
+	if (nNumNumber > MAX_TIMERNUM)
 	{ // タイマーの最大桁数以上の場合
 		// 桁数を最大値に変更
 		m_nNumTime = MAX_TIMERNUM;
@@ -118,78 +128,14 @@ HRESULT CTimer::Init(const Vector3 &pos,
 	for (int nCntNumber = 0; nCntNumber < m_nNumTime; nCntNumber++)
 	{
 		CNumber *pNumber = nullptr;		// 生成した数値オブジェクトへのポインタ
-		Vector3 posCreate;			// 生成位置
+		Vector3 posCreate;				// 生成位置
 
 		// 生成位置を計算
 		posCreate.x = pos.x + ((numSize.x + NUMBER_MARGIN) * nCntNumber) + (numSize.x * 0.5f);
 		posCreate.y = pos.y + (numSize.y * 0.5f);
 
 		// 数値オブジェクトを生成
-		pNumber = CNumber::Create(posCreate, numSize, 0);
-		if (pNumber != NULL)
-		{ // 生成成功時
-			// テクスチャ割り当て
-			pNumber->BindTexture(nIdxTexture);
-
-			// 生成したポインタを保存
-			m_apNumber.at(nCntNumber).reset(pNumber);
-		}
-		else
-		{ // 生成失敗
-			return S_FALSE;
-		}
-	}
-
-	// 初期化結果を返す
-	return S_OK;
-}
-
-//==================================================================================
-// --- 初期化処理 ---
-//==================================================================================
-HRESULT CTimer::Init(const Vector3 &pos, 
-	const Vector2 &size, 
-	const int nNumNumber, 
-	const int nTime,
-	const int nIdxTexture)
-{
-	Vector2 numSize;	// 数値1個当たりのサイズ
-	std::vector<int> vNumValue;		// 各桁の数値
-
-	// 引数を保存
-	m_nTime = nTime;
-	m_nNumTime = nNumNumber;
-
-	if (nNumNumber > MAX_TIMERNUM)
-	{ // タイマーの最大桁数以上の場合
-		// 桁数を最大値に変更
-		m_nNumTime = MAX_TIMERNUM;
-	}
-
-	// 数値のサイズを計算
-	numSize.x = size.x / m_nNumTime;
-	numSize.y = size.y;
-
-	// 桁数分だけメモリを確保
-	vNumValue.reserve(m_nNumTime);
-
-	for (UINT uCntScore = 0; uCntScore < static_cast<UINT>(m_nNumTime); uCntScore++)
-	{ // 各桁の数値を求める
-		vNumValue.push_back(nTime % (int)powf(DECIMAL_BASE_F, (float)(m_nNumTime - uCntScore)) / (int)powf(DECIMAL_BASE_F, (float)(m_nNumTime - uCntScore) - 1.0f));
-	}
-
-	// 数値オブジェクトを作成
-	for (int nCntNumber = 0; nCntNumber < m_nNumTime; nCntNumber++)
-	{
-		CNumber *pNumber = nullptr;		// 生成した数値オブジェクトへのポインタ
-		Vector3 posCreate;				// 生成位置
-
-		// 生成位置(X座標)を修正
-		posCreate.x = pos.x + ((numSize.x + NUMBER_MARGIN) * nCntNumber) + (numSize.x * 0.5f);
-		posCreate.y = pos.y + (numSize.y * 0.5f);
-
-		// 数値オブジェクトを生成
-		pNumber = CNumber::Create(posCreate, numSize, vNumValue.at(nCntNumber));
+		pNumber = CNumber::Create(posCreate, numSize, Util::GetDigit(m_nTime, m_nNumTime, nCntNumber));
 		if (pNumber != NULL)
 		{ // 生成成功時
 			// テクスチャ割り当て
@@ -293,25 +239,15 @@ bool CTimer::GetUpdate(void) const
 //==================================================================================
 void CTimer::SetTimer(const int nTime)
 {
-	std::vector<int> vNumValue;		// 各桁の数値
-
-	// タイマーを加算
+	// タイマーを設定
 	m_nTime = nTime;
-
-	// 桁数分だけメモリを確保
-	vNumValue.reserve(m_nNumTime);
-
-	for (int nCntNumber = 0; nCntNumber < m_nNumTime; nCntNumber++) 
-	{ // 各桁の数値を求める
-		vNumValue.push_back(nTime % (int)powf(DECIMAL_BASE_F, (float)(m_nNumTime - nCntNumber)) / (int)powf(DECIMAL_BASE_F, (float)(m_nNumTime - nCntNumber) - 1.0f));
-	}
 
 	for (int nCntNumber = 0; nCntNumber < m_nNumTime; nCntNumber++)
 	{ // 各桁の数値オブジェクトに適用
 		if (m_apNumber.at(nCntNumber) != nullptr)
 		{ // NULLじゃなければ
 			// 値を変更
-			m_apNumber.at(nCntNumber)->SetNumber(vNumValue.at(nCntNumber));
+			m_apNumber.at(nCntNumber)->SetNumber(Util::GetDigit(m_nTime, m_nNumTime, nCntNumber));
 		}
 	}
 }
@@ -321,27 +257,7 @@ void CTimer::SetTimer(const int nTime)
 //==================================================================================
 void CTimer::AddTimer(const int nValue)
 {
-	std::vector<int> vNumValue;		// 各桁の数値
-
-	// タイマーを加算
-	m_nTime += nValue;
-
-	// 桁数分だけメモリを確保
-	vNumValue.reserve(m_nNumTime);
-
-	for (int nCntNumber = 0; nCntNumber < m_nNumTime; nCntNumber++)
-	{ // 各桁の数値を求める
-		vNumValue.push_back(m_nTime % (int)powf(DECIMAL_BASE_F, (float)(m_nNumTime - nCntNumber)) / (int)powf(DECIMAL_BASE_F, (float)(m_nNumTime - nCntNumber) - 1.0f));
-	}
-
-	for (int nCntNumber = 0; nCntNumber < m_nNumTime; nCntNumber++)
-	{ // 各桁の数値オブジェクトに適用
-		if (m_apNumber.at(nCntNumber) != nullptr)
-		{ // NULLじゃなければ
-			// 値を変更
-			m_apNumber.at(nCntNumber)->SetNumber(vNumValue.at(nCntNumber));
-		}
-	}
+	SetTimer(m_nTime + nValue);
 }
 
 //==================================================================================

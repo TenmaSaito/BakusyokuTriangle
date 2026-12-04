@@ -11,7 +11,6 @@
 #include "game/rule/conveyor.h"
 #include "game/rule/pool.h"
 #include "scene/game.h"
-#include "util/util.h"
 
 //==================================================================================
 // --- ê∂ê¨èàóù ---

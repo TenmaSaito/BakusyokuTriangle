@@ -10,25 +10,6 @@
 #include "scene/transition/fadeTransition.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "render/renderer.h"
-#include "sound/sound.h"
-#include "render/texture.h"
-#include "math/color.h"
-#include "math/rand.h"
-
-//**********************************************************************************
-// *** マクロ定義 ***
-//**********************************************************************************
-constexpr ConstVector3 FIRST_POSITION = ConstVector3(0.0f, SCREEN_MIDDLE.y, 0.0f);		// ラインの座標サイズ
-constexpr ConstVector2 FIRST_LINESIZE = ConstVector2(1.0f, 15.0f);		// ラインの初期サイズ
-constexpr ConstVector2 FIRST_OUTLINESIZE = ConstVector2(1.0f, 25.0f);		// アウトラインの初期サイズ
-constexpr float CABLE_SCALE_UP_VALUE = 70.0f;			// 電線のサイズの拡大値
-constexpr float VOLT_SCALE_UP_VALUE_X = 35.0f;			// 電流のサイズの拡大値_X
-constexpr float VOLT_SCALE_UP_VALUE_Y = 1.15f;			// 電流のサイズの拡大倍率_Y
-constexpr float SCALE_DOWN_VALUE = 0.85f;			// サイズの縮小倍率
-constexpr float ORBIT_POS_Y_RANGE = 125.0f;		// オービットの移動幅
-constexpr float MIN_ORBIT_WIDTH = 10.0f;			// オービットの最小サイズ
-constexpr float MAX_ORBIT_WIDTH = 25.0f;			// オービットの最大サイズ
 
 //==================================================================================
 // --- コンストラクタ ---

@@ -8,19 +8,14 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/item/item.h"
-#include "render/model.h"
 #include "game/player/player.h"
 #include "math/vec3math.h"
-#include "math/matrix.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "sound/sound.h"
 #include "render/renderer.h"
-#include "render/light.h"
 #include "effect/particle.h"
 #include "render/texture.h"
-#include "ui/score.h"
-#include "object/3d/objectBillboard3D.h"
 #include "object/shadowSt.h"
 #include "effect/itemBiteEffect.h"
 #include "effect/modelParticle.h"
@@ -31,7 +26,6 @@
 //**********************************************************************************
 namespace
 {
-	constexpr int ADD_SCORE = 10;		// スコアの加算値
 	constexpr std::string_view MODEL_PATHS[static_cast<UINT>(CItem::TYPE::MAX)] =		// 各アイテムのモデルパス
 	{
 		"",
@@ -40,8 +34,6 @@ namespace
 		"data/MODEL/miso_soup.x",
 	};
 	// アイコン
-	constexpr ConstVector3 ICON_OFFSET = ConstVector3(0.0f, 50.0f, 0.0f);	// アイコンの位置 (アイテムからの相対)
-	constexpr ConstVector2 ICON_SIZE = VECTOR2_ONE * 50.0f;			// アイコンのサイズ
 
 	// 食べている間のパーティクル
 	constexpr ConstVector3 EAT_PARTICLE_MOVE = VECTOR3_ONE * 0.1f;			// 移動量

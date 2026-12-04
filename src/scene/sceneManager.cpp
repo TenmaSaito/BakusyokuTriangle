@@ -11,10 +11,6 @@
 #include "scene/sceneManager.h"
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
-#include "render/camera.h"
-#include "render/texture.h"
-#include "render/shader.h"
-#include "render/xfile.h"
 #include "object/base/object.h"
 #include "input/inputSystem.h"
 

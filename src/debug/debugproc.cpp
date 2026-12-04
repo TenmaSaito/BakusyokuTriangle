@@ -11,7 +11,6 @@
 #include "debug/debugproc.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "render/renderer.h"
 #include <stdio.h>
 
 //**********************************************************************************

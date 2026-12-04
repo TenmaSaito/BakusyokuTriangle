@@ -11,7 +11,6 @@
 #include "render/texture.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "render/renderer.h"
 
 //**********************************************************************************
 // *** ’è”éŒ¾ ***

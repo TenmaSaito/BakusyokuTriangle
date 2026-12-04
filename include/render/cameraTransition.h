@@ -50,7 +50,7 @@ private:
 	Vector3 m_vecUStart = VECTOR3_NULL;	// 開始上方向ベクトル
 	float m_fNearStart = 0.0f;		// 開始描画最近距離
 	float m_fFarStart = 0.0f;		// 開始描画最遠距離
-	int m_nFrame = 0.0f;			// 遷移時間
-	int m_nCounterFrame = 0.0f;		// 経過フレーム
+	int m_nFrame = 0;			// 遷移時間
+	int m_nCounterFrame = 0;		// 経過フレーム
 };
 #endif
