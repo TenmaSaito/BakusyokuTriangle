@@ -28,6 +28,7 @@ namespace
 	constexpr int ITEM_LIFE = 1;		// アイテムの体力
 	constexpr int DIVIDE_HORIZONTAL = 5;	// フィールド分割(横)
 	constexpr int DIVIDE_VERTICAL = 4;		// フィールド分割(縦)
+	constexpr ConstVector2 START_OFFSET = ConstVector2(75.0f, -50.0f);		// 設置開始位置のオフセット
 }
 
 //==================================================================================
@@ -54,13 +55,13 @@ std::vector<std::pair<int, CItem *>> CItemSpawner::Generate(const int nNumItem,
 	const CItem::TYPE offset)
 {
 	CItem::TYPE nextType = offset;	// 出現させる食べ物の種類
-	std::vector<std::pair<int, CItem *>> vItems;		// 生成したアイテムとそのインデックス
+	std::vector<std::pair<int, CItem*>> vItems;		// 生成したアイテムとそのインデックス
 	Vector4 boader;		// 境界線
 	Vector2 fieldSize = *pField->GetSize();		// フィールドのサイズ
 	Vector2 blockSize = Vector2(fieldSize.x / static_cast<float>(DIVIDE_HORIZONTAL),
 		fieldSize.y / static_cast<float>(DIVIDE_VERTICAL));		// 1ブロック当たりのサイズ
-	Vector2 startPosition = Vector2(pField->GetPosition()->x - (fieldSize.x * 0.5f) + m_fSpawnFieldMargin + 75.0f,
-		pField->GetPosition()->y + (fieldSize.y * 0.5f) - m_fSpawnFieldMargin - 50.0f);			// 位置計算開始位置
+	Vector2 startPosition = Vector2(pField->GetPosition()->x - (fieldSize.x * 0.5f) + m_fSpawnFieldMargin + START_OFFSET.x,
+		pField->GetPosition()->y + (fieldSize.y * 0.5f) - m_fSpawnFieldMargin + START_OFFSET.y);			// 位置計算開始位置
 
 	// 境界線を計算
 	boader.x = pField->GetPosition()->x + (fieldSize.x * 0.5f) - m_fSpawnFieldMargin;		// 右端

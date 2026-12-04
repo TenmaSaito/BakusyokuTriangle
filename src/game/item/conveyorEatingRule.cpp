@@ -15,7 +15,7 @@
 namespace
 {
 	constexpr int DEFAULT_SPAWN_NUM = 1;	// 基本スポーンするアイテム数
-	constexpr int FIRST_SPAWN_NUM = 18;		// 最初にスポーンするアイテム数
+	constexpr int FIRST_SPAWN_NUM = 3;		// 最初にスポーンするアイテム数
 }
 
 //==================================================================================
