@@ -480,18 +480,18 @@ void CInstancingEffect::WriteRange(const UINT dstIdx,
 		return;
 	}
 
-	for (int nCntInst = 0; nCntInst < num; nCntInst++, pInst++)
+	for (UINT uCntInst = 0; uCntInst < num; uCntInst++, pInst++)
 	{ 
-		int nIdxData = srcIdx + nCntInst;			// 配列インデックス
+		UINT uIdxData = srcIdx + uCntInst;			// 配列インデックス
 
 		// インスタンスバッファを追加
-		pInst->pos = m_vNewData[nIdxData].pos;
-		pInst->move = m_vNewData[nIdxData].move;
-		pInst->fRadius = m_vNewData[nIdxData].fRadius;
-		pInst->fSpawnTime = m_nCounterFrame;
-		pInst->col = m_vNewData[nIdxData].col;
-		pInst->fLife = m_vNewData[nIdxData].fLife;
-		pInst->fRadiusDecrease = m_vNewData[nIdxData].fRadiusDecrease;
+		pInst->pos = m_vNewData[uIdxData].pos;
+		pInst->move = m_vNewData[uIdxData].move;
+		pInst->fRadius = m_vNewData[uIdxData].fRadius;
+		pInst->fSpawnTime = static_cast<float>(m_nCounterFrame);
+		pInst->col = m_vNewData[uIdxData].col;
+		pInst->fLife = m_vNewData[uIdxData].fLife;
+		pInst->fRadiusDecrease = m_vNewData[uIdxData].fRadiusDecrease;
 	}
 
 	// インスタンスバッファをアンロック
