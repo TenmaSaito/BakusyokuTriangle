@@ -184,21 +184,15 @@ void CObject3D::SetSize(const Vector2& size)
 	// 頂点バッファをロック
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
-	// 頂点座標設定
-	pVtx[0].pos.x = (m_size.x * 0.5f);
-	pVtx[1].pos.x = (m_size.x * 0.5f);
-	pVtx[2].pos.x = (m_size.x * 0.5f);
-	pVtx[3].pos.x = (m_size.x * 0.5f);
-	
-	pVtx[0].pos.y = 0.0f;
-	pVtx[1].pos.y = 0.0f;
-	pVtx[2].pos.y = 0.0f;
-	pVtx[3].pos.y = 0.0f;
-
-	pVtx[0].pos.z = (m_size.y * 0.5f);
-	pVtx[1].pos.z = (m_size.y * 0.5f);
-	pVtx[2].pos.z = (m_size.y * 0.5f);
-	pVtx[3].pos.z = (m_size.y * 0.5f);
+	// 頂点座標設定 (初期化時と同じ平面に合わせる)
+	if (m_bXYPlane == false)
+	{ // XZ平面の場合
+		Vertex3D::SetRectXZ(pVtx, m_size);
+	}
+	else
+	{ // XY平面の場合
+		Vertex3D::SetRectXY(pVtx, m_size);
+	}
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
