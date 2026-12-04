@@ -52,6 +52,7 @@ CEatingRule::EAT_RESULT CConveyorEatingRule::OnSuccess(void)
 	m_nNumEatItem++;					// 取得したアイテム数増加
 	m_nSpawnItem = DEFAULT_SPAWN_NUM;	// 生成数を基本生成数に設定
 	m_bSpawn = true;					// 次のUpdateで生成する
-	m_offsetType = EnumUtil::AddEnum(m_nextType, 2);		// 二つ先のアイテムを生成
+	m_offsetType = EnumUtil::AddEnum(m_nextType, -1);			// 自分自身を生成
+	if (m_offsetType == CItem::TYPE::NONE) m_offsetType = EnumUtil::AddEnum(CItem::TYPE::MAX, -1);
 	return EAT_RESULT::SUCCESS;
 }

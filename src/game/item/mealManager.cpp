@@ -112,11 +112,11 @@ HRESULT CMealManager::Init(std::string_view sPath,
 //==================================================================================
 void CMealManager::Uninit(void)
 { // 残っているアイテムから監視を解除 (解放後に通知が来るのを防ぐ)
-	for (CItem *pItem : m_vpItem)
+	for (auto &items : m_vItems)
 	{
-		pItem->RemoveObserver(this);
+		items.second->RemoveObserver(this);
 	}
-	m_vpItem.clear();
+	m_vItems.clear();
 
 	// 親クラスの解放
 	CObject::Release();
@@ -147,7 +147,7 @@ void CMealManager::Notified(CObject *pObject,
 	CItem *pItem = static_cast<CItem *>(pObject);		// アイテムへキャスト
 
 	// 管理配列から削除
-	std::erase(m_vpItem, pItem);
+	std::erase_if(m_vItems, [&pItem](const auto &items) { return pItem == items.second; });
 
 	// 取得結果を判定し、演出担当に渡す
 	const CEatingRule::EAT_RESULT result = m_pEatingRule->OnEat(pItem->GetItemType());
@@ -166,12 +166,12 @@ void CMealManager::Notified(CObject *pObject,
 //==================================================================================
 void CMealManager::DestroyAllItems(void)
 {
-	for (CItem *pItem : m_vpItem)
+	for (auto &items : m_vItems)
 	{ // 監視を解除してから破棄 (取得扱いの通知が来ないようにする)
-		pItem->RemoveObserver(this);
-		pItem->Uninit();
+		items.second->RemoveObserver(this);
+		items.second->Uninit();
 	}
-	m_vpItem.clear();
+	m_vItems.clear();
 }
 
 //==================================================================================
@@ -190,14 +190,19 @@ void CMealManager::SetupDirector(void)
 //==================================================================================
 void CMealManager::SpawnItems(const int nNumItem)
 { // アイテムを生成
-	m_vpItem = m_pItemSpawner->Generate(nNumItem, m_pStage, *m_pPlayer->GetPosition(), m_pEatingRule->GetOffset());
-	if (m_vpItem.size() != nNumItem)
-	{ // 生成数が異なっていた場合、詰み防止のため総数を修正
-		m_pEatingRule->FixSpawnItem((int)m_vpItem.size());
-	}
+	decltype(m_vItems) vNewItems;
+	vNewItems = m_pItemSpawner->Generate(nNumItem,
+		m_pStage,
+		*m_pPlayer->GetPosition(),
+		m_vItems,
+		m_pEatingRule->GetOffset());
 
-	for (CItem *pItem : m_vpItem)
+	// 生成されたアイテムを挿入
+	m_vItems.reserve(m_vItems.size() + vNewItems.size());
+	m_vItems.insert(m_vItems.end(), vNewItems.begin(), vNewItems.end());
+
+	for (auto &items : vNewItems)
 	{ // 死亡通知を受け取るため、オブザーバーに登録
-		pItem->AddObserver(this);
+		items.second->AddObserver(this);
 	}
 }

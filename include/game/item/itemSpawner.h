@@ -28,9 +28,10 @@ public:
 	CItemSpawner();
 	~CItemSpawner();
 
-	std::vector<CItem*> Generate(const int nNumItem,
+	std::vector<std::pair<int, CItem *>> Generate(const int nNumItem,
 		CField *pField,
 		const Vector3 &posPlayer,
+		const std::span<const std::pair<int, CItem*>> vAlreadySpawnItem,
 		const CItem::TYPE offset = CItem::TYPE::RICE);
 	void SetSpawnFieldMargin(const float fValue) { m_fSpawnFieldMargin = fValue; }
 	void SetDistanceFromPlayer(const float fValue) { m_fDistanceFromPlayer = fValue; }
