@@ -120,7 +120,7 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 
 	// 反射ベクトルを求める
 	float fDot = D3DXVec3Dot(&vecMove, &vecToPlayer);
-	if (fDot > 0.0f) fDot *= -1;		// 反射ベクトルが内側に向かう場合スキップ
+	if (fDot > 0.0f) fDot *= -1;		// 反射ベクトルが内側に向かう場合反転
 
 	vecReflect = vecMove - (2 * vecToPlayer * fDot);
 
