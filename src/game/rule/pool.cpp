@@ -22,7 +22,6 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "game/stage/foodBackground.h"
-#include "game/spring.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -90,10 +89,6 @@ HRESULT CPool::Init(CGame *pGame, const ManagerContext::SceneContext &sceneConte
 
 	// バックの食べ物出現
 	CFoodBackground::Create();
-
-	// バランスボール配置
-	CSpring *pSpring = CSpring::Create(Vector3(500.0f, 0.0f, 300.0f), VECTOR3_UP, 0.5f, 100.0f);
-	pSpring->SetParent(CObject::FindAnyObjectByType<CStage>()->GetMatrix());
 
 	// BGM再生
 	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_INGAME);

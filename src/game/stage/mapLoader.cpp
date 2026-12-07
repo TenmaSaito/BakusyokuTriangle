@@ -16,6 +16,10 @@
 #include "game/stage/stage.h"
 #include "game/stage/wall.h"
 #include "util/util.h"
+#include "game/spring.h"
+#include "render/xfile.h"
+#include "render/shader.h"
+#include "core/serviceLocator.h"
 
 //==================================================================================
 // --- コンストラクタ ---
@@ -215,6 +219,72 @@ HRESULT CMapLoader::Load(std::string_view path)
 				{ // テクスチャパス情報だった場合、コメント消去後読み込み
 					std::string_view filename = *value;		// 見つかった文字列
 					sTexturePath = filename;		// テクスチャのパスを保存
+				}
+			}
+		}
+		else if (StringUtil::Contains(*line, "END_SETSPRING") == false && StringUtil::Contains(*line, "SETSPRING"))
+		{ // バネの設置キーワードの場合
+			Vector3 pos = VECTOR3_NULL;		// 位置
+			Vector3 vec = VECTOR3_UP;		// 跳ねる向き
+			float fPower = 0.0f;			// 跳ねる強さ
+
+			while (1)
+			{ // バネの設置に必要な各情報を読み込み
+				// コメント・タブスペースを消去した文字列を一列読み込み
+				std::optional<std::string> data = ReadCleanLine();
+				if (data.has_value() == false)
+				{ // 終了キーワードが見つからないままファイルが終わった場合、中断
+					break;
+				}
+				std::string &sLine = data.value();		// 読み込んだ文字列
+
+				if (StringUtil::Contains(sLine, "END_SETSPRING"))
+				{ // バネの情報が終了した場合、設置
+					CSpring *pSpring = CSpring::Create(pos, vec, fPower);
+					if (pSpring != nullptr) vpParentable.push_back(pSpring);
+					break;
+				}
+				else if (auto value = StringUtil::GetValue(sLine, "POS = "))
+				{ // 位置の情報だった場合、読み込み
+					pos = StringUtil::ToVector3(*value);
+				}
+				else if (auto value = StringUtil::GetValue(sLine, "VEC = "))
+				{ // 跳ねる向きの情報だった場合、読み込み
+					vec = StringUtil::ToVector3(*value);
+				}
+				else if (auto value = StringUtil::GetValue(sLine, "POWER = "))
+				{ // 跳ねる強さの情報だった場合、読み込み
+					fPower = StringUtil::ToFloat(*value);
+				}
+			}
+		}
+		else if (StringUtil::Contains(*line, "END_PRELOAD") == false && StringUtil::Contains(*line, "PRELOAD"))
+		{ // リソースの事前読み込みキーワードの場合
+			while (1)
+			{ // 読み込むリソースのパスを読み込み、即座に読み込む
+				// コメント・タブスペースを消去した文字列を一列読み込み
+				std::optional<std::string> data = ReadCleanLine();
+				if (data.has_value() == false)
+				{ // 終了キーワードが見つからないままファイルが終わった場合、中断
+					break;
+				}
+				std::string &sLine = data.value();		// 読み込んだ文字列
+
+				if (StringUtil::Contains(sLine, "END_PRELOAD"))
+				{ // 事前読み込みの情報が終了
+					break;
+				}
+				else if (auto value = StringUtil::GetValue(sLine, "TEXTURE_FILENAME = "))
+				{ // テクスチャパスだった場合、読み込み
+					if (m_pTexture != nullptr) m_pTexture->Register(*value);
+				}
+				else if (auto value = StringUtil::GetValue(sLine, "MODEL_FILENAME = "))
+				{ // モデルパスだった場合、読み込み
+					if (CXFile *pXFile = CServiceLocator::GetXFile()) pXFile->Register(*value);
+				}
+				else if (auto value = StringUtil::GetValue(sLine, "SHADER_FILENAME = "))
+				{ // シェーダーパスだった場合、読み込み
+					if (CShader *pShader = CServiceLocator::GetShader()) pShader->Register(*value);
 				}
 			}
 		}
