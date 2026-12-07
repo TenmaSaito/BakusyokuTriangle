@@ -131,7 +131,7 @@ std::vector<std::pair<int, CItem *>> CItemSpawner::Generate(const int nNumItem,
 			pos = spawnPosition;
 
 			// ƒvƒŒƒCƒ„[‚Æ‹ß‚·‚¬‚½ê‡‚Í‚â‚è’¼‚µ
-			//if (Vec3::Length(pos, posPlayer) < m_fDistanceFromPlayer) continue;
+			if (Vec3::Length(pos, posPlayer) < m_fDistanceFromPlayer) continue;
 
 			nIdx = nIdxHorizontal + (nIdxVertical * DIVIDE_HORIZONTAL);
 			break;
