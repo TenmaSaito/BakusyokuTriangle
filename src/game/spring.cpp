@@ -23,10 +23,9 @@
 //==================================================================================
 CSpring *CSpring::Create(const Vector3 &pos,
 	const Vector3 &vec,
-	const float fPower,
-	const float fRadius)
+	const float fPower)
 {
-	return Util::Create<CSpring>(pos, vec, fPower, fRadius);
+	return Util::Create<CSpring>(pos, vec, fPower);
 }
 
 //==================================================================================
@@ -48,15 +47,14 @@ CSpring::~CSpring()
 //==================================================================================
 HRESULT CSpring::Init(const Vector3 &pos,
 	const Vector3 &vec,
-	const float fPower,
-	const float fRadius)
+	const float fPower)
 { // 引数を保存
 	m_vec = Vec3::Normalize(vec);
 	m_fPower = fPower;
-	m_fRadius = fRadius;
 	
 	// 初期化
-	HRESULT hr = CObjectX::Init("data/MODEL/spring000.x", pos, Vec3::VectorToRotation(vec));
+	HRESULT hr = CObjectX::Init("data/MODEL/balanceball.x", pos, Vec3::VectorToRotation(vec));
+	m_fRadius = GetRadius();		// 半径取得
 	return hr;
 }
 
@@ -89,46 +87,48 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 		m_pStage = pStage;		// ポインタ保存
 	}
 
-	Vector3 posWorld = *GetWorldPosition(&posWorld);						// バネの絶対座標
-	Vector3 posPlayerWorld = *m_pPlayer->GetWorldPosition(&posPlayerWorld);	// プレイヤーの絶対座標
-
-	// 回転行列の各行 = ローカル軸のワールドでの向き（D3DX は行ベクトル）
-	D3DXMATRIX mtxRot;
-	Vector3 rot = *GetRotation();
 	Vector3 pos = *GetPosition();
-	Vector3 posPlayer = *m_pPlayer->GetPosition();
-	D3DXMatrixRotationYawPitchRoll(&mtxRot, rot.y, rot.x, rot.z);
+	const Vector3 *pPosPlayer = m_pPlayer->GetPosition();
+	float fRadiusAll = m_fRadius + m_pPlayer->GetRadius();	// 合計半径
+	Vector3 posCollision = VECTOR3_NULL;		// 衝突点
+	Vector3 vecToPlayer = *pPosPlayer - pos;	// プレイヤーへのベクトル
+	Vector3 vecToCollision;						// 中心から衝突点へのベクトル
+	Vector3 vecMove =*m_pPlayer->GetMove();		// プレイヤーの移動ベクトル
+	Vector3 vecReflect;							// 反射ベクトル
 
-	const Vector3 axis[3] =
-	{
-		Vector3(mtxRot._11, mtxRot._12, mtxRot._13),	// ローカル X
-		Vector3(mtxRot._21, mtxRot._22, mtxRot._23),	// ローカル Y（= バネの向き）
-		Vector3(mtxRot._31, mtxRot._32, mtxRot._33),	// ローカル Z
-	};
-	const float half[3] = { 10.0f, 10.6f, 10.0f };		// モデルのサイズの半分
+	// Vec3からY軸情報を削除
+	vecToPlayer.y = 0.0f;
+	vecMove.y = 0.0f;
 
-	// 原点が底なので、中心はバネの向きに高さの半分ずらす
-	const Vector3 center = pos + axis[1] * half[1];
-
-	// OBB 上でプレイヤーにいちばん近い点を求める
-	const Vector3 d = posPlayer - center;
-	Vector3 closest = center;
-	float local[3];
-	for (int i = 0; i < 3; i++)
-	{
-		local[i] = D3DXVec3Dot(&d, &axis[i]);					// ローカル座標
-		const float c = std::clamp(local[i], -half[i], half[i]);
-		closest += axis[i] * c;
+	float fLengthToPlayer = D3DXVec3Length(&vecToPlayer);		// プレイヤーとの距離
+	if (fLengthToPlayer > fRadiusAll)
+	{ // 衝突していなければ、スキップ
+		return;
+	}
+	else if (fLengthToPlayer < fRadiusAll)
+	{ // めり込んでいた場合は押し戻す
+		// プレイヤーへのベクトルを正規化する
+		D3DXVec3Normalize(&vecToPlayer, &vecToPlayer);
+		m_pPlayer->SetPosition(*pPosPlayer + vecToPlayer * (fRadiusAll - fLengthToPlayer));
+		vecToPlayer = *pPosPlayer - pos;
+		vecToPlayer.y = 0.0f;
 	}
 
-	if (float fLength = Vec3::LengthSq(posPlayer, closest) <= m_fRadius * m_fRadius)
-	{ // 当たっている場合は、法線ベクトルの向きに加速
-		Vector2 vecXZ = Vec3::ToVector2(m_vec, Vec3::Axis::Y);
-		m_pPlayer->AddForceUnreverse(Vec2::Direction(-vecXZ, VECTOR2_NULL), m_fPower * Vec2::Length(vecXZ), 5);
-		m_pPlayer->AddForceUp(30.0f * m_vec.y);
-		m_pStage->SetInvalidFrame(5);
-	}
+	// 各ベクトルを正規化する
+	D3DXVec3Normalize(&vecToPlayer, &vecToPlayer);
+	D3DXVec3Normalize(&vecMove, &vecMove);
 
+	// 反射ベクトルを求める
+	float fDot = D3DXVec3Dot(&vecMove, &vecToPlayer);
+	if (fDot > 0.0f) fDot *= -1;		// 反射ベクトルが内側に向かう場合スキップ
+
+	vecReflect = vecMove - (2 * vecToPlayer * fDot);
+
+	Vector2 vecXZ = Vec3::ToVector2(vecReflect, Vec3::Axis::Y);
+	m_pPlayer->AddForceUnreverse(Vec2::Direction(-vecXZ, VECTOR2_NULL), (std::max)(m_fPower * Vec2::Length(vecXZ), 0.1f), 5);
+	m_pStage->SetInvalidFrame(5);
+
+#ifdef _DEBUG
 	CCamera *pFocus = context.pFocus;		// 現在のシーンのフォーカス中カメラ
 	if (pFocus == nullptr) return;
 
@@ -157,6 +157,7 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 			m_vec = Vec3::Direction(rot);
 		}
 	}
+#endif
 }
 
 //==================================================================================

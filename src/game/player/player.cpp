@@ -261,17 +261,6 @@ void CPlayer::Update(const ManagerContext::RenderContext &context)
 	// 強制後の位置を反映
 	SetPosition(pos);
 
-	if (fPower > FLT_MIN || fPower < -FLT_MIN)
-	{ // 動いているなら残像生成
-		CObjectXAfterImage *pAfterImage = CObjectXAfterImage::Create(GetFileName(),
-			*GetMatrix(),
-			AFTERIMAGE_LIFE,
-			AFTERIMAGE_START_ALPHA);
-
-		pAfterImage->AddRenderState({ D3DRS_ZWRITEENABLE, FALSE }, false);
-		pAfterImage->AddRenderState({ D3DRS_ZWRITEENABLE, TRUE }, true);
-	}
-
 #ifdef _DEBUG
 	// デバッグ用ライン表示
 	CRay vecPlayer;		// プレイヤーの向き

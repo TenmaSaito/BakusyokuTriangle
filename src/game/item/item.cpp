@@ -147,7 +147,7 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 	SetRotation(rot);
 
 	float fLength = FLT_MAX;
-	// fLength = Vec3::Length(*m_pPlayer->GetPosition(), *GetPosition());
+	fLength = Vec3::Length(*m_pPlayer->GetPosition(), *GetPosition());
 	if (fLength <= m_fRadius + m_pPlayer->GetRadius())
 	{ // 獲得半径内にいるかつプレイヤーが回転していれば、獲得ゲージを減らすため体力減少
 		m_nLife--;

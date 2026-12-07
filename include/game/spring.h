@@ -29,13 +29,11 @@ public:
 
 	static CSpring *Create(const Vector3 &pos,
 		const Vector3 &vec,
-		const float fPower,
-		const float fRadius);
+		const float fPower);
 
 	HRESULT Init(const Vector3 &pos,
 		const Vector3 &vec,
-		const float fPower,
-		const float fRadius);
+		const float fPower);
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;

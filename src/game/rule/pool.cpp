@@ -90,6 +90,7 @@ HRESULT CPool::Init(CGame *pGame, const ManagerContext::SceneContext &sceneConte
 	// バックの食べ物出現
 	CFoodBackground::Create();
 
+	// BGM再生
 	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_INGAME);
 	return S_OK;
 }
