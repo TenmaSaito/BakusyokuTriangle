@@ -11,8 +11,10 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #define _WINSOCK_DEPRECATED_NO_WARNINGS		// WinSock2の警告対処マクロ
+#define WIN32_LEAN_AND_MEAN					// Windows.hのサイズ縮小
 #include <WinSock2.h>						// ランキング接続に必要
 #include <Windows.h>						// Windowsシステムに必要
+#include <mmsystem.h>						// timeGetTime関数有効化
 #include <imm.h>							// IME無効化に必要
 #include <assert.h>							// アサーションに必要
 #include <time.h>							// 時刻取得に必要
