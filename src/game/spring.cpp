@@ -56,7 +56,7 @@ HRESULT CSpring::Init(const Vector3 &pos,
 	m_fRadius = fRadius;
 	
 	// èâä˙âª
-	HRESULT hr = CObjectX::Init("data/MODEL/spring000.x", pos, Vec3::VectorToRotation(vec));
+	HRESULT hr = CObjectX::Init("data/MODEL/balanceball.x", pos, Vec3::VectorToRotation(vec));
 	return hr;
 }
 
