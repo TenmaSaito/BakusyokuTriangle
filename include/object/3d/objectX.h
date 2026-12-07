@@ -45,6 +45,7 @@ public:
 	const Matrix *GetMatrix(void);
 	const Vector3 *GetVtxMin(void) const { return &m_vtxMin; }
 	const Vector3 *GetVtxMax(void) const { return &m_vtxMax; }
+	float GetRadius(void) const;
 	std::string_view GetFileName(void) const { return m_sFilename; }
 	void SetParent(const Matrix *pMtxParent) { m_pMtxParent = pMtxParent; }
 	const Matrix *GetParent(void) const { return m_pMtxParent; }

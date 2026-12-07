@@ -230,6 +230,16 @@ const Matrix *CObjectX::GetMatrix(void)
 }
 
 //==================================================================================
+// --- モデルを覆う球の半径取得処理 ---
+//==================================================================================
+float CObjectX::GetRadius(void) const
+{
+	Vector3 center = (m_vtxMax + m_vtxMin) * 0.5f;		// 中心
+	Vector3 box = m_vtxMax - center;	// 矩形
+	return D3DXVec3Length(&box);		// 半径を返す
+}
+
+//==================================================================================
 // --- レイとの処衝突判定処理 ---
 //==================================================================================
 bool CObjectX::IsHitByRay(const Vector3 &start, const Vector3 &vec, const float fLength)
