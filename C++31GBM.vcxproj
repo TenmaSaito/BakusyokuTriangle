@@ -188,7 +188,6 @@
     <ClCompile Include="src\core\resourceManager.cpp" />
     <ClCompile Include="src\core\script.cpp" />
     <ClCompile Include="src\debug\debugproc.cpp" />
-    <ClCompile Include="src\debug\Log.cpp" />
     <ClCompile Include="src\debug\memdbg.cpp" />
     <ClCompile Include="src\effect\itemBiteEffect.cpp" />
     <ClCompile Include="src\effect\modelParticle.cpp" />
@@ -276,7 +275,6 @@
     <ClCompile Include="src\util\util.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="include\core\Delegate.h" />
     <ClInclude Include="include\core\directX.h" />
     <ClInclude Include="include\core\main.h" />
     <ClInclude Include="include\core\manager.h" />
@@ -289,7 +287,6 @@
     <ClInclude Include="include\core\script.h" />
     <ClInclude Include="include\core\singleton.h" />
     <ClInclude Include="include\debug\debugproc.h" />
-    <ClInclude Include="include\debug\Log.h" />
     <ClInclude Include="include\debug\memdbg.h" />
     <ClInclude Include="include\effect\itemBiteEffect.h" />
     <ClInclude Include="include\effect\modelParticle.h" />

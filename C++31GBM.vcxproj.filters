@@ -159,9 +159,6 @@
     <ClCompile Include="src\debug\debugproc.cpp">
       <Filter>src\debug</Filter>
     </ClCompile>
-    <ClCompile Include="src\debug\Log.cpp">
-      <Filter>src\debug</Filter>
-    </ClCompile>
     <ClCompile Include="src\debug\memdbg.cpp">
       <Filter>src\debug</Filter>
     </ClCompile>
@@ -425,9 +422,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="include\core\Delegate.h">
-      <Filter>include\core</Filter>
-    </ClInclude>
     <ClInclude Include="include\core\directX.h">
       <Filter>include\core</Filter>
     </ClInclude>
@@ -450,9 +444,6 @@
       <Filter>include\core</Filter>
     </ClInclude>
     <ClInclude Include="include\debug\debugproc.h">
-      <Filter>include\debug</Filter>
-    </ClInclude>
-    <ClInclude Include="include\debug\Log.h">
       <Filter>include\debug</Filter>
     </ClInclude>
     <ClInclude Include="include\debug\memdbg.h">
