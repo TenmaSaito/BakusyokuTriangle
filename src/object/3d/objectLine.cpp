@@ -12,9 +12,7 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
-#include "debug/debugproc.h"
 #include "math/vec3math.h"
-#include "math/color.h"
 
 //==================================================================================
 // --- 生成処理 (始点と終点指定) ---

@@ -76,8 +76,6 @@ std::vector<std::pair<int, CItem *>> CItemSpawner::Generate(const int nNumItem,
 	{ // 引数の回数分アイテム生成
 		CRand *pRand = CRand::GetInstance();		// 乱数生成機
 		Vector3 pos;		// 生成位置
-		float fRadius;		// 当たり判定の半径
-		int nLife;			// 体力
 		int nCntTry = 0;	// 試行回数
 		int nIdx = 0;		// 出現するインデックス
 

@@ -11,7 +11,6 @@
 #include "scene/game.h"
 #include "network/rankingClient.h"
 #include "ui/score.h"
-#include "render/camera.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "input/input.h"

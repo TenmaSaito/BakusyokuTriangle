@@ -15,7 +15,6 @@
 #include "debug/debugproc.h"
 #include "math/vec2math.h"
 #include "math/vec3math.h"
-#include "util/util.h"
 
 //**********************************************************************************
 // *** ’è”éŒ¾ ***

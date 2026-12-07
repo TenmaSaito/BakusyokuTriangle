@@ -13,9 +13,9 @@
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
 #include "render/texture.h"
+#include "render/vertex3D.h"
 #include "math/matrix.h"
 #include "math/vec3math.h"
-#include "render/camera.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -104,40 +104,11 @@ HRESULT CObjectBillboard3D::Init(const Vector3 &pos,
 	// 頂点バッファをロック
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
-	// 頂点座標設定
-	pVtx[0].pos.x = sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
-
-	// 座標変換用変数設定
-	pVtx[0].nor = Vector3(0.0f, 0.0f, -1.0f);
-	pVtx[1].nor = Vector3(0.0f, 0.0f, -1.0f);
-	pVtx[2].nor = Vector3(0.0f, 0.0f, -1.0f);
-	pVtx[3].nor = Vector3(0.0f, 0.0f, -1.0f);
-
-	// 頂点カラー設定
-	pVtx[0].col = Color(COLOR_ONE);
-	pVtx[1].col = Color(COLOR_ONE);
-	pVtx[2].col = Color(COLOR_ONE);
-	pVtx[3].col = Color(COLOR_ONE);
-
-	// テクスチャ座標設定
-	pVtx[0].tex = Vector2(0.0f, 0.0f);
-	pVtx[1].tex = Vector2(1.0f, 0.0f);
-	pVtx[2].tex = Vector2(0.0f, 1.0f);
-	pVtx[3].tex = Vector2(1.0f, 1.0f);
+	// 頂点情報の設定
+	Vertex3D::SetRotatedRectXY(pVtx, m_fAngle, m_fLength, m_rot.y);
+	Vertex3D::SetNormal(pVtx, Vector3(0.0f, 0.0f, -1.0f));
+	Vertex3D::SetColor(pVtx, Color(COLOR_ONE));
+	Vertex3D::SetUV(pVtx, VECTOR2_NULL, VECTOR2_ONE);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -283,21 +254,7 @@ void CObjectBillboard3D::SetRotation(const Vector3 &rotation)
 	m_pVtxBuff->Lock(0, 0, (void **)&pVtx, 0);
 
 	// 頂点座標設定
-	pVtx[0].pos.x = sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
+	Vertex3D::SetRotatedRectXY(pVtx, m_fAngle, m_fLength, m_rot.y);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -321,21 +278,7 @@ void CObjectBillboard3D::SetSize(const Vector2 &size)
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点座標設定
-	pVtx[0].pos.x = sinf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.y = cosf(-m_fAngle + m_rot.y) * m_fLength;
-	pVtx[0].pos.z = 0.0f;
-
-	pVtx[1].pos.x = sinf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.y = cosf(m_fAngle + m_rot.y) * m_fLength;
-	pVtx[1].pos.z = 0.0f;
-
-	pVtx[2].pos.x = sinf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.y = cosf(D3DX_PI + m_fAngle + m_rot.y) * m_fLength;
-	pVtx[2].pos.z = 0.0f;
-
-	pVtx[3].pos.x = sinf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.y = cosf(D3DX_PI - m_fAngle + m_rot.y) * m_fLength;
-	pVtx[3].pos.z = 0.0f;
+	Vertex3D::SetRotatedRectXY(pVtx, m_fAngle, m_fLength, m_rot.y);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -355,10 +298,7 @@ void CObjectBillboard3D::SetColor(const Color &color)
 	m_pVtxBuff->Lock(0, 0, (void**)&pVtx, 0);
 
 	// 頂点カラー設定
-	pVtx[0].col = m_col;
-	pVtx[1].col = m_col;
-	pVtx[2].col = m_col;
-	pVtx[3].col = m_col;
+	Vertex3D::SetColor(pVtx, m_col);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();

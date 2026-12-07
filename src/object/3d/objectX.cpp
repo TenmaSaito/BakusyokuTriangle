@@ -12,11 +12,7 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
-#include "render/light.h"
 #include "render/texture.h"
-#include "input/input.h"
-#include "render/camera.h"
-#include "math/vec2math.h"
 #include "math/vec3math.h"
 #include "math/matrix.h"
 

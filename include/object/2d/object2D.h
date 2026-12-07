@@ -68,6 +68,8 @@ public:
 private:
 	static constexpr int DEFAULT_OBJ2D_PRIORITY = DEFAULT_2DUI_PRIORITY;		// オブジェクト2Dの基本優先順位
 
+	void UpdateVertexPosition(void);
+
 	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff = nullptr;			// 頂点バッファへのポインタ
 	int m_nIdxTexture = -1;		// テクスチャインデックス
 	Vector3 m_pos = VECTOR3_NULL;			// オブジェクトの位置

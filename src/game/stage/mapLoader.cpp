@@ -8,9 +8,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/stage/mapLoader.h"
-#include "util/filestream.h"
 #include "util/stringUtil.h"
-#include "core/manager.h"
 #include "render/texture.h"
 #include "ui/timer.h"
 #include "game/player/player.h"

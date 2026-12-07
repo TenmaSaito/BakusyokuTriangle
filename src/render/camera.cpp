@@ -12,10 +12,7 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
-#include "input/input.h"
 #include "math/vec3math.h"
-#include "debug/debugproc.h"
-#include "math/ray.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -30,9 +27,6 @@ namespace
 //**********************************************************************************
 constexpr float DEFAULT_ZN = 1.0f;		// 最短距離
 constexpr float DEFAULT_ZF = 3000.0f;	// 最遠距離
-constexpr float DEFAULT_SPD = 1.0f;		// 移動速度
-constexpr float DEFAULT_ROTSPD = 0.01f;		// 回転速度
-constexpr float DEFAULT_LENGTH = 300.0f;	// 注視点との距離
 
 //==================================================================================
 // --- 生成処理 (所有権は呼び出し側へ。シーンの CCameraHolder に渡すこと) ---

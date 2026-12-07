@@ -37,11 +37,8 @@
 //**********************************************************************************
 namespace
 {
-	constexpr float PLAYER_SPD = 1.0f;				// プレイヤーの移動速度
-	constexpr float JUMP_FORCE = 7.0f;				// ジャンプの強さ
 	constexpr float RESIST_POW = 0.75f;				// 摩擦
 	constexpr float ANGLE_DEST_ACCELE = 0.1f;		// 目標角度への移動速度
-	constexpr float MODEL_RADIUS = 10.0f;			// モデルの半径
 	constexpr float VALUE_ROT = 0.005f;				// 回転速度
 	constexpr float MAX_ROT_VALUE = 0.5f;			// 最大回転速度
 	constexpr float RESIST_ROT = 0.001f;			// 減速速度
@@ -50,17 +47,13 @@ namespace
 	constexpr ConstVector3 VEC_QUAT = ConstVector3(1, 0, 0);		// 初期任意軸
 	constexpr ConstColor VEC_PLAYER_RAY_COL = ConstColor(0.0f, 1.0f, 0.0f, 1.0f);		// プレイヤーの向きのレイの色
 	constexpr ConstColor VEC_QUAT_RAY_COL = ConstColor(1.0f, 0.0f, 0.0f, 1.0f);		// 任意軸のレイの色
-	constexpr std::string_view SHADOW_PATH = "data/TEXTURE/effect001.jpg";		// 影のテクスチャパス
 
-	constexpr float DEFAULT_ANGLE_ADD = 0.1f;			// 自動回転時の角度の増加値
 	constexpr float INSTANT_TURN_ANGLE = PI * 0.75f;	// これ以上向きが変わると即時に振り向く角度
 	constexpr float INSTANT_DOWN_ANGLE = PI * 0.5f;		// これ以上向きが変わると速度が減速する角度
-	constexpr float DIAGONAL_FRONT_ANGLE = PI * 1.25f;	// 斜め前方向の入力時の角度 (カメラ基準)
 	constexpr int AFTERIMAGE_LIFE = 15;				// 残像の寿命
 	constexpr float AFTERIMAGE_START_ALPHA = 0.5f;		// 残像の開始α値
 	constexpr float EAT_SCALE_RATE = 1.01f;			// アイテムを食べた時の拡大率
 	constexpr float EAT_ROT_SPEED_RATE = 0.99f;		// アイテムを食べた時の回転速度の倍率
-	constexpr float STICK_DEADZONE = 0.05f;				// 動いたと感知するデッドゾーン
 	constexpr float GRAVITY = 0.25f;		// 重力
 
 	// デバッグ用ステータス変更

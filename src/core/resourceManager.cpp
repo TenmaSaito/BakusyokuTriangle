@@ -8,7 +8,6 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "core/resourceManager.h"
-#include "core/resourceable.h"
 #include "render/texture.h"
 #include "render/shader.h"
 #include "render/xfile.h"
