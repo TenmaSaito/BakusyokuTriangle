@@ -119,10 +119,13 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 	D3DXVec3Normalize(&vecMove, &vecMove);
 
 	// 反射ベクトルを求める
-	vecReflect = vecMove - (2 * vecToPlayer * D3DXVec3Dot(&vecMove, &vecToPlayer));
+	float fDot = D3DXVec3Dot(&vecMove, &vecToPlayer);
+	if (fDot > 0.0f) fDot *= -1;		// 反射ベクトルが内側に向かう場合スキップ
+
+	vecReflect = vecMove - (2 * vecToPlayer * fDot);
 
 	Vector2 vecXZ = Vec3::ToVector2(vecReflect, Vec3::Axis::Y);
-	m_pPlayer->AddForceUnreverse(Vec2::Direction(-vecXZ, VECTOR2_NULL), m_fPower * Vec2::Length(vecXZ), 5);
+	m_pPlayer->AddForceUnreverse(Vec2::Direction(-vecXZ, VECTOR2_NULL), (std::max)(m_fPower * Vec2::Length(vecXZ), 0.1f), 5);
 	m_pStage->SetInvalidFrame(5);
 
 #ifdef _DEBUG
