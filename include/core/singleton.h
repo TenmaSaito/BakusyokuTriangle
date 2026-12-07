@@ -1,0 +1,34 @@
+//==================================================================================
+// 
+// シングルトンインターフェースのヘッダーファイル [singleton.h]
+// Author : TENMA SAITO
+// 
+//==================================================================================
+#ifndef _SINGLETON_H_		// インクルードガード
+#define _SINGLETON_H_
+
+//**********************************************************************************
+// *** シングルトンインターフェース ***
+//**********************************************************************************
+template<class T> class ISingleton
+{
+public:
+	static T *GetInstance(void);
+
+protected:
+	ISingleton() = default;
+	~ISingleton() = default;
+
+	ISingleton(const ISingleton &) = delete;
+	ISingleton &operator=(const ISingleton &) = delete;
+};
+
+//==================================================================================
+// --- インスタンス取得処理 ---
+//==================================================================================
+template<class T> T *ISingleton<T>::GetInstance(void)
+{
+	static T instance;
+	return &instance;
+}
+#endif
