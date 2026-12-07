@@ -42,6 +42,7 @@ public:
 	void AddForceUp(const float fValue);
 	void AddForceUnreverse(const float fRotDest, const float fValueRot, const int nFrameUnclamp);
 	float GetRadius(void) const { return m_fRadius * m_fScaling; }
+	const Vector3 *GetMove(void) const { return &m_move; }
 	void Eat(void);
 
 	static CPlayer *Find(void);	// シーン上のインスタンスを検索
