@@ -432,6 +432,12 @@
     <ClCompile Include="src\game\item\conveyorEatingRule.cpp">
       <Filter>src\game\item</Filter>
     </ClCompile>
+    <ClCompile Include="src\render\renderTarget.cpp">
+      <Filter>src\render</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\multiRenderingManager.cpp">
+      <Filter>src\render</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\core\directX.h">
@@ -766,6 +772,12 @@
     </ClInclude>
     <ClInclude Include="include\game\item\conveyorEatingRule.h">
       <Filter>include\game\item</Filter>
+    </ClInclude>
+    <ClInclude Include="include\render\renderTarget.h">
+      <Filter>include\render</Filter>
+    </ClInclude>
+    <ClInclude Include="include\render\multiRenderingManager.h">
+      <Filter>include\render</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
