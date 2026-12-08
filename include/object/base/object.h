@@ -13,6 +13,7 @@
 //**********************************************************************************
 #include "core/main.h"
 #include "util/enumUtil.h"
+#include "render/multiRenderingManager.h"
 #include <any>
 
 //**********************************************************************************
@@ -20,6 +21,9 @@
 //**********************************************************************************
 #define DEBUG_ASSERT_TYPE_NONE				// オブジェクトにタイプが指定されていなかった場合、アサーション
 
+//**********************************************************************************
+// *** 前方宣言 ***
+//**********************************************************************************
 namespace ManagerContext
 {
 	struct RenderContext;
@@ -98,7 +102,7 @@ public:
 	static int GetNumAll(void) { return m_nNumAll; }
 	static void ReleaseAll(void);
 	static void UpdateAll(const ManagerContext::RenderContext &context);
-	static void DrawAll(const ManagerContext::RenderContext &context);
+	static void DrawAll(const ManagerContext::RenderContext &context, const CMRTManager::TARGET target);
 	static void FlagCheckAll(void);
 	static void OnLostDeviceAll(void);
 	static void OnResetDeviceAll(void);
@@ -127,6 +131,7 @@ protected:
 	static constexpr std::string_view NOTIFY_WHEN_DEATH = "Death";			// 死んだ際に通知される文字列
 
 	void Release(void);
+	void SetRenderTarget(const CMRTManager::TARGET target) { m_target = target; }
 
 private:
 	static constexpr int MAX_OBJPRIORITY = 8;			// 優先順位の総数
@@ -144,6 +149,7 @@ private:
 	CObject *m_pNext= nullptr;			// 次のオブジェクトへのポインタ
 	int m_nPriority = 0;			// 優先順位の位置
 	TYPE m_type = TYPE::NONE;		// オブジェクトタイプ
+	CMRTManager::TARGET m_target = CMRTManager::TARGET::SCENE;		// レンダーターゲット
 	bool m_bDeath = false;			// 死亡フラグ
 	std::vector<std::pair<D3DRENDERSTATETYPE, DWORD>> m_vBeforeRenderState;		// 描画前に設定されるレンダーステートの種類
 	std::vector<std::pair<D3DRENDERSTATETYPE, DWORD>> m_vAfterRenderState;		// 描画後に設定されるレンダーステートの種類
