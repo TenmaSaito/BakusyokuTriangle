@@ -357,24 +357,19 @@ void CRenderer::Draw(const ManagerContext::RenderContext &context)
 	{// 描画開始が成功した場合
 		// カメラの設置
 		CCamera *pCurrentCamera = context.pFocus;		// 現在のシーンのフォーカス中カメラ
-		if (pCurrentCamera != nullptr)
-		{ // カメラが生成済みなら設置してビューポート変更
-			pCurrentCamera->Begin();
+		CCamera *pLcdCamera = context.pLcd;			// 現在のシーンのスマホ画面用カメラ
 
-			// レンダリングターゲット変更
-			ChangeTarget(pCurrentCamera);
+		if (SUCCEEDED(m_pMRTManager->Begin(CMRTManager::TARGET::LCD, m_pD3DDevice, pLcdCamera)))
+		{ // スマホ画面上の全てのオブジェクトを描画
+			CObject::DrawAll(context, CMRTManager::TARGET::LCD);
+			m_pMRTManager->End(m_pD3DDevice, pCurrentCamera);
 		}
 
-		// 画面クリア(バックバッファとZバッファのクリア)
-		m_pD3DDevice->Clear(0, NULL,
-			(D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER | D3DCLEAR_STENCIL),
-			CLEAR_COLOR, 1.0f, 0);
-
-		// 全てのオブジェクトを描画
-		CObject::DrawAll(context);
-
-		// カメラの設置終了
-		if (pCurrentCamera != nullptr) pCurrentCamera->End();
+		if (SUCCEEDED(m_pMRTManager->Begin(CMRTManager::TARGET::SCENE, m_pD3DDevice, pCurrentCamera)))
+		{ // シーン上の全てのオブジェクトを描画
+			CObject::DrawAll(context, CMRTManager::TARGET::SCENE);
+			m_pMRTManager->End(m_pD3DDevice, pCurrentCamera);
+		}
 
 #ifdef ENABLE_MULTI_TARGET_RENDERING
 		if (m_bEnableFeedBack == true)
@@ -400,9 +395,6 @@ void CRenderer::Draw(const ManagerContext::RenderContext &context)
 		// 描画終了
 		m_pD3DDevice->EndScene();
 	}
-
-	// テクスチャの入れ替え
-	SwapTarget();
 
 	// バックバッファとフロントバッファの入れ替え
 	m_pD3DDevice->Present(NULL, NULL, NULL, NULL);
@@ -546,7 +538,7 @@ void CRenderer::DrawFeedBack(void)
 	m_pD3DDevice->SetStreamSource(0, m_pVtxBuffMT, 0, sizeof(VERTEX_2D));
 
 	// テクスチャ0を設定
-	m_pD3DDevice->SetTexture(0, m_apTextureMT[1]);
+	m_pD3DDevice->SetTexture(0, m_pMRTManager->GetBackTexture(CMRTManager::TARGET::SCENE));
 
 	// 頂点フォーマット設定
 	m_pD3DDevice->SetFVF(FVF_VERTEX_2D);
@@ -582,7 +574,7 @@ void CRenderer::DrawScreen(void)
 	m_pD3DDevice->SetStreamSource(0, m_pVtxBuffMT, 0, sizeof(VERTEX_2D));
 
 	// テクスチャ0を設定
-	m_pD3DDevice->SetTexture(0, m_apTextureMT[0]);
+	m_pD3DDevice->SetTexture(0, m_pMRTManager->GetFrontTexture(CMRTManager::TARGET::SCENE));
 
 	// 頂点フォーマット設定
 	m_pD3DDevice->SetFVF(FVF_VERTEX_2D);
