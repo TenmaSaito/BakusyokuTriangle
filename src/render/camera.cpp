@@ -144,7 +144,7 @@ void CCamera::SetCamera(void)
 		// フォグブレンディングを有効化
 		pDevice->SetRenderState(D3DRS_FOGENABLE, TRUE);
 
-		// フォグカラ―を設定
+		// フォグカラーを設定
 		pDevice->SetRenderState(D3DRS_FOGCOLOR, m_colFog);
 
 		// フォグパラメータを設定

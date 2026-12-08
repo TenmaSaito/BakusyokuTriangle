@@ -11,7 +11,7 @@
 #include "game/player/player.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "input/input.h"
+#include "input/inputKeyboard.h"
 #include "debug/debugproc.h"
 #include "math/vec2math.h"
 #include "math/vec3math.h"

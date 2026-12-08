@@ -10,6 +10,14 @@
 #include "game/item/eatingRule.h"
 #include "util/enumUtil.h"
 
+//**********************************************************************************
+// *** 定数宣言 ***
+//**********************************************************************************
+namespace
+{
+	constexpr float COMBO_BONUS_RATE = 0.1f;		// 1コンボごとに増えるスコアの倍率
+}
+
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
@@ -38,7 +46,7 @@ CEatingRule::EAT_RESULT CEatingRule::OnEat(const CItem::TYPE eat)
 		return EAT_RESULT::WRONG;
 	}
 
-	m_nCurrentScore = (int)((float)m_aItemScore[CItem::ConvertToArrayIndex(eat)] * (1.0f + ((float)m_nCombo * 0.1f)));	// アイテムに登録された点数
+	m_nCurrentScore = (int)((float)m_aItemScore[CItem::ConvertToArrayIndex(eat)] * (1.0f + ((float)m_nCombo * COMBO_BONUS_RATE)));	// アイテムに登録された点数
 	m_nScore += m_nCurrentScore;						// スコアに加算
 	m_nCombo++;		// コンボを加算
 	m_nextType = EnumUtil::AddEnum(m_nextType, 1);		// 次に取得すべきアイテムの種類を進める

@@ -12,7 +12,7 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "sound/sound.h"
-#include "input/input.h"
+#include "input/inputKeyboard.h"
 #include "input/joypad.h"
 #include "render/texture.h"
 #include "render/camera.h"

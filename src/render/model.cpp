@@ -1,6 +1,6 @@
 //==================================================================================
 // 
-// オブジェクトXクラスのソースファイル [objectX.cpp]
+// モデルクラスのソースファイル [model.cpp]
 // Author : TENMA SAITO
 // Date   : 2026/6/1
 // 
@@ -225,7 +225,7 @@ void CModel::Draw(void)
 		// マテリアルの設定
 		pDevice->SetMaterial(&pMat[nCntMat].MatD3D);
 
-		// テクスチャの設定 (指定テクスチャインデックスが無効出なければそちらを優先)
+		// テクスチャの設定
 		pDevice->SetTexture(0, pTexture->GetAddress(m_vIdx[nCntMat]));
 
 		// モデル(パーツ)の描画

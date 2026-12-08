@@ -28,6 +28,7 @@ namespace
 	constexpr float SIZE_RATE_MAX = 1.8f;				// 大きさの倍率の最大値
 	constexpr float POS_OFFSET_MAX = 0.4f;				// 配置位置のずれの最大値 (マス単位)
 	constexpr float SCREEN_MARGIN = 1.1f;				// 画面端の隙間を防ぐための配置範囲の拡大率 (1.0で画面ぴったり)
+	constexpr float COLUMN_OFFSET = 0.25f;				// 列の配置位置の基準のずれ (マス単位)
 	constexpr float ROTATION_SPEED = 0.006f;			// 回転速度 (ラジアン / フレーム)
 
 	// 既存Xファイルの頂点範囲から求めた中心の高さ
@@ -187,7 +188,7 @@ void CFoodBackground::UpdateLayout(const CCamera *pCamera)
 		const int nColumn = nCntDecoration % FOOD_BACKGROUND_COLUMN;	// 列番号
 		const int nRow = nCntDecoration / FOOD_BACKGROUND_COLUMN;		// 行番号
 		const float fShift = (nRow % 2 == 0) ? 0.0f : 0.5f;				// 行ごとの横ずれ (マス単位)
-		const float fScreenX = -SCREEN_MARGIN + fCellWidth * (nColumn + 0.25f + fShift + decoration.posOffset.x);	// 画面上の相対位置X (-1 ～ 1)
+		const float fScreenX = -SCREEN_MARGIN + fCellWidth * (nColumn + COLUMN_OFFSET + fShift + decoration.posOffset.x);	// 画面上の相対位置X (-1 ～ 1)
 		const float fScreenY = SCREEN_MARGIN - fCellHeight * (nRow + 0.5f + decoration.posOffset.y);				// 画面上の相対位置Y (-1 ～ 1)
 
 		// 画面上の位置をワールド座標に変換

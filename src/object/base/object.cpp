@@ -221,7 +221,7 @@ void CObject::OnResetDeviceAll(void)
 		{ // nullptrになるまで繰り返す
 			CObject *pObjectNext = pObject->m_pNext;	// 次のオブジェクトへのポインタ
 
-			// オブジェクトのデバイスロスト時処理
+			// オブジェクトのデバイスリセット時処理
 			pObject->OnResetDevice();
 
 			pObject = pObjectNext;		// ポインタを次のオブジェクトへのポインタに変更

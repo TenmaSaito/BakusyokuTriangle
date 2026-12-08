@@ -10,13 +10,28 @@
 #include "game/spring.h"
 #include "scene/sceneContext.h"
 #include "core/serviceLocator.h"
-#include "input/input.h"
+#include "input/inputMouse.h"
 #include "game/player/player.h"
 #include "game/stage/stage.h"
 #include "render/camera.h"
 #include "math/vec3math.h"
 #include "math/vec2math.h"
 #include "util/util.h"
+
+//**********************************************************************************
+// *** 定数宣言 ***
+//**********************************************************************************
+namespace
+{
+	constexpr float MIN_BOUNCE_POWER = 0.1f;		// 跳ね返す力の最小値
+	constexpr int BOUNCE_UNCLAMP_FRAME = 5;		// 跳ね返した後、プレイヤーの最大速度制限を解除するフレーム数
+	constexpr int BOUNCE_STAGE_STOP_FRAME = 5;		// 跳ね返した後、ステージの更新(傾き)を止めるフレーム数
+#ifdef _DEBUG
+	constexpr float DEBUG_RAY_LENGTH = 10000.0f;		// マウス操作用のレイの長さ
+	constexpr float DEBUG_RAY_EPSILON = 0.0001f;		// レイが床と平行とみなす閾値
+	constexpr float DEBUG_ROT_DIVISOR = 100.0f;		// マウスの移動量を回転量に変換する除数
+#endif
+}
 
 //==================================================================================
 // --- 生成処理 ---
@@ -125,8 +140,8 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 	vecReflect = vecMove - (2 * vecToPlayer * fDot);
 
 	Vector2 vecXZ = Vec3::ToVector2(vecReflect, Vec3::Axis::Y);
-	m_pPlayer->AddForceUnreverse(Vec2::Direction(-vecXZ, VECTOR2_NULL), (std::max)(m_fPower * Vec2::Length(vecXZ), 0.1f), 5);
-	m_pStage->SetInvalidFrame(5);
+	m_pPlayer->AddForceUnreverse(Vec2::Direction(-vecXZ, VECTOR2_NULL), (std::max)(m_fPower * Vec2::Length(vecXZ), MIN_BOUNCE_POWER), BOUNCE_UNCLAMP_FRAME);
+	m_pStage->SetInvalidFrame(BOUNCE_STAGE_STOP_FRAME);
 
 #ifdef _DEBUG
 	CCamera *pFocus = context.pFocus;		// 現在のシーンのフォーカス中カメラ
@@ -134,8 +149,8 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 
 	CInputMouse *pMouse = CServiceLocator::GetInputMouse();
 	Vector3 ray = pFocus->GetRayToScreen(pMouse->GetPositionInClient());
-	if (IsHitByRay(*pFocus->GetPosV(), ray, 10000.0f)
-		&& fabsf(ray.y) > 0.0001f)
+	if (IsHitByRay(*pFocus->GetPosV(), ray, DEBUG_RAY_LENGTH)
+		&& fabsf(ray.y) > DEBUG_RAY_EPSILON)
 	{
 		if (pMouse->GetPress(CInputMouse::KEY::LEFT))
 		{
@@ -150,7 +165,7 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 		}
 		else if (pMouse->GetPress(CInputMouse::KEY::RIGHT))
 		{
-			float fValue = static_cast<float>(pMouse->GetMove(CInputMouse::SLOPE::LR)) / 100.0f;
+			float fValue = static_cast<float>(pMouse->GetMove(CInputMouse::SLOPE::LR)) / DEBUG_ROT_DIVISOR;
 			Vector3 rot = *GetRotation();
 			rot.y += fValue;
 			SetRotation(rot);

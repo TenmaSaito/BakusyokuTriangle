@@ -216,6 +216,8 @@
     <ClCompile Include="src\game\stage\stage.cpp" />
     <ClCompile Include="src\game\stage\wall.cpp" />
     <ClCompile Include="src\input\input.cpp" />
+    <ClCompile Include="src\input\inputKeyboard.cpp" />
+    <ClCompile Include="src\input\inputMouse.cpp" />
     <ClCompile Include="src\input\inputAction.cpp" />
     <ClCompile Include="src\input\inputActionMap.cpp" />
     <ClCompile Include="src\input\inputBinding.cpp" />
@@ -254,6 +256,7 @@
     <ClCompile Include="src\render\shader.cpp" />
     <ClCompile Include="src\render\texture.cpp" />
     <ClCompile Include="src\render\xfile.cpp" />
+    <ClCompile Include="src\render\xInfo.cpp" />
     <ClCompile Include="src\scene\game.cpp" />
     <ClCompile Include="src\scene\ranking.cpp" />
     <ClCompile Include="src\scene\scene.cpp" />
@@ -265,6 +268,7 @@
     <ClCompile Include="src\scene\transition\sceneTransition.cpp" />
     <ClCompile Include="src\sound\audioLoader.cpp" />
     <ClCompile Include="src\sound\sound.cpp" />
+    <ClCompile Include="src\sound\soundCallbacker.cpp" />
     <ClCompile Include="src\ui\bitePause.cpp" />
     <ClCompile Include="src\ui\nextInfo.cpp" />
     <ClCompile Include="src\ui\pause.cpp" />
@@ -314,6 +318,8 @@
     <ClInclude Include="include\game\stage\stage.h" />
     <ClInclude Include="include\game\stage\wall.h" />
     <ClInclude Include="include\input\input.h" />
+    <ClInclude Include="include\input\inputKeyboard.h" />
+    <ClInclude Include="include\input\inputMouse.h" />
     <ClInclude Include="include\input\inputAction.h" />
     <ClInclude Include="include\input\inputActionMap.h" />
     <ClInclude Include="include\input\inputBinding.h" />
@@ -360,9 +366,12 @@
     <ClInclude Include="include\render\vertex2D.h" />
     <ClInclude Include="include\render\vertex3D.h" />
     <ClInclude Include="include\render\xfile.h" />
+    <ClInclude Include="include\render\xInfo.h" />
     <ClInclude Include="include\scene\game.h" />
+    <ClInclude Include="include\scene\gameSetting.h" />
     <ClInclude Include="include\scene\ranking.h" />
     <ClInclude Include="include\scene\scene.h" />
+    <ClInclude Include="include\scene\sceneSetting.h" />
     <ClInclude Include="include\scene\sceneManager.h" />
     <ClInclude Include="include\scene\templateScene.h" />
     <ClInclude Include="include\scene\title.h" />
@@ -371,6 +380,7 @@
     <ClInclude Include="include\scene\transition\sceneTransition.h" />
     <ClInclude Include="include\sound\audioLoader.h" />
     <ClInclude Include="include\sound\sound.h" />
+    <ClInclude Include="include\sound\soundCallbacker.h" />
     <ClInclude Include="include\ui\bitePause.h" />
     <ClInclude Include="include\ui\nextInfo.h" />
     <ClInclude Include="include\ui\pause.h" />

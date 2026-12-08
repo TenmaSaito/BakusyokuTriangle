@@ -10,7 +10,6 @@
 #include "game/stage/stage.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "input/input.h"
 #include "input/joypad.h"
 #include "input/inputSystem.h"
 #include "input/inputAction.h"

@@ -62,7 +62,7 @@ using Matrix = D3DXMATRIX;
 // *** 定数宣言 ***
 //**********************************************************************************
 constexpr int SCREEN_WIDTH = 1280;			// ウィンドウの横幅
-constexpr int SCREEN_HEIGHT = 720;			// ウィンドウの横幅
+constexpr int SCREEN_HEIGHT = 720;			// ウィンドウの縦幅
 constexpr float PI = D3DX_PI;				// π
 constexpr float DOUBLE_PI = PI * 2.0f;		// 2π
 constexpr float HALF_PI = PI * 0.5f;		// 1/2π

@@ -58,7 +58,7 @@ HRESULT CObject3D::Init(const Vector3 &pos,
 {
 	CRenderer *pRenderer = CServiceLocator::GetRenderer();			// レンダラーへのポインタ
 	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();			// デバイスへのポインタ
-	HRESULT hr;						// テクスチャ読み込みの判定
+	HRESULT hr;						// 頂点バッファ生成の判定
 	VERTEX_3D *pVtx = nullptr;		// 頂点情報へのポインタ
 
 	// 頂点バッファ作成
@@ -159,7 +159,7 @@ void CObject3D::Draw(const ManagerContext::RenderContext &context)
 // --- 位置の変更処理 ---
 //==================================================================================
 void CObject3D::SetPosition(const Vector3 &position)
-{ // 位置の変更及び変更フラグを立てる
+{ // 位置を変更
 	m_pos = position;
 }
 
@@ -167,7 +167,7 @@ void CObject3D::SetPosition(const Vector3 &position)
 // --- 角度の変更処理 ---
 //==================================================================================
 void CObject3D::SetRotation(const Vector3 &rotation)
-{ // 角度の変更及び変更フラグを立てる
+{ // 角度を変更
 	m_rot = rotation;
 }
 
@@ -175,7 +175,7 @@ void CObject3D::SetRotation(const Vector3 &rotation)
 // --- サイズの変更処理 ---
 //==================================================================================
 void CObject3D::SetSize(const Vector2& size)
-{ // サイズの変更及び変更フラグを立てる
+{ // サイズを変更し、頂点に反映
 	VERTEX_3D *pVtx = nullptr;		// 頂点情報へのポインタ
 
 	m_size = size;		// サイズを保存
@@ -222,7 +222,7 @@ void CObject3D::SetColor(const Color &col)
 	// 頂点バッファをロック
 	m_pVtxBuff->Lock(0, 0, (void **)&pVtx, 0);
 
-	// 頂点座標設定
+	// 頂点カラー設定
 	Vertex3D::SetColor(pVtx, col);
 
 	// 頂点バッファをアンロック

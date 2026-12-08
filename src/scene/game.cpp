@@ -9,11 +9,12 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "scene/game.h"
+#include "scene/gameSetting.h"
 #include "network/rankingClient.h"
 #include "ui/score.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "input/input.h"
+#include "input/inputKeyboard.h"
 #include "input/joypad.h"
 #include "ui/timer.h"
 #include "util/filestream.h"

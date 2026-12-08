@@ -96,7 +96,7 @@ HRESULT CInstancingEffect::Init(const float fRadiusDecrease,
 	m_vNewData.reserve(static_cast<size_t>(MAX_ONCESET));
 
 	// 共有頂点バッファを生成
-	hr = pDevice->CreateVertexBuffer(sizeof(VERTEX_GEOMETRY) * 3,
+	hr = pDevice->CreateVertexBuffer(sizeof(VERTEX_GEOMETRY) * NUM_GEOMETRY_VERTEX,
 		D3DUSAGE_WRITEONLY,
 		NULL,
 		D3DPOOL_MANAGED,
@@ -160,7 +160,7 @@ HRESULT CInstancingEffect::Init(const float fRadiusDecrease,
 	}
 
 	// インデックスバッファ生成
-	hr = pDevice->CreateIndexBuffer(sizeof(WORD) * 3,
+	hr = pDevice->CreateIndexBuffer(sizeof(WORD) * NUM_GEOMETRY_VERTEX,
 		0,
 		D3DFMT_INDEX16,
 		D3DPOOL_MANAGED,
@@ -374,7 +374,7 @@ void CInstancingEffect::Draw(const ManagerContext::RenderContext &context)
 		pDevice->DrawIndexedPrimitive(D3DPT_TRIANGLELIST,
 			0,
 			0,
-			3,
+			NUM_GEOMETRY_VERTEX,
 			0,
 			1);
 	}
@@ -384,7 +384,7 @@ void CInstancingEffect::Draw(const ManagerContext::RenderContext &context)
 	pDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
 	pDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
 
-	// Zテストを無効にする
+	// Zテストの設定を元に戻す
 	pDevice->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
 	pDevice->SetRenderState(D3DRS_ZWRITEENABLE, TRUE);
 
@@ -454,7 +454,7 @@ void CInstancingEffect::FlushInstance(void)
 }
 
 //==================================================================================
-// --- インデックスバッファへの書き込み処理 ---
+// --- インスタンスバッファへの書き込み処理 ---
 //==================================================================================
 void CInstancingEffect::WriteRange(const UINT dstIdx,
 	const UINT srcIdx,

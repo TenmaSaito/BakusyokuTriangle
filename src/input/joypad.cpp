@@ -213,7 +213,7 @@ bool CJoypad::GetStick(const STICK stick, const float fRange, const int nPadID)
 
 	if (stick >= STICK::RIGHT)
 	{ // 右スティックの場合
-		// 上下判定ならLY,左右判定ならLXの値を取得
+		// 上下判定ならRY,左右判定ならRXの値を取得
 		sThumb = (stick == STICK::RIGHT_UP || stick == STICK::RIGHT_DOWN) ? pGamepad->sThumbRY : pGamepad->sThumbRX;
 
 		if (stick == STICK::RIGHT_UP || stick == STICK::RIGHT_RIGHT)

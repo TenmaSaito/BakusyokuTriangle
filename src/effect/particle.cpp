@@ -122,7 +122,7 @@ void CParticle::Update(const ManagerContext::RenderContext &context)
 
 	m_setting.nLife--;		// 寿命を減らす
 	if (m_setting.nLife <= 0)
-	{ // 寿命が尽きて、自身を参照するエフェクトがなくなった場合、終了
+	{ // 寿命が尽きた場合、終了
 		Uninit();
 	}
 }

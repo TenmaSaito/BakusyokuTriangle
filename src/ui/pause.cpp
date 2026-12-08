@@ -14,7 +14,8 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "sound/sound.h"
-#include "input/input.h"
+#include "input/inputKeyboard.h"
+#include "input/inputMouse.h"
 #include "input/joypad.h"
 #include "util/enumUtil.h"
 
@@ -134,11 +135,11 @@ void CPause::Update(void)
 	for (int nCntType = 0; nCntType < EnumUtil::ToUnderlying(TYPE::MAX); nCntType++)
 	{ // タイプ分繰り返し
 		if (nCntType == EnumUtil::ToUnderlying(m_type))
-		{ // 当たっていれば、サイズを拡大 + 現在のタイプを変更
+		{ // 選択中なら、サイズを拡大
 			m_apMenu[nCntType]->SetSize(DEFAULT_SIZE * MENU_SCALE_MAGNI);
 		}
 		else
-		{ // 当たっていなければ、サイズを戻す + タイプを無効値に設定
+		{ // 選択中でなければ、サイズを戻す
 			m_apMenu[nCntType]->SetSize(DEFAULT_SIZE);
 		}
 	}
@@ -173,7 +174,7 @@ void CPause::UpdateInput(void)
 	CSound *pSound = CServiceLocator::GetSound();				// サウンドへのポインタ
 	Vector3 mousePos = pMouse->GetPositionInClient();	// マウス座標
 
-	// タイプが範囲になった場合、アサーション
+	// タイプが範囲外になった場合、アサーション
 	assert(IsValid(m_type));
 
 	if (pKeyboard->GetTrigger(DIK_D)

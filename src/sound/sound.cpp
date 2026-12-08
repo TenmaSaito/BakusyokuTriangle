@@ -9,30 +9,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "sound/sound.h"
-
-//**********************************************************************************
-// *** コールバッククラス ***
-//**********************************************************************************
-class CSoundCallbacker : public IXAudio2VoiceCallback
-{
-public:
-	CSoundCallbacker();
-	~CSoundCallbacker();
-
-	void STDMETHODCALLTYPE OnBufferEnd(void *pBufferContext) override;
-	void STDMETHODCALLTYPE OnBufferStart(void *pBufferContext) override;
-	void STDMETHODCALLTYPE OnLoopEnd(void *pBufferContext) override;
-	void STDMETHODCALLTYPE OnStreamEnd(void) override;
-	void STDMETHODCALLTYPE OnVoiceError(void *pBufferContext, const HRESULT Error) override;
-	void STDMETHODCALLTYPE OnVoiceProcessingPassEnd(void) override;
-	void STDMETHODCALLTYPE OnVoiceProcessingPassStart(const UINT32 BytesRequired) override;
-	bool GetPlay(void) const;
-	HRESULT GetError(void) const;
-
-private:
-	bool m_bPlay = false;			// 再生状態
-	HRESULT m_error = S_OK;		// 最後に起きたエラー
-};
+#include "sound/soundCallbacker.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -113,7 +90,7 @@ HRESULT CSound::Init(const HWND hWnd)
 
 		if (m_pXAudio2 != nullptr)
 		{ // NULLでは無ければ
-			// XAudio2オブジェクトの開放
+			// XAudio2オブジェクトの解放
 			m_pXAudio2->Release();
 			m_pXAudio2 = nullptr;
 		}
@@ -286,7 +263,7 @@ void CSound::Uninit(void)
 		// コールバックインスタンスの破棄 (ソースボイス破棄後に行う)
 		delete buf.pCallback;
 
-		// オーディオデータの開放
+		// オーディオデータの解放
 		delete[] buf.pDataAudio;
 
 		// バッファを初期状態に戻す
@@ -302,7 +279,7 @@ void CSound::Uninit(void)
 
 	if (m_pXAudio2 != nullptr)
 	{
-		// XAudio2オブジェクトの開放
+		// XAudio2オブジェクトの解放
 		m_pXAudio2->Release();
 		m_pXAudio2 = nullptr;
 	}
@@ -393,7 +370,7 @@ void CSound::Stop(void)
 }
 
 //==================================================================================
-// --- セグメントの一時停止処理 (全て) ---
+// --- セグメントの一時停止処理 (ラベル指定) ---
 //==================================================================================
 void CSound::Pause(const bool bPause, const LABEL label)
 {
@@ -416,7 +393,7 @@ void CSound::Pause(const bool bPause, const LABEL label)
 }
 
 //==================================================================================
-// --- セグメントの一時停止処理 ---
+// --- セグメントの一時停止処理 (全て) ---
 //==================================================================================
 void CSound::Pause(const bool bPause)
 { // 一時停止
@@ -590,94 +567,4 @@ HRESULT CSound::ReadChunkData(const HANDLE hFile, void *pBuffer, const DWORD dwB
 	}
 
 	return S_OK;
-}
-
-//**********************************************************************************
-// *** コールバッククラス ***
-//**********************************************************************************
-//==================================================================================
-// --- コンストラクタ ---
-//==================================================================================
-CSoundCallbacker::CSoundCallbacker()
-{
-}
-
-//==================================================================================
-// --- デストラクタ ---
-//==================================================================================
-CSoundCallbacker::~CSoundCallbacker()
-{
-}
-
-//==================================================================================
-// --- バッファ―処理終了時呼び出し処理 ---
-//==================================================================================
-void STDMETHODCALLTYPE CSoundCallbacker::OnBufferEnd(void *pBufferContext)
-{
-	m_bPlay = false;
-}
-
-//==================================================================================
-// --- バッファ―処理開始時呼び出し処理 ---
-//==================================================================================
-void STDMETHODCALLTYPE CSoundCallbacker::OnBufferStart(void *pBufferContext)
-{
-	m_bPlay = true;
-}
-
-//==================================================================================
-// --- ループ終了時呼び出し処理 ---
-//==================================================================================
-void STDMETHODCALLTYPE CSoundCallbacker::OnLoopEnd(void *pBufferContext)
-{
-	m_bPlay = false;
-}
-
-//==================================================================================
-// --- 再生終了時呼び出し処理 ---
-//==================================================================================
-void STDMETHODCALLTYPE CSoundCallbacker::OnStreamEnd(void)
-{
-	m_bPlay = false;
-}
-
-//==================================================================================
-// --- エラー発生時呼び出し処理 ---
-//==================================================================================
-void STDMETHODCALLTYPE CSoundCallbacker::OnVoiceError(void *pBufferContext, const HRESULT Error)
-{
-	// エラーを保存
-	m_error = Error;
-}
-
-//==================================================================================
-// --- 音声の処理パス終了直後の呼び出し処理 ---
-//==================================================================================
-void STDMETHODCALLTYPE CSoundCallbacker::OnVoiceProcessingPassEnd(void)
-{
-
-}
-
-//==================================================================================
-// --- データを読み取る直前の呼び出し処理 ---
-//==================================================================================
-void STDMETHODCALLTYPE CSoundCallbacker::OnVoiceProcessingPassStart(const UINT32 BytesRequired)
-{
-
-}
-
-//==================================================================================
-// --- 再生状態取得処理 ---
-//==================================================================================
-bool CSoundCallbacker::GetPlay(void) const
-{
-	return m_bPlay;
-}
-
-//==================================================================================
-// --- 直近のエラー取得処理 ---
-//==================================================================================
-HRESULT CSoundCallbacker::GetError(void) const
-{
-	return m_error;
 }

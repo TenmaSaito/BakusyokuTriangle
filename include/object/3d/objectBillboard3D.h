@@ -57,7 +57,7 @@ public:
 	void SetStateFunctionAfterDraw(std::function<void(LPDIRECT3DDEVICE9)> after) { m_afterDraw = after; }
 
 protected:
-	static constexpr ConstVector2 DEFAULT_OBJBILL_SIZE = ConstVector2(100.0f, 100.0f);		// obj3Dの基本サイズ
+	static constexpr ConstVector2 DEFAULT_OBJBILL_SIZE = ConstVector2(100.0f, 100.0f);		// ビルボードの基本サイズ
 
 private:
 	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff = nullptr;	// 頂点バッファへのポインタ
