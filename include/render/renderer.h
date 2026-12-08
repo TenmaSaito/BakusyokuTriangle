@@ -23,6 +23,7 @@
 // *** 前方宣言 ***
 //**********************************************************************************
 class CCamera;
+class CMRTManager;
 
 namespace ManagerContext
 {
@@ -68,6 +69,7 @@ private:
 #endif
 	LPDIRECT3D9 m_pD3D = nullptr;					// Direct3Dオブジェクトへのポインタ
 	LPDIRECT3DDEVICE9 m_pD3DDevice = nullptr;		// 〃デバイスへのポインタ
+	std::unique_ptr<CMRTManager> m_pMRTManager;		// マルチレンダリングターゲットマネージャー
 	LPDIRECT3DSURFACE9 m_pRenderDef = nullptr;	// デフォルトインターフェース
 	LPDIRECT3DSURFACE9 m_pZBuffDef = nullptr;		// 〃Zバッファ
 	D3DVIEWPORT9 m_viewportDef = {};			// 〃ビューポート

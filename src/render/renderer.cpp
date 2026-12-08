@@ -9,6 +9,8 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "render/renderer.h"
+#include "render/multiRenderingManager.h"
+#include "render/renderTarget.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "debug/debugproc.h"
@@ -26,13 +28,9 @@ namespace
 	constexpr float MT_FOVY = 45.0f;		// マルチターゲット描画時の視野角 (度)
 	constexpr float MT_ZNEAR = 1.0f;		// マルチターゲット描画時の手前の描画距離
 	constexpr float MT_ZFAR = 10000.0f;	// マルチターゲット描画時の奥の描画距離
+	constexpr float FEEDBACK_SIZE = 8.0f;		// フィードバック用ポリゴンの差分
+	constexpr float FEEDBACK_ALPHA = 0.80f;		// フィードバック用ポリゴンのα値
 }
-
-//**********************************************************************************
-// *** マクロ定義 ***
-//**********************************************************************************
-constexpr float FEEDBACK_SIZE = 8.0f;		// フィードバック用ポリゴンの差分
-constexpr float FEEDBACK_ALPHA = 0.80f;		// フィードバック用ポリゴンのα値
 
 //==================================================================================
 // --- コンストラクタ ---
@@ -271,6 +269,29 @@ HRESULT CRenderer::Init(HWND hWnd, BOOL bWindow)
 	m_pD3DDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
 	m_pD3DDevice->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_CURRENT);
 
+	// マルチレンダリングターゲットマネージャーを作成
+	m_pMRTManager = std::make_unique<CMRTManager>();
+
+	CRenderTarget::Desc desc = {};		// レンダリングターゲット作成情報
+	std::unique_ptr pSceneRenderer = std::make_unique<CRenderTarget>();
+
+	// ベースとなるレンダリングターゲットを作成し、登録
+	desc.uWidth = SCREEN_WIDTH;
+	desc.uHeight = SCREEN_HEIGHT;
+	desc.dwClearCol = CLEAR_COLOR;
+	pSceneRenderer->Init(desc, m_pD3DDevice);
+	m_pMRTManager->Register(std::move(pSceneRenderer), CMRTManager::TARGET::SCENE);
+
+	CRenderTarget::Desc desc = {};		// レンダリングターゲット作成情報
+	std::unique_ptr pLcdRenderer = std::make_unique<CRenderTarget>();
+
+	// スマホの画面となるレンダリングターゲットを作成し、登録
+	desc.uWidth = SCREEN_WIDTH;
+	desc.uHeight = SCREEN_HEIGHT;
+	desc.dwClearCol = Color(0.0f, 0.0f, 0.0f, 1.0f);
+	pLcdRenderer->Init(desc, m_pD3DDevice);
+	m_pMRTManager->Register(std::move(pLcdRenderer), CMRTManager::TARGET::LCD);
+
 	// 初期化成功
 	return S_OK;
 }
@@ -298,6 +319,10 @@ void CRenderer::Uninit(void)
 
 	// テクスチャZバッファの破棄
 	SafeRelease(m_pZBuffMT);
+
+	// レンダリングターゲットを破棄
+	m_pMRTManager->UnRegisterAll();
+	m_pMRTManager.reset();
 
 	// Direct3Dデバイスの破棄
 	SafeRelease(m_pD3DDevice);
