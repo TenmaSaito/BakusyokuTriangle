@@ -45,7 +45,7 @@ void CMRTManager::UnRegisterAll(void)
 //==================================================================================
 // --- レンダーターゲットの設定処理 ---
 //==================================================================================
-HRESULT CMRTManager::Begin(const TARGET type, const LPDIRECT3DDEVICE9 pDevice)
+HRESULT CMRTManager::Begin(const TARGET type, const LPDIRECT3DDEVICE9 pDevice, CCamera *pCamera)
 { // レンダーターゲットクラスを確認
 	UINT uIdx = static_cast<UINT>(type);				// インデックス
 
@@ -56,8 +56,8 @@ HRESULT CMRTManager::Begin(const TARGET type, const LPDIRECT3DDEVICE9 pDevice)
 	decltype(auto) pTarget = m_apRenderTarget[uIdx];	// レンダーターゲット
 
 	// nullアクセス防止
-	assert(pTarget != nullptr);
-	if (pTarget == nullptr) return E_POINTER;
+	assert(pTarget != nullptr && pCamera != nullptr);
+	if (pTarget == nullptr || pCamera == nullptr) return E_POINTER;
 
 	// 現在のレンダリングターゲットとZバッファを取得
 	if (FAILED(pDevice->GetRenderTarget(0, &m_pRenderDef))
@@ -70,7 +70,7 @@ HRESULT CMRTManager::Begin(const TARGET type, const LPDIRECT3DDEVICE9 pDevice)
 	// レンダーターゲット変更
 	m_currentType = type;
 	pTarget->Swap();
-	if (FAILED(pTarget->Begin(pDevice)))
+	if (FAILED(pTarget->Begin(pDevice, pCamera)))
 	{ // レンダリングターゲットやZバッファ、ビューポートを戻す
 		if (FAILED(pDevice->SetRenderTarget(0, m_pRenderDef))
 			|| FAILED(pDevice->SetDepthStencilSurface(m_pZBuffDef))
@@ -95,7 +95,7 @@ HRESULT CMRTManager::Begin(const TARGET type, const LPDIRECT3DDEVICE9 pDevice)
 //==================================================================================
 // --- レンダーターゲットの終了処理 ---
 //==================================================================================
-HRESULT CMRTManager::End(const LPDIRECT3DDEVICE9 pDevice)
+HRESULT CMRTManager::End(const LPDIRECT3DDEVICE9 pDevice, CCamera *pCamera)
 { // レンダーターゲットクラスを確認
 	UINT uIdx = static_cast<UINT>(m_currentType);		// インデックス
 
@@ -106,11 +106,11 @@ HRESULT CMRTManager::End(const LPDIRECT3DDEVICE9 pDevice)
 	decltype(auto) pTarget = m_apRenderTarget[uIdx];	// レンダーターゲット
 
 	// nullアクセス防止
-	assert(pTarget != nullptr);
-	if (pTarget == nullptr) return E_POINTER;
+	assert(pTarget != nullptr && pCamera != nullptr);
+	if (pTarget == nullptr || pCamera == nullptr) return E_POINTER;
 
 	// ターゲットの終了
-	pTarget->End();
+	pTarget->End(pCamera);
 
 	// レンダリングターゲットやZバッファ、ビューポートを戻す
 	if (FAILED(pDevice->SetRenderTarget(0, m_pRenderDef))

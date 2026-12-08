@@ -46,9 +46,8 @@ public:
 		const Vector3 *pPosV,
 		const Vector3 *pPosR,
 		const Vector3 *pVecU);
-	HRESULT Begin(const LPDIRECT3DDEVICE9 pDevice);
-	void End(void);
-	void BindCamera(CCamera *pCamera) { m_pCamera = pCamera; }
+	HRESULT Begin(const LPDIRECT3DDEVICE9 pDevice, CCamera *pCam);
+	void End(CCamera *pCam);
 	LPDIRECT3DTEXTURE9 GetFrontTexture(void) const { return m_apTarget[0]; }
 	LPDIRECT3DTEXTURE9 GetBackTexture(void) const { return (m_desc.bDoubleBuffer) ? m_apTarget[1] : nullptr; }
 	void Swap(void);
@@ -61,7 +60,6 @@ private:
 	LPDIRECT3DSURFACE9 m_apSurface[2] = {}; // テクスチャレンダリング用インターフェース
 	LPDIRECT3DSURFACE9 m_pZBuff = nullptr;   // Zバッファ
 	D3DVIEWPORT9 m_vp = {};				// ビューポート
-	CCamera *m_pCamera = nullptr;		// カメラへのポインタ
 	Desc m_desc = {};			// 設定
 	DWORD m_dwClearFlag = 0;	// D3DCLEARフラグ
 };

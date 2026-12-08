@@ -169,12 +169,12 @@ HRESULT CRenderTarget::SetTarget(const LPDIRECT3DDEVICE9 pDevice,
 //==================================================================================
 // --- レンダーターゲット設定処理 (カメラの設定を利用) ---
 //==================================================================================
-HRESULT CRenderTarget::Begin(const LPDIRECT3DDEVICE9 pDevice)
-{
-	if (m_pCamera == nullptr) return E_FAIL;
+HRESULT CRenderTarget::Begin(const LPDIRECT3DDEVICE9 pDevice, CCamera *pCam)
+{ // null参照防止
+	if (pCam == nullptr) return E_FAIL;
 
 	// ビューポートが合っていない場合アサート
-	D3DVIEWPORT9 vp = *m_pCamera->GetViewport();
+	D3DVIEWPORT9 vp = *pCam->GetViewport();
 	assert(m_vp.Width >= vp.Width + vp.X 
 		&& m_vp.Height >= vp.Height + vp.Y);
 	
@@ -183,7 +183,7 @@ HRESULT CRenderTarget::Begin(const LPDIRECT3DDEVICE9 pDevice)
 	Clear(pDevice);		// ターゲットをクリア
 
 	// 紐づけられたカメラで描画開始
-	m_pCamera->Begin();
+	pCam->Begin();
 
 	// 成功
 	return S_OK;
@@ -192,10 +192,10 @@ HRESULT CRenderTarget::Begin(const LPDIRECT3DDEVICE9 pDevice)
 //==================================================================================
 // --- レンダーターゲット設定終了処理 (カメラの設定を利用) ---
 //==================================================================================
-void CRenderTarget::End(void)
+void CRenderTarget::End(CCamera *pCam)
 { // カメラが無いならスキップ
-	if (m_pCamera == nullptr) return;
-	m_pCamera->End();		// カメラを終了
+	if (pCam == nullptr) return;
+	pCam->End();		// カメラを終了
 }
 
 //==================================================================================

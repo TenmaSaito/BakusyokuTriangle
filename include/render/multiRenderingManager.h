@@ -14,6 +14,11 @@
 #include "render/renderTarget.h"
 
 //**********************************************************************************
+// *** ëOï˚êÈåæ ***
+//**********************************************************************************
+class CCamera;
+
+//**********************************************************************************
 // *** MRTä«óùÉNÉâÉX ***
 //**********************************************************************************
 class CMRTManager
@@ -32,8 +37,8 @@ public:
 
 	void Register(std::unique_ptr<CRenderTarget> pRender, TARGET type);
 	void UnRegisterAll(void);
-	HRESULT Begin(const TARGET type, const LPDIRECT3DDEVICE9 pDevice);
-	HRESULT End(const LPDIRECT3DDEVICE9 pDevice);
+	HRESULT Begin(const TARGET type, const LPDIRECT3DDEVICE9 pDevice, CCamera *pCamera);
+	HRESULT End(const LPDIRECT3DDEVICE9 pDevice, CCamera *pCamera);
 	LPDIRECT3DTEXTURE9 GetFrontTexture(const TARGET type);
 	LPDIRECT3DTEXTURE9 GetBackTexture(const TARGET type);
 
