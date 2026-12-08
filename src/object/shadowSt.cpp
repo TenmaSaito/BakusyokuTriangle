@@ -14,6 +14,14 @@
 #include "math/matrix.h"
 #include "util/util.h"
 
+//**********************************************************************************
+// *** ’è”éŒ¾ ***
+//**********************************************************************************
+namespace
+{
+	constexpr ConstColor SHADOW_POLYGON_COLOR = ConstColor(0.0f, 0.0f, 0.0f, 0.5f);	// ‰e‚ð•`‰æ‚·‚é‰æ–Ê‘S‘Ì‚Ìƒ|ƒŠƒSƒ“‚ÌF
+}
+
 //==================================================================================
 // --- ¶¬ˆ— ---
 //==================================================================================
@@ -54,7 +62,7 @@ HRESULT CShadowSt::Init(const Matrix *pTarget,
 
 	// ‰æ–Ê‘S‘Ì‚ð•¢‚¤ƒ|ƒŠƒSƒ“‚ðì¬
 	m_pPolygon.reset(CPolygon2D::Create(SCREEN_MIDDLE, VECTOR3_NULL, SCREEN_SIZE));
-	m_pPolygon->SetColor(Color(0.0f, 0.0f, 0.0f, 0.5f));
+	m_pPolygon->SetColor(SHADOW_POLYGON_COLOR);
 	return S_OK;
 }
 

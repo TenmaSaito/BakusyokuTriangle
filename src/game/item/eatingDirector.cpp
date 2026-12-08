@@ -1,6 +1,6 @@
 //==================================================================================
 // 
-// アイテム取得時演出の管理クラスのソースファイル [item.cpp]
+// アイテム取得時演出の管理クラスのソースファイル [eatingDirector.cpp]
 // Author : TENMA SAITO
 // 
 //==================================================================================
@@ -132,12 +132,12 @@ void CEatingDirector::WaveClear(const int nScore)
 void CEatingDirector::SetDirection(const int nSoundType, const Color col)
 {
 	if (m_pSound != nullptr)
-	{ // 失敗音再生
+	{ // 効果音再生
 		m_pSound->Play(static_cast<CSound::LABEL>(nSoundType));
 	}
 
 	if (m_pScreenEffect != nullptr)
-	{ // 赤いフラッシュ演出
+	{ // 指定色のフラッシュ演出
 		m_pScreenEffect->SetColor(col);
 		m_pScreenEffect->Flash(FLASH_ALPHA);
 	}

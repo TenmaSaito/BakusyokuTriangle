@@ -1,6 +1,6 @@
 //==================================================================================
 // 
-// マップスクリプト読み込みクラスのヘッダーファイル [mapLoader.cpp]
+// マップスクリプト読み込みクラスのソースファイル [mapLoader.cpp]
 // Author : TENMA SAITO
 // 
 //==================================================================================
@@ -72,7 +72,7 @@ HRESULT CMapLoader::Load(std::string_view path)
 			int nIdxTexture = IResourceable::INVALID_RESOURCE_ID;	// テクスチャ無効値
 
 			while (1)
-			{ // プレイヤーの設置に必要な各情報を読み込み
+			{ // タイマーの設置に必要な各情報を読み込み
 				// コメント・タブスペースを消去した文字列を一列読み込み
 				std::optional<std::string> data = ReadCleanLine();
 				if (data.has_value() == false)
@@ -91,7 +91,7 @@ HRESULT CMapLoader::Load(std::string_view path)
 					pos = StringUtil::ToVector3(*value);
 				}
 				else if (auto value = StringUtil::GetValue(sLine, "SIZE = "))
-				{ // 位置の情報だった場合、読み込み
+				{ // サイズの情報だった場合、読み込み
 					size = StringUtil::ToVector2(*value);
 				}
 				else if (auto value = StringUtil::GetValue(sLine, "TIME = "))
@@ -101,7 +101,7 @@ HRESULT CMapLoader::Load(std::string_view path)
 				else if (auto value = StringUtil::GetValue(sLine, "TEXTURE_FILENAME = "))
 				{ // テクスチャパス情報だった場合、コメント消去後読み込み
 					std::string_view filename = *value;		// 見つかった文字列
-					sTexturePath = filename;		// モデルのパスを保存
+					sTexturePath = filename;		// テクスチャのパスを保存
 				}
 			}
 		}
@@ -132,7 +132,7 @@ HRESULT CMapLoader::Load(std::string_view path)
 					pos = StringUtil::ToVector3(*value);
 				}
 				else if (auto value = StringUtil::GetValue(sLine, "RADIUS = "))
-				{ // 位置の情報だった場合、読み込み
+				{ // 半径の情報だった場合、読み込み
 					fRadius = StringUtil::ToFloat(*value);
 				}
 				else if (auto value = StringUtil::GetValue(sLine, "MODEL_FILENAME = "))
@@ -208,7 +208,7 @@ HRESULT CMapLoader::Load(std::string_view path)
 					pos = StringUtil::ToVector3(*value);
 				}
 				else if (auto value = StringUtil::GetValue(sLine, "ROT = "))
-				{ // 位置の情報だった場合、読み込み
+				{ // 角度の情報だった場合、読み込み
 					rot = StringUtil::ToVector3(*value);
 				}
 				else if (auto value = StringUtil::GetValue(sLine, "SIZE = "))

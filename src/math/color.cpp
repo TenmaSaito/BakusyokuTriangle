@@ -175,7 +175,7 @@ const DirectX::XMVECTORF32 *FindXMVECTORF32Color(const Colors::COLOR color)
 		&DirectX::Colors::PowderBlue           ,	// パウダーブルー（おしろいの青）
 		&DirectX::Colors::Purple               ,	// 紫
 		&DirectX::Colors::Red                  ,	// 赤
-		&DirectX::Colors::RosyBrown            ,	// ロージーブラン（バラ色の茶色）
+		&DirectX::Colors::RosyBrown            ,	// ロージーブラウン（バラ色の茶色）
 		&DirectX::Colors::RoyalBlue            ,	// ロイヤルブルー（英国王室の青）
 		&DirectX::Colors::SaddleBrown          ,	// サドルブラウン（革の鞍の茶色）
 		&DirectX::Colors::Salmon               ,	// サーモン（鮭色）

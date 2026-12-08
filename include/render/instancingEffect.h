@@ -89,9 +89,10 @@ private:
 
 	static constexpr int MAX_INSTANCING = 10000000;			// インスタンシング描画の上限数
 	static constexpr int MAX_ONCESET = 1000;				// 一度にSet出来る最大数(これを超える場合、FlushInstanceが必要)
+	static constexpr int NUM_GEOMETRY_VERTEX = 3;			// 1パーティクルの頂点数 (三角形1枚)
 	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff = nullptr;			// 頂点バッファ
 	LPDIRECT3DVERTEXBUFFER9 m_pInstBuff = nullptr;			// インスタンスバッファ
-	LPDIRECT3DVERTEXDECLARATION9 m_pVtxDeclBuff = nullptr;	// デクレ―ションバッファ
+	LPDIRECT3DVERTEXDECLARATION9 m_pVtxDeclBuff = nullptr;	// 頂点宣言
 	LPDIRECT3DINDEXBUFFER9 m_pIdxBuff = nullptr;			// インデックスバッファ
 	const Matrix *m_pMtxParent = nullptr;		// 親マトリックスへのポインタ
 	std::vector<InstanceData> m_vNewData;		// 新規で生成されたデータ配列

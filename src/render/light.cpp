@@ -1,6 +1,6 @@
 //==================================================================================
 // 
-// ライトクラスのソースファイル [camera.cpp]
+// ライトクラスのソースファイル [light.cpp]
 // Author : TENMA SAITO
 // Date   : 2026/6/1
 // 
@@ -11,7 +11,7 @@
 #include "render/light.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "input/input.h"			// LIGHT_OPERABLE 有効時に使用
+#include "input/inputKeyboard.h"			// LIGHT_OPERABLE 有効時に使用
 #include "debug/debugproc.h"
 #include "math/vec3math.h"
 
@@ -26,8 +26,8 @@
 namespace
 {
 	constexpr float DEFAULT_FOVY = 45.0f;	// 視野角
-	constexpr float DEFAULT_ZN = 0.0f;		// 視野角
-	constexpr float DEFAULT_ZF = 10000.0f;	// 視野角
+	constexpr float DEFAULT_ZN = 0.0f;		// 描画の最短距離
+	constexpr float DEFAULT_ZF = 10000.0f;	// 描画の最長距離
 
 	constexpr ConstColor LIGHT_DIFFUSE[] =		// 各ライトの拡散光
 	{
@@ -68,43 +68,29 @@ void CLight::Init(void)
 	static_assert(std::size(LIGHT_DIRECTION) == DEFAULT_LIGHT_NUM);
 
 	LPDIRECT3DDEVICE9 pDevice = CServiceLocator::GetDevice();		// デバイスへのポインタ
-	Vector3 vecDir[DEFAULT_LIGHT_NUM];			// ライトの方向ベクトル
 
 	// ライトの情報を初期化
 	memset(&m_aLight[0], 0, sizeof(m_aLight));
 
-	// ライトの種類を設定
-	m_aLight[0].Type = D3DLIGHT_DIRECTIONAL;
-	m_aLight[1].Type = D3DLIGHT_DIRECTIONAL;
-	m_aLight[2].Type = D3DLIGHT_DIRECTIONAL;
+	for (int nCntLight = 0; nCntLight < DEFAULT_LIGHT_NUM; nCntLight++)
+	{ // ライトの数分設定
+		D3DLIGHT9 &light = m_aLight[nCntLight];		// 設定するライト
 
-	// ライトの拡散光を設定
-	m_aLight[0].Diffuse = Color(LIGHT_DIFFUSE[0]);
-	m_aLight[1].Diffuse = Color(LIGHT_DIFFUSE[1]);
-	m_aLight[2].Diffuse = Color(LIGHT_DIFFUSE[2]);
+		// ライトの種類を設定
+		light.Type = D3DLIGHT_DIRECTIONAL;
 
-	// ライトの方向を設定
-	vecDir[0] = LIGHT_DIRECTION[0];
-	D3DXVec3Normalize(&vecDir[0], &vecDir[0]);
-	m_aLight[0].Direction = vecDir[0];
+		// ライトの拡散光を設定
+		light.Diffuse = Color(LIGHT_DIFFUSE[nCntLight]);
 
-	vecDir[1] = LIGHT_DIRECTION[1];
-	D3DXVec3Normalize(&vecDir[1], &vecDir[1]);
-	m_aLight[1].Direction = vecDir[1];
+		// ライトの方向を設定
+		Vector3 vecDir = LIGHT_DIRECTION[nCntLight];		// ライトの方向ベクトル
+		D3DXVec3Normalize(&vecDir, &vecDir);
+		light.Direction = vecDir;
 
-	vecDir[2] = LIGHT_DIRECTION[2];
-	D3DXVec3Normalize(&vecDir[2], &vecDir[2]);
-	m_aLight[2].Direction = vecDir[2];
-
-	// ライトを設定する
-	pDevice->SetLight(0, &m_aLight[0]);
-	pDevice->SetLight(1, &m_aLight[1]);
-	pDevice->SetLight(2, &m_aLight[2]);
-
-	// ライトを有効にする
-	pDevice->LightEnable(0, TRUE);
-	pDevice->LightEnable(1, TRUE);
-	pDevice->LightEnable(2, TRUE);
+		// ライトを設定して有効にする
+		pDevice->SetLight(nCntLight, &light);
+		pDevice->LightEnable(nCntLight, TRUE);
+	}
 
 	// 操作するライトのインデックスを指定
 	m_nIdxLight = 0;

@@ -174,7 +174,7 @@ void CTimer::Uninit(void)
 void CTimer::Update(const ManagerContext::RenderContext &context)
 {
 	if (m_nTime > 0 && m_nCounter % COUNTDOWN_FRAME == 0 && m_bUpdate == true)
-	{ // 0秒より大きい且つ60秒経ったらカウントダウン
+	{ // 0秒より大きい且つCOUNTDOWN_FRAME経ったらカウントダウン
 		AddTimer(-1);
 	}
 

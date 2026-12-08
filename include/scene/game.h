@@ -15,7 +15,7 @@
 #include "game/rule/gamerule.h"
 
 //**********************************************************************************
-// *** タイトルクラス ***
+// *** ゲームクラス ***
 //**********************************************************************************
 class CGame : public CSceneBase<CGame, CScene::MODE::GAME>
 {
@@ -34,14 +34,5 @@ private:
 	void Start(const ManagerContext::SceneContext &sceneContext);
 
 	std::unique_ptr<CGameRule> m_pRule;		// ゲームルール
-};
-
-//**********************************************************************************
-// *** ゲームシーンの設定クラス ***
-//**********************************************************************************
-class CGameSetting : public CSceneSettingBase<CGame>
-{
-public:
-	CGameRule::RULE rule = CGameRule::RULE::POOL;		// 使用するゲームルール
 };
 #endif

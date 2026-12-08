@@ -1,6 +1,6 @@
 //==================================================================================
 // 
-// オブジェクトビルボードクラスのソースファイル [objectBillboard.cpp]
+// オブジェクトビルボードクラスのソースファイル [objectBillboard3D.cpp]
 // Author : TENMA SAITO
 // Date   : 2026/6/1
 // 
@@ -74,7 +74,7 @@ HRESULT CObjectBillboard3D::Init(const Vector3 &pos,
 {
 	CRenderer *pRenderer = CServiceLocator::GetRenderer();			// レンダラーへのポインタ
 	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();			// デバイスへのポインタ
-	HRESULT hr;					// テクスチャ読み込みの判定
+	HRESULT hr;					// 頂点バッファ生成の判定
 	VERTEX_3D *pVtx = NULL;		// 頂点情報へのポインタ
 
 	// 頂点バッファ作成
@@ -241,7 +241,7 @@ void CObjectBillboard3D::Draw(const ManagerContext::RenderContext &context)
 }
 
 //==================================================================================
-// --- サイズの変更処理 ---
+// --- 角度の変更処理 ---
 //==================================================================================
 void CObjectBillboard3D::SetRotation(const Vector3 &rotation)
 {
@@ -264,7 +264,7 @@ void CObjectBillboard3D::SetRotation(const Vector3 &rotation)
 // --- サイズの変更処理 ---
 //==================================================================================
 void CObjectBillboard3D::SetSize(const Vector2 &size)
-{ // サイズの変更及び変更フラグを立てる
+{ // サイズを変更し、頂点に反映
 	VERTEX_3D *pVtx = nullptr;		// 頂点情報へのポインタ
 
 	// 引数を保存

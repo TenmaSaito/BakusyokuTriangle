@@ -34,6 +34,7 @@ namespace
 	constexpr ConstVector3 SCORE_POS = ConstVector3(SCREEN_MIDDLE.x * 1.35f, 30.0f, 0.0f);	// スコアの位置 (左上)
 	constexpr ConstVector2 SCORE_SIZE = ConstVector2(350.0f, 70.0f);	// スコアの表示サイズ
 	constexpr int SCORE_DIGIT = 8;			// スコアの桁数
+	constexpr ConstVector3 FIELD_CAMERA_POS = ConstVector3(0.0f, 1500.0f, -400.0f);	// フィールドカメラの視点
 }
 
 //==================================================================================
@@ -56,7 +57,7 @@ CPool::~CPool()
 HRESULT CPool::Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
 { // フィールドカメラを設置 (カメラはゲームシーンが所有する)
 	CCameraHolder &cameras = pGame->GetCameras();
-	CCamera *pCamField = cameras.Add(CCamera::Create(Vector3(0.0f, 1500.0f, -400.0f), VECTOR3_NULL));
+	CCamera *pCamField = cameras.Add(CCamera::Create(FIELD_CAMERA_POS, VECTOR3_NULL));
 
 	// マップ読み込み
 	auto pMapLoader = std::make_unique<CMapLoader>();		// マップ読み込みインスタンス

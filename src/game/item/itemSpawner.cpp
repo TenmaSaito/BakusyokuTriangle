@@ -154,7 +154,7 @@ std::vector<std::pair<int, CItem *>> CItemSpawner::Generate(const int nNumItem,
 
 		nextType = EnumUtil::AddEnum(nextType, 1);		// 次に取得する食事の番号を更新
 		if (nextType >= CItem::TYPE::MAX)
-		{ // 最後まで言った場合は、最初に戻る
+		{ // 最後まで行った場合は、最初に戻る
 			nextType = EnumUtil::AddEnum(CItem::TYPE::NONE, 1);
 		}
 	}

@@ -12,7 +12,7 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
-#include "input/input.h"
+#include "input/inputKeyboard.h"
 #include "input/joypad.h"
 #include "render/light.h"
 #include "debug/debugproc.h"
@@ -55,6 +55,9 @@ namespace
 	constexpr float EAT_SCALE_RATE = 1.01f;			// アイテムを食べた時の拡大率
 	constexpr float EAT_ROT_SPEED_RATE = 0.99f;		// アイテムを食べた時の回転速度の倍率
 	constexpr float GRAVITY = 0.25f;		// 重力
+	constexpr ConstVector3 BUBBLE_OFFSET = ConstVector3(100.0f, 0.0f, 100.0f);	// 吹き出しの位置のオフセット
+	constexpr ConstVector2 BUBBLE_SIZE = ConstVector2(150.0f, 185.0f);			// 吹き出しの大きさ
+	constexpr ConstVector3 SHADOW_SCALE = ConstVector3(3.0f, 50.0f, 3.0f);		// 影の大きさ
 
 	// デバッグ用ステータス変更
 	constexpr int DEBUG_REPEAT_WAIT = 5;			// リピート入力の待機時間
@@ -142,8 +145,7 @@ HRESULT CPlayer::Init(const std::string_view pFilename,
 	Mtx::Identity(&m_mtxRot);
 
 	// 吹き出し生成
-	CSpeechBubble *pBubble = CSpeechBubble::Create(ConstVector3(100.0f, 0.0f, 100.0f),
-		ConstVector2(150.0f, 185.0f));
+	CSpeechBubble *pBubble = CSpeechBubble::Create(BUBBLE_OFFSET, BUBBLE_SIZE);
 	pBubble->SetParent(GetMatrix());
 	pBubble->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/next.png"));
 
@@ -160,7 +162,7 @@ HRESULT CPlayer::Init(const std::string_view pFilename,
 
 	// 影生成
 	m_pShadowSt = CShadowSt::Create(GetMatrix());
-	m_pShadowSt->SetScale(ConstVector3(3.0f, 50.0f, 3.0f));
+	m_pShadowSt->SetScale(SHADOW_SCALE);
 	return S_OK;
 }
 
@@ -367,7 +369,7 @@ void CPlayer::AddForce(const float fRotDest, const float fValueRot)
 	// 差分を正規化して、絶対値に変換
 	fValue = fabsf(Util::FixedRotation(fValue));
 	if (fValue >= INSTANT_TURN_ANGLE)
-	{ // プレイヤーの向きが前回とπ(+ε)分離れていたら、回転量をマイナスにし、角度即時適用
+	{ // プレイヤーの向きが前回とINSTANT_TURN_ANGLE以上離れていたら、回転量をマイナスにし、角度即時適用
 		m_fValueRot *= -1;
 
 		// 角度更新
@@ -437,21 +439,21 @@ void CPlayer::StatusChange(void)
 
 	// 拡大倍率
 	if (pKeyboard->GetRepeat(DIK_1, nRepeatWait, DEBUG_REPEAT_INTERVAL))
-	{ // ↑を押したとき
+	{ // 1を押したとき
 		m_fScaling += DEBUG_SCALE_STEP;
 	}
 	else if (pKeyboard->GetRepeat(DIK_2, nRepeatWait, DEBUG_REPEAT_INTERVAL))
-	{ // ↓を押したとき
+	{ // 2を押したとき
 		m_fScaling -= DEBUG_SCALE_STEP;
 	}
 
 	// 回転速度
 	if (pKeyboard->GetRepeat(DIK_Y, nRepeatWait, DEBUG_REPEAT_INTERVAL))
-	{ // ↑を押したとき
+	{ // Yを押したとき
 		m_fRotSpeed += DEBUG_ROT_SPEED_STEP;
 	}
 	else if (pKeyboard->GetRepeat(DIK_N, nRepeatWait, DEBUG_REPEAT_INTERVAL))
-	{ // ↓を押したとき
+	{ // Nを押したとき
 		m_fRotSpeed -= DEBUG_ROT_SPEED_STEP;
 	}
 }

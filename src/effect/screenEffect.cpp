@@ -98,6 +98,6 @@ void CScreenEffect::Draw(const ManagerContext::RenderContext &context)
 // --- フラッシュ処理 ---
 //==================================================================================
 void CScreenEffect::Flash(const float fAlpha)
-{ // α値を1.0fに戻す
+{ // 指定のα値にしてフラッシュさせる
 	SetAlpha(fAlpha);
 }

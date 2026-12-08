@@ -65,7 +65,7 @@ private:
 	std::unique_ptr<CEatingDirector> m_pEatingDirector;		// 演出管理
 	std::vector<std::pair<int, CItem*>> m_vItems;			// 生成したアイテムとインデックス
 	CPlayer *m_pPlayer = nullptr;		// プレイヤー
-	CStage *m_pStage = nullptr;			// 床
+	CStage *m_pStage = nullptr;			// ステージ
 	CCameraHolder *m_pCameras = nullptr;	// カメラの所有者 (演出用)
 	CCamera *m_pCamPlayer = nullptr;		// プレイヤーカメラ (演出用)
 	CCamera *m_pCamField = nullptr;		// フィールドカメラ (演出用)

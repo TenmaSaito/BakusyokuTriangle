@@ -201,6 +201,12 @@
     <ClCompile Include="src\input\input.cpp">
       <Filter>src\input</Filter>
     </ClCompile>
+    <ClCompile Include="src\input\inputKeyboard.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\input\inputMouse.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
     <ClCompile Include="src\input\inputAction.cpp">
       <Filter>src\input</Filter>
     </ClCompile>
@@ -300,6 +306,9 @@
     <ClCompile Include="src\render\xfile.cpp">
       <Filter>src\render</Filter>
     </ClCompile>
+    <ClCompile Include="src\render\xInfo.cpp">
+      <Filter>src\render</Filter>
+    </ClCompile>
     <ClCompile Include="src\scene\game.cpp">
       <Filter>src\scene</Filter>
     </ClCompile>
@@ -331,6 +340,9 @@
       <Filter>src\sound</Filter>
     </ClCompile>
     <ClCompile Include="src\sound\sound.cpp">
+      <Filter>src\sound</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sound\soundCallbacker.cpp">
       <Filter>src\sound</Filter>
     </ClCompile>
     <ClCompile Include="src\ui\bitePause.cpp">
@@ -488,6 +500,12 @@
     <ClInclude Include="include\input\input.h">
       <Filter>include\input</Filter>
     </ClInclude>
+    <ClInclude Include="include\input\inputKeyboard.h">
+      <Filter>include\input</Filter>
+    </ClInclude>
+    <ClInclude Include="include\input\inputMouse.h">
+      <Filter>include\input</Filter>
+    </ClInclude>
     <ClInclude Include="include\input\inputAction.h">
       <Filter>include\input</Filter>
     </ClInclude>
@@ -611,13 +629,22 @@
     <ClInclude Include="include\render\xfile.h">
       <Filter>include\render</Filter>
     </ClInclude>
+    <ClInclude Include="include\render\xInfo.h">
+      <Filter>include\render</Filter>
+    </ClInclude>
     <ClInclude Include="include\scene\game.h">
+      <Filter>include\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="include\scene\gameSetting.h">
       <Filter>include\scene</Filter>
     </ClInclude>
     <ClInclude Include="include\scene\ranking.h">
       <Filter>include\scene</Filter>
     </ClInclude>
     <ClInclude Include="include\scene\scene.h">
+      <Filter>include\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="include\scene\sceneSetting.h">
       <Filter>include\scene</Filter>
     </ClInclude>
     <ClInclude Include="include\scene\sceneManager.h">
@@ -639,6 +666,9 @@
       <Filter>include\scene\transition</Filter>
     </ClInclude>
     <ClInclude Include="include\sound\sound.h">
+      <Filter>include\sound</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sound\soundCallbacker.h">
       <Filter>include\sound</Filter>
     </ClInclude>
     <ClInclude Include="include\ui\bitePause.h">

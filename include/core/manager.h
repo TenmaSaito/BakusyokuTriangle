@@ -13,6 +13,7 @@
 //**********************************************************************************
 #include "core/main.h"
 #include "scene/scene.h"
+#include "scene/sceneSetting.h"
 #include "scene/sceneContext.h"
 #include "scene/sceneManager.h"
 #define ENABLE_INPUT_SYSTEM

@@ -152,7 +152,7 @@ HRESULT CRenderer::Init(HWND hWnd, BOOL bWindow)
 	}
 
 #ifdef ENABLE_FEEDBACK_EFFECT
-	for (int nCntMulti = 0; nCntMulti < 2; nCntMulti++)
+	for (int nCntMulti = 0; nCntMulti < FEEDBACK_TEX_NUM; nCntMulti++)
 	{
 		// レンダリングターゲット用テクスチャ作成
 		if (FAILED(m_pD3DDevice->CreateTexture(SCREEN_WIDTH,

@@ -26,6 +26,11 @@ namespace
     constexpr std::string_view TASK_PATH = "data/TEXTURE/task.png";     // 牙テクスチャ
     constexpr ConstVector2 MOUTH_SIZE_RATE = ConstVector2(3.0f, 2.0f);	// 口ポリゴンの画面サイズに対する倍率
     constexpr float LOWER_UV_OFFSET = 0.5f;			// 下牙のUVのずらし量 (牙の重なり防止)
+    constexpr float ADVANCE_END_PROGRESS = 0.72f;	// 口が進み終わり、閉じ始める進捗
+    constexpr float HINGE_START_RATE = 5.0f;		// 口の付け根のX位置の開始値 (画面幅に対する倍率)
+    constexpr float HINGE_MOVE_RATE = 3.5f;		// 口の付け根のX方向の移動量 (画面幅に対する倍率)
+    constexpr float OPEN_ANGLE = 0.20f;			// 口を開いている時の角度
+    constexpr float CLOSE_OVERLAP_RATE = 0.72f;	// 閉じた時の上下の牙の重なり量 (画面高さに対する倍率)
 }
 
 //==================================================================================
@@ -152,17 +157,17 @@ void CMouthTransition::EndTransition(int nTransitionTime)
 void CMouthTransition::ApplyPose(float progress)
 {
     // 口を開いたまま右から進み、最後に閉じる
-    const float advance = Smooth(progress < 0.72f ? progress / 0.72f : 1.0f);
-    const float close = Smooth(progress > 0.72f ? (progress - 0.72f) / 0.28f : 0.0f);
-    const float hingeX = SCREEN_WIDTH * (5.0f - 3.5f * advance);
+    const float advance = Smooth(progress < ADVANCE_END_PROGRESS ? progress / ADVANCE_END_PROGRESS : 1.0f);
+    const float close = Smooth(progress > ADVANCE_END_PROGRESS ? (progress - ADVANCE_END_PROGRESS) / (1.0f - ADVANCE_END_PROGRESS) : 0.0f);
+    const float hingeX = SCREEN_WIDTH * (HINGE_START_RATE - HINGE_MOVE_RATE * advance);
     const float hingeY = SCREEN_HEIGHT * 0.5f;
-    const float halfWidth = SCREEN_WIDTH * 1.5f;
-    const float halfHeight = SCREEN_HEIGHT;
-    const float angle = 0.20f * (1.0f - close);
+    const float halfWidth = SCREEN_WIDTH * MOUTH_SIZE_RATE.x * 0.5f;
+    const float halfHeight = SCREEN_HEIGHT * MOUTH_SIZE_RATE.y * 0.5f;
+    const float angle = OPEN_ANGLE * (1.0f - close);
     const float c = std::cos(angle);
     const float s = std::sin(angle);
     // 閉じる際は歯の高さ以上に重ね、不透明な部分で隙間を覆う
-    const float overlap = SCREEN_HEIGHT * 0.72f * close;
+    const float overlap = SCREEN_HEIGHT * CLOSE_OVERLAP_RATE * close;
 
     // CPolygon2D は中心を軸に rotation.y で回転するため、中心位置も移動する
     m_pUpper->SetRotation(Vector3(0.0f, -angle, 0.0f));

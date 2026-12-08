@@ -33,8 +33,6 @@ namespace
 		"data/MODEL/humbarg.x",
 		"data/MODEL/miso_soup.x",
 	};
-	// アイコン
-
 	// 食べている間のパーティクル
 	constexpr ConstVector3 EAT_PARTICLE_MOVE = VECTOR3_ONE * 0.1f;			// 移動量
 	constexpr ConstVector3 EAT_PARTICLE_MOVE_VARIATION = VECTOR3_ONE * 10.0f;	// 移動量のぶれ
@@ -52,6 +50,20 @@ namespace
 	constexpr int FOOD_PARTICLE_NUM = 8;			// 食べかすの数
 	constexpr float FOOD_PARTICLE_GRAVITY = 0.3f;	// 食べかすの重力
 	constexpr float FOOD_PARTICLE_BOUNCE = 0.8f;	// 食べかすの反発係数
+
+	// 影
+	constexpr ConstVector3 SHADOW_SCALE = ConstVector3(10.0f, 10.0f, 10.0f);	// 影の大きさ
+	constexpr ConstVector3 SHADOW_OFFSET = ConstVector3(0.0f, 50.0f, 0.0f);	// 影の位置のオフセット
+
+	// 獲得範囲を示すリング
+	constexpr float RING_RADIUS_INNER = 100.0f;		// リングの内径
+	constexpr float RING_WIDTH = 50.0f;				// リングの幅
+	constexpr int RING_NUM_BLOCK = 10;				// リングの分割数
+
+	// 浮遊・回転の動き
+	constexpr float ROTATE_SPEED = 0.01f;			// 1フレームの回転量
+	constexpr float FLOAT_FREQUENCY = 3.0f;			// 上下に揺れる速さ (回転量に対する倍率)
+	constexpr float FLOAT_AMPLITUDE = 0.5f;			// 上下に揺れる幅
 }
 
 //==================================================================================
@@ -102,11 +114,11 @@ HRESULT CItem::Init(const Vector3 &pos,
 
 	// 影生成
 	m_pShadowSt = CShadowSt::Create(GetMatrix());
-	m_pShadowSt->SetScale(ConstVector3(10.0f, 10.0f, 10.0f));
-	m_pShadowSt->SetOffset(ConstVector3(0.0f, 50.0f, 0.0f));
+	m_pShadowSt->SetScale(SHADOW_SCALE);
+	m_pShadowSt->SetOffset(SHADOW_OFFSET);
 
 	// メッシュリング生成
-	m_pRing = CMeshRing::Create(VECTOR3_NULL, VECTOR3_NULL, 100.0f, 50.0f, 10);
+	m_pRing = CMeshRing::Create(VECTOR3_NULL, VECTOR3_NULL, RING_RADIUS_INNER, RING_WIDTH, RING_NUM_BLOCK);
 	m_pRing->SetParent(GetMatrix());
 	return S_OK;
 }
@@ -138,10 +150,10 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 		return;
 	}
 
-	m_fRotate += 0.01f;
+	m_fRotate += ROTATE_SPEED;
 	Vector3 pos = *GetPosition();
 	Vector3 rot = *GetRotation();
-	pos.y += sinf(m_fRotate * 3.0f) * 0.5f;
+	pos.y += sinf(m_fRotate * FLOAT_FREQUENCY) * FLOAT_AMPLITUDE;
 	rot.y = m_fRotate;
 	SetPosition(pos);
 	SetRotation(rot);
@@ -149,7 +161,7 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 	float fLength = FLT_MAX;
 	fLength = Vec3::Length(*m_pPlayer->GetPosition(), *GetPosition());
 	if (fLength <= m_fRadius + m_pPlayer->GetRadius())
-	{ // 獲得半径内にいるかつプレイヤーが回転していれば、獲得ゲージを減らすため体力減少
+	{ // 獲得半径内にいれば、獲得ゲージを減らすため体力減少
 		m_nLife--;
 		
 		if (m_pParticle == nullptr)

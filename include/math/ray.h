@@ -46,7 +46,7 @@ private:
 
 	Vector3 m_start = VECTOR3_NULL;		// 始点
 	Vector3 m_end = VECTOR3_NULL;		// 終点
-	Vector3 m_vec = VECTOR3_NULL;		// 始点と方向ベクトル
+	Vector3 m_vec = VECTOR3_NULL;		// 方向ベクトル
 	Color m_color = COLOR_NULL;			// レイの色
 	float m_fLength = 0.0f;				// ベクトルの長さ
 };

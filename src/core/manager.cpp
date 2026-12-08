@@ -11,7 +11,8 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
-#include "input/input.h"
+#include "input/inputKeyboard.h"
+#include "input/inputMouse.h"
 #include "input/joypad.h"
 #include "debug/debugproc.h"
 #include "sound/sound.h"
@@ -238,7 +239,7 @@ HRESULT CManager::Init(const HINSTANCE hInstance, const HWND hWnd, const BOOL bW
 		// サウンドの初期化
 		hr = m_pSound->Init(hWnd);
 		if (FAILED(hr))
-		{ // デバッグ表示の初期化失敗
+		{ // サウンドの初期化失敗
 			MessageBox(hWnd, "サウンドの初期化に失敗しました！", "Failed", MB_ICONERROR);
 			return E_FAIL;
 		}
