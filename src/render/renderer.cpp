@@ -282,8 +282,8 @@ HRESULT CRenderer::Init(HWND hWnd, BOOL bWindow)
 	pSceneRenderer->Init(desc, m_pD3DDevice);
 	m_pMRTManager->Register(std::move(pSceneRenderer), CMRTManager::TARGET::SCENE);
 
-	CRenderTarget::Desc desc = {};		// レンダリングターゲット作成情報
 	std::unique_ptr pLcdRenderer = std::make_unique<CRenderTarget>();
+	desc = {};
 
 	// スマホの画面となるレンダリングターゲットを作成し、登録
 	desc.uWidth = SCREEN_WIDTH;
