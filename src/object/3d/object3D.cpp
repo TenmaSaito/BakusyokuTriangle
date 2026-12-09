@@ -144,7 +144,8 @@ void CObject3D::Draw(const ManagerContext::RenderContext &context)
 	pDevice->SetStreamSource(0, m_pVtxBuff, 0, sizeof(VERTEX_3D));
 
 	// テクスチャ設定
-	pDevice->SetTexture(0, pTexture->GetAddress(m_nIdxTexture));
+	if(std::holds_alternative<int>(m_texture)) pDevice->SetTexture(0, pTexture->GetAddress(std::get<int>(m_texture)));
+	else pDevice->SetTexture(0, std::get<LPDIRECT3DTEXTURE9>(m_texture));
 
 	// 頂点フォーマット設定
 	pDevice->SetFVF(FVF_VERTEX_3D);

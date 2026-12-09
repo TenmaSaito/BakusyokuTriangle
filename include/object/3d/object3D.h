@@ -13,6 +13,7 @@
 //**********************************************************************************
 #include "object/base/object.h"
 #include "object/base/parentable.h"
+#include <variant>
 
 //**********************************************************************************
 // *** オブジェクト3Dクラス ***
@@ -35,7 +36,8 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
-	void BindTexture(const int nIdxTexture) { m_nIdxTexture = nIdxTexture; }
+	void BindTexture(const int nIdxTexture) { m_texture = nIdxTexture; }
+	void BindTexture(LPDIRECT3DTEXTURE9 pTexture) { m_texture = pTexture; }
 	void SetPosition(const Vector3 &position);
 	const Vector3 *GetPosition(void) const { return &m_pos; }
 	void SetRotation(const Vector3 &rotation);
@@ -56,7 +58,8 @@ private:
 	static constexpr ConstVector3 DEFAULT_OBJ3D_ROT = VECTOR3_NULL;				// obj3Dの基本角度
 	static constexpr ConstVector2 DEFAULT_OBJ3D_SIZE = ConstVector2(100.0f, 100.0f);	// obj3Dの基本サイズ
 
-	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff = nullptr;	// 頂点バッファへのポインタ
+	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff = nullptr;		// 頂点バッファへのポインタ
+	std::variant<int, LPDIRECT3DTEXTURE9> m_texture;	// テクスチャ (int : CTexture / pointer : Direct)
 	int m_nIdxTexture = -1;					// テクスチャのインデックス
 	Matrix m_mtxWorld;						// ワールドマトリックス
 	const Matrix *m_pMtxParent = nullptr;	// 親マトリックスへのポインタ
