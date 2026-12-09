@@ -9,6 +9,14 @@
 //**********************************************************************************
 #include "render/multiRenderingManager.h"
 
+//**********************************************************************************
+// *** マクロ定義 ***
+//**********************************************************************************
+#ifdef _DEBUG
+#define ENABLE_ASSERT
+#undef ENABLE_ASSERT
+#endif
+
 //==================================================================================
 // --- レンダーターゲット登録処理 ---
 //==================================================================================
@@ -16,8 +24,10 @@ void CMRTManager::Register(std::unique_ptr<CRenderTarget> pRender, TARGET type)
 {
 	UINT uIdx = static_cast<UINT>(type);				// インデックス
 
+#ifdef ENABLE_ASSERT
 	// 配列外アクセス防止
 	assert(uIdx < NUM_TARGET);
+#endif 
 	if (uIdx >= NUM_TARGET) return;
 
 	decltype(auto) pTarget = m_apRenderTarget[uIdx];	// レンダーターゲット
@@ -49,14 +59,18 @@ HRESULT CMRTManager::Begin(const TARGET type, const LPDIRECT3DDEVICE9 pDevice, C
 { // レンダーターゲットクラスを確認
 	UINT uIdx = static_cast<UINT>(type);				// インデックス
 
+#ifdef ENABLE_ASSERT
 	// 配列外アクセス防止
 	assert(uIdx < NUM_TARGET);
+#endif
 	if (uIdx >= NUM_TARGET) return E_INVALIDARG;
 
 	decltype(auto) pTarget = m_apRenderTarget[uIdx];	// レンダーターゲット
 
+#ifdef ENABLE_ASSERT
 	// nullアクセス防止
 	assert(pTarget != nullptr && pCamera != nullptr);
+#endif
 	if (pTarget == nullptr || pCamera == nullptr) return E_POINTER;
 
 	// 現在のレンダリングターゲットとZバッファを取得
@@ -99,14 +113,17 @@ HRESULT CMRTManager::End(const LPDIRECT3DDEVICE9 pDevice, CCamera *pCamera)
 { // レンダーターゲットクラスを確認
 	UINT uIdx = static_cast<UINT>(m_currentType);		// インデックス
 
+#ifdef ENABLE_ASSERT
 	// 配列外アクセス防止
 	assert(uIdx < NUM_TARGET);
+#endif
 	if (uIdx >= NUM_TARGET) return E_INVALIDARG;
-
 	decltype(auto) pTarget = m_apRenderTarget[uIdx];	// レンダーターゲット
 
+#ifdef ENABLE_ASSERT
 	// nullアクセス防止
 	assert(pTarget != nullptr && pCamera != nullptr);
+#endif
 	if (pTarget == nullptr || pCamera == nullptr) return E_POINTER;
 
 	// ターゲットの終了
@@ -138,14 +155,18 @@ LPDIRECT3DTEXTURE9 CMRTManager::GetFrontTexture(const TARGET type)
 {
 	UINT uIdx = static_cast<UINT>(type);		// インデックス
 
+#ifdef ENABLE_ASSERT
 	// 配列外アクセス防止
 	assert(uIdx < NUM_TARGET);
+#endif
 	if (uIdx >= NUM_TARGET) return nullptr;
 
 	decltype(auto) pTarget = m_apRenderTarget[uIdx];	// レンダーターゲット
 
+#ifdef ENABLE_ASSERT
 	// nullアクセス防止
 	assert(pTarget != nullptr);
+#endif
 	if (pTarget == nullptr) return nullptr;
 
 	return pTarget->GetFrontTexture();
@@ -158,14 +179,18 @@ LPDIRECT3DTEXTURE9 CMRTManager::GetBackTexture(const TARGET type)
 {
 	UINT uIdx = static_cast<UINT>(type);		// インデックス
 
+#ifdef ENABLE_ASSERT
 	// 配列外アクセス防止
 	assert(uIdx < NUM_TARGET);
+#endif
 	if (uIdx >= NUM_TARGET) return nullptr;
 
 	decltype(auto) pTarget = m_apRenderTarget[uIdx];	// レンダーターゲット
 
+#ifdef ENABLE_ASSERT
 	// nullアクセス防止
 	assert(pTarget != nullptr);
+#endif
 	if (pTarget == nullptr) return nullptr;
 
 	return pTarget->GetBackTexture();
