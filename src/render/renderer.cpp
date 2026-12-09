@@ -517,6 +517,14 @@ void CRenderer::ChangeTarget(const CCamera *pFocus)
 }
 
 //==================================================================================
+// --- MRTのテクスチャ取得処理 ---
+//==================================================================================
+LPDIRECT3DTEXTURE9 CRenderer::GetTargetTexture(const int nIdxTarget) const
+{
+	return (m_pMRTManager != nullptr) ? m_pMRTManager->GetFrontTexture(static_cast<CMRTManager::TARGET>(nIdxTarget)) : nullptr;
+}
+
+//==================================================================================
 // --- フィードバック用ポリゴン描画処理 ---
 //==================================================================================
 void CRenderer::DrawFeedBack(void)
