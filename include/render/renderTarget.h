@@ -58,7 +58,7 @@ private:
 
 	LPDIRECT3DTEXTURE9 m_apTarget[2] = {};  // レンダーターゲット
 	LPDIRECT3DSURFACE9 m_apSurface[2] = {}; // テクスチャレンダリング用インターフェース
-	LPDIRECT3DSURFACE9 m_pZBuff = nullptr;   // Zバッファ
+	LPDIRECT3DSURFACE9 m_pZBuff = nullptr;  // Zバッファ
 	D3DVIEWPORT9 m_vp = {};				// ビューポート
 	Desc m_desc = {};			// 設定
 	DWORD m_dwClearFlag = 0;	// D3DCLEARフラグ
