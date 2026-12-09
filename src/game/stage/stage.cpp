@@ -10,6 +10,8 @@
 #include "game/stage/stage.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
+#include "render/renderer.h"
+#include "render/multiRenderingManager.h"
 #include "input/joypad.h"
 #include "input/inputSystem.h"
 #include "input/inputAction.h"
@@ -97,6 +99,8 @@ void CStage::Uninit(void)
 //==================================================================================
 void CStage::Update(const ManagerContext::RenderContext &context)
 {
+	BindTexture(CServiceLocator::GetRenderer()->GetTargetTexture(static_cast<int>(CMRTManager::TARGET::LCD)));
+
 	if (m_nFrameInvalid != 0)
 	{ // 無効フレーム数が0より大きければフレーム数を減らす
 		m_nFrameInvalid--;
