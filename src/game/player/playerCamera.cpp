@@ -24,7 +24,7 @@ namespace
 	constexpr float LENGTH_PLAYER = 500.0f;		// カメラとプレイヤーの距離
 	constexpr float ROTATE_SPD = 0.04f;			// カメラの回転速度
 	constexpr float POSITION_DEST_ACCELE = 0.95f;	// カメラの目標位置への移動速度
-	constexpr float CAMERA_ROT_Z = -0.4f;		// カメラの見下ろし角度
+	constexpr float CAMERA_ROT_Z = -0.6f;		// カメラの見下ろし角度
 }
 
 //==================================================================================

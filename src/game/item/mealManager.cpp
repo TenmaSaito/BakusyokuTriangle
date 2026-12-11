@@ -42,7 +42,7 @@ CMealManager *CMealManager::Create(std::string_view sPath,
 //==================================================================================
 CMealManager::CMealManager() : CObject(MEAL_MANAGER_PRIORITY)
 { // タイプ指定
-	SetType(TYPE::CAMERA_SHOT);
+	SetType(TYPE::ITEM_MANAGER);
 }
 
 //==================================================================================
@@ -182,6 +182,8 @@ void CMealManager::SetupDirector(void)
 	m_pEatingDirector->BindScore(CObject::FindAnyObjectByType<CScore>());
 	m_pEatingDirector->BindScreenEffect(CObject::FindAnyObjectByType<CScreenEffect>());
 	m_pEatingDirector->BindSound(CServiceLocator::GetSound());
+	m_pEatingDirector->BindPlayer(m_pPlayer);
+	m_pEatingDirector->BindStage(m_pStage);
 }
 
 //==================================================================================

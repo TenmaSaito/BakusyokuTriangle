@@ -60,6 +60,7 @@ public:
 		STAGE,			// ステージ
 		TIMER,			// タイマー
 		PARTICLE,		// パーティクル
+		ITEM_MANAGER,	// アイテム統括管理
 		ITEM_GENERATOR,	// アイテム生成機
 		SCORE,			// スコア
 		SCREEN_EFFECT,	// 画面エフェクト (閃光)

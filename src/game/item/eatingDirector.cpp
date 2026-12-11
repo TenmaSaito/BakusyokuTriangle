@@ -9,6 +9,8 @@
 //**********************************************************************************
 #include "game/item/eatingDirector.h"
 #include "game/lcd/lcdSideWall.h"
+#include "game/player/player.h"
+#include "game/stage/stage.h"
 #include "core/serviceLocator.h"
 #include "effect/screenEffect.h"
 #include "object/2d/object2D.h"
@@ -24,8 +26,8 @@
 //**********************************************************************************
 namespace
 {
-	constexpr int CAMERA_TRANS_FRAME = 10;		// ƒJƒƒ‰‚ÌŠe‘JˆÚŽžŠÔ
-	constexpr int CAMERA_TRANS_WAIT_FRAME = 20;	// ƒJƒƒ‰‚Ì‘JˆÚŒã‚Ì‘Ò‹@ŽžŠÔ
+	constexpr int CAMERA_TRANS_FRAME = 15;		// ƒJƒƒ‰‚ÌŠe‘JˆÚŽžŠÔ
+	constexpr int CAMERA_TRANS_WAIT_FRAME = 30;	// ƒJƒƒ‰‚Ì‘JˆÚŒã‚Ì‘Ò‹@ŽžŠÔ
 	constexpr float FLASH_ALPHA = 0.5f;			// ƒtƒ‰ƒbƒVƒ…‚Ì‹­‚³
 	constexpr ConstColor SUCCESS_COL = ConstColor(1.0f, 1.0f, 0.0f, 1.0f);	// ¬Œ÷Žž‚Ìƒtƒ‰ƒbƒVƒ…F
 	constexpr ConstColor FAIL_COL = ConstColor(1.0f, 0.0f, 0.0f, 1.0f);		// Ž¸”sŽž‚Ìƒtƒ‰ƒbƒVƒ…F
@@ -122,6 +124,18 @@ void CEatingDirector::Fail(void)
 	{ // “{‚è‰‰o
 		m_pNextInfo->Angry();
 	}
+
+	// ƒJƒƒ‰‚ð‰•œ‘JˆÚ
+	CCameraShot::Create(m_pCameras,
+		m_pCamPlayer,
+		m_pCamField,
+		CAMERA_TRANS_FRAME,
+		CAMERA_TRANS_FRAME,
+		CAMERA_TRANS_WAIT_FRAME);
+
+	// ƒJƒƒ‰‘JˆÚ’†‚Í’âŽ~
+	if (m_pPlayer != nullptr) m_pPlayer->Freeze((CAMERA_TRANS_FRAME * 2) + CAMERA_TRANS_WAIT_FRAME);
+	if (m_pStage != nullptr) m_pStage->SetInvalidFrame((CAMERA_TRANS_FRAME * 2) + CAMERA_TRANS_WAIT_FRAME);
 }
 
 //==================================================================================
@@ -138,6 +152,10 @@ void CEatingDirector::WaveClear(const int nScore)
 		CAMERA_TRANS_FRAME,
 		CAMERA_TRANS_FRAME,
 		CAMERA_TRANS_WAIT_FRAME);
+
+	// ƒJƒƒ‰‘JˆÚ’†‚Í’âŽ~
+	if (m_pPlayer != nullptr) m_pPlayer->Freeze((CAMERA_TRANS_FRAME * 2) + CAMERA_TRANS_WAIT_FRAME);
+	if (m_pStage != nullptr) m_pStage->SetInvalidFrame((CAMERA_TRANS_FRAME * 2) + CAMERA_TRANS_WAIT_FRAME);
 }
 
 //==================================================================================
