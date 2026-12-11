@@ -21,7 +21,7 @@
 #include "math/matrix.h"
 #include "util/util.h"
 #include "render/texture.h"
-#include "render/camera.h"
+#include "render/camera/camera.h"
 #include "game/stage/stage.h"
 #include "game/stage/wall.h"
 #include "math/ray.h"
@@ -29,6 +29,7 @@
 #include "object/3d/objectBillboard3D.h"
 #include "game/player/speechBubble.h"
 #include "object/shadowSt.h"
+#include "game/lcd/lcdScreenEffect.h"
 #include "ui/pause.h"
 #include <bitset>
 
@@ -185,7 +186,13 @@ void CPlayer::Uninit(void)
 // --- 更新処理 ---
 //==================================================================================
 void CPlayer::Update(const ManagerContext::RenderContext &context)
-{
+{ 
+	if (m_nFrameFreeze > 0)
+	{ // フリーズ中は更新を一切行わない
+		m_nFrameFreeze--;
+		return;
+	}
+
 	if (m_pStage == nullptr)
 	{ // ステージを取得していなかったら取得
 		m_pStage = CStage::Find();
@@ -427,6 +434,14 @@ void CPlayer::Eat(void)
 {
 	m_fScaling *= EAT_SCALE_RATE;		// 拡大
 	m_fRotSpeed *= EAT_ROT_SPEED_RATE;		// 速度は少し落とす
+}
+
+//==================================================================================
+// --- 更新一時停止処理 ---
+//==================================================================================
+void CPlayer::Freeze(const int nFrame)
+{
+	m_nFrameFreeze = nFrame;
 }
 
 //==================================================================================

@@ -7,8 +7,8 @@
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
-#include "render/cameraShot.h"
-#include "render/cameraTransition.h"
+#include "render/camera/cameraShot.h"
+#include "render/camera/cameraTransition.h"
 #include "util/util.h"
 
 //==================================================================================

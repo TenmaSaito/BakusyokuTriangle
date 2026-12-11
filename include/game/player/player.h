@@ -44,7 +44,9 @@ public:
 	float GetRadius(void) const { return m_fRadius * m_fScaling; }
 	const Vector3 *GetMove(void) const { return &m_move; }
 	void Eat(void);
+	void Freeze(const int nFrame);
 
+	static constexpr int GetDefaultPriority(void) { return PLAYER_PRIORITY; }	// 既定の優先順位を取得
 	static CPlayer *Find(void);	// シーン上のインスタンスを検索
 
 private:
@@ -66,5 +68,6 @@ private:
 	float m_fRadius = 0.0f;				// 半径
 	float m_fScaling = 0.0f;			// 拡大倍率
 	int m_nFrameUnclamp = 0;		// 回転速度が矯正されないフレーム数
+	int m_nFrameFreeze = 0;			// 更新を行わないフレーム数
 };
 #endif

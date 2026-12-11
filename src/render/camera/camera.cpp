@@ -8,7 +8,7 @@
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
-#include "render/camera.h"
+#include "render/camera/camera.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "render/renderer.h"

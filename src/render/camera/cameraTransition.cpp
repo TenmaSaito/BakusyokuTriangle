@@ -7,9 +7,9 @@
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
-#include "render/cameraTransition.h"
-#include "render/cameraHolder.h"
-#include "render/camera.h"
+#include "render/camera/cameraTransition.h"
+#include "render/camera/cameraHolder.h"
+#include "render/camera/camera.h"
 #include "core/manager.h"
 #include "math/vec3math.h"
 #include <algorithm>

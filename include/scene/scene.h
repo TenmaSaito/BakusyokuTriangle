@@ -13,7 +13,7 @@
 //**********************************************************************************
 #include "core/main.h"
 #include "util/enumUtil.h"
-#include "render/cameraHolder.h"
+#include "render/camera/cameraHolder.h"
 #include <concepts>
 
 //**********************************************************************************
