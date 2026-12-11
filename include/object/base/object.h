@@ -68,6 +68,7 @@ public:
 		SPEECH_BUBBLE,	// 吹き出し
 		CAMERA_TRANS,	// カメラの遷移管理
 		CAMERA_SHOT,	// カメラの往復遷移管理
+		CAMERA_PUNCH,	// カメラのパンチイン管理
 		MESH_RING,		// メッシュリング
 
 		// 以下はLCD用オブジェクトクラス

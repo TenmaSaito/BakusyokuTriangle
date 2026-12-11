@@ -405,6 +405,9 @@
     <ClCompile Include="src\game\item\eatingDirector.cpp">
       <Filter>src\game\item</Filter>
     </ClCompile>
+    <ClCompile Include="src\render\camera\cameraPunchIn.cpp">
+      <Filter>src\render\camera</Filter>
+    </ClCompile>
     <ClCompile Include="src\render\camera\cameraShot.cpp">
       <Filter>src\render\camera</Filter>
     </ClCompile>
@@ -748,6 +751,9 @@
     </ClInclude>
     <ClInclude Include="include\game\item\eatingDirector.h">
       <Filter>include\game\item</Filter>
+    </ClInclude>
+    <ClInclude Include="include\render\camera\cameraPunchIn.h">
+      <Filter>include\render\camera</Filter>
     </ClInclude>
     <ClInclude Include="include\render\camera\cameraShot.h">
       <Filter>include\render\camera</Filter>
