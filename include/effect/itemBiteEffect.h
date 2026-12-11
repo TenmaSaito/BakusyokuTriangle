@@ -31,6 +31,7 @@ public:
 	HRESULT Init(const Vector3 &pos, const float fWidth, const int nTime, const Matrix *pMtxParent, const CCamera *pCamera);
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return ITEM_BITE_EFFECT_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 
 private:
 	static constexpr int ITEM_BITE_EFFECT_PRIORITY = DEFAULT_EFFECT_PRIORITY;	// •`‰æEXV‡ˆÊ

@@ -36,6 +36,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return PARTICLE_SYSTEM_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	CInstancingEffect *GetRenderer(const int nIdxTexture,
 		const bool bAddBlend,
 		const int nLifeEffect = DEFAULT_LIFE,

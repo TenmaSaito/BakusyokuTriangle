@@ -85,6 +85,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return ITEM_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	bool IsEqualType(const TYPE type) const { return m_type == type; }
 	TYPE GetItemType(void) const { return m_type; }		// CObject::GetType ‚ğ‰B‚³‚È‚¢‚æ‚¤•Ê–¼‚É‚·‚é
 	static constexpr int GetTypeMax(void) { return static_cast<int>(TYPE::MAX) - 1; }

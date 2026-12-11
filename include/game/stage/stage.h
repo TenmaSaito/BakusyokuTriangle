@@ -36,6 +36,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return STAGE_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	void Notified(CObject *pObject, std::string_view message, const std::any &args) override;
 	void SetInvalidFrame(const int nFrame) { m_nFrameInvalid = nFrame; }
 	bool IsLeanInput(void) const { return m_bLeanInput; }

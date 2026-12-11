@@ -34,6 +34,7 @@ public:
 	void Draw(const ManagerContext::RenderContext &context) override;
 	void Draw(const Matrix &mtx, const ManagerContext::RenderContext &context);
 	void DrawShadow(const Matrix &mtxShadow, const ManagerContext::RenderContext &context);
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_OBJX_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	void SetPosition(const Vector3 &position) { m_pos = position; }
 	const Vector3 *GetPosition(void) const { return &m_pos; }
 	const Vector3 *GetWorldPosition(Vector3 *pOut) { return D3DXVec3TransformCoord(pOut, VECTOR3_NULL.AsD3DX(), GetMatrix()); }

@@ -37,6 +37,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return SPRING_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 
 private:
 	static constexpr int SPRING_PRIORITY = DEFAULT_OBJ_PRIORITY;		// ƒoƒl‚Ì—Dæ‡ˆÊ

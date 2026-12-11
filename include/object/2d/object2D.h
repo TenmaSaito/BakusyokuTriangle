@@ -46,6 +46,7 @@ public:
 	void Uninit(void);
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_OBJ2D_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	void SetPosition(const Vector3 &position);
 	const Vector3 &GetPosition(void) const { return m_pos; }
 	void SetOffset(const Vector3 &offset);

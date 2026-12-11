@@ -34,6 +34,7 @@ public:
 	void Uninit(void);
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_OBJ_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	void SetPoint(const Vector3 &start, const Vector3 &end);
 	const Vector3 *GetStart(void) const { return &m_start; }
 	const Vector3 *GetEnd(void) const { return &m_end; }

@@ -15,6 +15,7 @@
 #include "game/item/item.h"
 #include "game/stage/stage.h"
 #include "game/stage/wall.h"
+#include "game/lcd/lcdSideWall.h"
 #include "util/util.h"
 #include "game/spring.h"
 #include "render/xfile.h"
@@ -185,6 +186,7 @@ HRESULT CMapLoader::Load(std::string_view path)
 			Vector3 pos = VECTOR3_NULL;		// 位置
 			Vector3 rot = VECTOR3_NULL;		// 角度
 			Vector2 size = VECTOR2_NULL;	// サイズ
+			int nBlock = 0;		// 次のアイテムの表示数
 
 			while (1)
 			{ // 壁の設置に必要な各情報を読み込み
@@ -200,7 +202,10 @@ HRESULT CMapLoader::Load(std::string_view path)
 				{ // 壁の情報が終了した場合、設置
 					CWall *pWall = CWall::Create(pos, rot, size);
 					pWall->BindTexture(m_pTexture->Register(sTexturePath));
+					CLcdSideWall *pLcdWall = CLcdSideWall::Create(pos, rot, size, nBlock);
+					pLcdWall->BindTexture(m_pTexture->Register("data/TEXTURE/foods/rice.png"));
 					vpParentable.push_back(pWall);
+					vpParentable.push_back(pLcdWall);
 					break;
 				}
 				else if (auto value = StringUtil::GetValue(sLine, "POS = "))
@@ -214,6 +219,10 @@ HRESULT CMapLoader::Load(std::string_view path)
 				else if (auto value = StringUtil::GetValue(sLine, "SIZE = "))
 				{ // サイズの情報だった場合、読み込み
 					size = StringUtil::ToVector2(*value);
+				}
+				else if (auto value = StringUtil::GetValue(sLine, "BLOCK = "))
+				{ // サイズの情報だった場合、読み込み
+					nBlock = StringUtil::ToInt(*value);
 				}
 				else if (auto value = StringUtil::GetValue(sLine, "TEXTURE_FILENAME = "))
 				{ // テクスチャパス情報だった場合、コメント消去後読み込み

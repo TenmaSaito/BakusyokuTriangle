@@ -36,6 +36,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_OBJ3D_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	void BindTexture(const int nIdxTexture) { m_texture = nIdxTexture; }
 	void BindTexture(LPDIRECT3DTEXTURE9 pTexture) { m_texture = pTexture; }
 	void SetPosition(const Vector3 &position);
@@ -44,6 +45,7 @@ public:
 	const Vector3 *GetRotation(void) const { return &m_rot; }
 	void SetSize(const Vector2 &size);
 	const Vector2 *GetSize(void) const { return &m_size; }
+	void SetUV(std::span<const Vector2> uv);
 	const Matrix *GetMatrix(void);
 	void SetColor(const Color &col);
 	void SetParent(const Matrix *pMtxParent) { m_pMtxParent = pMtxParent; }

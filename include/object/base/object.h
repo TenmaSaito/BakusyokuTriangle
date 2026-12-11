@@ -53,6 +53,7 @@ public:
 		OBJ_LINE,		// ObjectLine
 		FIELD,			// 床
 		WALL,			// 壁
+		LCD_SIDEWALL,	// LCD画面下部の壁
 		PLAYER,			// プレイヤー
 		SHADOW,			// 影
 		ITEM,			// アイテム
@@ -68,6 +69,9 @@ public:
 		CAMERA_TRANS,	// カメラの遷移管理
 		CAMERA_SHOT,	// カメラの往復遷移管理
 		MESH_RING,		// メッシュリング
+
+		// 以下はLCD用オブジェクトクラス
+		LCD_SCREENEFFECT,	// LCD用エフェクト
 		MAX
 	};
 
@@ -84,6 +88,7 @@ public:
 	virtual void Uninit(void) {}
 	virtual void Update(const ManagerContext::RenderContext &context) {}
 	virtual void Draw(const ManagerContext::RenderContext &context) {}
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_OBJ_PRIORITY; }	// 既定の優先順位を取得
 	virtual void Notified(CObject *pObject, std::string_view message, const std::any &args = {}) {}
 	virtual void OnLostDevice(void) {}
 	virtual void OnResetDevice(void) {}
