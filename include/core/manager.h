@@ -79,6 +79,8 @@ public:
 	static constexpr float RatioToFrame(const float fT) { return 1.0f / fT ; }
 
 private:
+	class CDebugEntry;		// デバッグ処理クラス (定義はソースファイル)
+
 	// 入力デバイスの取得 (外部からは CServiceLocator 経由で取得する)
 #ifndef ENABLE_INPUT_SYSTEM
 	CInputKeyboard *GetInputKeyboard(void) const { return m_pInputKeyboard.get(); }
@@ -115,6 +117,7 @@ private:
 	int m_nCounterFrame = 0;	// フレームカウンター
 	int m_nCountReload = 0;		// リロードカウント
 	bool m_bPause = false;		// ポーズ状態
+	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
 };
 
 //==================================================================================

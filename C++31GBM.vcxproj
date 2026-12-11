@@ -187,6 +187,7 @@
     </ClCompile>
     <ClCompile Include="src\core\resourceManager.cpp" />
     <ClCompile Include="src\core\script.cpp" />
+    <ClCompile Include="src\debug\debug.cpp" />
     <ClCompile Include="src\debug\debugproc.cpp" />
     <ClCompile Include="src\debug\memdbg.cpp" />
     <ClCompile Include="src\effect\itemBiteEffect.cpp" />
@@ -287,6 +288,7 @@
     <ClInclude Include="include\core\directX.h" />
     <ClInclude Include="include\core\main.h" />
     <ClInclude Include="include\core\manager.h" />
+    <ClInclude Include="include\debug\debug.h" />
     <ClInclude Include="include\game\item\conveyorEatingRule.h" />
     <ClInclude Include="include\game\lcd\lcdScreenEffect.h" />
     <ClInclude Include="include\game\lcd\lcdSideWall.h" />

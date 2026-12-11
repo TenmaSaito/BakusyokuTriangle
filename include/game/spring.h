@@ -40,11 +40,14 @@ public:
 	static constexpr int GetDefaultPriority(void) { return SPRING_PRIORITY; }	// 既定の優先順位を取得
 
 private:
+	class CDebugEntry;		// デバッグ処理クラス (定義はソースファイル)
+
 	static constexpr int SPRING_PRIORITY = DEFAULT_OBJ_PRIORITY;		// バネの優先順位
 	CPlayer *m_pPlayer = nullptr;		// プレイヤー
 	CStage *m_pStage = nullptr;			// ステージ
 	Vector3 m_vec = VECTOR3_NULL;		// 跳ねる向き
 	float m_fPower = 0.0f;		// 跳ねる強さ
 	float m_fRadius = 0.0f;		// 当たり判定の半径
+	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
 };
 #endif

@@ -18,6 +18,7 @@
 #include "input/joypad.h"
 #include "ui/timer.h"
 #include "util/filestream.h"
+#include "debug/debug.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -28,6 +29,37 @@ namespace
 	constexpr u_short SERVER_PORT = 22333;							// ランキングサーバーのポート番号
 }
 	
+//**********************************************************************************
+// *** ゲームシーンのデバッグ処理クラス ***
+//**********************************************************************************
+class CGame::CDebugEntry : public IDebugEntry
+{
+public:
+	explicit CDebugEntry(CGame &owner) : m_owner(owner) {}
+	void Update(const ManagerContext::RenderContext &context) override;
+
+private:
+	CGame &m_owner;		// 所有者
+};
+
+//==================================================================================
+// --- デバッグ処理の更新 ---
+//==================================================================================
+void CGame::CDebugEntry::Update(const ManagerContext::RenderContext &)
+{
+	// テンキーの番号で、追加順のカメラにフォーカスを切り替え (1 : フィールド, 2 : プレイヤー)
+	CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();
+	CCameraHolder &cameras = m_owner.GetCameras();
+	if (pKeyboard->GetTrigger(DIK_NUMPAD1) && cameras.GetCamera(0) != nullptr)
+	{
+		cameras.SetFocus(cameras.GetCamera(0));
+	}
+	else if (pKeyboard->GetTrigger(DIK_NUMPAD2) && cameras.GetCamera(1) != nullptr)
+	{
+		cameras.SetFocus(cameras.GetCamera(1));
+	}
+}
+
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
@@ -55,6 +87,9 @@ HRESULT CGame::Init(const ManagerContext::SceneContext &sceneContext)
 	m_pRule.reset(CGameRule::Create(this, rule, sceneContext));
 	if (m_pRule == nullptr) return E_FAIL;
 
+	// デバッグ処理の生成
+	m_pDebugEntry = std::make_unique<CDebugEntry>(*this);
+
 	return S_OK;
 }
 
@@ -68,6 +103,9 @@ void CGame::Uninit(void)
 		m_pRule->Uninit(this);
 		m_pRule.reset();
 	}
+
+	// デバッグ処理の破棄
+	m_pDebugEntry.reset();
 }
 
 //==================================================================================
@@ -88,19 +126,6 @@ void CGame::Update(const ManagerContext::SceneContext &sceneContext)
 
 	// ゲームルールの更新
 	if (m_pRule != nullptr) m_pRule->Update(this, sceneContext);
-
-#ifdef _DEBUG
-	// テンキーの番号で、追加順のカメラにフォーカスを切り替え (1 : フィールド, 2 : プレイヤー)
-	CCameraHolder &cameras = GetCameras();
-	if (pKeyboard->GetTrigger(DIK_NUMPAD1) && cameras.GetCamera(0) != nullptr)
-	{
-		cameras.SetFocus(cameras.GetCamera(0));
-	}
-	else if (pKeyboard->GetTrigger(DIK_NUMPAD2) && cameras.GetCamera(1) != nullptr)
-	{
-		cameras.SetFocus(cameras.GetCamera(1));
-	}
-#endif
 
 	if (CTimer::Find()->GetTimer() <= 0
 		&& CManager::GetInstance()->IsTransition() == false)

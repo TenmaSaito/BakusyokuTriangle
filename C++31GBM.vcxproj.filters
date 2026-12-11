@@ -168,6 +168,9 @@
     <ClCompile Include="src\core\pch.cpp">
       <Filter>src\core</Filter>
     </ClCompile>
+    <ClCompile Include="src\debug\debug.cpp">
+      <Filter>src\debug</Filter>
+    </ClCompile>
     <ClCompile Include="src\debug\debugproc.cpp">
       <Filter>src\debug</Filter>
     </ClCompile>
@@ -808,6 +811,9 @@
     </ClInclude>
     <ClInclude Include="include\game\lcd\lcdSideWall.h">
       <Filter>include\game\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\debug\debug.h">
+      <Filter>include\debug</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
