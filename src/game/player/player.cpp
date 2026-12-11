@@ -21,7 +21,7 @@
 #include "math/matrix.h"
 #include "util/util.h"
 #include "render/texture.h"
-#include "render/camera.h"
+#include "render/camera/camera.h"
 #include "game/stage/stage.h"
 #include "game/stage/wall.h"
 #include "math/ray.h"

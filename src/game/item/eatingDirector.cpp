@@ -12,7 +12,7 @@
 #include "core/serviceLocator.h"
 #include "effect/screenEffect.h"
 #include "object/2d/object2D.h"
-#include "render/cameraShot.h"
+#include "render/camera/cameraShot.h"
 #include "render/texture.h"
 #include "sound/sound.h"
 #include "ui/nextInfo.h"

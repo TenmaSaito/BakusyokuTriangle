@@ -17,7 +17,7 @@
 #include "ui/score.h"
 #include "sound/sound.h"
 #include "render/texture.h"
-#include "render/camera.h"
+#include "render/camera/camera.h"
 #include "game/player/playerCamera.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"

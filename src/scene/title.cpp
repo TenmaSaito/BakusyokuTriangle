@@ -15,7 +15,7 @@
 #include "input/inputKeyboard.h"
 #include "input/joypad.h"
 #include "render/texture.h"
-#include "render/camera.h"
+#include "render/camera/camera.h"
 #include "scene/transition/sceneTransition.h"
 #include "scene/gameSetting.h"
 #include "game/stage/foodBackground.h"

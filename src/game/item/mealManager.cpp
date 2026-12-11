@@ -16,7 +16,7 @@
 #include "game/item/item.h"
 #include "game/player/player.h"
 #include "game/stage/stage.h"
-#include "render/camera.h"
+#include "render/camera/camera.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "ui/score.h"
