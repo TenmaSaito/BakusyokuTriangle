@@ -31,6 +31,7 @@ public:
 	HRESULT Init(void);
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return NEXTINFO_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	void SetNext(CObject2D *pNext);
 	void Angry(const int nAngryFrame = ANGRY_FRAME);
 

@@ -42,6 +42,7 @@ public:
 		const int nWaitFrame);
 	void Uninit(void);
 	void Update(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return CAMERA_SHOT_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 
 private:
 	static constexpr int CAMERA_SHOT_PRIORITY = FIRST_PRIORITY;		// ‘JˆÚŠÇ—‚Ì—Dæ‡ˆÊ

@@ -48,6 +48,7 @@ public:
 	void Uninit(void);
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_EFFECT_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	void SetParent(const Matrix *pMtxParent) { m_pMtxParent = pMtxParent; }
 	const Matrix *GetParent(void) const { return &m_mtxWorld; }
 	void BindTexture(const int nIdxTexture) { m_nIdxTexture = nIdxTexture; }

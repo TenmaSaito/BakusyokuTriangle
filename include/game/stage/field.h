@@ -32,6 +32,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return FIELD_PRIORITY; }	// 既定の優先順位を取得
 
 	static CField *Find(void);	// シーン上のインスタンスを検索
 

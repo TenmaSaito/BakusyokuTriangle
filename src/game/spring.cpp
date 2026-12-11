@@ -13,6 +13,9 @@
 #include "input/inputMouse.h"
 #include "game/player/player.h"
 #include "game/stage/stage.h"
+#include "scene/sceneContext.h"
+#include "game/lcd/lcdScreenEffect.h"
+#include "render/texture.h"
 #include "render/camera.h"
 #include "math/vec3math.h"
 #include "math/vec2math.h"
@@ -142,6 +145,14 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 	Vector2 vecXZ = Vec3::ToVector2(vecReflect, Vec3::Axis::Y);
 	m_pPlayer->AddForceUnreverse(Vec2::Direction(-vecXZ, VECTOR2_NULL), (std::max)(m_fPower * Vec2::Length(vecXZ), MIN_BOUNCE_POWER), BOUNCE_UNCLAMP_FRAME);
 	m_pStage->SetInvalidFrame(BOUNCE_STAGE_STOP_FRAME);
+
+	// LCD画面上の座標を計算 (pos -> ScreenSize)
+	Vector2 v = Vector2((pos.x + m_pStage->GetSize()->x * 0.5f) / m_pStage->GetSize()->x, (-pos.z + m_pStage->GetSize()->y * 0.5f) / m_pStage->GetSize()->y);
+	Vector2 s = SCREEN_SIZE;
+
+	// LCDのエフェクト作成
+	auto pLcdEffect = CLcdScreenEffect::Create(Vector3(v.x * s.x, v.y * s.y, 0.0f), VECTOR2_ONE * 200.0f, 360, 0.5f);
+	pLcdEffect->BindTexture(context.pTexture->Register("data/TEXTURE/effect/effect102.png"));
 
 #ifdef _DEBUG
 	CCamera *pFocus = context.pFocus;		// 現在のシーンのフォーカス中カメラ

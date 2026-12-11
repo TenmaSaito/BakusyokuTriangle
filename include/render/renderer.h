@@ -23,6 +23,7 @@
 // *** 前方宣言 ***
 //**********************************************************************************
 class CCamera;
+class CMRTManager;
 
 namespace ManagerContext
 {
@@ -50,24 +51,21 @@ public:
 		const Vector3 &vecU,
 		const D3DVIEWPORT9 *pViewport = nullptr);
 	void ChangeTarget(const CCamera *pFocus);
-#ifdef ENABLE_FEEDBACK_EFFECT
 	LPDIRECT3DTEXTURE9 GetTextureMT(void) { return m_apTextureMT[0]; }
+	LPDIRECT3DTEXTURE9 GetTargetTexture(const int nIdxTarget) const;
 	void SetEnableFeedBack(const bool bEnable) { m_bEnableFeedBack = bEnable; }
 	bool GetEnableFeedBack(void) const { return m_bEnableFeedBack; }
-#else
-	LPDIRECT3DTEXTURE9 GetTextureMT(void) { return m_pTextureMT; }
-#endif
 
 private:
 	static constexpr int FEEDBACK_TEX_NUM = 2;			// フィードバックエフェクト用バッファの配列数
 
-#ifdef ENABLE_FEEDBACK_EFFECT
 	void DrawFeedBack(void);
 	void DrawScreen(void);
 	void SwapTarget(void);
-#endif
+
 	LPDIRECT3D9 m_pD3D = nullptr;					// Direct3Dオブジェクトへのポインタ
 	LPDIRECT3DDEVICE9 m_pD3DDevice = nullptr;		// 〃デバイスへのポインタ
+	std::unique_ptr<CMRTManager> m_pMRTManager;		// マルチレンダリングターゲットマネージャー
 	LPDIRECT3DSURFACE9 m_pRenderDef = nullptr;	// デフォルトインターフェース
 	LPDIRECT3DSURFACE9 m_pZBuffDef = nullptr;		// 〃Zバッファ
 	D3DVIEWPORT9 m_viewportDef = {};			// 〃ビューポート

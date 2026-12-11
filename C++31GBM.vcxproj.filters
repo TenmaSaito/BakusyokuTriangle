@@ -139,6 +139,12 @@
     <Filter Include="src\game\rule">
       <UniqueIdentifier>{9ef3753a-5e7e-4907-8de9-aba324cdc905}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\game\lcd">
+      <UniqueIdentifier>{18605e6c-a054-45e0-806a-a40d420fe647}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\lcd">
+      <UniqueIdentifier>{e4ae8174-c4bf-45a4-9305-0fe3516b2da6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\core\directX.cpp">
@@ -431,6 +437,18 @@
     </ClCompile>
     <ClCompile Include="src\game\item\conveyorEatingRule.cpp">
       <Filter>src\game\item</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\renderTarget.cpp">
+      <Filter>src\render</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\multiRenderingManager.cpp">
+      <Filter>src\render</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\lcd\lcdScreenEffect.cpp">
+      <Filter>src\game\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\lcd\lcdSideWall.cpp">
+      <Filter>src\game\lcd</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -766,6 +784,18 @@
     </ClInclude>
     <ClInclude Include="include\game\item\conveyorEatingRule.h">
       <Filter>include\game\item</Filter>
+    </ClInclude>
+    <ClInclude Include="include\render\renderTarget.h">
+      <Filter>include\render</Filter>
+    </ClInclude>
+    <ClInclude Include="include\render\multiRenderingManager.h">
+      <Filter>include\render</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\lcd\lcdScreenEffect.h">
+      <Filter>include\game\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\lcd\lcdSideWall.h">
+      <Filter>include\game\lcd</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

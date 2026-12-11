@@ -31,6 +31,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return WALL_PRIORITY; }	// 既定の優先順位を取得
 
 	static std::vector<CWall*> FindAll(void);	// シーン上のインスタンスをすべて検索
 

@@ -141,7 +141,7 @@ void CObject::UpdateAll(const ManagerContext::RenderContext &context)
 //==================================================================================
 // --- 全オブジェクトの描画処理 ---
 //==================================================================================
-void CObject::DrawAll(const ManagerContext::RenderContext &context)
+void CObject::DrawAll(const ManagerContext::RenderContext &context, const CMRTManager::TARGET target)
 {
 	for (int nCntPriority = 0; nCntPriority < MAX_OBJPRIORITY; nCntPriority++)
 	{ // 優先順位分回す
@@ -153,7 +153,7 @@ void CObject::DrawAll(const ManagerContext::RenderContext &context)
 			CObject* pObjectNext = pObject->m_pNext;	// 次のオブジェクトへのポインタ
 
 			// オブジェクトの描画
-			pObject->Draw(context);
+			if (pObject->m_target == target) pObject->Draw(context);
 
 			pObject = pObjectNext;		// ポインタを次のオブジェクトへのポインタに変更
 		}

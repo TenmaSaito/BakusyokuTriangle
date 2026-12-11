@@ -51,6 +51,7 @@ public:
 	void Uninit(void);
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_TIMER_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	void SetUpdate(const bool bUpdate);
 	bool GetUpdate(void) const;
 	void SetTimer(const int nScore);

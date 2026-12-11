@@ -193,6 +193,8 @@
     <ClCompile Include="src\effect\modelParticle.cpp" />
     <ClCompile Include="src\effect\particle.cpp" />
     <ClCompile Include="src\game\item\conveyorEatingRule.cpp" />
+    <ClCompile Include="src\game\lcd\lcdScreenEffect.cpp" />
+    <ClCompile Include="src\game\lcd\lcdSideWall.cpp" />
     <ClCompile Include="src\game\rule\conveyor.cpp" />
     <ClCompile Include="src\game\rule\gamerule.cpp" />
     <ClCompile Include="src\game\rule\pool.cpp" />
@@ -252,7 +254,9 @@
     <ClCompile Include="src\render\cameraTransition.cpp" />
     <ClCompile Include="src\render\light.cpp" />
     <ClCompile Include="src\render\model.cpp" />
+    <ClCompile Include="src\render\multiRenderingManager.cpp" />
     <ClCompile Include="src\render\renderer.cpp" />
+    <ClCompile Include="src\render\renderTarget.cpp" />
     <ClCompile Include="src\render\shader.cpp" />
     <ClCompile Include="src\render\texture.cpp" />
     <ClCompile Include="src\render\xfile.cpp" />
@@ -283,6 +287,10 @@
     <ClInclude Include="include\core\main.h" />
     <ClInclude Include="include\core\manager.h" />
     <ClInclude Include="include\game\item\conveyorEatingRule.h" />
+    <ClInclude Include="include\game\lcd\lcdScreenEffect.h" />
+    <ClInclude Include="include\game\lcd\lcdSideWall.h" />
+    <ClInclude Include="include\render\multiRenderingManager.h" />
+    <ClInclude Include="include\render\renderTarget.h" />
     <ClInclude Include="include\scene\sceneContext.h" />
     <ClInclude Include="include\core\serviceLocator.h" />
     <ClInclude Include="include\core\pch.h" />

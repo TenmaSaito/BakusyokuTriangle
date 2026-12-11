@@ -9,6 +9,8 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "render/renderer.h"
+#include "render/multiRenderingManager.h"
+#include "render/renderTarget.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "debug/debugproc.h"
@@ -26,13 +28,9 @@ namespace
 	constexpr float MT_FOVY = 45.0f;		// マルチターゲット描画時の視野角 (度)
 	constexpr float MT_ZNEAR = 1.0f;		// マルチターゲット描画時の手前の描画距離
 	constexpr float MT_ZFAR = 10000.0f;	// マルチターゲット描画時の奥の描画距離
+	constexpr float FEEDBACK_SIZE = 8.0f;		// フィードバック用ポリゴンの差分
+	constexpr float FEEDBACK_ALPHA = 0.80f;		// フィードバック用ポリゴンのα値
 }
-
-//**********************************************************************************
-// *** マクロ定義 ***
-//**********************************************************************************
-constexpr float FEEDBACK_SIZE = 8.0f;		// フィードバック用ポリゴンの差分
-constexpr float FEEDBACK_ALPHA = 0.80f;		// フィードバック用ポリゴンのα値
 
 //==================================================================================
 // --- コンストラクタ ---
@@ -271,6 +269,29 @@ HRESULT CRenderer::Init(HWND hWnd, BOOL bWindow)
 	m_pD3DDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
 	m_pD3DDevice->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_CURRENT);
 
+	// マルチレンダリングターゲットマネージャーを作成
+	m_pMRTManager = std::make_unique<CMRTManager>();
+
+	CRenderTarget::Desc desc = {};		// レンダリングターゲット作成情報
+	std::unique_ptr pSceneRenderer = std::make_unique<CRenderTarget>();
+
+	// ベースとなるレンダリングターゲットを作成し、登録
+	desc.uWidth = SCREEN_WIDTH;
+	desc.uHeight = SCREEN_HEIGHT;
+	desc.dwClearCol = CLEAR_COLOR;
+	pSceneRenderer->Init(desc, m_pD3DDevice);
+	m_pMRTManager->Register(std::move(pSceneRenderer), CMRTManager::TARGET::SCENE);
+
+	std::unique_ptr pLcdRenderer = std::make_unique<CRenderTarget>();
+	desc = {};
+
+	// スマホの画面となるレンダリングターゲットを作成し、登録
+	desc.uWidth = SCREEN_WIDTH;
+	desc.uHeight = SCREEN_HEIGHT;
+	desc.dwClearCol = Color(0.0f, 0.0f, 0.0f, 1.0f);
+	pLcdRenderer->Init(desc, m_pD3DDevice);
+	m_pMRTManager->Register(std::move(pLcdRenderer), CMRTManager::TARGET::LCD);
+
 	// 初期化成功
 	return S_OK;
 }
@@ -298,6 +319,10 @@ void CRenderer::Uninit(void)
 
 	// テクスチャZバッファの破棄
 	SafeRelease(m_pZBuffMT);
+
+	// レンダリングターゲットを破棄
+	m_pMRTManager->UnRegisterAll();
+	m_pMRTManager.reset();
 
 	// Direct3Dデバイスの破棄
 	SafeRelease(m_pD3DDevice);
@@ -332,24 +357,19 @@ void CRenderer::Draw(const ManagerContext::RenderContext &context)
 	{// 描画開始が成功した場合
 		// カメラの設置
 		CCamera *pCurrentCamera = context.pFocus;		// 現在のシーンのフォーカス中カメラ
-		if (pCurrentCamera != nullptr)
-		{ // カメラが生成済みなら設置してビューポート変更
-			pCurrentCamera->Begin();
+		CCamera *pLcdCamera = context.pLcd;			// 現在のシーンのスマホ画面用カメラ
 
-			// レンダリングターゲット変更
-			ChangeTarget(pCurrentCamera);
+		if (SUCCEEDED(m_pMRTManager->Begin(CMRTManager::TARGET::LCD, m_pD3DDevice, pLcdCamera)))
+		{ // スマホ画面上の全てのオブジェクトを描画
+			CObject::DrawAll(context, CMRTManager::TARGET::LCD);
+			m_pMRTManager->End(m_pD3DDevice, pCurrentCamera);
 		}
 
-		// 画面クリア(バックバッファとZバッファのクリア)
-		m_pD3DDevice->Clear(0, NULL,
-			(D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER | D3DCLEAR_STENCIL),
-			CLEAR_COLOR, 1.0f, 0);
-
-		// 全てのオブジェクトを描画
-		CObject::DrawAll(context);
-
-		// カメラの設置終了
-		if (pCurrentCamera != nullptr) pCurrentCamera->End();
+		if (SUCCEEDED(m_pMRTManager->Begin(CMRTManager::TARGET::SCENE, m_pD3DDevice, pCurrentCamera)))
+		{ // シーン上の全てのオブジェクトを描画
+			CObject::DrawAll(context, CMRTManager::TARGET::SCENE);
+			m_pMRTManager->End(m_pD3DDevice, pCurrentCamera);
+		}
 
 #ifdef ENABLE_MULTI_TARGET_RENDERING
 		if (m_bEnableFeedBack == true)
@@ -375,9 +395,6 @@ void CRenderer::Draw(const ManagerContext::RenderContext &context)
 		// 描画終了
 		m_pD3DDevice->EndScene();
 	}
-
-	// テクスチャの入れ替え
-	SwapTarget();
 
 	// バックバッファとフロントバッファの入れ替え
 	m_pD3DDevice->Present(NULL, NULL, NULL, NULL);
@@ -500,6 +517,14 @@ void CRenderer::ChangeTarget(const CCamera *pFocus)
 }
 
 //==================================================================================
+// --- MRTのテクスチャ取得処理 ---
+//==================================================================================
+LPDIRECT3DTEXTURE9 CRenderer::GetTargetTexture(const int nIdxTarget) const
+{
+	return (m_pMRTManager != nullptr) ? m_pMRTManager->GetFrontTexture(static_cast<CMRTManager::TARGET>(nIdxTarget)) : nullptr;
+}
+
+//==================================================================================
 // --- フィードバック用ポリゴン描画処理 ---
 //==================================================================================
 void CRenderer::DrawFeedBack(void)
@@ -521,7 +546,7 @@ void CRenderer::DrawFeedBack(void)
 	m_pD3DDevice->SetStreamSource(0, m_pVtxBuffMT, 0, sizeof(VERTEX_2D));
 
 	// テクスチャ0を設定
-	m_pD3DDevice->SetTexture(0, m_apTextureMT[1]);
+	m_pD3DDevice->SetTexture(0, m_pMRTManager->GetBackTexture(CMRTManager::TARGET::SCENE));
 
 	// 頂点フォーマット設定
 	m_pD3DDevice->SetFVF(FVF_VERTEX_2D);
@@ -557,7 +582,7 @@ void CRenderer::DrawScreen(void)
 	m_pD3DDevice->SetStreamSource(0, m_pVtxBuffMT, 0, sizeof(VERTEX_2D));
 
 	// テクスチャ0を設定
-	m_pD3DDevice->SetTexture(0, m_apTextureMT[0]);
+	m_pD3DDevice->SetTexture(0, m_pMRTManager->GetFrontTexture(CMRTManager::TARGET::SCENE));
 
 	// 頂点フォーマット設定
 	m_pD3DDevice->SetFVF(FVF_VERTEX_2D);

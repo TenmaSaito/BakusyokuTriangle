@@ -34,6 +34,7 @@ namespace ManagerContext
 	{
 		LPDIRECT3DDEVICE9 pDevice = nullptr;		// デバイス
 		CCamera *pFocus = nullptr;					// フォーカス中のカメラ
+		CCamera *pLcd = nullptr;					// スマホ画面用のカメラ
 		CLight *pLight = nullptr;					// ライト
 		CTexture *pTexture = nullptr;				// テクスチャ管理
 		CShader *pShader = nullptr;					// シェーダー管理

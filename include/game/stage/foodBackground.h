@@ -34,6 +34,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return FOOD_BACKGROUND_PRIORITY; }	// 既定の優先順位を取得
 
 private:
 	void UpdateLayout(const CCamera *pCamera);				// 配置の更新 (カメラが無ければ描画しない)

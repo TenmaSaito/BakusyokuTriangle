@@ -8,9 +8,12 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/item/eatingDirector.h"
+#include "game/lcd/lcdSideWall.h"
+#include "core/serviceLocator.h"
 #include "effect/screenEffect.h"
 #include "object/2d/object2D.h"
 #include "render/cameraShot.h"
+#include "render/texture.h"
 #include "sound/sound.h"
 #include "ui/nextInfo.h"
 #include "ui/score.h"
@@ -80,7 +83,17 @@ void CEatingDirector::Play(const CEatingRule::EAT_RESULT result,
 
 	default:
 		assert(!"ここを通る筈ありません。列挙型の範囲外です。");
-		break;
+		return;
+	}
+
+	// 次に取得するアイテムを表示する為、壁を取得しテクスチャを置き換え
+	auto vpLcdSideWall = CObject::FindObjectsByType<CLcdSideWall>(CLcdSideWall::GetDefaultPriority());
+	if (vpLcdSideWall.empty() == true) return;
+
+	CTexture *pTexture = CServiceLocator::GetTexture();
+	for (auto &pLcdSideWall : vpLcdSideWall)
+	{ // テクスチャ置き換え
+		pLcdSideWall->BindTexture(pTexture->Register(FOOD_TEXPATHS[CItem::ConvertToArrayIndex(next)]));
 	}
 }
 

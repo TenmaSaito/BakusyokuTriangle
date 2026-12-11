@@ -29,6 +29,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return SCREEN_EFFECT_PRIORITY; }	// 既定の優先順位を取得
 	void Flash(const float fAlpha = DEFAULT_FLASH_ALPHA);
 
 	static CScreenEffect *Find(void);	// シーン上のインスタンスを検索
