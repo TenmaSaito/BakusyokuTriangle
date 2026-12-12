@@ -52,6 +52,9 @@
     <Filter Include="include\render">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000010}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\render\camera">
+      <UniqueIdentifier>{3b2f6c1e-8a4d-4e7b-9c21-5d0a7e6f1a01}</UniqueIdentifier>
+    </Filter>
     <Filter Include="include\scene">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000011}</UniqueIdentifier>
     </Filter>
@@ -114,6 +117,9 @@
     </Filter>
     <Filter Include="src\render">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000025}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\render\camera">
+      <UniqueIdentifier>{3b2f6c1e-8a4d-4e7b-9c21-5d0a7e6f1a02}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\scene">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000026}</UniqueIdentifier>
@@ -291,11 +297,11 @@
     <ClCompile Include="src\object\base\object.cpp">
       <Filter>src\object\base</Filter>
     </ClCompile>
-    <ClCompile Include="src\render\camera.cpp">
-      <Filter>src\render</Filter>
+    <ClCompile Include="src\render\camera\camera.cpp">
+      <Filter>src\render\camera</Filter>
     </ClCompile>
-    <ClCompile Include="src\render\cameraHolder.cpp">
-      <Filter>src\render</Filter>
+    <ClCompile Include="src\render\camera\cameraHolder.cpp">
+      <Filter>src\render\camera</Filter>
     </ClCompile>
     <ClCompile Include="src\render\light.cpp">
       <Filter>src\render</Filter>
@@ -384,8 +390,8 @@
     <ClCompile Include="src\core\script.cpp">
       <Filter>src\core</Filter>
     </ClCompile>
-    <ClCompile Include="src\render\cameraTransition.cpp">
-      <Filter>src\render</Filter>
+    <ClCompile Include="src\render\camera\cameraTransition.cpp">
+      <Filter>src\render\camera</Filter>
     </ClCompile>
     <ClCompile Include="src\game\item\itemSpawner.cpp">
       <Filter>src\game\item</Filter>
@@ -399,8 +405,11 @@
     <ClCompile Include="src\game\item\eatingDirector.cpp">
       <Filter>src\game\item</Filter>
     </ClCompile>
-    <ClCompile Include="src\render\cameraShot.cpp">
-      <Filter>src\render</Filter>
+    <ClCompile Include="src\render\camera\cameraPunchIn.cpp">
+      <Filter>src\render\camera</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\camera\cameraShot.cpp">
+      <Filter>src\render\camera</Filter>
     </ClCompile>
     <ClCompile Include="src\game\item\mealManager.cpp">
       <Filter>src\game\item</Filter>
@@ -620,11 +629,11 @@
     <ClInclude Include="include\object\base\parentable.h">
       <Filter>include\object\base</Filter>
     </ClInclude>
-    <ClInclude Include="include\render\camera.h">
-      <Filter>include\render</Filter>
+    <ClInclude Include="include\render\camera\camera.h">
+      <Filter>include\render\camera</Filter>
     </ClInclude>
-    <ClInclude Include="include\render\cameraHolder.h">
-      <Filter>include\render</Filter>
+    <ClInclude Include="include\render\camera\cameraHolder.h">
+      <Filter>include\render\camera</Filter>
     </ClInclude>
     <ClInclude Include="include\render\light.h">
       <Filter>include\render</Filter>
@@ -728,8 +737,8 @@
     <ClInclude Include="include\core\script.h">
       <Filter>include\core</Filter>
     </ClInclude>
-    <ClInclude Include="include\render\cameraTransition.h">
-      <Filter>include\render</Filter>
+    <ClInclude Include="include\render\camera\cameraTransition.h">
+      <Filter>include\render\camera</Filter>
     </ClInclude>
     <ClInclude Include="include\game\item\itemSpawner.h">
       <Filter>include\game\item</Filter>
@@ -743,8 +752,11 @@
     <ClInclude Include="include\game\item\eatingDirector.h">
       <Filter>include\game\item</Filter>
     </ClInclude>
-    <ClInclude Include="include\render\cameraShot.h">
-      <Filter>include\render</Filter>
+    <ClInclude Include="include\render\camera\cameraPunchIn.h">
+      <Filter>include\render\camera</Filter>
+    </ClInclude>
+    <ClInclude Include="include\render\camera\cameraShot.h">
+      <Filter>include\render\camera</Filter>
     </ClInclude>
     <ClInclude Include="include\game\item\mealManager.h">
       <Filter>include\game\item</Filter>

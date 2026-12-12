@@ -21,6 +21,8 @@ class CCamera;
 class CCameraHolder;
 class CNextInfo;
 class CScreenEffect;
+class CPlayer;
+class CStage;
 
 //**********************************************************************************
 // *** アイテム取得時演出の管理クラス ***
@@ -39,6 +41,8 @@ public:
 		const int nScore);
 	void BindSound(CSound *pSound) { m_pSound = pSound; }
 	void BindScore(CScore *pScore) { m_pScore = pScore; }
+	void BindPlayer(CPlayer *pPlayer) { m_pPlayer = pPlayer; }
+	void BindStage(CStage *pStage) { m_pStage = pStage; }
 	void BindScreenEffect(CScreenEffect *pScreenEffect) { m_pScreenEffect = pScreenEffect; }
 	void BindCameras(CCameraHolder *pCameras, CCamera *pCamPlayer, CCamera *pCamField) { m_pCameras = pCameras; m_pCamPlayer = pCamPlayer; m_pCamField = pCamField; }
 
@@ -55,5 +59,7 @@ private:
 	CCamera *m_pCamField = nullptr;		// フィールドカメラ
 	CSound *m_pSound = nullptr;		// サウンド
 	CScore *m_pScore = nullptr;		// スコアクラス
+	CPlayer *m_pPlayer = nullptr;	// プレイヤー
+	CStage *m_pStage = nullptr;		// ステージ
 };
 #endif

@@ -15,7 +15,7 @@
 #include "core/serviceLocator.h"
 #include "debug/debugproc.h"
 #include "object/base/object.h"
-#include "render/camera.h"
+#include "render/camera/camera.h"
 #include "scene/transition/sceneTransition.h"
 #include "ui/pause.h"
 

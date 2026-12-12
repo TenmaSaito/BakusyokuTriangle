@@ -16,7 +16,7 @@
 #include "scene/sceneContext.h"
 #include "game/lcd/lcdScreenEffect.h"
 #include "render/texture.h"
-#include "render/camera.h"
+#include "render/camera/camera.h"
 #include "math/vec3math.h"
 #include "math/vec2math.h"
 #include "util/util.h"

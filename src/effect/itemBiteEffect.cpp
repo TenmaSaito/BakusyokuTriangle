@@ -10,7 +10,7 @@
 #include "effect/itemBiteEffect.h"
 #include "core/serviceLocator.h"
 #include "object/3d/objectBillboard3D.h"
-#include "render/camera.h"
+#include "render/camera/camera.h"
 #include "scene/sceneContext.h"
 #include "render/texture.h"
 #include <climits>

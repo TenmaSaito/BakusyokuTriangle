@@ -60,6 +60,7 @@ public:
 		STAGE,			// ステージ
 		TIMER,			// タイマー
 		PARTICLE,		// パーティクル
+		ITEM_MANAGER,	// アイテム統括管理
 		ITEM_GENERATOR,	// アイテム生成機
 		SCORE,			// スコア
 		SCREEN_EFFECT,	// 画面エフェクト (閃光)
@@ -68,6 +69,7 @@ public:
 		SPEECH_BUBBLE,	// 吹き出し
 		CAMERA_TRANS,	// カメラの遷移管理
 		CAMERA_SHOT,	// カメラの往復遷移管理
+		CAMERA_PUNCH,	// カメラのパンチイン管理
 		MESH_RING,		// メッシュリング
 
 		// 以下はLCD用オブジェクトクラス
