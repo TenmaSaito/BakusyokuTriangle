@@ -87,7 +87,7 @@ void CCameraTransition::Uninit(void)
 //==================================================================================
 void CCameraTransition::Update(const ManagerContext::RenderContext &context)
 {
-	float fTime = static_cast<float>(m_nCounterFrame) / static_cast<float>(m_nFrame);		// 経過フレームの割合
+	float fTime = static_cast<float>(GetCounterFrame()) / static_cast<float>(m_nFrame);		// 経過フレームの割合
 
 	// 補間後の値を求める
 	Vector3 posV = Vec3::Lerp(m_posVStart, *m_pEnd->GetPosV(), fTime);
@@ -105,7 +105,7 @@ void CCameraTransition::Update(const ManagerContext::RenderContext &context)
 	m_pStart->SetNear(fNear);
 	m_pStart->SetFar(fFar);
 
-	if (m_nCounterFrame >= m_nFrame)
+	if (GetCounterFrame() >= m_nFrame)
 	{ // フレーム数が指定フレーム数に達したなら、変更後終了
 		// フォーカスを目標カメラに変更
 		m_pHolder->SetFocus(m_pEnd);
@@ -121,6 +121,4 @@ void CCameraTransition::Update(const ManagerContext::RenderContext &context)
 		Uninit();
 		return;
 	}
-
-	m_nCounterFrame++;		// フレーム数増加
 }

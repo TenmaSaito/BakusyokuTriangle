@@ -38,6 +38,5 @@ public:
 private:
 	std::array<Vector2, DEFAULT_VERTEX_NUM> m_aUV;		// UVアニメーションの座標
 	int m_nBlock = 0;			// 分割数
-	int m_nCounterFrame = 0;	// フレームカウント
 };
 #endif

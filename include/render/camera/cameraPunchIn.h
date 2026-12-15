@@ -39,7 +39,6 @@ private:
 	CCamera *m_pCamera = nullptr;	// カメラへのポインタ
 	Vector3 m_posV = VECTOR3_NULL;	// カメラの初期位置
 	Vector3 m_punchPosV = VECTOR3_NULL;	// カメラの設定位置
-	int m_nCounterFrame = 0;		// フレームカウント
 	int m_nLife = 0;				// 寿命
 	float m_fFrameValue = 0.0f;		// 一フレーム当たりの補間増加量
 };

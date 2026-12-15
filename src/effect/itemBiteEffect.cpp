@@ -71,7 +71,6 @@ HRESULT CItemBiteEffect::Init(const Vector3 &pos, const float fWidth, const int 
 	m_pos = pos;						// 発生位置を保存
 	m_fWidth = fWidth;					// 横幅を保存
 	m_nTime = nTime >= MIN_EFFECT_TIME ? nTime : MIN_EFFECT_TIME;
-	m_nElapsed = 0;
 	const Vector2 size(fWidth, fWidth * JAW_HEIGHT_RATIO);	// 牙のサイズ
 
 	// ビルボードは CObject に自動登録され、各自で描画される
@@ -99,7 +98,7 @@ HRESULT CItemBiteEffect::Init(const Vector3 &pos, const float fWidth, const int 
 		pJaw->AddRenderState({ D3DRS_ZWRITEENABLE, TRUE }, true);
 		pJaw->AddRenderState({ D3DRS_LIGHTING, TRUE }, true);
 	}
-	UpdatePose(pCamera);	// 最初の描画に備えて初期位置を設定
+	UpdatePose(pCamera, 0);	// 最初の描画に備えて初期位置を設定
 	return S_OK;
 }
 
@@ -130,20 +129,20 @@ void CItemBiteEffect::Update(const ManagerContext::RenderContext &context)
 {
 	if (m_bEnded) return;
 
-	m_nElapsed++;		// 経過フレーム数を加算
-	if (m_nElapsed >= m_nTime)
+	const int nElapsed = GetCounterFrame() + 1;		// 今回の更新を含めた経過フレーム数
+	if (nElapsed >= m_nTime)
 	{ // 演出が終われば解放
 		Uninit();
 		return;
 	}
 
-	UpdatePose(context.pFocus);	// 牙の位置と透明度を更新
+	UpdatePose(context.pFocus, nElapsed);	// 牙の位置と透明度を更新
 }
 
 //==================================================================================
 // --- 牙の位置と透明度の更新処理 ---
 //==================================================================================
-void CItemBiteEffect::UpdatePose(const CCamera *pCamera)
+void CItemBiteEffect::UpdatePose(const CCamera *pCamera, const int nElapsed)
 {
 	if (m_bEnded || !m_pUpper || !m_pLower) return;
 	Vector3 up(0.0f, 1.0f, 0.0f);		// カメラがない場合の上方向
@@ -162,10 +161,10 @@ void CItemBiteEffect::UpdatePose(const CCamera *pCamera)
 
 	// 中央フレームで必ず閉じ、前後で開く
 	const int nMiddle = (m_nTime - 1) / 2;
-	const float fOpen = m_nElapsed <= nMiddle
-		? 1.0f - static_cast<float>(m_nElapsed) / static_cast<float>(nMiddle)
-		: static_cast<float>(m_nElapsed - nMiddle) / static_cast<float>(m_nTime - 1 - nMiddle);
-	const float fAlpha = m_nElapsed <= nMiddle ? 1.0f : 1.0f - fOpen;
+	const float fOpen = nElapsed <= nMiddle
+		? 1.0f - static_cast<float>(nElapsed) / static_cast<float>(nMiddle)
+		: static_cast<float>(nElapsed - nMiddle) / static_cast<float>(m_nTime - 1 - nMiddle);
+	const float fAlpha = nElapsed <= nMiddle ? 1.0f : 1.0f - fOpen;
 	const float fHeight = m_fWidth * JAW_HEIGHT_RATIO;
 	const float fGap = fOpen * m_fWidth * OPEN_GAP_RATIO - (1.0f - fOpen) * fHeight * (TOOTH_DEPTH_RATIO + OVERLAP_MARGIN);
 	const float fOffset = (fHeight + fGap) * 0.5f;	// 中心から上下の牙までの距離

@@ -87,12 +87,10 @@ void CCameraShot::Uninit(void)
 //==================================================================================
 void CCameraShot::Update(const ManagerContext::RenderContext &context)
 {
-	if (m_nCountFrame >= m_nTransFrameOutbound + m_nWaitFrame)
+	if (GetCounterFrame() >= m_nTransFrameOutbound + m_nWaitFrame)
 	{ // フレームカウントが往路 + 待機フレーム分経過した場合、復路遷移開始 + 終了
 		CCameraTransition::Create(m_pHolder, m_pEnd, m_pStart, m_nTransFrameInbound);
 		Uninit();
 		return;
 	}
-
-	m_nCountFrame++;		// フレームカウント増加
 }

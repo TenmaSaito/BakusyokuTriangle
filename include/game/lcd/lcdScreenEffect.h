@@ -38,7 +38,6 @@ public:
 private:
 	Vector2 m_sizeDef = VECTOR2_NULL;		// 出現時のサイズ
 	int m_nLife = 0;				// 体力
-	int m_nCounterFrame = 0;		// フレームカウント
 	float m_fSpeed = 0.0f;			// 拡大速度
 	float m_fCosFrame = 0.0f;		// コサインに渡す値
 };

@@ -77,14 +77,13 @@ void CCameraPunchIn::Uninit(void)
 //==================================================================================
 void CCameraPunchIn::Update(const ManagerContext::RenderContext &context)
 {
-	float fTime = m_fFrameValue * m_nCounterFrame;		// 現在の補間値
+	float fTime = m_fFrameValue * GetCounterFrame();		// 現在の補間値
 	Vector3 posV = VECTOR3_NULL;	// 新しい視点
 
 	// 視点を設定
 	m_pCamera->SetPosV(*D3DXVec3Lerp(&posV, &m_punchPosV, &m_posV, fTime));
 
-	m_nCounterFrame++;
-	if (m_nCounterFrame >= m_nLife)
+	if (GetCounterFrame() + 1 >= m_nLife)
 	{ // 寿命が来たら終了
 		Uninit();
 	}

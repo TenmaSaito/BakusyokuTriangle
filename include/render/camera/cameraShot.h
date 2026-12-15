@@ -49,7 +49,6 @@ private:
 	int m_nTransFrameOutbound = 0;		// 往路にかかるフレーム
 	int m_nTransFrameInbound = 0;		// 復路にかかるフレーム
 	int m_nWaitFrame = 0;			// 待機フレーム
-	int m_nCountFrame = 0;			// フレームカウント
 	CCameraHolder *m_pHolder = nullptr;	// カメラの所有者 (フォーカス切り替え用)
 	CCamera *m_pStart = nullptr;	// スタートするカメラ
 	CCamera *m_pEnd = nullptr;		// 折り返し地点のカメラ

@@ -36,14 +36,13 @@ public:
 private:
 	static constexpr int ITEM_BITE_EFFECT_PRIORITY = DEFAULT_EFFECT_PRIORITY;	// 描画・更新順位
 
-	void UpdatePose(const CCamera *pCamera);	// 牙の位置と透明度を更新
+	void UpdatePose(const CCamera *pCamera, const int nElapsed);	// 牙の位置と透明度を更新
 
 	CObjectBillboard3D *m_pUpper = nullptr;	// 上あご
 	CObjectBillboard3D *m_pLower = nullptr;	// 下あご
 	Vector3 m_pos = VECTOR3_NULL;	// 発生位置 (ワールド座標)
 	float m_fWidth = 0.0f;		// 牙の横幅 (ワールド単位)
 	int m_nTime = 0;			// 演出時間 (フレーム数)
-	int m_nElapsed = 0;			// 経過フレーム数
 	bool m_bEnded = false;		// 終了処理済みフラグ
 };
 #endif
