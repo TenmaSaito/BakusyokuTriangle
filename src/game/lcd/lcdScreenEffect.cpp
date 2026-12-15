@@ -72,14 +72,13 @@ void CLcdScreenEffect::Uninit(void)
 //==================================================================================
 void CLcdScreenEffect::Update(const ManagerContext::RenderContext &context)
 {
-	float fCosValue = cosf(m_fCosFrame * m_nCounterFrame);		// コサインの値
+	float fCosValue = cosf(m_fCosFrame * GetCounterFrame());		// コサインの値
 
 	// サイズを縮小し、透明する
-	SetSize(m_sizeDef * (1.0f + (m_fSpeed * m_nCounterFrame)));
+	SetSize(m_sizeDef * (1.0f + (m_fSpeed * GetCounterFrame())));
 	SetAlpha(fCosValue);
 
-	m_nCounterFrame++;
-	if (m_nCounterFrame >= m_nLife)
+	if (GetCounterFrame() + 1 >= m_nLife)
 	{ // 寿命になったら終了
 		Uninit();
 	}

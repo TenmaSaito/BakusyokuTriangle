@@ -70,21 +70,19 @@ void CObjectBillboard3DScaling::Uninit(void)
 //==================================================================================
 void CObjectBillboard3DScaling::Update(const ManagerContext::RenderContext &context)
 { // ビルボードの拡縮を行う
-	SetSize(m_defSize * (1.0f + (m_fScalingVal * m_nCounterFrame)));
-	if ((1.0f + (m_fScalingVal * m_nCounterFrame)) <= 0.0f)
+	SetSize(m_defSize * (1.0f + (m_fScalingVal * GetCounterFrame())));
+	if ((1.0f + (m_fScalingVal * GetCounterFrame())) <= 0.0f)
 	{ // サイズが0.0fを下回ったら、終了
 		Uninit();
 	}
 	else
 	{ // 透明度変更
 		const Color *pCol = GetColor();		// 色へのポインタ
-		SetColor(Color(pCol->r, pCol->g, pCol->b, static_cast<float>(m_nDefLife - m_nCounterFrame) / static_cast<float>(m_nDefLife)));
+		SetColor(Color(pCol->r, pCol->g, pCol->b, static_cast<float>(m_nDefLife - GetCounterFrame()) / static_cast<float>(m_nDefLife)));
 
 		// 親クラスの更新
 		CObjectBillboard3D::Update(context);
 	}
-
-	m_nCounterFrame++;		// フレームカウンタを増加
 }
 
 //==================================================================================
