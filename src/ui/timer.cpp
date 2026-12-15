@@ -173,7 +173,7 @@ void CTimer::Uninit(void)
 //==================================================================================
 void CTimer::Update(const ManagerContext::RenderContext &context)
 {
-	if (m_nTime > 0 && m_nCounter % COUNTDOWN_FRAME == 0 && m_bUpdate == true)
+	if (m_nTime > 0 && GetCounterFrame() % COUNTDOWN_FRAME == 0 && m_bUpdate == true)
 	{ // 0秒より大きい且つCOUNTDOWN_FRAME経ったらカウントダウン
 		AddTimer(-1);
 	}
@@ -185,9 +185,6 @@ void CTimer::Update(const ManagerContext::RenderContext &context)
 			pNumber->Update();
 		}
 	}
-
-	// フレームカウント増加
-	m_nCounter++;
 }
 
 //==================================================================================

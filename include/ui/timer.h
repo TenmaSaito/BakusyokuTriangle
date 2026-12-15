@@ -68,7 +68,6 @@ private:
 	std::array<std::unique_ptr<CNumber>, MAX_TIMERNUM> m_apNumber;		// 数値表示オブジェクトへのポインタ
 	int m_nNumTime = 0;		// タイマーの桁数
 	int m_nTime = 0;		// 現在のタイマー
-	int m_nCounter = 0;		// フレームカウンター
 	bool m_bUpdate = true;		// タイマーの自動更新フラグ
 };
 
