@@ -122,6 +122,26 @@ HRESULT CItem::Init(const Vector3 &pos,
 	m_type = type;				// タイプ保存
 	m_fTime = 1.0f / 60.0f;		// 線形補間の速度設定
 
+	// パーティクルを生成
+	CParticle::Setting setting = {};
+	setting.pos = m_posSpawned;
+	setting.move = EAT_PARTICLE_MOVE;
+	setting.scale = Vector2(50.0f, 50.0f);
+	setting.color = Color(1.0f, 1.0f, 1.0f, 0.6f);
+	setting.nLife = EAT_PARTICLE_LIFE;
+	setting.nNumEffectFrame = 3;
+	setting.posVariation = Vector3(100.0f, 0.0f, 100.0f);
+	setting.moveVariation = EAT_PARTICLE_MOVE_VARIATION;
+	setting.fRadiusDecrease = 0.0f;
+
+	const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
+	CParticle *pParticle = CParticle::Create(setting);
+	pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
+	pParticle->SetParent(pMtxStage);
+	pParticle = CParticle::Create(setting);
+	pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect201.png"));
+	pParticle->SetParent(pMtxStage);
+
 	// 影生成
 	m_pShadowSt = CShadowSt::Create(GetMatrix());
 	m_pShadowSt->SetScale(SHADOW_SCALE);
