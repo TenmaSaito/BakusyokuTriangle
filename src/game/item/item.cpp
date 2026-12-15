@@ -252,7 +252,23 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 void CItem::Draw(const ManagerContext::RenderContext &context)
 { 
 	Matrix mtxShadow;		// シャドウマトリックス
-	
+	DWORD fillMode;		// 現在のフィルモード
+	DWORD lighting;		// 現在のライティングフラグ
+
+	if (GetSpawnFrame() < 60)
+	{ // 出現中はワイヤーフレームで、ライティングをオフにする
+		context.pDevice->GetRenderState(D3DRS_FILLMODE, &fillMode);
+		context.pDevice->GetRenderState(D3DRS_LIGHTING, &lighting);
+		context.pDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_WIREFRAME);
+		context.pDevice->SetRenderState(D3DRS_LIGHTING, FALSE);
+	}
+
 	// 描画
 	CObjectX::Draw(context);
+
+	if (GetSpawnFrame() < 60)
+	{ // レンダーステートを元に戻す
+		context.pDevice->SetRenderState(D3DRS_LIGHTING, lighting);
+		context.pDevice->SetRenderState(D3DRS_FILLMODE, fillMode);
+	}
 }
