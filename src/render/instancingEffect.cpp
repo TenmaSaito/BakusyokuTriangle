@@ -14,26 +14,6 @@
 #include "render/shader.h"
 #include <algorithm>
 
-const class {
-public:
-	// 任意のポインタ型への変換演算子
-	template <class T>
-	operator T *() const
-	{
-		return 0;
-	}
-
-	// 任意のメンバポインタ型への変換演算子
-	template <class C, class T>
-	operator T C:: *() const
-	{
-		return 0;
-	}
-
-private:
-	void operator&() const = delete; // アドレスは取得できない
-} null = {};
-
 //==================================================================================
 // --- 生成処理 ---
 //==================================================================================
@@ -73,7 +53,6 @@ HRESULT CInstancingEffect::Init(const float fRadiusDecrease,
 {
 	LPDIRECT3DDEVICE9 pDevice = CServiceLocator::GetDevice();		// デバイス
 	HRESULT hr = S_OK;		// 処理結果
-	m_pInstBuff = null;
 
 	// デバイスから、インスタンシングが使えるかを確認
 	D3DCAPS9 caps;
