@@ -16,8 +16,7 @@
 // --- ¶¬ˆ— ---
 //==================================================================================
 CGameRule *CGameRule::Create(CGame *pGame, 
-	const RULE rule,
-	const ManagerContext::SceneContext &sceneContext)
+	const RULE rule)
 { // –³Œø‚Èƒ‹[ƒ‹¶¬‚ð–hŽ~
 	if (pGame == nullptr || !(rule > RULE::NONE && rule < RULE::MAX)) return nullptr;
 
@@ -43,7 +42,7 @@ CGameRule *CGameRule::Create(CGame *pGame,
 
 	pRule->m_rule = rule;		// ƒ‹[ƒ‹‚ðÝ’è (Init“à‚Å‚àŽQÆ‚Å‚«‚é‚æ‚¤æ‚ÉÝ’è)
 
-	if (FAILED(pRule->Init(pGame, sceneContext)))
+	if (FAILED(pRule->Init(pGame)))
 	{ // ‰Šú‰»‚ÉŽ¸”s‚µ‚½ê‡Anull‚ð•Ô‚·
 		pRule->Uninit(pGame);
 		delete pRule;
