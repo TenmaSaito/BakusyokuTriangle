@@ -24,7 +24,14 @@
 #include "game/item/mealManager.h"
 #include "game/player/player.h"
 #include "game/stage/stage.h"
+#include "game/lcd/book.h"
+#include "game/player/playerCamera.h"
+#include "game/stage/mapLoader.h"
+#include "game/stage/foodBackground.h"
+#include "effect/screenEffect.h"
+#include "sound/sound.h"
 #include "render/texture.h"
+#include "render/camera/camera.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -33,6 +40,13 @@ namespace
 {
 	constexpr std::string_view SERVER_IPADDRESS = "127.0.0.1";		// ランキングサーバーのIPアドレス
 	constexpr u_short SERVER_PORT = 22333;							// ランキングサーバーのポート番号
+	constexpr std::string_view NUMBER_TEXTURE = "data/TEXTURE/voltNumber003.png";	// 数値のテクスチャ
+	const Color DAMAGE_FLASH_COLOR = Color(1.0f, 0.0f, 0.0f, 0.0f);	// スクリーンエフェクトの色
+	constexpr float DAMAGE_FLASH_FRAME = 60.0f;		// スクリーンエフェクトの時間 (フレーム)
+	const Vector3 SCORE_POS = Vector3(SCREEN_MIDDLE.x * 1.35f, 30.0f, 0.0f);	// スコアの位置 (左上)
+	const Vector2 SCORE_SIZE = Vector2(350.0f, 70.0f);	// スコアの表示サイズ
+	constexpr int SCORE_DIGIT = 8;			// スコアの桁数
+	const Vector3 FIELD_CAMERA_POS = Vector3(0.0f, 1500.0f, -400.0f);	// フィールドカメラの視点
 }
 	
 //**********************************************************************************
@@ -84,14 +98,8 @@ CGame::~CGame()
 // --- 初期化処理 ---
 //==================================================================================
 HRESULT CGame::Init(const ManagerContext::SceneContext &sceneContext)
-{ // ゲームルールの生成 (設定が無い場合はデフォルトのルール)
-	const CGameSetting *pSetting = CSceneSetting::SettingCast<CGameSetting>(sceneContext.pSceneSetting);
-	const CGameRule::RULE rule = (pSetting != nullptr) ? pSetting->rule : CGameSetting().rule;
-	m_pRule.reset(CGameRule::Create(this, rule, sceneContext));
-	if (m_pRule == nullptr) return E_FAIL;
-
-	// 開始処理
-	Start(sceneContext);
+{ // 開始処理
+	if (FAILED(Start(sceneContext))) return E_FAIL;
 
 	// デバッグ処理の生成
 	m_pDebugEntry = std::make_unique<CDebugEntry>(*this);
@@ -167,12 +175,53 @@ void CGame::Draw(const ManagerContext::SceneContext &sceneContext)
 //==================================================================================
 // --- 開始時処理 ---
 //==================================================================================
-void CGame::Start(const ManagerContext::SceneContext &sceneContext)
-{ // タブレット画面の背景関連作成
+HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
+{ // フィールドカメラを設置 (追加順はCAMERAの番号と合わせる)
+	CCameraHolder &cameras = GetCameras();
+	cameras.Add(CCamera::Create(FIELD_CAMERA_POS, VECTOR3_NULL));
+
+	// マップ読み込み
+	auto pMapLoader = std::make_unique<CMapLoader>();		// マップ読み込みインスタンス
+	pMapLoader->BindTextureLoader(sceneContext.pRenderContext->pTexture);
+	pMapLoader->Load("data/SCRIPT/system.ini");
+
+	// プレイヤーカメラを設置してフォーカス
+	CPlayerCamera *pCamPlayer = cameras.Add(CPlayerCamera::Create(CObject::FindAnyObjectByType<CPlayer>()));
+	if (pCamPlayer != nullptr) cameras.SetFocus(pCamPlayer);
+
+	// スクリーンエフェクト生成
+	CScreenEffect::Create(DAMAGE_FLASH_COLOR, DAMAGE_FLASH_FRAME);
+
+	// スコア表示生成
+	CScore::Create(sceneContext.pRenderContext->pTexture->Register(NUMBER_TEXTURE),
+		SCORE_POS,
+		SCORE_SIZE,
+		SCORE_DIGIT);
+
+	// ゲームルールの生成 (上で生成したカメラやプレイヤー等を参照するため、この位置で行う)
+	const CGameSetting *pSetting = CSceneSetting::SettingCast<CGameSetting>(sceneContext.pSceneSetting);
+	const CGameRule::RULE rule = (pSetting != nullptr) ? pSetting->rule : CGameSetting().rule;		// 設定が無い場合はデフォルトのルール
+	m_pRule.reset(CGameRule::Create(this, rule, sceneContext));
+	if (m_pRule == nullptr) return E_FAIL;
+
+	// バックの食べ物出現
+	CFoodBackground::Create();
+
+	// タブレット画面の背景関連作成
 	CLcdBackground::Create("")->SetColor(COLOR_ONE);
 	CObject2DLcd::Create(Vector3(SCREEN_MIDDLE.x, 25.0f, 0.0f),
 		Vector2(SCREEN_SIZE.x, 50.0f))->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/status_aria.png"));
+
+	// カーソル生成 (ルールが生成したCMealManagerを参照する)
 	CCursor::Create(CObject::FindAnyObjectByType<CPlayer>(),
 		CObject::FindAnyObjectByType<CMealManager>(),
 		*CObject::FindAnyObjectByType<CStage>()->GetSize());
+
+	// 本を生成
+	CBook::Create(SCREEN_MIDDLE, Vector2(640.0f, 320.0f));
+
+	// BGM再生
+	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_INGAME);
+
+	return S_OK;
 }
