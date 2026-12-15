@@ -52,6 +52,5 @@ private:
 	float m_fNearStart = 0.0f;		// 開始描画最近距離
 	float m_fFarStart = 0.0f;		// 開始描画最遠距離
 	int m_nFrame = 0;			// 遷移時間
-	int m_nCounterFrame = 0;		// 経過フレーム
 };
 #endif
