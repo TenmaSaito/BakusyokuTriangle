@@ -101,13 +101,14 @@ void CParticle::Update(const ManagerContext::RenderContext &context)
 		// 体力の最大値を計算
 		int nLifeMax = (m_setting.nEffectLifeMax != 0) ? m_setting.nEffectLifeMax : m_setting.nLife - 1;
 
+		Vector3 pos = (m_pMtxParent != nullptr) ? *D3DXVec3TransformCoord(&pos, &m_setting.pos, m_pMtxParent) : m_setting.pos;
 		Vector3 posVariation = Vec3::Random(-m_setting.posVariation * 0.5f, m_setting.posVariation * 0.5f);
 		Vector3 moveVariation = Vec3::Random(-m_setting.moveVariation * 0.5f, m_setting.moveVariation * 0.5f);
 		Vector2 scaleVariation = Vec2::Random(-m_setting.scaleVariation * 0.5f, m_setting.scaleVariation * 0.5f);
 		float fRadius = (m_setting.scale.x + scaleVariation.x) * 0.5f;		// 半径 (サイズの半分)
 
 		// インスタンシングエフェクトを生成 (半径は毎フレーム元の大きさ * SCALE_DECREASE ずつ縮む)
-		pInst->Set(m_setting.pos + posVariation,
+		pInst->Set(pos + posVariation,
 			m_setting.move + moveVariation,
 			m_setting.color,
 			fRadius,
