@@ -267,6 +267,9 @@
     <ClCompile Include="src\object\2d\object2D.cpp">
       <Filter>src\object\2d</Filter>
     </ClCompile>
+    <ClCompile Include="src\object\2d\object2DLcd.cpp">
+      <Filter>src\object\2d</Filter>
+    </ClCompile>
     <ClCompile Include="src\object\2d\polygon2D.cpp">
       <Filter>src\object\2d</Filter>
     </ClCompile>
@@ -588,6 +591,9 @@
       <Filter>include\object\2d</Filter>
     </ClInclude>
     <ClInclude Include="include\object\2d\object2D.h">
+      <Filter>include\object\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\object\2d\object2DLcd.h">
       <Filter>include\object\2d</Filter>
     </ClInclude>
     <ClInclude Include="include\object\2d\polygon2D.h">
