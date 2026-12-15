@@ -29,12 +29,12 @@
 namespace
 {
 	constexpr std::string_view NUMBER_TEXTURE = "data/TEXTURE/voltNumber003.png";	// 数値のテクスチャ
-	constexpr ConstColor DAMAGE_FLASH_COLOR = ConstColor(1.0f, 0.0f, 0.0f, 0.0f);	// スクリーンエフェクトの色
+	const Color DAMAGE_FLASH_COLOR = Color(1.0f, 0.0f, 0.0f, 0.0f);	// スクリーンエフェクトの色
 	constexpr float DAMAGE_FLASH_FRAME = 60.0f;		// スクリーンエフェクトの時間 (フレーム)
-	constexpr ConstVector3 SCORE_POS = ConstVector3(SCREEN_MIDDLE.x * 1.35f, 30.0f, 0.0f);	// スコアの位置 (左上)
-	constexpr ConstVector2 SCORE_SIZE = ConstVector2(350.0f, 70.0f);	// スコアの表示サイズ
+	const Vector3 SCORE_POS = Vector3(SCREEN_MIDDLE.x * 1.35f, 30.0f, 0.0f);	// スコアの位置 (左上)
+	const Vector2 SCORE_SIZE = Vector2(350.0f, 70.0f);	// スコアの表示サイズ
 	constexpr int SCORE_DIGIT = 8;			// スコアの桁数
-	constexpr ConstVector3 FIELD_CAMERA_POS = ConstVector3(0.0f, 1500.0f, -400.0f);	// フィールドカメラの視点
+	const Vector3 FIELD_CAMERA_POS = Vector3(0.0f, 1500.0f, -400.0f);	// フィールドカメラの視点
 }
 
 //==================================================================================

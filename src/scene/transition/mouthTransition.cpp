@@ -24,7 +24,7 @@ namespace
     float Smooth(float t) { return t * t * (3.0f - 2.0f * t); }
 
     constexpr std::string_view TASK_PATH = "data/TEXTURE/task.png";     // 牙テクスチャ
-    constexpr ConstVector2 MOUTH_SIZE_RATE = ConstVector2(3.0f, 2.0f);	// 口ポリゴンの画面サイズに対する倍率
+    const Vector2 MOUTH_SIZE_RATE = Vector2(3.0f, 2.0f);	// 口ポリゴンの画面サイズに対する倍率
     constexpr float LOWER_UV_OFFSET = 0.5f;			// 下牙のUVのずらし量 (牙の重なり防止)
     constexpr float ADVANCE_END_PROGRESS = 0.72f;	// 口が進み終わり、閉じ始める進捗
     constexpr float HINGE_START_RATE = 5.0f;		// 口の付け根のX位置の開始値 (画面幅に対する倍率)

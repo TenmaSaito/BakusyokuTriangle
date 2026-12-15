@@ -25,8 +25,8 @@ namespace
 //**********************************************************************************
 // *** マクロ定義 ***
 //**********************************************************************************
-constexpr ConstVector3 INIT_POS = VECTOR3_NULL;		// 初期位置
-constexpr ConstVector2 INIT_SIZE = ConstVector2(50, 65);		// 初期サイズ
+const Vector3 INIT_POS = VECTOR3_NULL;		// 初期位置
+const Vector2 INIT_SIZE = Vector2(50, 65);		// 初期サイズ
 constexpr int INIT_TIME = 0;					// 初期タイマー
 constexpr float NUMBER_MARGIN = 6.5f;				// 各桁の余裕
 

@@ -28,7 +28,7 @@ namespace
 	constexpr float ALPHA_DECREASE = 0.01f;		// 1フレームあたりのα値の減少量
 	constexpr float NEXT_POS_X_RATE = 0.94f;		// 次のアイテムのX座標 (画面中央に対する割合)
 	constexpr float NEXT_POS_Y_RATE = 0.82f;		// 次のアイテムのY座標 (画面の高さに対する割合)
-	constexpr ConstVector2 NEXT_SIZE = ConstVector2(150.0f, 150.0f);	// 次のアイテムの表示サイズ
+	const Vector2 NEXT_SIZE = Vector2(150.0f, 150.0f);	// 次のアイテムの表示サイズ
 }
 
 //==================================================================================

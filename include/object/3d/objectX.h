@@ -37,7 +37,7 @@ public:
 	static constexpr int GetDefaultPriority(void) { return DEFAULT_OBJX_PRIORITY; }	// 既定の優先順位を取得
 	void SetPosition(const Vector3 &position) { m_pos = position; }
 	const Vector3 *GetPosition(void) const { return &m_pos; }
-	const Vector3 *GetWorldPosition(Vector3 *pOut) { return D3DXVec3TransformCoord(pOut, VECTOR3_NULL.AsD3DX(), GetMatrix()); }
+	const Vector3 *GetWorldPosition(Vector3 *pOut) { return D3DXVec3TransformCoord(pOut, &VECTOR3_NULL, GetMatrix()); }
 	void SetRotation(const Vector3 &rotation) { m_rot = rotation; }
 	const Vector3 *GetRotation(void) const { return &m_rot; }
 	void SetScale(const Vector3 &scale) { m_scale = scale; }
@@ -58,8 +58,8 @@ protected:
 	Matrix *GetMatrixPtr(void) { return &m_mtxWorld; }
 
 private:
-	static constexpr ConstVector3 DEFAULT_OBJX_POS = VECTOR3_NULL;			// objXの基本位置
-	static constexpr ConstVector3 DEFAULT_OBJX_ROT = VECTOR3_NULL;			// objXの基本角度
+	inline static const Vector3 DEFAULT_OBJX_POS = VECTOR3_NULL;			// objXの基本位置
+	inline static const Vector3 DEFAULT_OBJX_ROT = VECTOR3_NULL;			// objXの基本角度
 
 	HRESULT	LoadXFile(std::string_view pFilename);
 

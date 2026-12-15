@@ -22,9 +22,9 @@
 //**********************************************************************************
 // *** マクロ定義 ***
 //**********************************************************************************
-constexpr ConstVector2 DEFAULT_SIZE = ConstVector2(200.0f, 200.0f);		// メニューの基本サイズ
+const Vector2 DEFAULT_SIZE = Vector2(200.0f, 200.0f);		// メニューの基本サイズ
 constexpr float MENU_SCALE_MAGNI = 1.5f;			// カーソルと当たった時のサイズ拡大倍率
-constexpr ConstColor BACK_COLOR = ConstColor(0.0f, 0.0f, 0.0f, 0.5f);	// ポーズ中の背景ポリゴンの色
+const Color BACK_COLOR = Color(0.0f, 0.0f, 0.0f, 0.5f);	// ポーズ中の背景ポリゴンの色
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -38,11 +38,11 @@ namespace
 		"data/TEXTURE/pause/exit.png",			// 終了
 	};
 
-	constexpr ConstVector3 c_aPosMenu[EnumUtil::ToIndex(CPause::TYPE::MAX)] =
+	const Vector3 c_aPosMenu[EnumUtil::ToIndex(CPause::TYPE::MAX)] =
 	{ // ポーズ画面の各メニューのポリゴンの座標
-		ConstVector3(240.0f, 320.0f, 0.0f),
-		ConstVector3(640.0f, 320.0f, 0.0f),
-		ConstVector3(1040.0f, 320.0f, 0.0f),
+		Vector3(240.0f, 320.0f, 0.0f),
+		Vector3(640.0f, 320.0f, 0.0f),
+		Vector3(1040.0f, 320.0f, 0.0f),
 	};
 	constexpr int STICK_REPEAT_WAIT = 5;		// スティックのリピート入力の待機時間
 	constexpr int STICK_REPEAT_INTERVAL = 15;	// スティックのリピート入力の間隔

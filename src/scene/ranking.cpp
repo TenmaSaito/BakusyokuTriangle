@@ -30,15 +30,15 @@ namespace
 	constexpr std::string_view NUMBER_TEXTURE = "data/TEXTURE/voltNumber003.png";	// 数値のテクスチャ
 	constexpr int RANK_DIGIT = 1;			// 順位の桁数
 	constexpr int SCORE_DIGIT = 8;			// スコアの桁数
-	constexpr ConstVector2 RANK_SIZE = ConstVector2(60.0f, 80.0f);		// 順位の表示サイズ
-	constexpr ConstVector2 SCORE_SIZE = ConstVector2(480.0f, 80.0f);		// スコアの表示サイズ
+	const Vector2 RANK_SIZE = Vector2(60.0f, 80.0f);		// 順位の表示サイズ
+	const Vector2 SCORE_SIZE = Vector2(480.0f, 80.0f);		// スコアの表示サイズ
 	constexpr float RANK_SPACE = 40.0f;		// 順位とスコアの間隔
 	constexpr float LINE_SPACE = 110.0f;	// 各順位の行間
 	constexpr float TOP_POS_Y = 100.0f;		// 1位のY座標
 
 	constexpr std::string_view RANK_UNIT_TEXTURE = "data/TEXTURE/rank.png";		// 「位」文字のテクスチャ
-	constexpr ConstVector2 RANK_UNIT_SIZE = ConstVector2(60.0f, 80.0f);			// 「位」文字の表示サイズ
-	constexpr ConstColor BACKGROUND_COLOR = ConstColor(1.0f, 1.0f, 1.0f, 0.5f);	// 背景の色
+	const Vector2 RANK_UNIT_SIZE = Vector2(60.0f, 80.0f);			// 「位」文字の表示サイズ
+	const Color BACKGROUND_COLOR = Color(1.0f, 1.0f, 1.0f, 0.5f);	// 背景の色
 }
 
 //==================================================================================

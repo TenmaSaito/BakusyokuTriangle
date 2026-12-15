@@ -28,7 +28,7 @@ namespace
 	constexpr int ITEM_LIFE = 1;		// アイテムの体力
 	constexpr int DIVIDE_HORIZONTAL = 5;	// フィールド分割(横)
 	constexpr int DIVIDE_VERTICAL = 4;		// フィールド分割(縦)
-	constexpr ConstVector2 START_OFFSET = ConstVector2(75.0f, -50.0f);		// 設置開始位置のオフセット
+	const Vector2 START_OFFSET = Vector2(75.0f, -50.0f);		// 設置開始位置のオフセット
 }
 
 //==================================================================================
