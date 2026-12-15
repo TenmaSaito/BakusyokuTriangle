@@ -127,8 +127,11 @@ void CObject::UpdateAll(const ManagerContext::RenderContext &context)
 			if (pObject->m_type == TYPE::NONE) __debugbreak();
 #endif
 #endif
-			// オブジェクトの更新
-			pObject->Update(context);
+			// オブジェクトの更新 (生きている場合のみ)
+			if (pObject->IsDeath() == false)
+			{
+				pObject->Update(context);
+			}
 
 			pObject = pObjectNext;		// ポインタを次のオブジェクトへのポインタに変更
 		}
@@ -152,8 +155,8 @@ void CObject::DrawAll(const ManagerContext::RenderContext &context, const CMRTMa
 		{ // nullptrになるまで繰り返す
 			CObject* pObjectNext = pObject->m_pNext;	// 次のオブジェクトへのポインタ
 
-			// オブジェクトの描画
-			if (pObject->m_target == target) pObject->Draw(context);
+			// オブジェクトの描画 (生きている場合かつターゲットが同一な場合のみ)
+			if (pObject->m_target == target && pObject->IsDeath() == false) pObject->Draw(context);
 
 			pObject = pObjectNext;		// ポインタを次のオブジェクトへのポインタに変更
 		}
