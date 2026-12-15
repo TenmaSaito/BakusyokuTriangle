@@ -31,8 +31,11 @@ public:
 	void Draw(const ManagerContext::SceneContext &sceneContext) override;
 
 private:
+	class CDebugEntry;		// デバッグ処理クラス (定義はソースファイル)
+
 	void Start(const ManagerContext::SceneContext &sceneContext);
 
 	std::unique_ptr<CGameRule> m_pRule;		// ゲームルール
+	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
 };
 #endif

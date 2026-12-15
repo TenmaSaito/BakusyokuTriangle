@@ -55,6 +55,8 @@ public:
 	LPDIRECT3DTEXTURE9 GetTargetTexture(const int nIdxTarget) const;
 	void SetEnableFeedBack(const bool bEnable) { m_bEnableFeedBack = bEnable; }
 	bool GetEnableFeedBack(void) const { return m_bEnableFeedBack; }
+	void SetEnableWireFrame(const bool bEnable);
+	bool GetEnableWireFrame(void) const { return m_bEnableWireFrame; }
 
 private:
 	static constexpr int FEEDBACK_TEX_NUM = 2;			// フィードバックエフェクト用バッファの配列数
@@ -82,5 +84,6 @@ private:
 #endif
 	LPDIRECT3DSURFACE9 m_pZBuffMT = nullptr;		// 〃Zバッファ
 	D3DVIEWPORT9 m_viewportMT = {};			// 〃ビューポート
+	bool m_bEnableWireFrame = false;		// ワイヤーフレームのフラグ
 };
 #endif

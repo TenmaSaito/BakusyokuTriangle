@@ -371,6 +371,8 @@ void CRenderer::Draw(const ManagerContext::RenderContext &context)
 			m_pMRTManager->End(m_pD3DDevice, pCurrentCamera);
 		}
 
+		// ワイヤーフレームを一時的にオフ
+		if(m_bEnableWireFrame) m_pD3DDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_SOLID);
 #ifdef ENABLE_MULTI_TARGET_RENDERING
 		if (m_bEnableFeedBack == true)
 		{ // フィードバック用ポリゴンにテクスチャ1を張り付けて描画
@@ -391,6 +393,9 @@ void CRenderer::Draw(const ManagerContext::RenderContext &context)
 
 		// デバッグ表示の描画
 		pDebugProc->Draw();
+
+		// ワイヤーフレーム一時的にオン
+		if (m_bEnableWireFrame) m_pD3DDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_WIREFRAME);
 
 		// 描画終了
 		m_pD3DDevice->EndScene();
@@ -522,6 +527,15 @@ void CRenderer::ChangeTarget(const CCamera *pFocus)
 LPDIRECT3DTEXTURE9 CRenderer::GetTargetTexture(const int nIdxTarget) const
 {
 	return (m_pMRTManager != nullptr) ? m_pMRTManager->GetFrontTexture(static_cast<CMRTManager::TARGET>(nIdxTarget)) : nullptr;
+}
+
+//==================================================================================
+// --- ワイヤーフレーム描画設定処理 ---
+//==================================================================================
+void CRenderer::SetEnableWireFrame(const bool bEnable)
+{
+	m_bEnableWireFrame = bEnable;
+	m_pD3DDevice->SetRenderState(D3DRS_FILLMODE, (m_bEnableWireFrame) ? D3DFILL_WIREFRAME : D3DFILL_SOLID);
 }
 
 //==================================================================================

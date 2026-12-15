@@ -13,6 +13,7 @@
 #include "core/serviceLocator.h"
 #include "input/inputKeyboard.h"			// LIGHT_OPERABLE 有効時に使用
 #include "debug/debugproc.h"
+#include "debug/debug.h"
 #include "math/vec3math.h"
 
 //**********************************************************************************
@@ -42,6 +43,30 @@ namespace
 		ConstVector3(0.2f, 0.1f, 0.1f),
 	};
 	constexpr float LIGHT_ROT_SPEED = 0.05f;	// デバッグ操作時のライトの回転速度
+}
+
+//**********************************************************************************
+// *** ライトのデバッグ処理クラス ***
+//**********************************************************************************
+class CLight::CDebugEntry : public IDebugEntry
+{
+public:
+	explicit CDebugEntry(const CLight &owner) : m_owner(owner) {}
+	void Update(const ManagerContext::RenderContext &context) override;
+
+private:
+	const CLight &m_owner;		// 所有者 (読み取り専用)
+};
+
+//==================================================================================
+// --- デバッグ処理の更新 ---
+//==================================================================================
+void CLight::CDebugEntry::Update(const ManagerContext::RenderContext &)
+{
+	auto pProc = CServiceLocator::GetDebugProc();		// デバッグ表示へのポインタ
+	pProc->Print("====== ライト ======\n");
+	pProc->Print("垂直回転 ({:.2f}) [I/K]\n", m_owner.m_rot.z);
+	pProc->Print("水平回転 ({:.2f}) [J/L]\n\n", m_owner.m_rot.y);
 }
 
 //==================================================================================
@@ -94,13 +119,17 @@ void CLight::Init(void)
 
 	// 操作するライトのインデックスを指定
 	m_nIdxLight = 0;
+
+	// デバッグ処理の生成
+	m_pDebugEntry = std::make_unique<CDebugEntry>(*this);
 }
 
 //==================================================================================
 // --- 終了処理 ---
 //==================================================================================
 void CLight::Uninit(void)
-{
+{ // デバッグ処理の破棄
+	m_pDebugEntry.reset();
 }
 
 //==================================================================================
@@ -142,12 +171,5 @@ void CLight::Update(void)
 
 	// ライトを再設定
 	pDevice->SetLight(m_nIdxLight, &m_aLight[m_nIdxLight]);
-#endif
-
-#ifdef _DEBUG
-	auto pProc = CServiceLocator::GetDebugProc();		// デバッグ表示へのポインタ
-	pProc->Print("====== ライト ======\n");
-	pProc->Print("垂直回転 ({:.2f}) [I/K]\n", m_rot.z);
-	pProc->Print("水平回転 ({:.2f}) [J/L]\n\n", m_rot.y);
 #endif
 }

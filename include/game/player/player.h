@@ -50,6 +50,8 @@ public:
 	static CPlayer *Find(void);	// シーン上のインスタンスを検索
 
 private:
+	class CDebugEntry;		// デバッグ処理クラス (定義はソースファイル)
+
 	static constexpr int PLAYER_PRIORITY = DEFAULT_OBJX_PRIORITY;		// プレイヤーの優先順位
 
 	void StatusChange(void);
@@ -69,5 +71,6 @@ private:
 	float m_fScaling = 0.0f;			// 拡大倍率
 	int m_nFrameUnclamp = 0;		// 回転速度が矯正されないフレーム数
 	int m_nFrameFreeze = 0;			// 更新を行わないフレーム数
+	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
 };
 #endif

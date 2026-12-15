@@ -16,6 +16,7 @@
 #include "input/joypad.h"
 #include "render/light.h"
 #include "debug/debugproc.h"
+#include "debug/debug.h"
 #include "math/vec2math.h"
 #include "math/vec3math.h"
 #include "math/matrix.h"
@@ -113,6 +114,60 @@ CPlayer *CPlayer::Find(void)
 	return FindAnyObjectByType<CPlayer>(PLAYER_PRIORITY);
 }
 
+//**********************************************************************************
+// *** プレイヤーのデバッグ処理クラス ***
+//**********************************************************************************
+class CPlayer::CDebugEntry : public IDebugEntry
+{
+public:
+	explicit CDebugEntry(const CPlayer &owner) : m_owner(owner) {}
+	void Update(const ManagerContext::RenderContext &context) override;
+
+private:
+	const CPlayer &m_owner;		// 所有者 (読み取り専用)
+};
+
+//==================================================================================
+// --- デバッグ処理の更新 ---
+//==================================================================================
+void CPlayer::CDebugEntry::Update(const ManagerContext::RenderContext &)
+{
+	if (CManager::GetInstance()->GetEnablePause() == false)
+	{ // ポーズ中はラインの寿命が減らず溜まり続けるため、描画しない
+		// デバッグ用ライン表示
+		CRay vecPlayer;		// プレイヤーの向き
+		Vector2 vec = Vec2::Direction(Util::FixedRotation(-m_owner.GetRotation()->y));		// プレイヤーの向き
+		Vector3 posCalc = *D3DXVec3TransformCoord(&posCalc, m_owner.GetPosition(), m_owner.GetParent());
+
+		// プレイヤーの向きの情報を指定し描画
+		vecPlayer.SetStart(posCalc);
+		vecPlayer.SetVector(Vector3(vec.x, 0.0f, -vec.y));
+		vecPlayer.SetLength(RAY_LENGTH + m_owner.GetRadius());
+		vecPlayer.SetColor(VEC_PLAYER_RAY_COL);
+		vecPlayer.Draw();
+
+		// 任意軸の向きの情報を指定し描画
+		vecPlayer.SetVector(m_owner.m_vecAxis);
+		vecPlayer.SetColor(VEC_QUAT_RAY_COL);
+		vecPlayer.Draw();
+
+		// 任意軸の逆向きの情報を指定し描画
+		vecPlayer.SetVector(-m_owner.m_vecAxis);
+		vecPlayer.Draw();
+	}
+
+	// デバッグ情報表示
+	CDebugProc *pProc = CServiceLocator::GetDebugProc();		// デバッグ表示へのポインタ
+	pProc->Print("====== プレイヤー ======\n");
+	pProc->Print("座標     ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(*m_owner.GetPosition()));
+	pProc->Print("角度     ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(*m_owner.GetRotation()));
+	pProc->Print("移動量   ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(m_owner.m_move));
+	pProc->Print("回転軸   ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(m_owner.m_vecAxis));
+	pProc->Print("回転量   ({:.4f})\n", m_owner.m_fValueRot);
+	pProc->Print("回転速度 ({:.4f})\n", m_owner.m_fRotSpeed);
+	pProc->Print("半径     ({:.4f}) [1/2]\n", m_owner.GetRadius());
+}
+
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
@@ -164,6 +219,9 @@ HRESULT CPlayer::Init(const std::string_view pFilename,
 	// 影生成
 	m_pShadowSt = CShadowSt::Create(GetMatrix());
 	m_pShadowSt->SetScale(SHADOW_SCALE);
+
+	// デバッグ処理の生成
+	m_pDebugEntry = std::make_unique<CDebugEntry>(*this);
 	return S_OK;
 }
 
@@ -172,6 +230,9 @@ HRESULT CPlayer::Init(const std::string_view pFilename,
 //==================================================================================
 void CPlayer::Uninit(void)
 { 
+	// デバッグ処理の破棄
+	m_pDebugEntry.reset();
+
 	if (m_pShadowSt != nullptr)
 	{ // 影を削除
 		m_pShadowSt->Uninit();
@@ -269,40 +330,6 @@ void CPlayer::Update(const ManagerContext::RenderContext &context)
 
 	// 強制後の位置を反映
 	SetPosition(pos);
-
-#ifdef _DEBUG
-	// デバッグ用ライン表示
-	CRay vecPlayer;		// プレイヤーの向き
-	Vector2 vec = Vec2::Direction(Util::FixedRotation(-GetRotation()->y));		// プレイヤーの向き
-	Vector3 posCalc = *D3DXVec3TransformCoord(&posCalc, GetPosition(), GetParent());
-
-	// プレイヤーの向きの情報を指定し描画
-	vecPlayer.SetStart(posCalc);
-	vecPlayer.SetVector(Vector3(vec.x, 0.0f, -vec.y));
-	vecPlayer.SetLength(RAY_LENGTH + GetRadius());
-	vecPlayer.SetColor(VEC_PLAYER_RAY_COL);
-	vecPlayer.Draw();
-
-	// 任意軸の向きの情報を指定し描画
-	vecPlayer.SetVector(m_vecAxis);
-	vecPlayer.SetColor(VEC_QUAT_RAY_COL);
-	vecPlayer.Draw();
-
-	// 任意軸の逆向きの情報を指定し描画
-	vecPlayer.SetVector(-m_vecAxis);
-	vecPlayer.Draw();
-
-	// デバッグ情報表示
-	CDebugProc *pProc = CServiceLocator::GetDebugProc();		// デバッグ表示へのポインタ
-	pProc->Print("====== プレイヤー ======\n");
-	pProc->Print("座標     ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(*GetPosition()));
-	pProc->Print("角度     ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(*GetRotation()));
-	pProc->Print("移動量   ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(m_move));
-	pProc->Print("回転軸   ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(m_vecAxis));
-	pProc->Print("回転量   ({:.4f})\n", m_fValueRot);
-	pProc->Print("回転速度 ({:.4f})\n", m_fRotSpeed);
-	pProc->Print("半径     ({:.4f}) [1/2]\n", GetRadius());
-#endif
 }
 
 //==================================================================================

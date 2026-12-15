@@ -20,6 +20,7 @@
 #include "math/vec3math.h"
 #include "math/vec2math.h"
 #include "util/util.h"
+#include "debug/debug.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -29,11 +30,9 @@ namespace
 	constexpr float MIN_BOUNCE_POWER = 0.1f;		// 跳ね返す力の最小値
 	constexpr int BOUNCE_UNCLAMP_FRAME = 5;		// 跳ね返した後、プレイヤーの最大速度制限を解除するフレーム数
 	constexpr int BOUNCE_STAGE_STOP_FRAME = 5;		// 跳ね返した後、ステージの更新(傾き)を止めるフレーム数
-#ifdef _DEBUG
 	constexpr float DEBUG_RAY_LENGTH = 10000.0f;		// マウス操作用のレイの長さ
 	constexpr float DEBUG_RAY_EPSILON = 0.0001f;		// レイが床と平行とみなす閾値
 	constexpr float DEBUG_ROT_DIVISOR = 100.0f;		// マウスの移動量を回転量に変換する除数
-#endif
 }
 
 //==================================================================================
@@ -44,6 +43,54 @@ CSpring *CSpring::Create(const Vector3 &pos,
 	const float fPower)
 {
 	return Util::Create<CSpring>(pos, vec, fPower);
+}
+
+//**********************************************************************************
+// *** バネのデバッグ処理クラス ***
+//**********************************************************************************
+class CSpring::CDebugEntry : public IDebugEntry
+{
+public:
+	explicit CDebugEntry(CSpring &owner) : m_owner(owner) {}
+	void Update(const ManagerContext::RenderContext &context) override;
+
+private:
+	CSpring &m_owner;		// 所有者 (マウス操作で位置・向きを書き換える)
+};
+
+//==================================================================================
+// --- デバッグ処理の更新 ---
+//==================================================================================
+void CSpring::CDebugEntry::Update(const ManagerContext::RenderContext &context)
+{ // マウスでバネを移動・回転
+	CCamera *pFocus = context.pFocus;		// 現在のシーンのフォーカス中カメラ
+	if (pFocus == nullptr) return;
+
+	CInputMouse *pMouse = CServiceLocator::GetInputMouse();
+	Vector3 ray = pFocus->GetRayToScreen(pMouse->GetPositionInClient());
+	if (m_owner.IsHitByRay(*pFocus->GetPosV(), ray, DEBUG_RAY_LENGTH)
+		&& fabsf(ray.y) > DEBUG_RAY_EPSILON)
+	{
+		if (pMouse->GetPress(CInputMouse::KEY::LEFT))
+		{
+			float t = -pFocus->GetPosV()->y / ray.y;
+			if (t > 0.0f)
+			{ // マウスで移動
+				Vector3 pos = VECTOR3_NULL;
+				pos.x = pFocus->GetPosV()->x + t * ray.x;
+				pos.z = pFocus->GetPosV()->z + t * ray.z;
+				m_owner.SetPosition(pos);
+			}
+		}
+		else if (pMouse->GetPress(CInputMouse::KEY::RIGHT))
+		{
+			float fValue = static_cast<float>(pMouse->GetMove(CInputMouse::SLOPE::LR)) / DEBUG_ROT_DIVISOR;
+			Vector3 rot = *m_owner.GetRotation();
+			rot.y += fValue;
+			m_owner.SetRotation(rot);
+			m_owner.m_vec = Vec3::Direction(rot);
+		}
+	}
 }
 
 //==================================================================================
@@ -73,6 +120,9 @@ HRESULT CSpring::Init(const Vector3 &pos,
 	// 初期化
 	HRESULT hr = CObjectX::Init("data/MODEL/balanceball.x", pos, Vec3::VectorToRotation(vec));
 	m_fRadius = GetRadius();		// 半径取得
+
+	// デバッグ処理の生成
+	m_pDebugEntry = std::make_unique<CDebugEntry>(*this);
 	return hr;
 }
 
@@ -80,7 +130,10 @@ HRESULT CSpring::Init(const Vector3 &pos,
 // --- 終了処理 ---
 //==================================================================================
 void CSpring::Uninit(void)
-{ // 親クラスの終了
+{ // デバッグ処理の破棄
+	m_pDebugEntry.reset();
+
+	// 親クラスの終了
 	CObjectX::Uninit();
 }
 
@@ -153,37 +206,6 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 	// LCDのエフェクト作成
 	auto pLcdEffect = CLcdScreenEffect::Create(Vector3(v.x * s.x, v.y * s.y, 0.0f), VECTOR2_ONE * 200.0f, 360, 0.5f);
 	pLcdEffect->BindTexture(context.pTexture->Register("data/TEXTURE/effect/effect102.png"));
-
-#ifdef _DEBUG
-	CCamera *pFocus = context.pFocus;		// 現在のシーンのフォーカス中カメラ
-	if (pFocus == nullptr) return;
-
-	CInputMouse *pMouse = CServiceLocator::GetInputMouse();
-	Vector3 ray = pFocus->GetRayToScreen(pMouse->GetPositionInClient());
-	if (IsHitByRay(*pFocus->GetPosV(), ray, DEBUG_RAY_LENGTH)
-		&& fabsf(ray.y) > DEBUG_RAY_EPSILON)
-	{
-		if (pMouse->GetPress(CInputMouse::KEY::LEFT))
-		{
-			float t = -pFocus->GetPosV()->y / ray.y;
-			if (t > 0.0f)
-			{ // マウスで移動
-				Vector3 pos = VECTOR3_NULL;
-				pos.x = pFocus->GetPosV()->x + t * ray.x;
-				pos.z = pFocus->GetPosV()->z + t * ray.z;
-				SetPosition(pos);
-			}
-		}
-		else if (pMouse->GetPress(CInputMouse::KEY::RIGHT))
-		{
-			float fValue = static_cast<float>(pMouse->GetMove(CInputMouse::SLOPE::LR)) / DEBUG_ROT_DIVISOR;
-			Vector3 rot = *GetRotation();
-			rot.y += fValue;
-			SetRotation(rot);
-			m_vec = Vec3::Direction(rot);
-		}
-	}
-#endif
 }
 
 //==================================================================================
