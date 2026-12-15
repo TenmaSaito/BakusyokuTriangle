@@ -189,6 +189,9 @@
     <ClCompile Include="src\game\item\item.cpp">
       <Filter>src\game\item</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\item\itemIcon.cpp">
+      <Filter>src\game\item</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\player\player.cpp">
       <Filter>src\game\player</Filter>
     </ClCompile>
@@ -513,6 +516,9 @@
       <Filter>include\effect</Filter>
     </ClInclude>
     <ClInclude Include="include\game\item\item.h">
+      <Filter>include\game\item</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\item\itemIcon.h">
       <Filter>include\game\item</Filter>
     </ClInclude>
     <ClInclude Include="include\game\player\player.h">

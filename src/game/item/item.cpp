@@ -9,6 +9,9 @@
 //**********************************************************************************
 #include "game/item/item.h"
 #include "game/player/player.h"
+#include "game/stage/stage.h"
+#include "game/item/itemIcon.h"
+#include "object/2d/object2DLcd.h"
 #include "math/vec3math.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
@@ -120,6 +123,17 @@ HRESULT CItem::Init(const Vector3 &pos,
 	// メッシュリング生成
 	m_pRing = CMeshRing::Create(VECTOR3_NULL, VECTOR3_NULL, RING_RADIUS_INNER, RING_WIDTH, RING_NUM_BLOCK);
 	m_pRing->SetParent(GetMatrix());
+
+	// アプリアイコン作成
+	CStage *pStage = CStage::Find();
+
+	// LCD画面上の座標を計算 (pos -> ScreenSize)
+	Vector2 v = Vector2((pos.x + pStage->GetSize()->x * 0.5f) / pStage->GetSize()->x, (-pos.z + pStage->GetSize()->y * 0.5f) / pStage->GetSize()->y);
+	Vector2 s = SCREEN_SIZE;
+	Vector3 posIcon = Vector3(v.x * s.x, v.y * s.y, 0.0f);
+
+	// アイコン作成
+	m_pIcon = CItemIcon::Create(posIcon, type);
 	return S_OK;
 }
 
@@ -130,6 +144,7 @@ void CItem::Uninit(void)
 { // 紐づけられたオブジェクトのインスタンス破棄
 	SafeUninit(m_pShadowSt);
 	SafeUninit(m_pRing);
+	SafeUninit(m_pIcon);
 
 	// 親クラスの終了
 	CObjectX::Uninit();

@@ -31,6 +31,7 @@
 class CPlayer;
 class CParticle;
 class CNumber3D;
+class CObject2DLcd;
 class CScore;
 class CShadowSt;
 class CMeshRing;
@@ -98,6 +99,7 @@ private:
 	CPlayer *m_pPlayer = nullptr;		// プレイヤーへのポインタ
 	CParticle *m_pParticle = nullptr;	// パーティクルへのポインタ
 	CMeshRing *m_pRing = nullptr;		// メッシュリング
+	CObject2DLcd *m_pIcon = nullptr;	// アプリアイコン
 	Vector3 m_move = VECTOR3_NULL;	// 加速度
 	float m_fRadius = 0.0f;			// モデルの獲得半径
 	float m_fRotate = 0.0f;			// 回転角度
