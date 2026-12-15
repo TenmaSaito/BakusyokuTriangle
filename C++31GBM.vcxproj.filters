@@ -456,6 +456,9 @@
     <ClCompile Include="src\render\multiRenderingManager.cpp">
       <Filter>src\render</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\lcd\cursor.cpp">
+      <Filter>src\game\lcd</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\lcd\lcdBackground.cpp">
       <Filter>src\game\lcd</Filter>
     </ClCompile>
@@ -808,6 +811,9 @@
     </ClInclude>
     <ClInclude Include="include\render\multiRenderingManager.h">
       <Filter>include\render</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\lcd\cursor.h">
+      <Filter>include\game\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\game\lcd\lcdBackground.h">
       <Filter>include\game\lcd</Filter>

@@ -20,6 +20,10 @@
 #include "util/filestream.h"
 #include "debug/debug.h"
 #include "game/lcd/lcdBackground.h"
+#include "game/lcd/cursor.h"
+#include "game/item/mealManager.h"
+#include "game/player/player.h"
+#include "game/stage/stage.h"
 #include "render/texture.h"
 
 //**********************************************************************************
@@ -80,14 +84,14 @@ CGame::~CGame()
 // --- 初期化処理 ---
 //==================================================================================
 HRESULT CGame::Init(const ManagerContext::SceneContext &sceneContext)
-{ // 開始処理
-	Start(sceneContext);
-
-	// ゲームルールの生成 (設定が無い場合はデフォルトのルール)
+{ // ゲームルールの生成 (設定が無い場合はデフォルトのルール)
 	const CGameSetting *pSetting = CSceneSetting::SettingCast<CGameSetting>(sceneContext.pSceneSetting);
 	const CGameRule::RULE rule = (pSetting != nullptr) ? pSetting->rule : CGameSetting().rule;
 	m_pRule.reset(CGameRule::Create(this, rule, sceneContext));
 	if (m_pRule == nullptr) return E_FAIL;
+
+	// 開始処理
+	Start(sceneContext);
 
 	// デバッグ処理の生成
 	m_pDebugEntry = std::make_unique<CDebugEntry>(*this);
@@ -168,4 +172,7 @@ void CGame::Start(const ManagerContext::SceneContext &sceneContext)
 	CLcdBackground::Create("")->SetColor(COLOR_ONE);
 	CObject2DLcd::Create(Vector3(SCREEN_MIDDLE.x, 25.0f, 0.0f),
 		Vector2(SCREEN_SIZE.x, 50.0f))->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/status_aria.png"));
+	CCursor::Create(CObject::FindAnyObjectByType<CPlayer>(),
+		CObject::FindAnyObjectByType<CMealManager>(),
+		*CObject::FindAnyObjectByType<CStage>()->GetSize());
 }
