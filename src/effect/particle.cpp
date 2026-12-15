@@ -26,11 +26,6 @@ namespace
 	constexpr int PERCENT_MAX = 100;		// 生成確率の最大値 (%)
 }
 
-//**********************************************************************************
-// *** マクロ定義 ***
-//**********************************************************************************
-constexpr float SCALE_DECREASE = -0.03f;		// スケール減少値
-
 //==================================================================================
 // --- 生成処理 ---
 //==================================================================================
@@ -117,7 +112,7 @@ void CParticle::Update(const ManagerContext::RenderContext &context)
 			m_setting.color,
 			fRadius,
 			pRand->Generate(1, nLifeMax),
-			fRadius * -SCALE_DECREASE);
+			fRadius * m_setting.fRadiusDecrease);
 	}
 
 	m_setting.nLife--;		// 寿命を減らす

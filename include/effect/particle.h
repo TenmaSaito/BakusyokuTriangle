@@ -37,6 +37,7 @@ public:
 		int nNumEffectVariation = 0;	// 発生するエフェクトのぶれの範囲 (X >= 0)
 		int nEffectLifeMax = 0;			// エフェクトの体力の最大値 (X < nLife)
 		int nPercent = 0;				// エフェクトの発生する確率 (X > 0 && X <= 100)
+		float fRadiusDecrease = 0.0f;	// 半径の減少係数
 	};
 
 	CParticle(const int nPriority = DEFAULT_EFFECT_PRIORITY);
