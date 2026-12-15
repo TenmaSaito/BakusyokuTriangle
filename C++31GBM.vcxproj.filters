@@ -462,6 +462,9 @@
     <ClCompile Include="src\game\lcd\cursor.cpp">
       <Filter>src\game\lcd</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\lcd\book.cpp">
+      <Filter>src\game\lcd</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\lcd\lcdBackground.cpp">
       <Filter>src\game\lcd</Filter>
     </ClCompile>
@@ -819,6 +822,9 @@
       <Filter>include\render</Filter>
     </ClInclude>
     <ClInclude Include="include\game\lcd\cursor.h">
+      <Filter>include\game\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\lcd\book.h">
       <Filter>include\game\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\game\lcd\lcdBackground.h">

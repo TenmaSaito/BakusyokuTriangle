@@ -196,6 +196,7 @@
     <ClCompile Include="src\effect\particle.cpp" />
     <ClCompile Include="src\game\item\conveyorEatingRule.cpp" />
     <ClCompile Include="src\game\lcd\cursor.cpp" />
+    <ClCompile Include="src\game\lcd\book.cpp" />
     <ClCompile Include="src\game\lcd\lcdBackground.cpp" />
     <ClCompile Include="src\game\lcd\dashedLine.cpp" />
     <ClCompile Include="src\game\lcd\lcdScreenEffect.cpp" />
@@ -297,6 +298,7 @@
     <ClInclude Include="include\debug\debug.h" />
     <ClInclude Include="include\game\item\conveyorEatingRule.h" />
     <ClInclude Include="include\game\lcd\cursor.h" />
+    <ClInclude Include="include\game\lcd\book.h" />
     <ClInclude Include="include\game\lcd\lcdBackground.h" />
     <ClInclude Include="include\game\lcd\dashedLine.h" />
     <ClInclude Include="include\game\lcd\lcdScreenEffect.h" />
