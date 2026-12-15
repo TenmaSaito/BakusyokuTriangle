@@ -43,8 +43,7 @@ namespace
 // --- コンストラクタ ---
 //==================================================================================
 CEatingDirector::CEatingDirector()
-{ // 次回予告用インスタンス生成
-	m_pNextInfo = CNextInfo::Create();
+{
 }
 
 //==================================================================================
@@ -61,12 +60,6 @@ void CEatingDirector::Play(const CEatingRule::EAT_RESULT result,
 	const CItem::TYPE next,
 	const int nScore)
 {
-	if (m_pNextInfo != nullptr)
-	{ // 次に表示するポリゴンを作成
-		CObject2D::Info info{ .texturePath = FOOD_TEXPATHS[CItem::ConvertToArrayIndex(next)] };
-		m_pNextInfo->SetNext(CObject2D::Create(info));
-	}
-
 	switch (result)
 	{
 	case CEatingRule::EAT_RESULT::SUCCESS:			// 成功時
@@ -119,11 +112,6 @@ void CEatingDirector::Success(const int nScore)
 void CEatingDirector::Fail(void)
 { // 演出生成
 	SetDirection(static_cast<int>(CSound::LABEL::SE_FAIL), FAIL_COL);
-
-	if (m_pNextInfo != nullptr)
-	{ // 怒り演出
-		m_pNextInfo->Angry();
-	}
 
 	// カメラを往復遷移
 	CCameraShot::Create(m_pCameras,
