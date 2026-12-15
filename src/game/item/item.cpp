@@ -111,18 +111,41 @@ HRESULT CItem::Init(const Vector3 &pos,
 { // モデル生成
 	CObjectX::Init(MODEL_PATHS[static_cast<UINT>(type)], pos, VECTOR3_NULL);
 
+	// 画面下に配置
+	m_posSpawned = pos;
+	m_posSpawn = m_posSpawned;
+	m_posSpawn.y = m_posSpawned.y - GetRadius();
+	SetPosition(m_posSpawn);
+
 	m_fRadius = fRadius;		// 半径保存
 	m_nLife = nLife;			// 体力保存
-	m_type = type;		// タイプ保存
+	m_type = type;				// タイプ保存
+	m_fTime = 1.0f / 60.0f;		// 線形補間の速度設定
+
+	// パーティクルを生成
+	CParticle::Setting setting = {};
+	setting.pos = m_posSpawned;
+	setting.move = EAT_PARTICLE_MOVE;
+	setting.scale = Vector2(50.0f, 50.0f);
+	setting.color = Color(1.0f, 1.0f, 1.0f, 0.6f);
+	setting.nLife = EAT_PARTICLE_LIFE;
+	setting.nNumEffectFrame = 3;
+	setting.posVariation = Vector3(100.0f, 0.0f, 100.0f);
+	setting.moveVariation = EAT_PARTICLE_MOVE_VARIATION;
+	setting.fRadiusDecrease = 0.0f;
+
+	const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
+	CParticle *pParticle = CParticle::Create(setting);
+	pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
+	pParticle->SetParent(pMtxStage);
+	pParticle = CParticle::Create(setting);
+	pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect201.png"));
+	pParticle->SetParent(pMtxStage);
 
 	// 影生成
 	m_pShadowSt = CShadowSt::Create(GetMatrix());
 	m_pShadowSt->SetScale(SHADOW_SCALE);
 	m_pShadowSt->SetOffset(SHADOW_OFFSET);
-
-	// メッシュリング生成
-	m_pRing = CMeshRing::Create(VECTOR3_NULL, VECTOR3_NULL, RING_RADIUS_INNER, RING_WIDTH, RING_NUM_BLOCK);
-	m_pRing->SetParent(GetMatrix());
 
 	// アプリアイコン作成
 	CStage *pStage = CStage::Find();
@@ -154,7 +177,14 @@ void CItem::Uninit(void)
 // --- 更新処理 ---
 //==================================================================================
 void CItem::Update(const ManagerContext::RenderContext &context)
-{
+{ // 死んでいたら処理をスキップ
+	if (IsDeath() == true) return;
+
+	if (GetSpawnFrame() < 0)
+	{ // 停止フレーム中は更新しない
+		return;
+	}
+
 	if (m_pPlayer == nullptr)
 	{ // プレイヤーへのポインタが未取得の場合、取得
 		m_pPlayer = CPlayer::Find();
@@ -165,42 +195,31 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 		return;
 	}
 
-	m_fRotate += ROTATE_SPEED;
-	Vector3 pos = *GetPosition();
-	Vector3 rot = *GetRotation();
-	pos.y += sinf(m_fRotate * FLOAT_FREQUENCY) * FLOAT_AMPLITUDE;
-	rot.y = m_fRotate;
-	SetPosition(pos);
-	SetRotation(rot);
+	if (GetSpawnFrame() < 60)
+	{ // アイテムを下から出現させる
+		Vector3 pos;
+		float fTime = m_fTime * GetSpawnFrame();
+		D3DXVec3Lerp(&pos, &m_posSpawn, &m_posSpawned, fTime);
+		SetPosition(pos);
+		m_pShadowSt->SetDisp(false);
+	}
+	else
+	{ // アイテムを上下に揺らしつつ回転させる
+		m_fRotate += ROTATE_SPEED;
+		Vector3 pos = *GetPosition();
+		Vector3 rot = *GetRotation();
+		pos.y += sinf(m_fRotate * FLOAT_FREQUENCY) * FLOAT_AMPLITUDE;
+		rot.y = m_fRotate;
+		SetPosition(pos);
+		SetRotation(rot);
+		m_pShadowSt->SetDisp(true);
+	}
 
 	float fLength = FLT_MAX;
 	fLength = Vec3::Length(*m_pPlayer->GetPosition(), *GetPosition());
 	if (fLength <= m_fRadius + m_pPlayer->GetRadius())
 	{ // 獲得半径内にいれば、獲得ゲージを減らすため体力減少
 		m_nLife--;
-		
-		if (m_pParticle == nullptr)
-		{ // パーティクルを生成していないなら、新規生成
-			CParticle::Setting setting = {};
-			setting.pos = *GetPosition();
-			setting.move = EAT_PARTICLE_MOVE;
-			setting.scale = EAT_PARTICLE_SCALE;
-			setting.color = EAT_PARTICLE_COLOR;
-			setting.nLife = EAT_PARTICLE_LIFE;
-			setting.nNumEffectFrame = EAT_PARTICLE_NUM_PER_FRAME;
-			setting.moveVariation = EAT_PARTICLE_MOVE_VARIATION;
-			setting.bEnableAlphaBlending = true;
-
-			m_pParticle = CParticle::Create(setting);
-			m_pParticle->BindTexture(context.pTexture->Register("data/TEXTURE/effect/effect003.jpg"));
-		}
-
-		// パーティクルを有効化
-		m_pParticle->SetEnable(true);
-	}
-	else if (m_pParticle != nullptr)
-	{ // パーティクルを無効化
-		m_pParticle->SetEnable(false);
 	}
 
 	if (m_nLife <= 0)
@@ -219,7 +238,6 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 		setting.nNum = FOOD_PARTICLE_NUM;
 		setting.fGravity = FOOD_PARTICLE_GRAVITY;
 		setting.fBounce = FOOD_PARTICLE_BOUNCE;
-#if defined(ENABLE_LOOP) || defined(ENABLE_ALL)
 		setting.sModelPath = "data/MODEL/food_particle_";
 		// 種類によってパスを変える
 		switch (m_type)
@@ -236,13 +254,9 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 		default:
 			break;
 		}
-#elif defined(ENABLE_ORDER)
-		setting.sModelPath += "rice.x";
-#endif
 
 		// パーティクル生成
 		CModelParticle::Create(setting);
-
 		Uninit();
 	}
 }
@@ -253,7 +267,23 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 void CItem::Draw(const ManagerContext::RenderContext &context)
 { 
 	Matrix mtxShadow;		// シャドウマトリックス
-	
+	DWORD fillMode;		// 現在のフィルモード
+	DWORD lighting;		// 現在のライティングフラグ
+
+	if (GetSpawnFrame() < 60)
+	{ // 出現中はワイヤーフレームで、ライティングをオフにする
+		context.pDevice->GetRenderState(D3DRS_FILLMODE, &fillMode);
+		context.pDevice->GetRenderState(D3DRS_LIGHTING, &lighting);
+		context.pDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_WIREFRAME);
+		context.pDevice->SetRenderState(D3DRS_LIGHTING, FALSE);
+	}
+
 	// 描画
 	CObjectX::Draw(context);
+
+	if (GetSpawnFrame() < 60)
+	{ // レンダーステートを元に戻す
+		context.pDevice->SetRenderState(D3DRS_LIGHTING, lighting);
+		context.pDevice->SetRenderState(D3DRS_FILLMODE, fillMode);
+	}
 }
