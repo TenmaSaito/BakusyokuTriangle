@@ -47,7 +47,7 @@ CRenderer::CRenderer()
 CRenderer::~CRenderer()
 {
 }
-
+CCamera cam;
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
@@ -291,6 +291,7 @@ HRESULT CRenderer::Init(HWND hWnd, BOOL bWindow)
 	desc.dwClearCol = Color(0.0f, 0.0f, 0.0f, 1.0f);
 	pLcdRenderer->Init(desc, m_pD3DDevice);
 	m_pMRTManager->Register(std::move(pLcdRenderer), CMRTManager::TARGET::LCD);
+	cam.Init(VECTOR3_ONE, VECTOR3_NULL);
 
 	// 初期化成功
 	return S_OK;
@@ -359,10 +360,10 @@ void CRenderer::Draw(const ManagerContext::RenderContext &context)
 		CCamera *pCurrentCamera = context.pFocus;		// 現在のシーンのフォーカス中カメラ
 		CCamera *pLcdCamera = context.pLcd;			// 現在のシーンのスマホ画面用カメラ
 
-		if (SUCCEEDED(m_pMRTManager->Begin(CMRTManager::TARGET::LCD, m_pD3DDevice, pLcdCamera)))
+		if (SUCCEEDED(m_pMRTManager->Begin(CMRTManager::TARGET::LCD, m_pD3DDevice, &cam)))
 		{ // スマホ画面上の全てのオブジェクトを描画
 			CObject::DrawAll(context, CMRTManager::TARGET::LCD);
-			m_pMRTManager->End(m_pD3DDevice, pCurrentCamera);
+			m_pMRTManager->End(m_pD3DDevice, &cam);
 		}
 
 		if (SUCCEEDED(m_pMRTManager->Begin(CMRTManager::TARGET::SCENE, m_pD3DDevice, pCurrentCamera)))
