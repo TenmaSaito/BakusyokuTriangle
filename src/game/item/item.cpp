@@ -111,9 +111,16 @@ HRESULT CItem::Init(const Vector3 &pos,
 { // モデル生成
 	CObjectX::Init(MODEL_PATHS[static_cast<UINT>(type)], pos, VECTOR3_NULL);
 
+	// 画面下に配置
+	m_posSpawned = pos;
+	m_posSpawn = m_posSpawned;
+	m_posSpawn.y = m_posSpawned.y - GetRadius();
+	SetPosition(m_posSpawn);
+
 	m_fRadius = fRadius;		// 半径保存
 	m_nLife = nLife;			// 体力保存
-	m_type = type;		// タイプ保存
+	m_type = type;				// タイプ保存
+	m_fTime = 1.0f / 60.0f;		// 線形補間の速度設定
 
 	// 影生成
 	m_pShadowSt = CShadowSt::Create(GetMatrix());
@@ -150,7 +157,14 @@ void CItem::Uninit(void)
 // --- 更新処理 ---
 //==================================================================================
 void CItem::Update(const ManagerContext::RenderContext &context)
-{
+{ // 死んでいたら処理をスキップ
+	if (IsDeath() == true) return;
+
+	if (GetSpawnFrame() < 0)
+	{ // 停止フレーム中は更新しない
+		return;
+	}
+
 	if (m_pPlayer == nullptr)
 	{ // プレイヤーへのポインタが未取得の場合、取得
 		m_pPlayer = CPlayer::Find();
@@ -161,13 +175,25 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 		return;
 	}
 
-	m_fRotate += ROTATE_SPEED;
-	Vector3 pos = *GetPosition();
-	Vector3 rot = *GetRotation();
-	pos.y += sinf(m_fRotate * FLOAT_FREQUENCY) * FLOAT_AMPLITUDE;
-	rot.y = m_fRotate;
-	SetPosition(pos);
-	SetRotation(rot);
+	if (GetSpawnFrame() < 60)
+	{ // アイテムを下から出現させる
+		Vector3 pos;
+		float fTime = m_fTime * GetSpawnFrame();
+		D3DXVec3Lerp(&pos, &m_posSpawn, &m_posSpawned, fTime);
+		SetPosition(pos);
+		m_pShadowSt->SetDisp(false);
+	}
+	else
+	{ // アイテムを上下に揺らしつつ回転させる
+		m_fRotate += ROTATE_SPEED;
+		Vector3 pos = *GetPosition();
+		Vector3 rot = *GetRotation();
+		pos.y += sinf(m_fRotate * FLOAT_FREQUENCY) * FLOAT_AMPLITUDE;
+		rot.y = m_fRotate;
+		SetPosition(pos);
+		SetRotation(rot);
+		m_pShadowSt->SetDisp(true);
+	}
 
 	float fLength = FLT_MAX;
 	fLength = Vec3::Length(*m_pPlayer->GetPosition(), *GetPosition());
