@@ -459,6 +459,9 @@
     <ClCompile Include="src\game\lcd\lcdBackground.cpp">
       <Filter>src\game\lcd</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\lcd\dashedLine.cpp">
+      <Filter>src\game\lcd</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\lcd\lcdScreenEffect.cpp">
       <Filter>src\game\lcd</Filter>
     </ClCompile>
@@ -807,6 +810,9 @@
       <Filter>include\render</Filter>
     </ClInclude>
     <ClInclude Include="include\game\lcd\lcdBackground.h">
+      <Filter>include\game\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\lcd\dashedLine.h">
       <Filter>include\game\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\game\lcd\lcdScreenEffect.h">

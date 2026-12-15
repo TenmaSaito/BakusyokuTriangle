@@ -75,6 +75,7 @@ public:
 		// 以下はLCD用オブジェクトクラス
 		LCD_OBJ_2D,			// LCD用Object2D
 		LCD_SCREENEFFECT,	// LCD用エフェクト
+		LCD_DASHEDLINE,		// LCD用点線
 		MAX
 	};
 
