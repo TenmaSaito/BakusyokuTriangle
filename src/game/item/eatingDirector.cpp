@@ -15,7 +15,6 @@
 #include "effect/screenEffect.h"
 #include "object/2d/object2D.h"
 #include "render/camera/cameraShot.h"
-#include "render/camera/cameraPunchIn.h"
 #include "render/texture.h"
 #include "sound/sound.h"
 #include "ui/nextInfo.h"
@@ -26,8 +25,8 @@
 //**********************************************************************************
 namespace
 {
-	constexpr int CAMERA_TRANS_FRAME = 15;		// カメラの各遷移時間
-	constexpr int CAMERA_TRANS_WAIT_FRAME = 30;	// カメラの遷移後の待機時間
+	constexpr int CAMERA_TRANS_FRAME = 7;		// カメラの各遷移時間
+	constexpr int CAMERA_TRANS_WAIT_FRAME = 85;	// カメラの遷移後の待機時間
 	constexpr float FLASH_ALPHA = 0.5f;			// フラッシュの強さ
 	const Color SUCCESS_COL = Color(1.0f, 1.0f, 0.0f, 1.0f);	// 成功時のフラッシュ色
 	const Color FAIL_COL = Color(1.0f, 0.0f, 0.0f, 1.0f);		// 失敗時のフラッシュ色
