@@ -9,7 +9,22 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/lcd/book.h"
+#include "core/serviceLocator.h"
+#include "core/manager.h"
+#include "render/texture.h"
 #include "util/util.h"
+
+//**********************************************************************************
+// *** 定数宣言 ***
+//**********************************************************************************
+namespace
+{
+	constexpr std::string_view OPEN_ANIM_TEXTUREPATH = "data/TEXTURE/tablet/book/open_anim.dds";		// 本の開くアニメ―ションテクスチャ
+	constexpr int ANIM_FRAME_COUNT = CManager::SecToFrame(0.05f);		// アニメーションが進むフレームカウント
+	constexpr int ANIM_PARTTERN = 8;		// アニメーションの総数
+	constexpr int ANIM_HORIZONTAL = 4;		// アニメーションの横数
+	constexpr int ANIM_VERTICAL = 2;		// アニメーションの縦数
+}
 
 //==================================================================================
 // --- 生成処理 (位置、サイズ指定) ---
@@ -22,7 +37,7 @@ CBook *CBook::Create(const Vector3 &pos, const Vector2 &size)
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
-CBook::CBook(const int nPriority) : CObject2DLcd(nPriority)
+CBook::CBook(const int nPriority) : CObject2DLcd(7)
 { // タイプを指定
 	SetType(TYPE::LCD_BOOK);
 }
@@ -39,7 +54,21 @@ CBook::~CBook()
 //==================================================================================
 HRESULT CBook::Init(const Vector3 &pos, const Vector2 &size)
 { // 親クラスの初期化
-	return CObject2DLcd::Init(pos, size);
+	HRESULT hr = CObject2DLcd::Init(pos, size);
+
+	// アニメーションを待機状態に設定
+	m_state = STATE::STAY;
+
+	BindTexture(CServiceLocator::GetTexture()->Register(OPEN_ANIM_TEXTUREPATH));
+
+	// UV設定
+	constexpr float fAnimX = 1.0f / static_cast<float>(ANIM_HORIZONTAL);
+	constexpr float fAnimY = 1.0f / static_cast<float>(ANIM_VERTICAL);
+	SetUV(std::array{ Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)), (fAnimY * (m_nParttenAnim / ANIM_VERTICAL))),
+		Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)) + fAnimX, (fAnimY * (m_nParttenAnim / ANIM_VERTICAL))),
+		Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)), (fAnimY * (m_nParttenAnim / ANIM_VERTICAL)) + fAnimY),
+		Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)) + fAnimX, (fAnimY * (m_nParttenAnim / ANIM_VERTICAL)) + fAnimY) });
+	return hr;
 }
 
 //==================================================================================
@@ -54,8 +83,40 @@ void CBook::Uninit(void)
 // --- 更新処理 ---
 //==================================================================================
 void CBook::Update(const ManagerContext::RenderContext &context)
-{ // 親クラスの更新
-	CObject2DLcd::Update(context);
+{
+	// UV設定
+	constexpr float fAnimX = 1.0f / static_cast<float>(ANIM_HORIZONTAL);
+	constexpr float fAnimY = 1.0f / static_cast<float>(ANIM_VERTICAL);
+
+	// stateによりアニメーション処理を変更
+	switch (m_state)
+	{
+	case CBook::STATE::OPEN:		// 開くアニメーション
+		if ((GetCounterFrame() - m_nStartFrame) % ANIM_FRAME_COUNT == 0)
+		{ // アニメーションが進むフレーム数に達した場合
+			// UV設定
+			SetUV(std::array{ Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)), (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL))),
+				Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)) + fAnimX, (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL))),
+				Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)), (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL)) + fAnimY),
+				Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)) + fAnimX, (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL)) + fAnimY) });
+			
+			m_nParttenAnim++;
+		}
+
+		if (m_nParttenAnim >= ANIM_PARTTERN)
+		{ // カウントが超えた場合、状態遷移
+			m_nParttenAnim = 0;		// アニメーションパターンをリセット
+			m_state = STATE::STAY;
+		}
+		break;
+
+	case CBook::STATE::STAY:		// 待機状態
+		break;
+
+	case CBook::STATE::CLOSE:		// 閉じるアニメーション
+		// NOT IMPL
+		break;
+	}
 }
 
 //==================================================================================
@@ -64,4 +125,22 @@ void CBook::Update(const ManagerContext::RenderContext &context)
 void CBook::Draw(const ManagerContext::RenderContext &context)
 { // 親クラスの描画
 	CObject2DLcd::Draw(context);
+}
+
+//==================================================================================
+// --- 本の開くアニメーションの開始処理 ---
+//==================================================================================
+void CBook::Open(void)
+{ // 状態設定
+	m_state = STATE::OPEN;
+	m_nStartFrame = GetCounterFrame();
+}
+
+//==================================================================================
+// --- 本の閉じるアニメーションの開始処理 ---
+//==================================================================================
+void CBook::Close(void)
+{ // 状態設定
+	m_state = STATE::CLOSE;
+	m_nStartFrame = GetCounterFrame();
 }

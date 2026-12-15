@@ -24,6 +24,7 @@
 #include "game/item/mealManager.h"
 #include "game/player/player.h"
 #include "game/stage/stage.h"
+#include "game/lcd/book.h"
 #include "game/player/playerCamera.h"
 #include "game/stage/mapLoader.h"
 #include "game/stage/foodBackground.h"
@@ -215,6 +216,9 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 	CCursor::Create(CObject::FindAnyObjectByType<CPlayer>(),
 		CObject::FindAnyObjectByType<CMealManager>(),
 		*CObject::FindAnyObjectByType<CStage>()->GetSize());
+
+	// –{‚ð¶¬
+	CBook::Create(SCREEN_MIDDLE, Vector2(640.0f, 320.0f));
 
 	// BGMÄ¶
 	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_INGAME);
