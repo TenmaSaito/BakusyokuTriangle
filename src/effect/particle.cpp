@@ -61,6 +61,7 @@ CParticle::~CParticle()
 HRESULT CParticle::Init(const Setting &setting)
 { // ˆø”‚Ì’l‚ğ•Û‘¶
 	m_setting = setting;
+	m_bEnable = true;
 	return S_OK;
 }
 
