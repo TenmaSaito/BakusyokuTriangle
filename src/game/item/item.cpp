@@ -174,29 +174,6 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 	if (fLength <= m_fRadius + m_pPlayer->GetRadius())
 	{ // 獲得半径内にいれば、獲得ゲージを減らすため体力減少
 		m_nLife--;
-		
-		if (m_pParticle == nullptr)
-		{ // パーティクルを生成していないなら、新規生成
-			CParticle::Setting setting = {};
-			setting.pos = *GetPosition();
-			setting.move = EAT_PARTICLE_MOVE;
-			setting.scale = EAT_PARTICLE_SCALE;
-			setting.color = EAT_PARTICLE_COLOR;
-			setting.nLife = EAT_PARTICLE_LIFE;
-			setting.nNumEffectFrame = EAT_PARTICLE_NUM_PER_FRAME;
-			setting.moveVariation = EAT_PARTICLE_MOVE_VARIATION;
-			setting.bEnableAlphaBlending = true;
-
-			m_pParticle = CParticle::Create(setting);
-			m_pParticle->BindTexture(context.pTexture->Register("data/TEXTURE/effect/effect003.jpg"));
-		}
-
-		// パーティクルを有効化
-		m_pParticle->SetEnable(true);
-	}
-	else if (m_pParticle != nullptr)
-	{ // パーティクルを無効化
-		m_pParticle->SetEnable(false);
 	}
 
 	if (m_nLife <= 0)
