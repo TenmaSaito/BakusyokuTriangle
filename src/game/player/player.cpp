@@ -200,22 +200,6 @@ HRESULT CPlayer::Init(const std::string_view pFilename,
 	m_fScaling = SCALE_VALUE;
 	Mtx::Identity(&m_mtxRot);
 
-	// 吹き出し生成
-	CSpeechBubble *pBubble = CSpeechBubble::Create(BUBBLE_OFFSET, BUBBLE_SIZE);
-	pBubble->SetParent(GetMatrix());
-	pBubble->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/next.png"));
-
-	// レンダーステートの各種設定
-	pBubble->AddRenderState({ D3DRS_ZFUNC, D3DCMP_ALWAYS }, false);
-	pBubble->AddRenderState({ D3DRS_ZENABLE, FALSE }, false);
-	pBubble->AddRenderState({ D3DRS_ZWRITEENABLE, FALSE }, false);
-	pBubble->AddRenderState({ D3DRS_LIGHTING, FALSE }, false);
-
-	pBubble->AddRenderState({ D3DRS_ZFUNC, D3DCMP_LESSEQUAL }, true);
-	pBubble->AddRenderState({ D3DRS_ZENABLE, TRUE }, true);
-	pBubble->AddRenderState({ D3DRS_ZWRITEENABLE, TRUE }, true);
-	pBubble->AddRenderState({ D3DRS_LIGHTING, TRUE }, true);
-
 	// 影生成
 	m_pShadowSt = CShadowSt::Create(GetMatrix());
 	m_pShadowSt->SetScale(SHADOW_SCALE);
