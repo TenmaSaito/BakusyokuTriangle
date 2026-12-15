@@ -194,6 +194,9 @@
     <ClCompile Include="src\effect\modelParticle.cpp" />
     <ClCompile Include="src\effect\particle.cpp" />
     <ClCompile Include="src\game\item\conveyorEatingRule.cpp" />
+    <ClCompile Include="src\game\lcd\cursor.cpp" />
+    <ClCompile Include="src\game\lcd\lcdBackground.cpp" />
+    <ClCompile Include="src\game\lcd\dashedLine.cpp" />
     <ClCompile Include="src\game\lcd\lcdScreenEffect.cpp" />
     <ClCompile Include="src\game\lcd\lcdSideWall.cpp" />
     <ClCompile Include="src\game\rule\conveyor.cpp" />
@@ -206,6 +209,7 @@
     <ClCompile Include="src\game\item\eatingRule.cpp" />
     <ClCompile Include="src\game\item\poolEatingRule.cpp" />
     <ClCompile Include="src\game\item\item.cpp" />
+    <ClCompile Include="src\game\item\itemIcon.cpp" />
     <ClCompile Include="src\game\item\itemSpawner.cpp" />
     <ClCompile Include="src\game\item\itemLoader.cpp" />
     <ClCompile Include="src\game\item\mealManager.cpp" />
@@ -237,6 +241,7 @@
     <ClCompile Include="src\network\tcp_client.cpp" />
     <ClCompile Include="src\object\2d\number.cpp" />
     <ClCompile Include="src\object\2d\object2D.cpp" />
+    <ClCompile Include="src\object\2d\object2DLcd.cpp" />
     <ClCompile Include="src\object\2d\polygon2D.cpp" />
     <ClCompile Include="src\object\3d\meshRing.cpp" />
     <ClCompile Include="src\object\3d\number3D.cpp" />
@@ -290,6 +295,9 @@
     <ClInclude Include="include\core\manager.h" />
     <ClInclude Include="include\debug\debug.h" />
     <ClInclude Include="include\game\item\conveyorEatingRule.h" />
+    <ClInclude Include="include\game\lcd\cursor.h" />
+    <ClInclude Include="include\game\lcd\lcdBackground.h" />
+    <ClInclude Include="include\game\lcd\dashedLine.h" />
     <ClInclude Include="include\game\lcd\lcdScreenEffect.h" />
     <ClInclude Include="include\game\lcd\lcdSideWall.h" />
     <ClInclude Include="include\render\multiRenderingManager.h" />
@@ -316,6 +324,7 @@
     <ClInclude Include="include\game\item\eatingRule.h" />
     <ClInclude Include="include\game\item\poolEatingRule.h" />
     <ClInclude Include="include\game\item\item.h" />
+    <ClInclude Include="include\game\item\itemIcon.h" />
     <ClInclude Include="include\game\item\itemSpawner.h" />
     <ClInclude Include="include\game\item\itemLoader.h" />
     <ClInclude Include="include\game\item\mealManager.h" />
@@ -350,6 +359,7 @@
     <ClInclude Include="include\network\tcp_client.h" />
     <ClInclude Include="include\object\2d\number.h" />
     <ClInclude Include="include\object\2d\object2D.h" />
+    <ClInclude Include="include\object\2d\object2DLcd.h" />
     <ClInclude Include="include\object\2d\polygon2D.h" />
     <ClInclude Include="include\object\3d\meshRing.h" />
     <ClInclude Include="include\object\3d\number3D.h" />

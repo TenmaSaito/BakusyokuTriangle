@@ -10,12 +10,12 @@
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
-#include "object/2d/object2D.h"
+#include "object/2d/object2DLcd.h"
 
 //**********************************************************************************
 // *** LCD用エフェクトクラス ***
 //**********************************************************************************
-class CLcdScreenEffect : public CObject2D
+class CLcdScreenEffect : public CObject2DLcd
 {
 public:
 	CLcdScreenEffect(const int nPriority = DEFAULT_EFFECT_PRIORITY);

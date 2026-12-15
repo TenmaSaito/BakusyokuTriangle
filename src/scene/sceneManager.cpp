@@ -114,6 +114,7 @@ ManagerContext::RenderContext CSceneManager::CreateRenderContext(void) const
 
 	renderContext.pDevice = m_pRenderer->GetDevice();
 	renderContext.pFocus = (m_pScene != nullptr) ? m_pScene->GetCameras().GetFocus() : nullptr;
+	renderContext.pLcd = (m_pScene != nullptr) ? m_pScene->GetCameras().GetCamera(1) : nullptr;
 	renderContext.pLight = m_pLight;
 	renderContext.pTexture = CServiceLocator::GetTexture();
 	renderContext.pShader = CServiceLocator::GetShader();

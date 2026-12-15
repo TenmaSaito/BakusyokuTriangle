@@ -53,7 +53,6 @@ private:
 	void SetDirection(const int nSoundType, const Color col);
 
 	CScreenEffect *m_pScreenEffect = nullptr;		// 画面演出
-	CNextInfo *m_pNextInfo = nullptr;		// 次に取得するアイテムを表示するUI
 	CCameraHolder *m_pCameras = nullptr;	// カメラの所有者
 	CCamera *m_pCamPlayer = nullptr;	// プレイヤーカメラ
 	CCamera *m_pCamField = nullptr;		// フィールドカメラ

@@ -189,6 +189,9 @@
     <ClCompile Include="src\game\item\item.cpp">
       <Filter>src\game\item</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\item\itemIcon.cpp">
+      <Filter>src\game\item</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\player\player.cpp">
       <Filter>src\game\player</Filter>
     </ClCompile>
@@ -265,6 +268,9 @@
       <Filter>src\object\2d</Filter>
     </ClCompile>
     <ClCompile Include="src\object\2d\object2D.cpp">
+      <Filter>src\object\2d</Filter>
+    </ClCompile>
+    <ClCompile Include="src\object\2d\object2DLcd.cpp">
       <Filter>src\object\2d</Filter>
     </ClCompile>
     <ClCompile Include="src\object\2d\polygon2D.cpp">
@@ -453,6 +459,15 @@
     <ClCompile Include="src\render\multiRenderingManager.cpp">
       <Filter>src\render</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\lcd\cursor.cpp">
+      <Filter>src\game\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\lcd\lcdBackground.cpp">
+      <Filter>src\game\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\lcd\dashedLine.cpp">
+      <Filter>src\game\lcd</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\lcd\lcdScreenEffect.cpp">
       <Filter>src\game\lcd</Filter>
     </ClCompile>
@@ -501,6 +516,9 @@
       <Filter>include\effect</Filter>
     </ClInclude>
     <ClInclude Include="include\game\item\item.h">
+      <Filter>include\game\item</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\item\itemIcon.h">
       <Filter>include\game\item</Filter>
     </ClInclude>
     <ClInclude Include="include\game\player\player.h">
@@ -588,6 +606,9 @@
       <Filter>include\object\2d</Filter>
     </ClInclude>
     <ClInclude Include="include\object\2d\object2D.h">
+      <Filter>include\object\2d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\object\2d\object2DLcd.h">
       <Filter>include\object\2d</Filter>
     </ClInclude>
     <ClInclude Include="include\object\2d\polygon2D.h">
@@ -796,6 +817,15 @@
     </ClInclude>
     <ClInclude Include="include\render\multiRenderingManager.h">
       <Filter>include\render</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\lcd\cursor.h">
+      <Filter>include\game\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\lcd\lcdBackground.h">
+      <Filter>include\game\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\lcd\dashedLine.h">
+      <Filter>include\game\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\game\lcd\lcdScreenEffect.h">
       <Filter>include\game\lcd</Filter>

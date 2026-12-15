@@ -1,0 +1,3 @@
+﻿名前,説明,発生場所,テクスチャ,サイズ,寿命(フレーム),拡大速度,参考動画
+PLAYER_TRAIL,プレイヤーの移動跡に残る小さな波紋,src/game/player/player.cpp CPlayer::Update (毎フレーム),data/TEXTURE/effect/effect101.png,50,60,1.5,C:\Users\student\Videos\画面録画\画面録画 2026-12-11 092256.mp4
+SPRING_SHOCKWAVE,バネで跳ね返したときの大きな衝撃波,src/game/spring.cpp CSpring::Update (跳ね返し時),data/TEXTURE/effect/effect102.png,200,360,2.5,C:\Users\student\Videos\画面録画\画面録画 2026-12-11 092256.mp4

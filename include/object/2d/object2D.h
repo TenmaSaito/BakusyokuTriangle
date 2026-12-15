@@ -58,6 +58,7 @@ public:
 	const Vector2 &GetSize(void) const { return m_size; }
 	void SetLength(const float fLength);
 	float GetLength(void) const { return m_fLength; }
+	void SetUV(std::span<const Vector2> uv);
 	void SetColor(const Color &color);
 	const Color &GetColor(void) const { return m_color; }
 	void SetAlpha(const float fAlpha) { SetColor(Color(m_color.r, m_color.g, m_color.b, fAlpha)); }

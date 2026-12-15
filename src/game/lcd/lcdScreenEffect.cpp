@@ -47,15 +47,12 @@ HRESULT CLcdScreenEffect::Init(const Vector3 &pos,
 	const int nLife,
 	const float fSpeed)
 { // 親クラスの初期化
-	HRESULT hr = CObject2D::Init(pos, size);
+	HRESULT hr = CObject2DLcd::Init(pos, size);
 
 	m_sizeDef = size;		// サイズ保存
 	m_nLife = nLife;		// 寿命保存
 	m_fSpeed = fSpeed;		// 速度保存
 	m_fCosFrame = HALF_PI / m_nLife;		// 一フレーム当たりの増加値計算
-
-	// LCD描画フラグを立てる
-	SetRenderTarget(CMRTManager::TARGET::LCD);
 	return hr;
 }
 
@@ -89,5 +86,5 @@ void CLcdScreenEffect::Update(const ManagerContext::RenderContext &context)
 //==================================================================================
 void CLcdScreenEffect::Draw(const ManagerContext::RenderContext &context)
 { // 親クラスの描画
-	CObject2D::Draw(context);
+	CObject2DLcd::Draw(context);
 }
