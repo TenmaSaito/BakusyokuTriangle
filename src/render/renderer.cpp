@@ -18,6 +18,7 @@
 #include "render/camera/camera.h"
 #include "scene/transition/sceneTransition.h"
 #include "ui/pause.h"
+#include "render/vertex2D.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -549,10 +550,10 @@ void CRenderer::DrawFeedBack(void)
 	// 頂点バッファをロック
 	m_pVtxBuffMT->Lock(0, 0, (void**)&pVtx, 0);
 
-	pVtx[0].pos = Vector3(-FEEDBACK_SIZE, -FEEDBACK_SIZE, 0.0f);
-	pVtx[1].pos = Vector3(SCREEN_WIDTH + FEEDBACK_SIZE, -FEEDBACK_SIZE, 0.0f);
-	pVtx[2].pos = Vector3(-FEEDBACK_SIZE, SCREEN_HEIGHT + FEEDBACK_SIZE, 0.0f);
-	pVtx[3].pos = Vector3(SCREEN_WIDTH + FEEDBACK_SIZE, SCREEN_HEIGHT + FEEDBACK_SIZE, 0.0f);
+	// 頂点座標設定
+	float fLength = sqrtf(powf(SCREEN_WIDTH, 2) + powf(SCREEN_HEIGHT, 2)) * 0.5f;
+	float fAngle = atan2f(SCREEN_WIDTH, SCREEN_HEIGHT);
+	Vertex2D::SetPosition(pVtx, Vector3(SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f, 0.0f), fAngle, fLength);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuffMT->Unlock();
@@ -582,11 +583,11 @@ void CRenderer::DrawScreen(void)
 	// 頂点バッファをロック
 	m_pVtxBuffMT->Lock(0, 0, (void**)&pVtx, 0);
 
-	pVtx[0].pos = Vector3(0.0f, 0.0f, 0.0f);
-	pVtx[1].pos = Vector3(SCREEN_WIDTH, 0.0f, 0.0f);
-	pVtx[2].pos = Vector3(0.0f, SCREEN_HEIGHT, 0.0f);
-	pVtx[3].pos = Vector3(SCREEN_WIDTH, SCREEN_HEIGHT, 0.0f);
-
+	// 頂点座標設定
+	float fLength = sqrtf(powf(SCREEN_WIDTH, 2) + powf(SCREEN_HEIGHT, 2)) * 0.5f;
+	float fAngle = atan2f(SCREEN_WIDTH, SCREEN_HEIGHT);
+	Vertex2D::SetPosition(pVtx, Vector3(SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f, 0.0f), fAngle, fLength);
+	
 	// 頂点バッファをアンロック
 	m_pVtxBuffMT->Unlock();
 
