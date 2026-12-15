@@ -120,10 +120,6 @@ HRESULT CItem::Init(const Vector3 &pos,
 	m_pShadowSt->SetScale(SHADOW_SCALE);
 	m_pShadowSt->SetOffset(SHADOW_OFFSET);
 
-	// メッシュリング生成
-	m_pRing = CMeshRing::Create(VECTOR3_NULL, VECTOR3_NULL, RING_RADIUS_INNER, RING_WIDTH, RING_NUM_BLOCK);
-	m_pRing->SetParent(GetMatrix());
-
 	// アプリアイコン作成
 	CStage *pStage = CStage::Find();
 
