@@ -74,8 +74,6 @@ void CLcdSideWall::Update(const ManagerContext::RenderContext &context)
 { // UVç¿ïWçXêV
 	for (auto &uv : m_aUV) uv.x += SCROLL_SPD;
 	SetUV(m_aUV);
-
-	m_nCounterFrame++;
 }
 
 //==================================================================================
