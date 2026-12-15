@@ -131,6 +131,7 @@ void CObject::UpdateAll(const ManagerContext::RenderContext &context)
 			if (pObject->IsDeath() == false)
 			{
 				pObject->Update(context);
+				pObject->m_nCounterFrame++;		// フレームカウント増加
 			}
 
 			pObject = pObjectNext;		// ポインタを次のオブジェクトへのポインタに変更

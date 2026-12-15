@@ -101,6 +101,7 @@ public:
 	void NotifyAll(std::string_view message, const std::any &args = {});
 	void SetType(const TYPE type) { m_type = type; }
 	TYPE GetType(void) const { return m_type; }
+	int GetCounterFrame(void) const { return m_nCounterFrame; }
 	bool IsDeath(void) const { return m_bDeath; }
 	void AddObserver(CObject *pObserve) { m_vpObserver.push_back(pObserve); }
 	void RemoveObserver(CObject *pObserve) { m_vpObserver.erase(std::remove(m_vpObserver.begin(), m_vpObserver.end(), pObserve), m_vpObserver.end()); }
@@ -155,6 +156,7 @@ private:
 	CObject *m_pPrev = nullptr;			// 前のオブジェクトへのポインタ
 	CObject *m_pNext= nullptr;			// 次のオブジェクトへのポインタ
 	int m_nPriority = 0;			// 優先順位の位置
+	int m_nCounterFrame = 0;		// フレームカウント
 	TYPE m_type = TYPE::NONE;		// オブジェクトタイプ
 	CMRTManager::TARGET m_target = CMRTManager::TARGET::SCENE;		// レンダーターゲット
 	bool m_bDeath = false;			// 死亡フラグ
