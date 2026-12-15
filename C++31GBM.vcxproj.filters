@@ -485,6 +485,12 @@
     <ClInclude Include="include\core\manager.h">
       <Filter>include\core</Filter>
     </ClInclude>
+    <ClInclude Include="include\core\state.h">
+      <Filter>include\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\core\stateMachine.h">
+      <Filter>include\core</Filter>
+    </ClInclude>
     <ClInclude Include="include\scene\sceneContext.h">
       <Filter>include\scene</Filter>
     </ClInclude>
