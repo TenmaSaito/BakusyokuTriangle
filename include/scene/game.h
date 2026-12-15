@@ -22,6 +22,14 @@ class CGame : public CSceneBase<CGame, CScene::MODE::GAME>
 	friend CGameRule;		// ゲームルールがゲームの内部を参照できるように
 
 public:
+	// カメラの番号 (Startでの追加順)
+	enum CAMERA
+	{
+		CAMERA_FIELD = 0,	// フィールドカメラ
+		CAMERA_PLAYER,		// プレイヤーカメラ
+		CAMERA_MAX
+	};
+
 	CGame();
 	~CGame();
 
@@ -33,7 +41,7 @@ public:
 private:
 	class CDebugEntry;		// デバッグ処理クラス (定義はソースファイル)
 
-	void Start(const ManagerContext::SceneContext &sceneContext);
+	HRESULT Start(const ManagerContext::SceneContext &sceneContext);
 
 	std::unique_ptr<CGameRule> m_pRule;		// ゲームルール
 	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
