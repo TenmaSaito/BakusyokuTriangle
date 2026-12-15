@@ -222,6 +222,9 @@
     <ClCompile Include="src\game\stage\mapLoader.cpp" />
     <ClCompile Include="src\game\stage\stage.cpp" />
     <ClCompile Include="src\game\stage\wall.cpp" />
+    <ClCompile Include="src\game\state\gameIntroduce.cpp" />
+    <ClCompile Include="src\game\state\gameInGame.cpp" />
+    <ClCompile Include="src\game\state\gameEnding.cpp" />
     <ClCompile Include="src\input\input.cpp" />
     <ClCompile Include="src\input\inputKeyboard.cpp" />
     <ClCompile Include="src\input\inputMouse.cpp" />
@@ -339,6 +342,10 @@
     <ClInclude Include="include\game\stage\mapLoader.h" />
     <ClInclude Include="include\game\stage\stage.h" />
     <ClInclude Include="include\game\stage\wall.h" />
+    <ClInclude Include="include\game\state\gameState.h" />
+    <ClInclude Include="include\game\state\gameIntroduce.h" />
+    <ClInclude Include="include\game\state\gameInGame.h" />
+    <ClInclude Include="include\game\state\gameEnding.h" />
     <ClInclude Include="include\input\input.h" />
     <ClInclude Include="include\input\inputKeyboard.h" />
     <ClInclude Include="include\input\inputMouse.h" />

@@ -148,6 +148,12 @@
     <Filter Include="src\game\lcd">
       <UniqueIdentifier>{e4ae8174-c4bf-45a4-9305-0fe3516b2da6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\game\state">
+      <UniqueIdentifier>{b3d0c1a2-6f47-4e0b-9a35-2c8e71d4f506}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\state">
+      <UniqueIdentifier>{5e92a7f4-18cb-4d63-8f0e-a94b36c7d218}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\core\directX.cpp">
@@ -212,6 +218,15 @@
     </ClCompile>
     <ClCompile Include="src\game\stage\wall.cpp">
       <Filter>src\game\stage</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\state\gameIntroduce.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\state\gameInGame.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\state\gameEnding.cpp">
+      <Filter>src\game\state</Filter>
     </ClCompile>
     <ClCompile Include="src\input\input.cpp">
       <Filter>src\input</Filter>
@@ -547,6 +562,18 @@
     </ClInclude>
     <ClInclude Include="include\game\stage\wall.h">
       <Filter>include\game\stage</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\gameState.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\gameIntroduce.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\gameInGame.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\gameEnding.h">
+      <Filter>include\game\state</Filter>
     </ClInclude>
     <ClInclude Include="include\input\input.h">
       <Filter>include\input</Filter>
