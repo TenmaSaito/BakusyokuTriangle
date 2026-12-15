@@ -37,7 +37,7 @@ CBook *CBook::Create(const Vector3 &pos, const Vector2 &size)
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
-CBook::CBook(const int nPriority) : CObject2DLcd(7)
+CBook::CBook(const int nPriority) : CObject2DLcd(nPriority)
 { // タイプを指定
 	SetType(TYPE::LCD_BOOK);
 }
@@ -64,10 +64,10 @@ HRESULT CBook::Init(const Vector3 &pos, const Vector2 &size)
 	// UV設定
 	constexpr float fAnimX = 1.0f / static_cast<float>(ANIM_HORIZONTAL);
 	constexpr float fAnimY = 1.0f / static_cast<float>(ANIM_VERTICAL);
-	SetUV(std::array{ Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)), (fAnimY * (m_nParttenAnim / ANIM_VERTICAL))),
-		Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)) + fAnimX, (fAnimY * (m_nParttenAnim / ANIM_VERTICAL))),
-		Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)), (fAnimY * (m_nParttenAnim / ANIM_VERTICAL)) + fAnimY),
-		Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)) + fAnimX, (fAnimY * (m_nParttenAnim / ANIM_VERTICAL)) + fAnimY) });
+	SetUV(std::array{ Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)), (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL))),
+		Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)) + fAnimX, (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL))),
+		Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)), (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL)) + fAnimY),
+		Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)) + fAnimX, (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL)) + fAnimY) });
 	return hr;
 }
 
