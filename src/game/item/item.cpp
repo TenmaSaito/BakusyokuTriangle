@@ -238,7 +238,6 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 		setting.nNum = FOOD_PARTICLE_NUM;
 		setting.fGravity = FOOD_PARTICLE_GRAVITY;
 		setting.fBounce = FOOD_PARTICLE_BOUNCE;
-#if defined(ENABLE_LOOP) || defined(ENABLE_ALL)
 		setting.sModelPath = "data/MODEL/food_particle_";
 		// 種類によってパスを変える
 		switch (m_type)
@@ -255,13 +254,9 @@ void CItem::Update(const ManagerContext::RenderContext &context)
 		default:
 			break;
 		}
-#elif defined(ENABLE_ORDER)
-		setting.sModelPath += "rice.x";
-#endif
 
 		// パーティクル生成
 		CModelParticle::Create(setting);
-
 		Uninit();
 	}
 }
