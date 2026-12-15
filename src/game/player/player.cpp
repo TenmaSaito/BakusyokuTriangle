@@ -46,9 +46,9 @@ namespace
 	constexpr float RESIST_ROT = 0.001f;			// 減速速度
 	constexpr float SCALE_VALUE = 1.0f;				// 拡大倍率
 	constexpr float RAY_LENGTH = 50.0f;				// レイの長さ
-	constexpr ConstVector3 VEC_QUAT = ConstVector3(1, 0, 0);		// 初期任意軸
-	constexpr ConstColor VEC_PLAYER_RAY_COL = ConstColor(0.0f, 1.0f, 0.0f, 1.0f);		// プレイヤーの向きのレイの色
-	constexpr ConstColor VEC_QUAT_RAY_COL = ConstColor(1.0f, 0.0f, 0.0f, 1.0f);		// 任意軸のレイの色
+	const Vector3 VEC_QUAT = Vector3(1, 0, 0);		// 初期任意軸
+	const Color VEC_PLAYER_RAY_COL = Color(0.0f, 1.0f, 0.0f, 1.0f);		// プレイヤーの向きのレイの色
+	const Color VEC_QUAT_RAY_COL = Color(1.0f, 0.0f, 0.0f, 1.0f);		// 任意軸のレイの色
 
 	constexpr float INSTANT_TURN_ANGLE = PI * 0.75f;	// これ以上向きが変わると即時に振り向く角度
 	constexpr float INSTANT_DOWN_ANGLE = PI * 0.5f;		// これ以上向きが変わると速度が減速する角度
@@ -57,9 +57,9 @@ namespace
 	constexpr float EAT_SCALE_RATE = 1.01f;			// アイテムを食べた時の拡大率
 	constexpr float EAT_ROT_SPEED_RATE = 0.99f;		// アイテムを食べた時の回転速度の倍率
 	constexpr float GRAVITY = 0.25f;		// 重力
-	constexpr ConstVector3 BUBBLE_OFFSET = ConstVector3(100.0f, 0.0f, 100.0f);	// 吹き出しの位置のオフセット
-	constexpr ConstVector2 BUBBLE_SIZE = ConstVector2(150.0f, 185.0f);			// 吹き出しの大きさ
-	constexpr ConstVector3 SHADOW_SCALE = ConstVector3(3.0f, 50.0f, 3.0f);		// 影の大きさ
+	const Vector3 BUBBLE_OFFSET = Vector3(100.0f, 0.0f, 100.0f);	// 吹き出しの位置のオフセット
+	const Vector2 BUBBLE_SIZE = Vector2(150.0f, 185.0f);			// 吹き出しの大きさ
+	const Vector3 SHADOW_SCALE = Vector3(3.0f, 50.0f, 3.0f);		// 影の大きさ
 
 	// デバッグ用ステータス変更
 	constexpr int DEBUG_REPEAT_WAIT = 5;			// リピート入力の待機時間

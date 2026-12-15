@@ -339,8 +339,6 @@
     <ClInclude Include="include\input\inputProcessor.h" />
     <ClInclude Include="include\input\inputSystem.h" />
     <ClInclude Include="include\input\joypad.h" />
-    <ClInclude Include="include\foundation\constMatrix.h" />
-    <ClInclude Include="include\foundation\constVector.h" />
     <ClInclude Include="include\math\color.h" />
     <ClInclude Include="include\math\matrix.h" />
     <ClInclude Include="include\math\rand.h" />

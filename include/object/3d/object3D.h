@@ -56,9 +56,9 @@ protected:
 
 private:
 	static constexpr bool DEFAULT_OBJ3D_FLAG = false;						// obj3Dの基本フラグ
-	static constexpr ConstVector3 DEFAULT_OBJ3D_POS = VECTOR3_NULL;				// obj3Dの基本位置
-	static constexpr ConstVector3 DEFAULT_OBJ3D_ROT = VECTOR3_NULL;				// obj3Dの基本角度
-	static constexpr ConstVector2 DEFAULT_OBJ3D_SIZE = ConstVector2(100.0f, 100.0f);	// obj3Dの基本サイズ
+	inline static const Vector3 DEFAULT_OBJ3D_POS = VECTOR3_NULL;				// obj3Dの基本位置
+	inline static const Vector3 DEFAULT_OBJ3D_ROT = VECTOR3_NULL;				// obj3Dの基本角度
+	inline static const Vector2 DEFAULT_OBJ3D_SIZE = Vector2(100.0f, 100.0f);	// obj3Dの基本サイズ
 
 	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff = nullptr;		// 頂点バッファへのポインタ
 	std::variant<int, LPDIRECT3DTEXTURE9> m_texture;	// テクスチャ (int : CTexture / pointer : Direct)

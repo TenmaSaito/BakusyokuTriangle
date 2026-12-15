@@ -55,8 +55,6 @@ using Vector4 = D3DXVECTOR4;
 using Color = D3DXCOLOR;
 using Quaternion = D3DXQUATERNION;
 using Matrix = D3DXMATRIX;
-#include "foundation/constVector.h"	// constexpr対応のベクトル・色 (foundation)
-#include "foundation/constMatrix.h"	// constexpr対応の行列・クォータニオン (foundation)
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -71,24 +69,28 @@ constexpr int DEFAULT_VERTEX_NUM = 4;		// 板ポリのデフォルトの頂点数
 constexpr int FVF_VERTEX_2D = D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1;					// 2D頂点フォーマット
 constexpr int FVF_VERTEX_3D = D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_DIFFUSE | D3DFVF_TEX1;	// 3D頂点フォーマット
 constexpr int FVF_VERTEX_3D_MULTI = D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_DIFFUSE | D3DFVF_TEX1 | D3DFVF_TEX2;	// マルチテクスチャ3D頂点フォーマット
-inline constexpr ConstVector2 VECTOR2_NULL = ConstVector2(0.0f, 0.0f);				// Vector2の0クリア
-inline constexpr ConstVector2 VECTOR2_ONE = ConstVector2(1.0f, 1.0f);				// Vector2の1クリア
-inline constexpr ConstVector3 VECTOR3_NULL = ConstVector3(0.0f, 0.0f, 0.0f);		// Vector3の0クリア
-inline constexpr ConstVector3 VECTOR3_ONE = ConstVector3(1.0f, 1.0f, 1.0f);			// Vector3の1クリア
-inline constexpr ConstVector3 VECTOR3_UP = ConstVector3(0.0f, 1.0f, 0.0f);			// Vector3の上方向
-inline constexpr ConstVector3 VECTOR3_RIGHT = ConstVector3(1.0f, 0.0f, 0.0f);		// Vector3の右方向
-inline constexpr ConstVector3 VECTOR3_FORWARD = ConstVector3(0.0f, 0.0f, 1.0f);		// Vector3の正面方向
-inline constexpr ConstQuaternion QUAT_IDENTITY = ConstQuaternion(0.0f, 0.0f, 0.0f, 1.0f);	// Quaternionの単位クォータニオン
-inline constexpr ConstMatrix MTX_IDENTITY = ConstMatrix();						// Matrixの単位行列
-inline constexpr ConstColor COLOR_NULL = ConstColor(0.0f, 0.0f, 0.0f, 0.0f);		// Colorの0クリア
-inline constexpr ConstColor COLOR_ONE = ConstColor(1.0f, 1.0f, 1.0f, 1.0f);		// Colorの1クリア
-inline constexpr ConstVector2 SCREEN_SIZE = ConstVector2(SCREEN_WIDTH, SCREEN_HEIGHT);			// ウィンドウのサイズ
-inline constexpr ConstVector3 SCREEN_MIDDLE = ConstVector3(SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f, 0.0f);	// ウィンドウの真ん中
+inline const Vector2 VECTOR2_NULL = Vector2(0.0f, 0.0f);				// Vector2の0クリア
+inline const Vector2 VECTOR2_ONE = Vector2(1.0f, 1.0f);				// Vector2の1クリア
+inline const Vector3 VECTOR3_NULL = Vector3(0.0f, 0.0f, 0.0f);		// Vector3の0クリア
+inline const Vector3 VECTOR3_ONE = Vector3(1.0f, 1.0f, 1.0f);			// Vector3の1クリア
+inline const Vector3 VECTOR3_UP = Vector3(0.0f, 1.0f, 0.0f);			// Vector3の上方向
+inline const Vector3 VECTOR3_RIGHT = Vector3(1.0f, 0.0f, 0.0f);		// Vector3の右方向
+inline const Vector3 VECTOR3_FORWARD = Vector3(0.0f, 0.0f, 1.0f);		// Vector3の正面方向
+inline const Quaternion QUAT_IDENTITY = Quaternion(0.0f, 0.0f, 0.0f, 1.0f);	// Quaternionの単位クォータニオン
+inline const Matrix MTX_IDENTITY = Matrix(
+	1.0f, 0.0f, 0.0f, 0.0f,
+	0.0f, 1.0f, 0.0f, 0.0f,
+	0.0f, 0.0f, 1.0f, 0.0f,
+	0.0f, 0.0f, 0.0f, 1.0f);						// Matrixの単位行列
+inline const Color COLOR_NULL = Color(0.0f, 0.0f, 0.0f, 0.0f);		// Colorの0クリア
+inline const Color COLOR_ONE = Color(1.0f, 1.0f, 1.0f, 1.0f);		// Colorの1クリア
+inline const Vector2 SCREEN_SIZE = Vector2(SCREEN_WIDTH, SCREEN_HEIGHT);			// ウィンドウのサイズ
+inline const Vector3 SCREEN_MIDDLE = Vector3(SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f, 0.0f);	// ウィンドウの真ん中
 constexpr int DECIMAL_BASE = 10;			// 10進数の基数
 constexpr float DECIMAL_BASE_F = static_cast<float>(DECIMAL_BASE);	// 10進数の基数 (float)
 constexpr DWORD DEFAULT_ALPHA_REF = 30;	// αテストの基準値
-inline constexpr ConstVector3 SHADOW_PLANE_POS = ConstVector3(0.0f, 0.1f, 0.0f);	// 影を落とす平面の位置 (床とのZファイティング防止)
-inline constexpr ConstColor SHADOW_COLOR = ConstColor(0.0f, 0.0f, 0.0f, 0.8f);		// 影の色
+inline const Vector3 SHADOW_PLANE_POS = Vector3(0.0f, 0.1f, 0.0f);	// 影を落とす平面の位置 (床とのZファイティング防止)
+inline const Color SHADOW_COLOR = Color(0.0f, 0.0f, 0.0f, 0.8f);		// 影の色
 
 //**********************************************************************************
 // *** 頂点情報(2D)の構造体を定義 ***

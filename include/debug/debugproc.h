@@ -45,7 +45,7 @@ public:
 
 private:
 	LPD3DXFONT m_pFont = nullptr;		// フォントへのポインタ
-	Color m_colFont = ConstColor(1.0f, 1.0f, 1.0f, 1.0f);		// フォントカラー
+	Color m_colFont = Color(1.0f, 1.0f, 1.0f, 1.0f);		// フォントカラー
 	std::string m_sProc;	// 表示する文字列
 };
 

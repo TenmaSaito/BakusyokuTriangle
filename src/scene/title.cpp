@@ -28,15 +28,15 @@
 namespace
 {
 	constexpr std::string_view LOGO_PATH = "data/TEXTURE/title_logo.png";		// タイトルロゴ
-	constexpr ConstVector3 ROTATE_SPD = ConstVector3(0.0f, 0.01f, 0.005f);		// キャラクターの回転速度
-	constexpr ConstColor BACKGROUND_COLOR = ConstColor(1.0f, 1.0f, 1.0f, 0.5f);	// 背景の色
-	constexpr ConstVector3 PRESS_ENTER_POS = ConstVector3(SCREEN_MIDDLE.x, 600.0f, 0.0f);	// 「PRESS ENTER」の位置
-	constexpr ConstVector2 PRESS_ENTER_SIZE = ConstVector2(300.0f, 50.0f);				// 「PRESS ENTER」のサイズ
-	constexpr ConstVector3 LOGO_POS = ConstVector3(SCREEN_MIDDLE.x, 275.0f, 0.0f);	// タイトルロゴの位置
-	constexpr ConstVector2 LOGO_SIZE = ConstVector2(650.0f, 550.0f);				// タイトルロゴのサイズ
-	constexpr ConstVector3 CAMERA_POS_V = ConstVector3(0.0f, 300.0f, -300.0f);		// カメラの視点
-	constexpr ConstVector3 CAMERA_POS_R = ConstVector3(0.0f, 300.0f, 0.0f);			// カメラの注視点
-	constexpr ConstVector3 CHARACTER_POS = ConstVector3(50.0f, 300.0f, -200.0f);	// キャラクターの位置
+	const Vector3 ROTATE_SPD = Vector3(0.0f, 0.01f, 0.005f);		// キャラクターの回転速度
+	const Color BACKGROUND_COLOR = Color(1.0f, 1.0f, 1.0f, 0.5f);	// 背景の色
+	const Vector3 PRESS_ENTER_POS = Vector3(SCREEN_MIDDLE.x, 600.0f, 0.0f);	// 「PRESS ENTER」の位置
+	const Vector2 PRESS_ENTER_SIZE = Vector2(300.0f, 50.0f);				// 「PRESS ENTER」のサイズ
+	const Vector3 LOGO_POS = Vector3(SCREEN_MIDDLE.x, 275.0f, 0.0f);	// タイトルロゴの位置
+	const Vector2 LOGO_SIZE = Vector2(650.0f, 550.0f);				// タイトルロゴのサイズ
+	const Vector3 CAMERA_POS_V = Vector3(0.0f, 300.0f, -300.0f);		// カメラの視点
+	const Vector3 CAMERA_POS_R = Vector3(0.0f, 300.0f, 0.0f);			// カメラの注視点
+	const Vector3 CHARACTER_POS = Vector3(50.0f, 300.0f, -200.0f);	// キャラクターの位置
 }
 
 //==================================================================================

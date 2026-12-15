@@ -25,9 +25,6 @@
     <Filter Include="include\game\stage">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000008}</UniqueIdentifier>
     </Filter>
-    <Filter Include="include\foundation">
-      <UniqueIdentifier>{7c1f0000-0000-4000-8000-00000000002b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="include\input">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000009}</UniqueIdentifier>
     </Filter>
@@ -559,12 +556,6 @@
     </ClInclude>
     <ClInclude Include="include\input\joypad.h">
       <Filter>include\input</Filter>
-    </ClInclude>
-    <ClInclude Include="include\foundation\constMatrix.h">
-      <Filter>include\foundation</Filter>
-    </ClInclude>
-    <ClInclude Include="include\foundation\constVector.h">
-      <Filter>include\foundation</Filter>
     </ClInclude>
     <ClInclude Include="include\math\color.h">
       <Filter>include\math</Filter>

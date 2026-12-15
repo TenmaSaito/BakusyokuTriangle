@@ -19,8 +19,8 @@
 namespace Vec2
 {
 	// 定数
-	inline static constexpr ConstVector2 Zero = VECTOR2_NULL;	// VECTOR2_NULL
-	inline static constexpr ConstVector2 One = VECTOR2_ONE;		// VECTOR2_ONE
+	inline static const Vector2 Zero = VECTOR2_NULL;	// VECTOR2_NULL
+	inline static const Vector2 One = VECTOR2_ONE;		// VECTOR2_ONE
 
 	//******************************************************************************
 	// *** プロトタイプ宣言 ***

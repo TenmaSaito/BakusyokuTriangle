@@ -29,8 +29,8 @@ namespace
 	constexpr int CAMERA_TRANS_FRAME = 15;		// カメラの各遷移時間
 	constexpr int CAMERA_TRANS_WAIT_FRAME = 30;	// カメラの遷移後の待機時間
 	constexpr float FLASH_ALPHA = 0.5f;			// フラッシュの強さ
-	constexpr ConstColor SUCCESS_COL = ConstColor(1.0f, 1.0f, 0.0f, 1.0f);	// 成功時のフラッシュ色
-	constexpr ConstColor FAIL_COL = ConstColor(1.0f, 0.0f, 0.0f, 1.0f);		// 失敗時のフラッシュ色
+	const Color SUCCESS_COL = Color(1.0f, 1.0f, 0.0f, 1.0f);	// 成功時のフラッシュ色
+	const Color FAIL_COL = Color(1.0f, 0.0f, 0.0f, 1.0f);		// 失敗時のフラッシュ色
 	constexpr std::string_view FOOD_TEXPATHS[CItem::GetTypeMax()] =			// 各食べ物のテクスチャパス
 	{
 		"data/TEXTURE/foods/rice.png",			// ご飯

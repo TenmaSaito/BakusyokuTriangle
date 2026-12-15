@@ -34,26 +34,26 @@ namespace
 		"data/MODEL/miso_soup.x",
 	};
 	// 食べている間のパーティクル
-	constexpr ConstVector3 EAT_PARTICLE_MOVE = VECTOR3_ONE * 0.1f;			// 移動量
-	constexpr ConstVector3 EAT_PARTICLE_MOVE_VARIATION = VECTOR3_ONE * 10.0f;	// 移動量のぶれ
-	constexpr ConstVector2 EAT_PARTICLE_SCALE = ConstVector2(50.0f, 50.0f);		// 大きさ
-	constexpr ConstColor EAT_PARTICLE_COLOR = ConstColor(1.0f, 1.0f, 0.7f, 0.5f);	// 色
+	const Vector3 EAT_PARTICLE_MOVE = VECTOR3_ONE * 0.1f;			// 移動量
+	const Vector3 EAT_PARTICLE_MOVE_VARIATION = VECTOR3_ONE * 10.0f;	// 移動量のぶれ
+	const Vector2 EAT_PARTICLE_SCALE = Vector2(50.0f, 50.0f);		// 大きさ
+	const Color EAT_PARTICLE_COLOR = Color(1.0f, 1.0f, 0.7f, 0.5f);	// 色
 	constexpr int EAT_PARTICLE_LIFE = 120;			// 体力
 	constexpr int EAT_PARTICLE_NUM_PER_FRAME = 60;	// 1フレームの生成数
 
 	// 食べ終わった時の演出
 	constexpr float BITE_EFFECT_WIDTH = 160.0f;		// 噛みつきエフェクトの幅
 	constexpr int BITE_EFFECT_TIME = 30;			// 噛みつきエフェクトの時間
-	constexpr ConstVector3 FOOD_PARTICLE_MOVE = ConstVector3(0.0f, 8.0f, 0.0f);				// 食べかすの移動量
-	constexpr ConstVector3 FOOD_PARTICLE_MOVE_VARIATION = ConstVector3(10.0f, 4.0f, 10.0f);	// 食べかすの移動量のぶれ
+	const Vector3 FOOD_PARTICLE_MOVE = Vector3(0.0f, 8.0f, 0.0f);				// 食べかすの移動量
+	const Vector3 FOOD_PARTICLE_MOVE_VARIATION = Vector3(10.0f, 4.0f, 10.0f);	// 食べかすの移動量のぶれ
 	constexpr int FOOD_PARTICLE_LIFE = 90;			// 食べかすの体力
 	constexpr int FOOD_PARTICLE_NUM = 8;			// 食べかすの数
 	constexpr float FOOD_PARTICLE_GRAVITY = 0.3f;	// 食べかすの重力
 	constexpr float FOOD_PARTICLE_BOUNCE = 0.8f;	// 食べかすの反発係数
 
 	// 影
-	constexpr ConstVector3 SHADOW_SCALE = ConstVector3(10.0f, 10.0f, 10.0f);	// 影の大きさ
-	constexpr ConstVector3 SHADOW_OFFSET = ConstVector3(0.0f, 50.0f, 0.0f);	// 影の位置のオフセット
+	const Vector3 SHADOW_SCALE = Vector3(10.0f, 10.0f, 10.0f);	// 影の大きさ
+	const Vector3 SHADOW_OFFSET = Vector3(0.0f, 50.0f, 0.0f);	// 影の位置のオフセット
 
 	// 獲得範囲を示すリング
 	constexpr float RING_RADIUS_INNER = 100.0f;		// リングの内径

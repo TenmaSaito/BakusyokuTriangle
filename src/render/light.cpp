@@ -30,17 +30,17 @@ namespace
 	constexpr float DEFAULT_ZN = 0.0f;		// 描画の最短距離
 	constexpr float DEFAULT_ZF = 10000.0f;	// 描画の最長距離
 
-	constexpr ConstColor LIGHT_DIFFUSE[] =		// 各ライトの拡散光
+	const Color LIGHT_DIFFUSE[] =		// 各ライトの拡散光
 	{
-		ConstColor(1.0f, 1.0f, 1.0f, 1.0f),
-		ConstColor(0.7f, 0.7f, 0.7f, 1.0f),
-		ConstColor(0.3f, 0.3f, 0.3f, 1.0f),
+		Color(1.0f, 1.0f, 1.0f, 1.0f),
+		Color(0.7f, 0.7f, 0.7f, 1.0f),
+		Color(0.3f, 0.3f, 0.3f, 1.0f),
 	};
-	constexpr ConstVector3 LIGHT_DIRECTION[] =	// 各ライトの方向 (正規化前)
+	const Vector3 LIGHT_DIRECTION[] =	// 各ライトの方向 (正規化前)
 	{
-		ConstVector3(0.0f, -0.5f, -0.4f),
-		ConstVector3(-0.3f, 0.4f, 0.5f),
-		ConstVector3(0.2f, 0.1f, 0.1f),
+		Vector3(0.0f, -0.5f, -0.4f),
+		Vector3(-0.3f, 0.4f, 0.5f),
+		Vector3(0.2f, 0.1f, 0.1f),
 	};
 	constexpr float LIGHT_ROT_SPEED = 0.05f;	// デバッグ操作時のライトの回転速度
 }
