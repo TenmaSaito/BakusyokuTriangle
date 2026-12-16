@@ -23,6 +23,5 @@ protected:
 	void OnUpdate(CGame *pGame) override;
 	void OnExit(CGame *pGame) override;
 
-private:
 };
 #endif
