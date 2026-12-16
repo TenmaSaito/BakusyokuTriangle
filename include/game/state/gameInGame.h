@@ -12,6 +12,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/state/gameState.h"
+#include "game/rule/gamerule.h"
 
 //**********************************************************************************
 // *** ゲームのインゲーム処理クラス ***
@@ -24,5 +25,6 @@ protected:
 	void OnExit(CGame *pGame) override;
 
 private:
+	std::unique_ptr<CGameRule> m_pRule;		// ゲームルール
 };
 #endif

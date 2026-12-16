@@ -20,16 +20,13 @@
 #include "util/filestream.h"
 #include "debug/debug.h"
 #include "game/lcd/lcdBackground.h"
-#include "game/lcd/cursor.h"
-#include "game/item/mealManager.h"
 #include "game/player/player.h"
-#include "game/stage/stage.h"
 #include "game/lcd/book.h"
 #include "game/player/playerCamera.h"
 #include "game/stage/mapLoader.h"
 #include "game/stage/foodBackground.h"
+#include "game/state/gameInGame.h"
 #include "effect/screenEffect.h"
-#include "sound/sound.h"
 #include "render/texture.h"
 #include "render/camera/camera.h"
 
@@ -111,12 +108,8 @@ HRESULT CGame::Init(const ManagerContext::SceneContext &sceneContext)
 // --- 終了処理 ---
 //==================================================================================
 void CGame::Uninit(void)
-{ // ゲームルールの破棄
-	if (m_pRule != nullptr)
-	{
-		m_pRule->Uninit(this);
-		m_pRule.reset();
-	}
+{ // 現在のステートを終了
+	m_stateMachine.Exit(this);
 
 	// デバッグ処理の破棄
 	m_pDebugEntry.reset();
@@ -138,8 +131,8 @@ void CGame::Update(const ManagerContext::SceneContext &sceneContext)
 		pManager->SetEnablePause(!pManager->GetEnablePause());
 	}
 
-	// ゲームルールの更新
-	if (m_pRule != nullptr) m_pRule->Update(this, sceneContext);
+	// ステートの更新
+	m_stateMachine.Update(this);
 
 	if (CTimer::Find()->GetTimer() <= 0
 		&& CManager::GetInstance()->IsTransition() == false)
@@ -168,8 +161,7 @@ void CGame::Update(const ManagerContext::SceneContext &sceneContext)
 // --- 描画処理 ---
 //==================================================================================
 void CGame::Draw(const ManagerContext::SceneContext &sceneContext)
-{ // ゲームルールの描画
-	if (m_pRule != nullptr) m_pRule->Draw(this, sceneContext);
+{
 }
 
 //==================================================================================
@@ -198,11 +190,9 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 		SCORE_SIZE,
 		SCORE_DIGIT);
 
-	// ゲームルールの生成 (上で生成したカメラやプレイヤー等を参照するため、この位置で行う)
+	// ゲーム設定を保持 (ゲームルールの生成時に、インゲームステートが参照する)
 	const CGameSetting *pSetting = CSceneSetting::SettingCast<CGameSetting>(sceneContext.pSceneSetting);
-	const CGameRule::RULE rule = (pSetting != nullptr) ? pSetting->rule : CGameSetting().rule;		// 設定が無い場合はデフォルトのルール
-	m_pRule.reset(CGameRule::Create(this, rule, sceneContext));
-	if (m_pRule == nullptr) return E_FAIL;
+	if (pSetting != nullptr) m_pGameSetting = std::make_unique<CGameSetting>(*pSetting);
 
 	// バックの食べ物出現
 	CFoodBackground::Create();
@@ -212,16 +202,11 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 	CObject2DLcd::Create(Vector3(SCREEN_MIDDLE.x, 25.0f, 0.0f),
 		Vector2(SCREEN_SIZE.x, 50.0f))->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/status_aria.png"));
 
-	// カーソル生成 (ルールが生成したCMealManagerを参照する)
-	CCursor::Create(CObject::FindAnyObjectByType<CPlayer>(),
-		CObject::FindAnyObjectByType<CMealManager>(),
-		*CObject::FindAnyObjectByType<CStage>()->GetSize());
-
 	// 本を生成
 	CBook::Create(SCREEN_MIDDLE, Vector2(640.0f, 320.0f));
 
-	// BGM再生
-	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_INGAME);
+	// インゲームステートを開始 (カメラやプレイヤー等を参照するため、最後に行う)
+	m_stateMachine.ChangeState(std::make_unique<CGameInGame>());
 
 	return S_OK;
 }

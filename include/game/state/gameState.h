@@ -23,5 +23,15 @@ class CGame;
 //**********************************************************************************
 class CGameState : public IState<CGame>
 {
+public:
+	// 各ステートの状態
+	enum class STATE
+	{
+		NONE = 0,		// 無し
+		INTRODUCE,		// 開始前の演出
+		INGAME,			// ゲーム中
+		ENDING,			// 終了後の演出
+		MAX
+	};
 };
 #endif

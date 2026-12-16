@@ -15,10 +15,6 @@
 //**********************************************************************************
 // *** ëOï˚êÈåæ ***
 //**********************************************************************************
-namespace ManagerContext
-{
-	struct SceneContext;
-}
 class CGame;
 
 //**********************************************************************************
@@ -40,13 +36,10 @@ public:
 	virtual ~CGameRule();
 
 	static CGameRule *Create(CGame *pGame, 
-		const RULE rule, 
-		const ManagerContext::SceneContext &sceneContext);
+		const RULE rule);
 
-	virtual HRESULT Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext) = 0;
+	virtual HRESULT Init(CGame *pGame) = 0;
 	virtual void Uninit(CGame *pGame) = 0;
-	virtual void Update(CGame *pGame, const ManagerContext::SceneContext &sceneContext) = 0;
-	virtual void Draw(CGame *pGame, const ManagerContext::SceneContext &sceneContext) = 0;
 	RULE GetRule(void) const { return m_rule; }
 
 private:

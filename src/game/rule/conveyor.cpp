@@ -30,7 +30,7 @@ CConveyor::~CConveyor()
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
-HRESULT CConveyor::Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
+HRESULT CConveyor::Init(CGame *pGame)
 { // アイテム生成器起動 (取得ルールはゲームルールに従う)
 	CCameraHolder &cameras = pGame->GetCameras();		// ゲームシーンが所有するカメラ
 	CMealManager::Create("data/SCRIPT/itemSetting.txt",
@@ -48,22 +48,6 @@ HRESULT CConveyor::Init(CGame *pGame, const ManagerContext::SceneContext &sceneC
 // --- 終了処理 ---
 //==================================================================================
 void CConveyor::Uninit(CGame *pGame)
-{
-
-}
-
-//==================================================================================
-// --- 更新処理 ---
-//==================================================================================
-void CConveyor::Update(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
-{
-
-}
-
-//==================================================================================
-// --- 描画処理 ---
-//==================================================================================
-void CConveyor::Draw(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
 {
 
 }

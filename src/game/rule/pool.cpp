@@ -30,7 +30,7 @@ CPool::~CPool()
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
-HRESULT CPool::Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
+HRESULT CPool::Init(CGame *pGame)
 { // アイテム生成器起動 (取得ルールはゲームルールに従う)
 	CCameraHolder &cameras = pGame->GetCameras();		// ゲームシーンが所有するカメラ
 	CMealManager::Create("data/SCRIPT/itemSetting.txt",
@@ -48,22 +48,6 @@ HRESULT CPool::Init(CGame *pGame, const ManagerContext::SceneContext &sceneConte
 // --- 終了処理 ---
 //==================================================================================
 void CPool::Uninit(CGame *pGame)
-{
-
-}
-
-//==================================================================================
-// --- 更新処理 ---
-//==================================================================================
-void CPool::Update(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
-{
-
-}
-
-//==================================================================================
-// --- 描画処理 ---
-//==================================================================================
-void CPool::Draw(CGame *pGame, const ManagerContext::SceneContext &sceneContext)
 {
 
 }
