@@ -10,6 +10,19 @@
 #include "game/state/gameIntroduceCamera.h"
 
 //==================================================================================
+// --- イントロカメラ生成 (所有権は呼び出し側へ。シーンの CCameraHolder に渡すこと) ---
+//==================================================================================
+std::unique_ptr<CGameIntroduceCamera> CGameIntroduceCamera::Create(const Vector3 &posV, const Vector3 &posR)
+{
+	auto pCamera = std::make_unique<CGameIntroduceCamera>();		// 生成したカメラ
+
+	// 初期化
+	pCamera->Init(posV, posR);
+
+	return pCamera;
+}
+
+//==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
 CGameIntroduceCamera::CGameIntroduceCamera()

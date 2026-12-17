@@ -59,12 +59,12 @@ public:
 	virtual void Update(const ManagerContext::SceneContext &sceneContext) = 0;
 	virtual void Draw(const ManagerContext::SceneContext &sceneContext) = 0;
 	MODE GetMode(void) const { return m_mode; }
-	CCameraHolder &GetCameras(void) { return m_cameras; }
-	const CCameraHolder &GetCameras(void) const { return m_cameras; }
+	CCameraHolder *GetCameraHolder(void) { return m_pCameraHolder.get(); }
+	const CCameraHolder *GetCameraHolder(void) const { return m_pCameraHolder.get(); }
 
 private:
 	MODE m_mode = MODE::NONE;		// 現在のモード
-	CCameraHolder m_cameras;		// このシーンが所有するカメラ
+	std::unique_ptr<CCameraHolder> m_pCameraHolder;		// このシーンが所有するカメラ
 };
 
 //**********************************************************************************

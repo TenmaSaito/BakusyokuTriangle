@@ -21,6 +21,8 @@ public:
 	CGameIntroduceCamera();
 	~CGameIntroduceCamera();
 
+	static std::unique_ptr<CGameIntroduceCamera> Create(const Vector3 &posV, const Vector3 &posR);
+
 	void Init(const Vector3 &posV, const Vector3 &posR) override;
 	void Uninit(void) override;
 	void Update(void) override;

@@ -26,6 +26,8 @@
 #include "game/stage/mapLoader.h"
 #include "game/stage/foodBackground.h"
 #include "game/state/gameInGame.h"
+#include "game/state/gameIntroduce.h"
+#include "game/state/gameIntroduceCamera.h"
 #include "effect/screenEffect.h"
 #include "render/texture.h"
 #include "render/camera/camera.h"
@@ -44,6 +46,7 @@ namespace
 	const Vector2 SCORE_SIZE = Vector2(350.0f, 70.0f);	// スコアの表示サイズ
 	constexpr int SCORE_DIGIT = 8;			// スコアの桁数
 	const Vector3 FIELD_CAMERA_POS = Vector3(0.0f, 1500.0f, -400.0f);	// フィールドカメラの視点
+	const Vector3 INTRODUCE_CAMERA_POS = Vector3(0.0f, 1500.0f, -400.0f);	// イントロ用カメラの初期視点
 }
 	
 //**********************************************************************************
@@ -66,14 +69,14 @@ void CGame::CDebugEntry::Update(const ManagerContext::RenderContext &)
 {
 	// テンキーの番号で、追加順のカメラにフォーカスを切り替え (1 : フィールド, 2 : プレイヤー)
 	CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();
-	CCameraHolder &cameras = m_owner.GetCameras();
-	if (pKeyboard->GetTrigger(DIK_NUMPAD1) && cameras.GetCamera(0) != nullptr)
+	CCameraHolder *pCameraHolder = m_owner.GetCameraHolder();
+	if (pKeyboard->GetTrigger(DIK_NUMPAD1) && pCameraHolder->GetCamera(0) != nullptr)
 	{
-		cameras.SetFocus(cameras.GetCamera(0));
+		pCameraHolder->SetFocus(pCameraHolder->GetCamera(0));
 	}
-	else if (pKeyboard->GetTrigger(DIK_NUMPAD2) && cameras.GetCamera(1) != nullptr)
+	else if (pKeyboard->GetTrigger(DIK_NUMPAD2) && pCameraHolder->GetCamera(1) != nullptr)
 	{
-		cameras.SetFocus(cameras.GetCamera(1));
+		pCameraHolder->SetFocus(pCameraHolder->GetCamera(1));
 	}
 }
 
@@ -169,8 +172,8 @@ void CGame::Draw(const ManagerContext::SceneContext &sceneContext)
 //==================================================================================
 HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 { // フィールドカメラを設置 (追加順はCAMERAの番号と合わせる)
-	CCameraHolder &cameras = GetCameras();
-	cameras.Add(CCamera::Create(FIELD_CAMERA_POS, VECTOR3_NULL));
+	CCameraHolder *pCameraHolder = GetCameraHolder();
+	pCameraHolder->Add(CCamera::Create(FIELD_CAMERA_POS, VECTOR3_NULL));
 
 	// マップ読み込み
 	auto pMapLoader = std::make_unique<CMapLoader>();		// マップ読み込みインスタンス
@@ -178,8 +181,11 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 	pMapLoader->Load("data/SCRIPT/system.ini");
 
 	// プレイヤーカメラを設置してフォーカス
-	CPlayerCamera *pCamPlayer = cameras.Add(CPlayerCamera::Create(CObject::FindAnyObjectByType<CPlayer>()));
-	if (pCamPlayer != nullptr) cameras.SetFocus(pCamPlayer);
+	CPlayerCamera *pCamPlayer = pCameraHolder->Add(CPlayerCamera::Create(CObject::FindAnyObjectByType<CPlayer>()));
+	if (pCamPlayer != nullptr) pCameraHolder->SetFocus(pCamPlayer);
+
+	// イントロ用カメラを設置 (フォーカスはイントロステートで行う)
+	pCameraHolder->Add(CGameIntroduceCamera::Create(INTRODUCE_CAMERA_POS, VECTOR3_NULL));
 
 	// スクリーンエフェクト生成
 	CScreenEffect::Create(DAMAGE_FLASH_COLOR, DAMAGE_FLASH_FRAME);
@@ -202,11 +208,8 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 	CObject2DLcd::Create(Vector3(SCREEN_MIDDLE.x, 25.0f, 0.0f),
 		Vector2(SCREEN_SIZE.x, 50.0f))->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/status_aria.png"));
 
-	// 本を生成
-	CBook::Create(SCREEN_MIDDLE, Vector2(640.0f, 320.0f));
-
 	// インゲームステートを開始 (カメラやプレイヤー等を参照するため、最後に行う)
-	m_stateMachine.ChangeState(std::make_unique<CGameInGame>());
+	m_stateMachine.ChangeState(std::make_unique<CGameIntroduce>());
 
 	return S_OK;
 }

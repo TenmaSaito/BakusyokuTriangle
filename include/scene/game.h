@@ -26,14 +26,16 @@ class CGameSetting;
 class CGame : public CSceneBase<CGame, CScene::MODE::GAME>
 {
 	friend CGameRule;			// ゲームルールがゲームの内部を参照できるように
+	friend class CGameState;			// ゲームステートが参照できるように
 
 public:
 	// カメラの番号 (Startでの追加順)
-	enum CAMERA
+	enum class CAMERA
 	{
-		CAMERA_FIELD = 0,	// フィールドカメラ
-		CAMERA_PLAYER,		// プレイヤーカメラ
-		CAMERA_MAX
+		FIELD = 0,	// フィールドカメラ
+		PLAYER,		// プレイヤーカメラ
+		INTRODUCE,	// ゲーム前のイントロ用カメラ
+		MAX
 	};
 
 	CGame();
