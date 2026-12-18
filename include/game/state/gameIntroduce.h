@@ -29,8 +29,10 @@ protected:
 	void OnExit(CGame *pGame) override;
 
 private:
+	CBook *m_pBook = nullptr;		// 本
 	int m_nCounterFrame = 0;		// フレームカウント
 	int m_nCounterAlphaFrame = 0;	// α値減少用フレームカウント
-	CBook *m_pBook = nullptr;		// 本
+	bool m_bWasTransitionToField = false;		// フィールドカメラへ遷移開始したか
+	bool m_bWasTransitionToPlayer = false;		// プレイヤーカメラへ遷移開始したか
 };
 #endif
