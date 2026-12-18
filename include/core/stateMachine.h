@@ -48,15 +48,16 @@ template<class Owner> void CStateMachine<Owner>::Update(Owner *pOwner)
 { 
 	if (m_pNextState != nullptr)
 	{ // もし、次のステートがセットされていた場合、切り替え
-		if (m_pCurrentState != nullptr) m_pCurrentState->OnExit(pOwner);	// 現在のステートを終了
+		if (m_pCurrentState != nullptr) m_pCurrentState->CallExit(pOwner);	// 現在のステートを終了
 		m_pCurrentState = std::move(m_pNextState);		// 新しいステートをセット
-		m_pCurrentState->OnEnter(pOwner);				// 新しいステートを開始
+		m_pCurrentState->SetMachine(this);				// ステートマシンを設定
+		m_pCurrentState->CallEnter(pOwner);				// 新しいステートを開始
 		m_pNextState = nullptr;		// 次のステートをリセット
 	}
 
 	// ステートがセットされていれば、更新
 	if (m_pCurrentState == nullptr) return;
-	m_pCurrentState->OnUpdate(pOwner);
+	m_pCurrentState->CallUpdate(pOwner);
 }
 
 //==================================================================================
@@ -68,7 +69,7 @@ template<class Owner> void CStateMachine<Owner>::Exit(Owner *pOwner)
 
 	if (m_pCurrentState != nullptr)
 	{ // もし、ステートがセットされていた場合、終了
-		m_pCurrentState->OnExit(pOwner);
+		m_pCurrentState->CallExit(pOwner);
 		m_pCurrentState.reset();
 	}
 }
