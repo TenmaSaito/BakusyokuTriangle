@@ -68,28 +68,6 @@ namespace
 	constexpr float DEBUG_ROT_SPEED_STEP = 0.005f;	// 回転速度の変更量
 }
 
-void Set(WORD *pIdx, int nBlockH, int nBlockV)
-{
-	for (int nCntV = 0; nCntV < nBlockV; nCntV++)
-	{
-		for (int nCntH = 0; nCntH < nBlockH + 1; nCntH++)
-		{
-			pIdx[0] = ((nBlockH + 1) * (nCntV + 1)) + nCntH;
-			pIdx[1] = ((nBlockH + 1) * nCntV) + nCntH;
-
-			pIdx += 2;
-		}
-
-		if (nCntV == nBlockV - 1)
-		{
-			pIdx[0] = ((nBlockH + 1) * nCntV) + nBlockH;
-			pIdx[1] = (nBlockH + 1) * (nCntV + 2);
-
-			pIdx += 2;
-		}
-	}
-}
-
 //==================================================================================
 // --- 生成処理 ---
 //==================================================================================
@@ -120,11 +98,11 @@ CPlayer *CPlayer::Find(void)
 class CPlayer::CDebugEntry : public IDebugEntry
 {
 public:
-	explicit CDebugEntry(const CPlayer &owner) : m_owner(owner) {}
+	explicit CDebugEntry(CPlayer &owner) : m_owner(owner) {}
 	void Update(const ManagerContext::RenderContext &context) override;
 
 private:
-	const CPlayer &m_owner;		// 所有者 (読み取り専用)
+	CPlayer &m_owner;		// 所有者 (読み取り専用)
 };
 
 //==================================================================================
@@ -155,6 +133,9 @@ void CPlayer::CDebugEntry::Update(const ManagerContext::RenderContext &)
 		vecPlayer.SetVector(-m_owner.m_vecAxis);
 		vecPlayer.Draw();
 	}
+
+	CInputSystem *pSystem = CInputSystem::GetInstance();
+	if(pSystem->GetKeyboard()->GetTrigger(DIK_E)) m_owner.Eat();
 
 	// デバッグ情報表示
 	CDebugProc *pProc = CServiceLocator::GetDebugProc();		// デバッグ表示へのポインタ
@@ -330,7 +311,12 @@ void CPlayer::Draw(const ManagerContext::RenderContext &context)
 	Mtx::Identity(&mtxWorld);
 
 	// マトリックスのスケーリング
-	Mtx::CalcScale(&mtxWorld, m_scl * m_fScaling);
+	Mtx::CalcScale(&mtxWorld, m_scl * (m_fScaling + (m_fScaling * ((sinf(Util::FixedRotation(m_fScalingSin)) * 0.5f) + 0.5f))));
+	if (m_fScalingSin > 0.0f)
+	{
+		m_fScalingSin -= 0.1f;
+		if (m_fScalingSin < 0.0f) m_fScalingSin = 0.0f;
+	}
 
 	// 回転軸における指定の回転角からクォータニオンを作成
 	D3DXQuaternionRotationAxis(&m_quat, &m_vecAxis, m_fValueRot);
@@ -443,8 +429,9 @@ void CPlayer::AddForceUnreverse(const float fRotDest, const float fValueRot, con
 //==================================================================================
 void CPlayer::Eat(void)
 {
-	m_fScaling *= EAT_SCALE_RATE;		// 拡大
+	m_fScaling *= EAT_SCALE_RATE;			// 拡大
 	m_fRotSpeed *= EAT_ROT_SPEED_RATE;		// 速度は少し落とす
+	m_fScalingSin = PI;		// 一定時間の間スケールを上下させる
 }
 
 //==================================================================================
