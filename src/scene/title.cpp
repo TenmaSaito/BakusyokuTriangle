@@ -98,7 +98,7 @@ void CTitle::Update(const ManagerContext::SceneContext &sceneContext)
 #else
 		pSetting->rule = CGameRule::RULE::CONVEYOR;
 #endif
-		sceneContext.pTransition->StartTransition(sceneContext.TRANSITION_FRAME, MODE::GAME, std::move(pSetting));
+		CManager::GetInstance()->SetMode(MODE::GAME, std::move(pSetting));
 	}
 }
 
