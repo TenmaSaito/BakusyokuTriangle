@@ -11,6 +11,7 @@
 #include "util/stringUtil.h"
 #include "render/texture.h"
 #include "ui/timer.h"
+#include "ui/score.h"
 #include "game/player/player.h"
 #include "game/item/item.h"
 #include "game/stage/stage.h"
@@ -104,6 +105,46 @@ HRESULT CMapLoader::Load(std::string_view path)
 				{ // テクスチャパス情報だった場合、コメント消去後読み込み
 					std::string_view filename = *value;		// 見つかった文字列
 					sTexturePath = filename;		// テクスチャのパスを保存
+				}
+			}
+		}
+		else if (StringUtil::Contains(*line, "SCORESET"))
+		{ // スコアの設置キーワードの場合
+			std::string sTexturePath;		// テクスチャのパス
+			Vector3 pos = VECTOR3_NULL;		// 位置
+			Vector2 size = VECTOR2_NULL;	// サイズ
+			int nDigit = 0;					// 桁数
+
+			while (1)
+			{ // スコアの設置に必要な各情報を読み込み
+				// コメント・タブスペースを消去した文字列を一列読み込み
+				std::optional<std::string> data = ReadCleanLine();
+				if (data.has_value() == false)
+				{ // 終了キーワードが見つからないままファイルが終わった場合、中断
+					break;
+				}
+				std::string &sLine = data.value();		// 読み込んだ文字列
+
+				if (StringUtil::Contains(sLine, "END_SCORESET"))
+				{ // スコアの情報が終了した場合、設置
+					CScore::Create(m_pTexture->Register(sTexturePath), pos, size, nDigit);
+					break;
+				}
+				else if (auto value = StringUtil::GetValue(sLine, "POS = "))
+				{ // 位置の情報だった場合、読み込み
+					pos = StringUtil::ToVector3(*value);
+				}
+				else if (auto value = StringUtil::GetValue(sLine, "SIZE = "))
+				{ // サイズの情報だった場合、読み込み
+					size = StringUtil::ToVector2(*value);
+				}
+				else if (auto value = StringUtil::GetValue(sLine, "DIGIT = "))
+				{ // 桁数の情報だった場合、読み込み
+					nDigit = StringUtil::ToInt(*value);
+				}
+				else if (auto value = StringUtil::GetValue(sLine, "TEXTURE_FILENAME = "))
+				{ // テクスチャパス情報だった場合、読み込み
+					sTexturePath = *value;		// テクスチャのパスを保存
 				}
 			}
 		}
