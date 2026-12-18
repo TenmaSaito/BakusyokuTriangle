@@ -172,8 +172,7 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 	pCameraHolder->Add(CCamera::Create(FIELD_CAMERA_POS, VECTOR3_NULL));
 
 	// マップ読み込み
-	auto pMapLoader = std::make_unique<CMapLoader>();		// マップ読み込みインスタンス
-	pMapLoader->BindTextureLoader(sceneContext.pRenderContext->pTexture);
+	auto pMapLoader = std::make_unique<CMapLoader>(sceneContext.pRenderContext->pTexture);		// マップ読み込みインスタンス
 	pMapLoader->Load("data/SCRIPT/system.ini");
 
 	m_pPlayer = CPlayer::Find();		// プレイヤーを取得
