@@ -32,14 +32,14 @@ CConveyor::~CConveyor()
 //==================================================================================
 HRESULT CConveyor::Init(CGame *pGame)
 { // アイテム生成器起動 (取得ルールはゲームルールに従う)
-	CCameraHolder &cameras = pGame->GetCameras();		// ゲームシーンが所有するカメラ
+	CCameraHolder *pCameraHolder = pGame->GetCameraHolder();		// ゲームシーンが所有するカメラ
 	CMealManager::Create("data/SCRIPT/itemSetting.txt",
 		CObject::FindAnyObjectByType<CPlayer>(),
 		CObject::FindAnyObjectByType<CStage>(),
 		GetRule(),
-		&cameras,
-		cameras.GetCamera(CGame::CAMERA_PLAYER),
-		cameras.GetCamera(CGame::CAMERA_FIELD));
+		pCameraHolder,
+		pCameraHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER)),
+		pCameraHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD)));
 
 	return S_OK;
 }

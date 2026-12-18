@@ -129,7 +129,7 @@ void CTitle::Start(const ManagerContext::SceneContext &sceneContext)
 	info.size = PRESS_ENTER_SIZE;
 
 	CObject2D::Create(info)->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/pressEnter.png"));
-	GetCameras().Add(CCamera::Create(CAMERA_POS_V, CAMERA_POS_R));
+	GetCameraHolder()->Add(CCamera::Create(CAMERA_POS_V, CAMERA_POS_R));
 
 	info.pos = LOGO_POS;
 	info.size = LOGO_SIZE;

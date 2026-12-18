@@ -83,7 +83,7 @@ void CSceneManager::UpdateCamera(void)
 {
 	if (m_pScene == nullptr) return;
 
-	m_pScene->GetCameras().Update();
+	m_pScene->GetCameraHolder()->Update();
 }
 
 //==================================================================================
@@ -113,8 +113,8 @@ ManagerContext::RenderContext CSceneManager::CreateRenderContext(void) const
 	ManagerContext::RenderContext renderContext;		// 描画コンテキスト
 
 	renderContext.pDevice = m_pRenderer->GetDevice();
-	renderContext.pFocus = (m_pScene != nullptr) ? m_pScene->GetCameras().GetFocus() : nullptr;
-	renderContext.pLcd = (m_pScene != nullptr) ? m_pScene->GetCameras().GetCamera(1) : nullptr;
+	renderContext.pFocus = (m_pScene != nullptr) ? m_pScene->GetCameraHolder()->GetFocus() : nullptr;
+	renderContext.pLcd = (m_pScene != nullptr) ? m_pScene->GetCameraHolder()->GetCamera(1) : nullptr;
 	renderContext.pLight = m_pLight;
 	renderContext.pTexture = CServiceLocator::GetTexture();
 	renderContext.pShader = CServiceLocator::GetShader();

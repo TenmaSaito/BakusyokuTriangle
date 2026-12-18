@@ -56,6 +56,7 @@ CScene *CScene::Create(const ManagerContext::SceneContext &sceneContext,
 CScene::CScene(const MODE mode)
 { // ƒƒ“ƒo•Ï”‚ÌƒNƒŠƒA
 	m_mode = mode;
+	m_pCameraHolder = std::make_unique<CCameraHolder>();
 }
 
 //==================================================================================

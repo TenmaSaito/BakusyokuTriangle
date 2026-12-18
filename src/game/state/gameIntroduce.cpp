@@ -9,25 +9,87 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/state/gameIntroduce.h"
+#include "game/state/gameInGame.h"
+#include "game/state/gameIntroduceCamera.h"
+#include "render/camera/cameraTransition.h"
+#include "game/lcd/book.h"
 #include "scene/game.h"
 
-//==================================================================================
-// --- イントロの開始処理 ---
-//==================================================================================
-void CGameIntroduce::OnEnter(CGame *pGame)
+//**********************************************************************************
+// *** 定数宣言 ***
+//**********************************************************************************
+namespace
 {
+	constexpr int BOOK_SCALING_FRAME = 90;			// 本が拡大する合計フレーム
+	constexpr int BOOK_STAY_DECREASE_FRAME = 120;	// 本の状態遷移の待機フレーム
+	constexpr int BOOK_ALPHA_DECREASE_FRAME = 60;	// 本が透明になる合計フレーム
+	constexpr float BOOK_SCALING_PER_FRAME = 1.0f / static_cast<float>(BOOK_SCALING_FRAME);		// 1フレームに増加するサイズ割合
+	constexpr float BOOK_ALPHA_DECREASE_PER_FRAME = 1.0f / static_cast<float>(BOOK_ALPHA_DECREASE_FRAME);		// 1フレームに減少するα値
+	constexpr int INTRODUCE_FRAME = 60 * 10;		// イントロの時間
+	constexpr int CAMERA_TRANSITION_FRAME = 75;		// カメラの遷移時間
+	const Vector3 BOOK_SPAWN_POS = SCREEN_MIDDLE;	// 本の出現位置
+	const Vector2 BOOK_SIZE = Vector2(600.0f, 340.0f);		// 本の拡大後サイズ
 }
 
 //==================================================================================
-// --- イントロの更新処理 ---
+// --- 開始処理 ---
+//==================================================================================
+void CGameIntroduce::OnEnter(CGame *pGame)
+{ // イントロ用カメラを取得し、フォーカスに指定
+	CCameraHolder *pHolder = pGame->GetCameraHolder();		// カメラホルダー
+	CCamera *pCamera = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::INTRODUCE));
+	pHolder->SetFocus(pCamera);
+
+	// 本を作成
+	m_pBook = CBook::Create(SCREEN_MIDDLE, VECTOR2_NULL);
+}
+
+//==================================================================================
+// --- 更新処理 ---
 //==================================================================================
 void CGameIntroduce::OnUpdate(CGame *pGame)
 {
+	CCameraHolder *pHolder = pGame->GetCameraHolder();		// カメラホルダー
+
+	if (m_nCounterFrame < BOOK_SCALING_FRAME)
+	{ // 本のサイズを徐々に拡大させる
+		Vector2 size;
+		const float fTime = BOOK_SCALING_PER_FRAME * (m_nCounterFrame + 1);
+		m_pBook->SetSize(*D3DXVec2Lerp(&size, 
+			&VECTOR2_NULL,
+			&BOOK_SIZE, 
+			fTime));
+		if (fTime >= 1.0f)
+		{ // サイズの拡大終了後、本を開く
+			m_pBook->Open();
+		}
+	}
+	else if (m_pBook->GetState() == CBook::STATE::STAY
+		&& m_nCounterAlphaFrame < BOOK_ALPHA_DECREASE_FRAME
+		&& m_nCounterFrame > BOOK_SCALING_FRAME + BOOK_STAY_DECREASE_FRAME)
+	{ // 本のα値を徐々に減らす
+		m_pBook->SetAlpha(1.0f - (BOOK_ALPHA_DECREASE_PER_FRAME * m_nCounterAlphaFrame));
+		m_nCounterAlphaFrame++;
+		if (m_nCounterAlphaFrame >= BOOK_ALPHA_DECREASE_FRAME)
+		{ // α値を減らし終わったら、カメラをプレイヤーに遷移
+			CCamera *pPlayerCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER));			// プレイヤーカメラ
+			CCamera *pIntroduceCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::INTRODUCE));	// イントロ用カメラ
+
+			CCameraTransition::Create(pHolder, pIntroduceCam, pPlayerCam, CAMERA_TRANSITION_FRAME);
+		}
+	}
+
+	if (pHolder->GetFocus() == pHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER)))
+	{ // プレイヤーカメラに遷移し終わったら、インゲームに移行
+		m_pMachine->ChangeState(std::make_unique<CGameInGame>());
+	}
+
+	m_nCounterFrame++;		// フレームカウント増加
 }
 
 //==================================================================================
-// --- イントロの終了処理 ---
+// --- 終了処理 ---
 //==================================================================================
 void CGameIntroduce::OnExit(CGame *pGame)
-{
+{ 
 }
