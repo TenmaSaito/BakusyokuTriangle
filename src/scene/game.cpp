@@ -46,7 +46,7 @@ namespace
 	const Vector2 SCORE_SIZE = Vector2(350.0f, 70.0f);	// スコアの表示サイズ
 	constexpr int SCORE_DIGIT = 8;			// スコアの桁数
 	const Vector3 FIELD_CAMERA_POS = Vector3(0.0f, 1500.0f, -400.0f);	// フィールドカメラの視点
-	const Vector3 INTRODUCE_CAMERA_POS = Vector3(0.0f, 1500.0f, -400.0f);	// イントロ用カメラの初期視点
+	const Vector3 INTRODUCE_CAMERA_POS = Vector3(0.0f, 1086.4f, -0.1f);	// イントロ用カメラの初期視点
 }
 	
 //**********************************************************************************

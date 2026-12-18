@@ -113,6 +113,7 @@ void CStage::Update(const ManagerContext::RenderContext &context)
 	if (m_pPlayer == nullptr)
 	{ // プレイヤーを傾けるため、ポインタがnullなら取得
 		m_pPlayer = FindAnyObjectByType<CPlayer>();
+		if (m_pPlayer == nullptr) return;		// 取得失敗時、終了
 
 		// プレイヤー死亡後にポインタを保持し続けるのを防ぐため、監視
 		m_pPlayer->AddObserver(this);

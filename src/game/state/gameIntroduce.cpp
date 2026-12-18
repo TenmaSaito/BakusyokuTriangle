@@ -26,6 +26,8 @@ namespace
 	constexpr float BOOK_SCALING_PER_FRAME = 1.0f / static_cast<float>(BOOK_SCALING_FRAME);		// 1フレームに増加するサイズ割合
 	constexpr float BOOK_ALPHA_DECREASE_PER_FRAME = 1.0f / static_cast<float>(BOOK_ALPHA_DECREASE_FRAME);		// 1フレームに減少するα値
 	constexpr int INTRODUCE_FRAME = 60 * 10;		// イントロの時間
+	constexpr int CAMERA_TRANSITION_INTRO_TO_FIELD = 60;		// イントロ用 -> フィールドカメラへの遷移フレーム
+	constexpr int CAMERA_TRANSITION_FIELD_TO_PLAYER = 60;		// フィールド -> プレイヤーカメラへの遷移フレーム
 	constexpr int CAMERA_TRANSITION_FRAME = 75;		// カメラの遷移時間
 	const Vector3 BOOK_SPAWN_POS = SCREEN_MIDDLE;	// 本の出現位置
 	const Vector2 BOOK_SIZE = Vector2(600.0f, 340.0f);		// 本の拡大後サイズ
@@ -50,6 +52,10 @@ void CGameIntroduce::OnEnter(CGame *pGame)
 void CGameIntroduce::OnUpdate(CGame *pGame)
 {
 	CCameraHolder *pHolder = pGame->GetCameraHolder();		// カメラホルダー
+	CCamera *pFocus = pHolder->GetFocus();		// フォーカス中のカメラ
+	CCamera *pPlayerCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER));			// プレイヤーカメラ
+	CCamera *pFieldCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD));			// フィールドカメラ
+	CCamera *pIntroduceCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::INTRODUCE));	// イントロ用カメラ
 
 	if (m_nCounterFrame < BOOK_SCALING_FRAME)
 	{ // 本のサイズを徐々に拡大させる
@@ -64,22 +70,29 @@ void CGameIntroduce::OnUpdate(CGame *pGame)
 			m_pBook->Open();
 		}
 	}
-	else if (m_pBook->GetState() == CBook::STATE::STAY
-		&& m_nCounterAlphaFrame < BOOK_ALPHA_DECREASE_FRAME
-		&& m_nCounterFrame > BOOK_SCALING_FRAME + BOOK_STAY_DECREASE_FRAME)
-	{ // 本のα値を徐々に減らす
-		m_pBook->SetAlpha(1.0f - (BOOK_ALPHA_DECREASE_PER_FRAME * m_nCounterAlphaFrame));
-		m_nCounterAlphaFrame++;
-		if (m_nCounterAlphaFrame >= BOOK_ALPHA_DECREASE_FRAME)
-		{ // α値を減らし終わったら、カメラをプレイヤーに遷移
-			CCamera *pPlayerCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER));			// プレイヤーカメラ
-			CCamera *pIntroduceCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::INTRODUCE));	// イントロ用カメラ
-
-			CCameraTransition::Create(pHolder, pIntroduceCam, pPlayerCam, CAMERA_TRANSITION_FRAME);
+	else if (m_pBook->GetState() == CBook::STATE::STAY)
+	{
+		if (m_bWasTransitionToField == false)
+		{ // カメラのフォーカス先がイントロ用カメラだったら
+			// フィールドカメラの遷移を開始
+			CCameraTransition::Create(pHolder, pIntroduceCam, pFieldCam, CAMERA_TRANSITION_INTRO_TO_FIELD);
+			m_bWasTransitionToField = true;
+		}
+		else if (m_nCounterAlphaFrame < BOOK_ALPHA_DECREASE_FRAME 
+			&& pFocus == pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD)))
+		{ // 本のα値を徐々に減らす
+			m_pBook->SetAlpha(1.0f - (BOOK_ALPHA_DECREASE_PER_FRAME * m_nCounterAlphaFrame));
+			m_nCounterAlphaFrame++;
+		}
+		else if (m_nCounterAlphaFrame >= BOOK_ALPHA_DECREASE_FRAME
+			&& m_bWasTransitionToPlayer == false)
+		{ // プレイヤーカメラへ遷移
+			CCameraTransition::Create(pHolder, pFieldCam, pPlayerCam, CAMERA_TRANSITION_FIELD_TO_PLAYER);
+			m_bWasTransitionToPlayer = true;
 		}
 	}
 
-	if (pHolder->GetFocus() == pHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER)))
+	if (pFocus == pPlayerCam)
 	{ // プレイヤーカメラに遷移し終わったら、インゲームに移行
 		m_pMachine->ChangeState(std::make_unique<CGameInGame>());
 	}

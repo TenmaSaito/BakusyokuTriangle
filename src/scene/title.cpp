@@ -19,6 +19,9 @@
 #include "scene/transition/sceneTransition.h"
 #include "scene/gameSetting.h"
 #include "game/stage/foodBackground.h"
+#include "game/stage/mapLoader.h"
+#include "game/state/gameIntroduceCamera.h"
+#include "game/lcd/lcdBackground.h"
 #include "sound/sound.h"
 #include "util/util.h"
 
@@ -34,9 +37,9 @@ namespace
 	const Vector2 PRESS_ENTER_SIZE = Vector2(300.0f, 50.0f);				// 「PRESS ENTER」のサイズ
 	const Vector3 LOGO_POS = Vector3(SCREEN_MIDDLE.x, 275.0f, 0.0f);	// タイトルロゴの位置
 	const Vector2 LOGO_SIZE = Vector2(650.0f, 550.0f);				// タイトルロゴのサイズ
-	const Vector3 CAMERA_POS_V = Vector3(0.0f, 300.0f, -300.0f);		// カメラの視点
 	const Vector3 CAMERA_POS_R = Vector3(0.0f, 300.0f, 0.0f);			// カメラの注視点
 	const Vector3 CHARACTER_POS = Vector3(50.0f, 300.0f, -200.0f);	// キャラクターの位置
+	const Vector3 CAMERA_POS_V = Vector3(0.0f, 1086.4f, -0.1f);		// カメラの視点
 }
 
 //==================================================================================
@@ -95,15 +98,8 @@ void CTitle::Update(const ManagerContext::SceneContext &sceneContext)
 #else
 		pSetting->rule = CGameRule::RULE::CONVEYOR;
 #endif
-		sceneContext.pTransition->StartTransition(sceneContext.TRANSITION_FRAME, MODE::GAME, std::move(pSetting));
+		CManager::GetInstance()->SetMode(MODE::GAME, std::move(pSetting));
 	}
-
-	if (m_pCharacter == nullptr) return;
-
-	const Vector3 *pRot = m_pCharacter->GetRotation();		// 現在の角度
-	m_pCharacter->SetRotation(Vector3(Util::FixedRotation(pRot->x + ROTATE_SPD.x),
-		Util::FixedRotation(pRot->y + ROTATE_SPD.y),
-		Util::FixedRotation(pRot->z + ROTATE_SPD.z)));
 }
 
 //==================================================================================
@@ -118,28 +114,20 @@ void CTitle::Draw(const ManagerContext::SceneContext &sceneContext)
 //==================================================================================
 void CTitle::Start(const ManagerContext::SceneContext &sceneContext)
 {
-	CObject2D::Info info = {};
+	CCameraHolder *pCameraHolder = GetCameraHolder();
 
-	info.pos = SCREEN_MIDDLE;
-	info.size = SCREEN_SIZE;
+	// マップ読み込み
+	auto pMapLoader = std::make_unique<CMapLoader>();		// マップ読み込みインスタンス
+	pMapLoader->BindTextureLoader(sceneContext.pRenderContext->pTexture);
+	pMapLoader->Load("data/SCRIPT/title_system.ini");
 
-	CObject2D::Create(info)->SetColor(BACKGROUND_COLOR);
+	// イントロ用カメラを設置 (フォーカスはイントロステートで行う)
+	pCameraHolder->Add(CCamera::Create(CAMERA_POS_V, VECTOR3_NULL));
 
-	info.pos = PRESS_ENTER_POS;
-	info.size = PRESS_ENTER_SIZE;
-
-	CObject2D::Create(info)->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/pressEnter.png"));
-	GetCameraHolder()->Add(CCamera::Create(CAMERA_POS_V, CAMERA_POS_R));
-
-	info.pos = LOGO_POS;
-	info.size = LOGO_SIZE;
-	CObject2D::Create(info)->BindTexture(CServiceLocator::GetTexture()->Register(LOGO_PATH));
-
-	// バックの食べ物出現
-	CFoodBackground::Create();
-
-	// 回転させるキャラクターを生成
-	m_pCharacter = CObjectX::Create("data/MODEL/quaterni_kun.x", CHARACTER_POS);
+	// タブレット画面の背景関連作成
+	CLcdBackground::Create("")->SetColor(COLOR_ONE);
+	CObject2DLcd::Create(Vector3(SCREEN_MIDDLE.x, 25.0f, 0.0f),
+		Vector2(SCREEN_SIZE.x, 50.0f))->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/status_aria.png"));
 
 	// BGM再生
 	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_TITLE);

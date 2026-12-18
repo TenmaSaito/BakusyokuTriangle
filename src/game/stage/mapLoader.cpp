@@ -21,6 +21,7 @@
 #include "render/xfile.h"
 #include "render/shader.h"
 #include "core/serviceLocator.h"
+#include "render/renderer.h"
 
 //==================================================================================
 // --- コンストラクタ ---
@@ -162,7 +163,7 @@ HRESULT CMapLoader::Load(std::string_view path)
 				if (StringUtil::Contains(sLine, "END_FIELDSET"))
 				{ // 床の情報が終了した場合、設置
 					pStage = CStage::Create(pos, VECTOR3_NULL, size);
-					pStage->BindTexture(m_pTexture->Register(sTexturePath));
+					pStage->BindTexture(CServiceLocator::GetRenderer()->GetTargetTexture(static_cast<int>(CMRTManager::TARGET::LCD)));
 					break;
 				}
 				else if (auto value = StringUtil::GetValue(sLine, "POS = "))
