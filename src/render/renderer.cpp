@@ -290,6 +290,7 @@ HRESULT CRenderer::Init(HWND hWnd, BOOL bWindow)
 	desc.uWidth = SCREEN_WIDTH;
 	desc.uHeight = SCREEN_HEIGHT;
 	desc.dwClearCol = Color(0.0f, 0.0f, 0.0f, 1.0f);
+	desc.texFormat = D3DFMT_X8R8G8B8;
 	pLcdRenderer->Init(desc, m_pD3DDevice);
 	m_pMRTManager->Register(std::move(pLcdRenderer), CMRTManager::TARGET::LCD);
 	cam.Init(VECTOR3_ONE, VECTOR3_NULL);
