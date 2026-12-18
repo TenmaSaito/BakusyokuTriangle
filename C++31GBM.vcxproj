@@ -235,6 +235,7 @@
     <ClCompile Include="src\game\state\gameIntroduce.cpp" />
     <ClCompile Include="src\game\state\gameIntroduceCamera.cpp" />
     <ClCompile Include="src\game\state\gameInGame.cpp" />
+    <ClCompile Include="src\game\state\inGameUILoader.cpp" />
     <ClCompile Include="src\game\state\gameEnding.cpp" />
     <ClCompile Include="src\game\state\gameState.cpp" />
     <ClCompile Include="src\input\input.cpp" />
@@ -368,6 +369,7 @@
     <ClInclude Include="include\game\state\gameIntroduce.h" />
     <ClInclude Include="include\game\state\gameIntroduceCamera.h" />
     <ClInclude Include="include\game\state\gameInGame.h" />
+    <ClInclude Include="include\game\state\inGameUILoader.h" />
     <ClInclude Include="include\game\state\gameEnding.h" />
     <ClInclude Include="include\input\input.h" />
     <ClInclude Include="include\input\inputKeyboard.h" />

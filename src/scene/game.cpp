@@ -133,7 +133,9 @@ void CGame::Update(const ManagerContext::SceneContext &sceneContext)
 	// ステートの更新
 	m_stateMachine.Update(this);
 
-	if (CTimer::Find()->GetTimer() <= 0
+	CTimer *pTimer = CTimer::Find();		// タイマー (インゲームに入るまでは生成されていない)
+	if (pTimer != nullptr
+		&& pTimer->GetTimer() <= 0
 		&& CManager::GetInstance()->IsTransition() == false)
 	{
 		auto pRankingClient = std::make_unique<CRankingClient>();
