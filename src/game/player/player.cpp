@@ -46,6 +46,8 @@ namespace
 	constexpr float RESIST_ROT = 0.001f;			// 減速速度
 	constexpr float SCALE_VALUE = 1.0f;				// 拡大倍率
 	constexpr float RAY_LENGTH = 50.0f;				// レイの長さ
+	constexpr float SCALING_SIN = PI;				// 拡縮の初期値
+	constexpr float SCALING_SIN_DECREASE = 0.1f;	// 拡縮の減少速度
 	const Vector3 VEC_QUAT = Vector3(1, 0, 0);		// 初期任意軸
 	const Color VEC_PLAYER_RAY_COL = Color(0.0f, 1.0f, 0.0f, 1.0f);		// プレイヤーの向きのレイの色
 	const Color VEC_QUAT_RAY_COL = Color(1.0f, 0.0f, 0.0f, 1.0f);		// 任意軸のレイの色
@@ -311,10 +313,10 @@ void CPlayer::Draw(const ManagerContext::RenderContext &context)
 	Mtx::Identity(&mtxWorld);
 
 	// マトリックスのスケーリング
-	Mtx::CalcScale(&mtxWorld, m_scl * (m_fScaling + (m_fScaling * ((sinf(Util::FixedRotation(m_fScalingSin)) * 0.5f) + 0.5f))));
+	Mtx::CalcScale(&mtxWorld, m_scl * (m_fScaling + (m_fScaling * sinf(m_fScalingSin))));
 	if (m_fScalingSin > 0.0f)
-	{
-		m_fScalingSin -= 0.1f;
+	{ // 角度が0.0fより大きければ減少させる
+		m_fScalingSin -= SCALING_SIN_DECREASE;
 		if (m_fScalingSin < 0.0f) m_fScalingSin = 0.0f;
 	}
 
@@ -431,7 +433,7 @@ void CPlayer::Eat(void)
 {
 	m_fScaling *= EAT_SCALE_RATE;			// 拡大
 	m_fRotSpeed *= EAT_ROT_SPEED_RATE;		// 速度は少し落とす
-	m_fScalingSin = PI;		// 一定時間の間スケールを上下させる
+	m_fScalingSin = SCALING_SIN;		// 一定時間の間スケールを上下させる
 }
 
 //==================================================================================
