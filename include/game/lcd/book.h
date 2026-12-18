@@ -19,6 +19,16 @@
 class CBook : public CObject2DLcd
 {
 public:
+	// 本の状態列挙
+	enum class STATE
+	{
+		NONE = 0,	// 何もなし
+		OPEN,	// 開いている最中
+		STAY,	// 待機(透明)
+		CLOSE,	// 閉じている最中
+		MAX
+	};
+
 	CBook(const int nPriority = CObject2DLcd::GetDefaultPriority());
 	~CBook();
 
@@ -30,18 +40,9 @@ public:
 	void Draw(const ManagerContext::RenderContext &context) override;
 	void Open(void);
 	void Close(void);
+	STATE GetState(void) const { return m_state; }
 
 private:
-	// 本の状態列挙
-	enum class STATE
-	{
-		NONE = 0,	// 何もなし
-		OPEN,	// 開いている最中
-		STAY,	// 待機(透明)
-		CLOSE,	// 閉じている最中
-		MAX
-	};
-
 	STATE m_state = STATE::NONE;	// 状態
 	int m_nParttenAnim = 0;		// アニメーションNo
 	int m_nStartFrame = 0;		// アニメーションの開始フレーム
