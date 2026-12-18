@@ -14,6 +14,11 @@
 #include "game/state/gameState.h"
 
 //**********************************************************************************
+// *** 前方宣言 ***
+//**********************************************************************************
+class CBook;
+
+//**********************************************************************************
 // *** ゲームのイントロ処理クラス ***
 //**********************************************************************************
 class CGameIntroduce : public CGameState
@@ -23,5 +28,9 @@ protected:
 	void OnUpdate(CGame *pGame) override;
 	void OnExit(CGame *pGame) override;
 
+private:
+	int m_nCounterFrame = 0;		// フレームカウント
+	int m_nCounterAlphaFrame = 0;	// α値減少用フレームカウント
+	CBook *m_pBook = nullptr;		// 本
 };
 #endif
