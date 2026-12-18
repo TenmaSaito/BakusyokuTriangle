@@ -38,7 +38,7 @@ namespace
 	};
 	const Vector3 LIGHT_DIRECTION[] =	// 各ライトの方向 (正規化前)
 	{
-		Vector3(0.0f, -0.5f, -0.4f),
+		Vector3(0.0f, -1.0f, 0.0f),
 		Vector3(-0.3f, 0.4f, 0.5f),
 		Vector3(0.2f, 0.1f, 0.1f),
 	};
