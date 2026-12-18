@@ -69,6 +69,7 @@ private:
 	float m_fRotSpeed = 0.0f;			// 回転速度
 	float m_fRadius = 0.0f;				// 半径
 	float m_fScaling = 0.0f;			// 拡大倍率
+	float m_fScalingSin = 0.0f;			// 拡大時の演出用変数
 	int m_nFrameUnclamp = 0;		// 回転速度が矯正されないフレーム数
 	int m_nFrameFreeze = 0;			// 更新を行わないフレーム数
 	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
