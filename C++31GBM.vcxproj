@@ -228,6 +228,7 @@
     <ClCompile Include="src\game\state\gameIntroduceCamera.cpp" />
     <ClCompile Include="src\game\state\gameInGame.cpp" />
     <ClCompile Include="src\game\state\gameEnding.cpp" />
+    <ClCompile Include="src\game\state\gameState.cpp" />
     <ClCompile Include="src\input\input.cpp" />
     <ClCompile Include="src\input\inputKeyboard.cpp" />
     <ClCompile Include="src\input\inputMouse.cpp" />

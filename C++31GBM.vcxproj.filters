@@ -231,6 +231,9 @@
     <ClCompile Include="src\game\state\gameEnding.cpp">
       <Filter>src\game\state</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\state\gameState.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
     <ClCompile Include="src\input\input.cpp">
       <Filter>src\input</Filter>
     </ClCompile>

@@ -180,8 +180,14 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 	pMapLoader->BindTextureLoader(sceneContext.pRenderContext->pTexture);
 	pMapLoader->Load("data/SCRIPT/system.ini");
 
+	m_pPlayer = CPlayer::Find();		// プレイヤーを取得
+	if (m_pPlayer != nullptr)
+	{ // 取得に成功していれば、プレイヤーを無効にする
+		m_pPlayer->SetEnable(false);
+	}
+
 	// プレイヤーカメラを設置してフォーカス
-	CPlayerCamera *pCamPlayer = pCameraHolder->Add(CPlayerCamera::Create(CObject::FindAnyObjectByType<CPlayer>()));
+	CPlayerCamera *pCamPlayer = pCameraHolder->Add(CPlayerCamera::Create(m_pPlayer));
 	if (pCamPlayer != nullptr) pCameraHolder->SetFocus(pCamPlayer);
 
 	// イントロ用カメラを設置 (フォーカスはイントロステートで行う)
