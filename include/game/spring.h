@@ -45,9 +45,12 @@ private:
 	static constexpr int SPRING_PRIORITY = DEFAULT_OBJ_PRIORITY;		// バネの優先順位
 	CPlayer *m_pPlayer = nullptr;		// プレイヤー
 	CStage *m_pStage = nullptr;			// ステージ
+	Vector3 m_posSpawn = VECTOR3_NULL;		// 出現時位置
+	Vector3 m_posSpawned = VECTOR3_NULL;	// 出現後最終位置
 	Vector3 m_vec = VECTOR3_NULL;		// 跳ねる向き
 	float m_fPower = 0.0f;		// 跳ねる強さ
 	float m_fRadius = 0.0f;		// 当たり判定の半径
+	int m_nCounterSpawn = 0;	// 出現演出用カウント
 	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
 };
 #endif
