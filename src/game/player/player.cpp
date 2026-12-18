@@ -31,6 +31,7 @@
 #include "game/player/speechBubble.h"
 #include "object/shadowSt.h"
 #include "game/lcd/lcdScreenEffect.h"
+#include "effect/particle.h"
 #include "ui/pause.h"
 #include <bitset>
 
@@ -53,6 +54,15 @@ namespace
 	const Vector3 VEC_QUAT = Vector3(1, 0, 0);		// 初期任意軸
 	const Color VEC_PLAYER_RAY_COL = Color(0.0f, 1.0f, 0.0f, 1.0f);		// プレイヤーの向きのレイの色
 	const Color VEC_QUAT_RAY_COL = Color(1.0f, 0.0f, 0.0f, 1.0f);		// 任意軸のレイの色
+
+	// 出現時パーティクル
+	const Vector3 PARTICLE_POS_VARIATION = Vector3(100.0f, 0.0f, 100.0f);	// 発生位置のぶれ
+	const Vector3 PARTICLE_MOVE = VECTOR3_ONE * 0.1f;				// 移動量
+	const Vector3 PARTICLE_MOVE_VARIATION = VECTOR3_ONE * 10.0f;	// 移動量のぶれ
+	const Vector2 PARTICLE_SCALE = Vector2(50.0f, 50.0f);		// 大きさ
+	const Color PARTICLE_COLOR = Color(1.0f, 1.0f, 0.7f, 0.5f);	// 色
+	constexpr int PARTICLE_LIFE = 120;			// 体力
+	constexpr int PARTICLE_NUM_PER_FRAME = 60;	// 1フレームの生成数
 
 	constexpr float INSTANT_TURN_ANGLE = PI * 0.75f;	// これ以上向きが変わると即時に振り向く角度
 	constexpr float INSTANT_DOWN_ANGLE = PI * 0.5f;		// これ以上向きが変わると速度が減速する角度
@@ -179,6 +189,7 @@ HRESULT CPlayer::Init(const std::string_view pFilename,
 
 	// 画面下に配置
 	m_posSpawned = pos;
+	m_posSpawned.y = pos.y + GetRadius();
 	m_posSpawn = m_posSpawned;
 	m_posSpawn.y = m_posSpawned.y - CObjectX::GetRadius();
 	SetPosition(m_posSpawn);
@@ -231,6 +242,27 @@ void CPlayer::Update(const ManagerContext::RenderContext &context)
 
 	if (m_nCounterSpawn < SPAWN_FRAME)
 	{ // プレイヤーを下から出現させる
+		if (m_nCounterSpawn == 0)
+		{ // まだ生成していなければパーティクルを生成
+			CParticle::Setting setting = {};
+			setting.pos = m_posSpawned;
+			setting.move = PARTICLE_MOVE;
+			setting.scale = PARTICLE_SCALE;
+			setting.color = PARTICLE_COLOR;
+			setting.nLife = PARTICLE_LIFE;
+			setting.nNumEffectFrame = 3;
+			setting.posVariation = PARTICLE_POS_VARIATION;
+			setting.moveVariation = PARTICLE_MOVE_VARIATION;
+
+			const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
+			CParticle *pParticle = CParticle::Create(setting);
+			pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
+			pParticle->SetParent(pMtxStage);
+			pParticle = CParticle::Create(setting);
+			pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect201.png"));
+			pParticle->SetParent(pMtxStage);
+		}
+
 		Vector3 pos;
 		float fTime = PLAYER_SPAWN_LERP_SPD * m_nCounterSpawn;
 		D3DXVec3Lerp(&pos, &m_posSpawn, &m_posSpawned, fTime);
