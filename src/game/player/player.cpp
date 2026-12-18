@@ -39,6 +39,8 @@
 //**********************************************************************************
 namespace
 {
+	constexpr int SPAWN_FRAME = 90;		// 出現演出の合計フレーム
+	constexpr float PLAYER_SPAWN_LERP_SPD = 1.0f / SPAWN_FRAME;		// プレイヤー出現時の線形補間速度
 	constexpr float RESIST_POW = 0.75f;				// 摩擦
 	constexpr float ANGLE_DEST_ACCELE = 0.1f;		// 目標角度への移動速度
 	constexpr float VALUE_ROT = 0.005f;				// 回転速度
@@ -175,6 +177,12 @@ HRESULT CPlayer::Init(const std::string_view pFilename,
 { // 親クラスの初期化
 	CObjectX::Init(pFilename, pos, VECTOR3_NULL);
 
+	// 画面下に配置
+	m_posSpawned = pos;
+	m_posSpawn = m_posSpawned;
+	m_posSpawn.y = m_posSpawned.y - CObjectX::GetRadius();
+	SetPosition(m_posSpawn);
+
 	// 各メンバ変数を初期化
 	m_fRadius = fRadius;
 	m_vecAxis = VEC_QUAT;
@@ -219,6 +227,21 @@ void CPlayer::Update(const ManagerContext::RenderContext &context)
 	{ // フリーズ中は更新を一切行わない
 		m_nFrameFreeze--;
 		return;
+	}
+
+	if (m_nCounterSpawn < SPAWN_FRAME)
+	{ // プレイヤーを下から出現させる
+		Vector3 pos;
+		float fTime = PLAYER_SPAWN_LERP_SPD * m_nCounterSpawn;
+		D3DXVec3Lerp(&pos, &m_posSpawn, &m_posSpawned, fTime);
+		SetPosition(pos);
+		m_pShadowSt->SetDisp(false);
+		m_nCounterSpawn++;
+		return;
+	}
+	else
+	{ // プレイヤーの影を出す
+		m_pShadowSt->SetDisp(true);
 	}
 
 	if (m_pStage == nullptr)
@@ -336,8 +359,25 @@ void CPlayer::Draw(const ManagerContext::RenderContext &context)
 	// 法線ベクトルの再正規化を有効化
 	pDevice->SetRenderState(D3DRS_NORMALIZENORMALS, TRUE);
 
+	DWORD fillMode;		// 現在のフィルモード
+	DWORD lighting;		// 現在のライティングフラグ
+
+	if (m_nCounterSpawn < SPAWN_FRAME)
+	{ // 出現中はワイヤーフレームで、ライティングをオフにする
+		context.pDevice->GetRenderState(D3DRS_FILLMODE, &fillMode);
+		context.pDevice->GetRenderState(D3DRS_LIGHTING, &lighting);
+		context.pDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_WIREFRAME);
+		context.pDevice->SetRenderState(D3DRS_LIGHTING, FALSE);
+	}
+
 	// 描画
 	CObjectX::Draw(mtxWorld, context);
+
+	if (m_nCounterSpawn < SPAWN_FRAME)
+	{ // レンダーステートを元に戻す
+		context.pDevice->SetRenderState(D3DRS_LIGHTING, lighting);
+		context.pDevice->SetRenderState(D3DRS_FILLMODE, fillMode);
+	}
 
 	// 法線ベクトルの再正規化を無効化
 	pDevice->SetRenderState(D3DRS_NORMALIZENORMALS, FALSE);

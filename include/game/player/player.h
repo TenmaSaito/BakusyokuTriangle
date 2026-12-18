@@ -58,6 +58,8 @@ private:
 
 	CStage *m_pStage = nullptr;			// ステージへのポインタ
 	CShadowSt *m_pShadowSt = nullptr;	// ステンシルシャドウへのポインタ
+	Vector3 m_posSpawn = VECTOR3_NULL;		// 出現時位置
+	Vector3 m_posSpawned = VECTOR3_NULL;	// 出現後最終位置
 	Vector3 m_move = VECTOR3_NULL;		// 移動量
 	Vector3 m_rotDest = VECTOR3_NULL;	// 目標角度
 	Vector3 m_scl = VECTOR3_ONE;		// スケーリング倍率
@@ -72,6 +74,7 @@ private:
 	float m_fScalingSin = 0.0f;			// 拡大時の演出用変数
 	int m_nFrameUnclamp = 0;		// 回転速度が矯正されないフレーム数
 	int m_nFrameFreeze = 0;			// 更新を行わないフレーム数
+	int m_nCounterSpawn = 0;		// 出現演出用カウント
 	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
 };
 #endif
