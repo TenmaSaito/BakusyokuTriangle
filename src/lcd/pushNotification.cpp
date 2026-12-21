@@ -34,9 +34,12 @@ namespace
 //==================================================================================
 // --- 生成処理 ---
 //==================================================================================
-CPushNotification *CPushNotification::Create(const NOTIFY notify, const Vector3 &pos, const Vector2 &size)
+CPushNotification *CPushNotification::Create(const NOTIFY notify, 
+	const Vector3 &pos,
+	const Vector2 &size,
+	const float fDown)
 {
-	return Util::Create<CPushNotification>(notify, pos, size);
+	return Util::Create<CPushNotification>(notify, pos, size, fDown);
 }
 
 //==================================================================================
@@ -57,13 +60,18 @@ CPushNotification::~CPushNotification()
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
-HRESULT CPushNotification::Init(const NOTIFY notify, const Vector3 &pos, const Vector2 &size)
+HRESULT CPushNotification::Init(const NOTIFY notify,
+	const Vector3 &pos,
+	const Vector2 &size,
+	const float fDown)
 { // 親クラスの初期化
 	HRESULT hr = CObject2DLcd::Init(pos, size);
 	m_posSpawn = pos;
+	m_fDown = fDown;
 
 	// タイプ別でテクスチャを指定
 	BindTexture(CServiceLocator::GetTexture()->Register(NOTIFY_TEXTUREPATH[static_cast<int>(notify)]));
+	SetAlpha(0.0f);
 	return hr;
 }
 
@@ -81,10 +89,11 @@ void CPushNotification::Uninit(void)
 void CPushNotification::Update(const ManagerContext::RenderContext &context)
 { 
 	if (m_nDownedFrame == 0)
-	{ // まだ降りきっていない場合
+	{ // まだ降りきっていない場合、降ろしつつ不透明にする
 		float fTime = NOTIFY_MOVE_PER_FRAME * GetCounterFrame();		// 割合
-		float fValue = POS_DOWN_LENGTH * fTime;		// 増加するY軸の大きさ
+		float fValue = m_fDown * fTime;				// 増加するY軸の大きさ
 		SetPosition(Vector3(m_posSpawn.x, m_posSpawn.y + fValue, 0.0f));
+		SetAlpha(fTime);
 		if (fTime >= 1.0f)
 		{ // 割合が1.0fに達したら、待機開始
 			m_nDownedFrame = GetCounterFrame();		// 待機開始したフレームを保存
@@ -95,10 +104,12 @@ void CPushNotification::Update(const ManagerContext::RenderContext &context)
 	// 待機中ならスキップ
 	if (GetCounterFrame() - m_nDownedFrame < NOTIFY_WAIT_FRAME) return;
 
+	// まだ登り切っていない場合、上に上げつつ透明にする
 	int nFrame = GetCounterFrame() - m_nDownedFrame - NOTIFY_WAIT_FRAME;		// 減少し始めてから経過したフレーム
 	float fTime = NOTIFY_MOVE_PER_FRAME * nFrame;		// 割合
-	float fValue = POS_DOWN_LENGTH - (POS_DOWN_LENGTH * fTime);		// Y座標の増加値
+	float fValue = m_fDown - (m_fDown * fTime);			// Y座標の増加値
 	SetPosition(Vector3(m_posSpawn.x, m_posSpawn.y + fValue, 0.0f));
+	SetAlpha(1.0f - fTime);
 	if (fTime >= 1.0f)
 	{ // 割合が1.0fに達したら、終了
 		Uninit();
