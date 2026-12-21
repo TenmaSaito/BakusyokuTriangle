@@ -33,5 +33,8 @@ public:
 		CONNECT_FAILED,		// Ú‘±¸”s
 		MAX
 	};
+
+	void SetRank(CRanking *pRanking, const int nRank);
+	int GetRank(CRanking *pRanking) const;
 };
 #endif

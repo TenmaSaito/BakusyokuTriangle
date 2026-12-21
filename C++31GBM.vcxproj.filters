@@ -276,6 +276,9 @@
     <ClCompile Include="src\ranking\state\rankingConnecting.cpp">
       <Filter>src\ranking\state</Filter>
     </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingState.cpp">
+      <Filter>src\ranking\state</Filter>
+    </ClCompile>
     <ClCompile Include="src\ranking\state\rankingConnectSuccess.cpp">
       <Filter>src\ranking\state</Filter>
     </ClCompile>
@@ -331,6 +334,12 @@
       <Filter>src\math</Filter>
     </ClCompile>
     <ClCompile Include="src\network\rankingClient.cpp">
+      <Filter>src\network</Filter>
+    </ClCompile>
+    <ClCompile Include="src\network\rankingServerLoader.cpp">
+      <Filter>src\network</Filter>
+    </ClCompile>
+    <ClCompile Include="src\network\serverBlockHandler.cpp">
       <Filter>src\network</Filter>
     </ClCompile>
     <ClCompile Include="src\network\tcp_client.cpp">
@@ -732,6 +741,12 @@
       <Filter>include\network</Filter>
     </ClInclude>
     <ClInclude Include="include\network\rankingClient.h">
+      <Filter>include\network</Filter>
+    </ClInclude>
+    <ClInclude Include="include\network\rankingServerLoader.h">
+      <Filter>include\network</Filter>
+    </ClInclude>
+    <ClInclude Include="include\network\serverBlockHandler.h">
       <Filter>include\network</Filter>
     </ClInclude>
     <ClInclude Include="include\network\tcp_client.h">

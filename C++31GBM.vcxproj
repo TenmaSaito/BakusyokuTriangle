@@ -238,6 +238,7 @@
     <ClCompile Include="src\game\state\inGameUILoader.cpp" />
     <ClCompile Include="src\game\state\gameEnding.cpp" />
     <ClCompile Include="src\ranking\state\rankingConnecting.cpp" />
+    <ClCompile Include="src\ranking\state\rankingState.cpp" />
     <ClCompile Include="src\ranking\state\rankingConnectSuccess.cpp" />
     <ClCompile Include="src\ranking\state\rankingConnectFailed.cpp" />
     <ClCompile Include="src\game\state\gameState.cpp" />
@@ -257,6 +258,8 @@
     <ClCompile Include="src\math\vec2math.cpp" />
     <ClCompile Include="src\math\vec3math.cpp" />
     <ClCompile Include="src\network\rankingClient.cpp" />
+    <ClCompile Include="src\network\rankingServerLoader.cpp" />
+    <ClCompile Include="src\network\serverBlockHandler.cpp" />
     <ClCompile Include="src\network\tcp_client.cpp" />
     <ClCompile Include="src\object\2d\number.cpp" />
     <ClCompile Include="src\object\2d\object2D.cpp" />
@@ -398,6 +401,8 @@
     <ClInclude Include="include\math\vec3math.h" />
     <ClInclude Include="include\network\protocol_ranking.h" />
     <ClInclude Include="include\network\rankingClient.h" />
+    <ClInclude Include="include\network\rankingServerLoader.h" />
+    <ClInclude Include="include\network\serverBlockHandler.h" />
     <ClInclude Include="include\network\tcp_client.h" />
     <ClInclude Include="include\object\2d\number.h" />
     <ClInclude Include="include\object\2d\object2D.h" />
