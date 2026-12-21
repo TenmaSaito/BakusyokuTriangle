@@ -101,10 +101,10 @@ void CStage::Update(const ManagerContext::RenderContext &context)
 {
 	BindTexture(CServiceLocator::GetRenderer()->GetTargetTexture(static_cast<int>(CMRTManager::TARGET::LCD)));
 
-	if (m_nFrameInvalid != 0)
+	if (m_nFrameInvalid > 0)
 	{ // 無効フレーム数が0より大きければフレーム数を減らす
 		m_nFrameInvalid--;
-		if (m_nFrameInvalid > 0) return;
+		return;
 	}
 
 	Vector3 rot = *GetRotation();		// 現在の角度
