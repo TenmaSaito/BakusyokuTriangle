@@ -18,6 +18,7 @@
 //**********************************************************************************
 class CGame;
 class CPlayer;
+class CStage;
 
 //**********************************************************************************
 // *** ゲームステートの基底クラス ***
@@ -37,5 +38,6 @@ public:
 
 protected:
 	CPlayer *GetPlayer(CGame *pGame);
+	CStage *GetStage(CGame *pGame);
 };
 #endif
