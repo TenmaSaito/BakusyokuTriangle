@@ -494,6 +494,7 @@ void CPlayer::Despawn(void)
 {
 	m_bDespawn = true; 
 	m_nCounterSpawn = 0;
+	m_posSpawned = *GetPosition();
 }
 
 //==================================================================================
@@ -542,7 +543,7 @@ void CPlayer::UpdateDespawn(void)
 	if (m_nCounterSpawn == 0)
 	{ // まだ生成していなければパーティクルを生成
 		CParticle::Setting setting = {};
-		setting.pos = m_posSpawned;
+		setting.pos = VECTOR3_NULL;
 		setting.move = PARTICLE_MOVE;
 		setting.scale = PARTICLE_SCALE;
 		setting.color = PARTICLE_COLOR;
@@ -551,7 +552,7 @@ void CPlayer::UpdateDespawn(void)
 		setting.posVariation = PARTICLE_POS_VARIATION;
 		setting.moveVariation = PARTICLE_MOVE_VARIATION;
 
-		const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
+		const Matrix *pMtxStage = GetMatrix();
 		CParticle *pParticle = CParticle::Create(setting);
 		pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
 		pParticle->SetParent(pMtxStage);
