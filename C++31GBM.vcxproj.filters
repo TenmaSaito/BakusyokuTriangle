@@ -160,6 +160,18 @@
     <Filter Include="src\game\state">
       <UniqueIdentifier>{5e92a7f4-18cb-4d63-8f0e-a94b36c7d218}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\ranking">
+      <UniqueIdentifier>{beb32a24-57a3-4e6c-9dd0-6df1374088dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ranking\state">
+      <UniqueIdentifier>{d6c1694b-ed78-4fdc-9841-d877c52ddc06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ranking">
+      <UniqueIdentifier>{d80081f1-78e0-47ce-9792-75f1dead6752}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ranking\state">
+      <UniqueIdentifier>{fc656c06-2370-49c2-bdc8-ff916ecb7537}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\core\directX.cpp">
@@ -260,6 +272,15 @@
     </ClCompile>
     <ClCompile Include="src\game\state\gameEnding.cpp">
       <Filter>src\game\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingConnecting.cpp">
+      <Filter>src\ranking\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingConnectSuccess.cpp">
+      <Filter>src\ranking\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingConnectFailed.cpp">
+      <Filter>src\ranking\state</Filter>
     </ClCompile>
     <ClCompile Include="src\game\state\gameState.cpp">
       <Filter>src\game\state</Filter>
@@ -644,6 +665,18 @@
     <ClInclude Include="include\game\state\gameEnding.h">
       <Filter>include\game\state</Filter>
     </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingState.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingConnecting.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingConnectSuccess.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingConnectFailed.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
     <ClInclude Include="include\input\input.h">
       <Filter>include\input</Filter>
     </ClInclude>
@@ -780,6 +813,9 @@
       <Filter>include\scene</Filter>
     </ClInclude>
     <ClInclude Include="include\scene\gameSetting.h">
+      <Filter>include\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="include\scene\rankingSetting.h">
       <Filter>include\scene</Filter>
     </ClInclude>
     <ClInclude Include="include\scene\ranking.h">

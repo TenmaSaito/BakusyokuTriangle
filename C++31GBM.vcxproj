@@ -237,6 +237,9 @@
     <ClCompile Include="src\game\state\gameInGame.cpp" />
     <ClCompile Include="src\game\state\inGameUILoader.cpp" />
     <ClCompile Include="src\game\state\gameEnding.cpp" />
+    <ClCompile Include="src\ranking\state\rankingConnecting.cpp" />
+    <ClCompile Include="src\ranking\state\rankingConnectSuccess.cpp" />
+    <ClCompile Include="src\ranking\state\rankingConnectFailed.cpp" />
     <ClCompile Include="src\game\state\gameState.cpp" />
     <ClCompile Include="src\input\input.cpp" />
     <ClCompile Include="src\input\inputKeyboard.cpp" />
@@ -372,6 +375,10 @@
     <ClInclude Include="include\game\state\gameInGame.h" />
     <ClInclude Include="include\game\state\inGameUILoader.h" />
     <ClInclude Include="include\game\state\gameEnding.h" />
+    <ClInclude Include="include\ranking\state\rankingState.h" />
+    <ClInclude Include="include\ranking\state\rankingConnecting.h" />
+    <ClInclude Include="include\ranking\state\rankingConnectSuccess.h" />
+    <ClInclude Include="include\ranking\state\rankingConnectFailed.h" />
     <ClInclude Include="include\input\input.h" />
     <ClInclude Include="include\input\inputKeyboard.h" />
     <ClInclude Include="include\input\inputMouse.h" />
@@ -424,6 +431,7 @@
     <ClInclude Include="include\render\xInfo.h" />
     <ClInclude Include="include\scene\game.h" />
     <ClInclude Include="include\scene\gameSetting.h" />
+    <ClInclude Include="include\scene\rankingSetting.h" />
     <ClInclude Include="include\scene\ranking.h" />
     <ClInclude Include="include\scene\scene.h" />
     <ClInclude Include="include\scene\sceneSetting.h" />
