@@ -195,11 +195,11 @@ void CCursor::Draw(const ManagerContext::RenderContext &context)
 //==================================================================================
 // --- 通知処理 ---
 //==================================================================================
-void CCursor::Notified(CObject *pObject, std::string_view message, const std::any &args)
+void CCursor::Notified(const CObject *pSender, std::string_view message, const std::any &args)
 { // 死亡以外だったらスキップ
 	if (message != NOTIFY_WHEN_DEATH) return;
 
-	if (pObject == m_pPlayer) m_pPlayer = nullptr;
-	else if (pObject == m_pMealManager) m_pMealManager = nullptr;
-	else if (pObject == m_pDashedLine) m_pDashedLine = nullptr;
+	if (pSender == m_pPlayer) m_pPlayer = nullptr;
+	else if (pSender == m_pMealManager) m_pMealManager = nullptr;
+	else if (pSender == m_pDashedLine) m_pDashedLine = nullptr;
 }

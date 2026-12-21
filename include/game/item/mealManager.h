@@ -11,6 +11,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "object/base/object.h"
+#include "object/base/observer.h"
 #include "game/rule/gamerule.h"
 #include <map>
 
@@ -29,7 +30,7 @@ class CCameraHolder;
 //**********************************************************************************
 // *** アイテム関連処理の管理クラス ***
 //**********************************************************************************
-class CMealManager final : public CObject
+class CMealManager final : public CObject, public IObserver
 {
 public:
 	CMealManager();
@@ -52,7 +53,7 @@ public:
 		CCamera *pCamField);
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
-	void Notified(CObject *pObject, std::string_view message, const std::any &args) override;
+	void Notified(const CObject *pSender, std::string_view message, const std::any &args) override;
 	int GetNextType(void) const;
 	const std::vector<const CItem*> GetItems(void) const;
 	static constexpr int GetDefaultPriority(void) { return MEAL_MANAGER_PRIORITY; }	// 既定の優先順位を取得

@@ -11,6 +11,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "object/3d/objectX.h"
+#include "object/base/observer.h"
 
 //**********************************************************************************
 // *** 前方宣言 ***
@@ -21,7 +22,7 @@ class CStage;
 //**********************************************************************************
 // *** バネクラス ***
 //**********************************************************************************
-class CSpring : public CObjectX
+class CSpring : public CObjectX, public IObserver
 {
 public:
 	CSpring(const int nPriority = SPRING_PRIORITY);
@@ -37,7 +38,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
-	void Notified(CObject *pObject, std::string_view message, const std::any &args) override;
+	void Notified(const CObject *pSender, std::string_view message, const std::any &args) override;
 	static constexpr int GetDefaultPriority(void) { return SPRING_PRIORITY; }	// 既定の優先順位を取得
 
 private:

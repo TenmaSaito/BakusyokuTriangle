@@ -295,9 +295,9 @@ void CSpring::Draw(const ManagerContext::RenderContext &context)
 //==================================================================================
 // --- 通知処理 ---
 //==================================================================================
-void CSpring::Notified(CObject *pObject, std::string_view message, const std::any &args)
+void CSpring::Notified(const CObject *pSender, std::string_view message, const std::any &args)
 { // ポインタがプレイヤーへのポインタでは無かったら、スキップ
-	if (pObject != m_pPlayer) return;
+	if (pSender != m_pPlayer) return;
 	// 死亡メッセージでは無かったならスキップ
 	else if (message != NOTIFY_WHEN_DEATH) return;
 

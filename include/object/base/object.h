@@ -28,6 +28,7 @@ namespace ManagerContext
 {
 	struct RenderContext;
 }
+struct IObserver;
 
 //******************************************************************************
 // *** オブジェクト継承をしている事を要求するコンセプト ***
@@ -94,7 +95,6 @@ public:
 	virtual void Update(const ManagerContext::RenderContext &context) {}
 	virtual void Draw(const ManagerContext::RenderContext &context) {}
 	static constexpr int GetDefaultPriority(void) { return DEFAULT_OBJ_PRIORITY; }	// 既定の優先順位を取得
-	virtual void Notified(CObject *pObject, std::string_view message, const std::any &args = {}) {}
 	virtual void SetEnable(const bool bEnable) { m_bEnable = bEnable; }
 	virtual void OnLostDevice(void) {}
 	virtual void OnResetDevice(void) {}
@@ -108,8 +108,8 @@ public:
 	int GetCounterFrame(void) const { return m_nCounterFrame; }
 	bool IsDeath(void) const { return m_bDeath; }
 	bool IsEnable(void) const { return m_bEnable; }
-	void AddObserver(CObject *pObserve) const { m_vpObserver.push_back(pObserve); }
-	void RemoveObserver(CObject *pObserve) const { m_vpObserver.erase(std::remove(m_vpObserver.begin(), m_vpObserver.end(), pObserve), m_vpObserver.end()); }
+	void AddObserver(IObserver *pObserver) const { m_vpObserver.push_back(pObserver); }
+	void RemoveObserver(IObserver *pObserver) const { m_vpObserver.erase(std::remove(m_vpObserver.begin(), m_vpObserver.end(), pObserver), m_vpObserver.end()); }
 	static CObject* GetTop(const int nPriority) { return m_apTop[nPriority]; }
 	CObject *GetNext(void) const { return m_pNext; }
 	static int GetNumAll(void) { return m_nNumAll; }
@@ -130,6 +130,7 @@ public:
 	template<Object T> static void SafeUninit(T *&rpObject);
 	static void SetEnablePriority(const int nPriority, const bool bEnable) { m_vEnablePriority[nPriority] = bEnable; }
 	static bool GetEnablePriority(const int nPriority) { return m_vEnablePriority[nPriority]; }
+	static bool IsDeathMessage(std::string_view message) { return message == NOTIFY_WHEN_DEATH; }
 
 protected:
 	static constexpr int FIRST_PRIORITY = 0;			// 全てのオブジェクトが更新・描画される前の優先順位
@@ -157,7 +158,7 @@ private:
 	inline static CObject *m_apCur[MAX_OBJPRIORITY] = { nullptr };		// 最後尾オブジェクトへのポインタ
 	inline static int m_nNumAll = 0;	// オブジェクトの総数
 	inline static std::vector<bool> m_vEnablePriority = std::vector<bool>(MAX_OBJPRIORITY, true);		// 各優先順位のフラグ
-	mutable std::vector<CObject*> m_vpObserver = {};	// 自身を管理しているオブジェクトへのポインタ
+	mutable std::vector<IObserver*> m_vpObserver = {};		// 監視者リストへのポインタ
 	CObject *m_pPrev = nullptr;			// 前のオブジェクトへのポインタ
 	CObject *m_pNext= nullptr;			// 次のオブジェクトへのポインタ
 	int m_nPriority = 0;			// 優先順位の位置

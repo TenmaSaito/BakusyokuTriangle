@@ -319,6 +319,7 @@
     <ClInclude Include="include\game\lcd\dashedLine.h" />
     <ClInclude Include="include\game\lcd\lcdScreenEffect.h" />
     <ClInclude Include="include\game\lcd\lcdSideWall.h" />
+    <ClInclude Include="include\object\base\observer.h" />
     <ClInclude Include="include\render\multiRenderingManager.h" />
     <ClInclude Include="include\render\renderTarget.h" />
     <ClInclude Include="include\scene\sceneContext.h" />

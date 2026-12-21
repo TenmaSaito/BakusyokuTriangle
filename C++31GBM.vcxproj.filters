@@ -947,6 +947,9 @@
     <ClInclude Include="include\debug\debug.h">
       <Filter>include\debug</Filter>
     </ClInclude>
+    <ClInclude Include="include\object\base\observer.h">
+      <Filter>include\object\base</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shader\instancing.hlsl">

@@ -12,6 +12,7 @@
 //**********************************************************************************
 #include "object/base/object.h"
 #include "render/xfile.h"
+#include "object/base/observer.h"
 
 //**********************************************************************************
 // *** 前方宣言 ***
@@ -21,7 +22,7 @@ class CStage;
 //**********************************************************************************
 // *** モデルパーティクルクラス ***
 //**********************************************************************************
-class CModelParticle : public CObject
+class CModelParticle : public CObject, public IObserver
 {
 public:
 	// パーティクル生成の設定情報
@@ -54,7 +55,7 @@ public:
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
 	static constexpr int GetDefaultPriority(void) { return MODEL_PARTICLE_PRIORITY; }	// 既定の優先順位を取得
-	void Notified(CObject *pObject, std::string_view message, const std::any &args) override;
+	void Notified(const CObject *pSender, std::string_view message, const std::any &args) override;
 
 private:
 	void UpdateParticle(void);				// 各モデルの更新 (Init からも呼ぶ)
