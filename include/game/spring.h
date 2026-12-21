@@ -37,6 +37,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	void Notified(CObject *pObject, std::string_view message, const std::any &args) override;
 	static constexpr int GetDefaultPriority(void) { return SPRING_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 
 private:

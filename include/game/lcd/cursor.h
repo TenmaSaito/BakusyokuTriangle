@@ -39,6 +39,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	void Notified(CObject *pObject, std::string_view message, const std::any &args) override;
 
 private:
 	const CPlayer *m_pPlayer = nullptr;				// ÉvÉåÉCÉÑÅ[

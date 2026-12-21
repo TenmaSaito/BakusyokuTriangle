@@ -153,6 +153,11 @@ void CSpring::Uninit(void)
 { // デバッグ処理の破棄
 	m_pDebugEntry.reset();
 
+	if (m_pPlayer != nullptr)
+	{ // プレイヤーの監視を終了する
+		m_pPlayer->RemoveObserver(this);
+	}
+
 	// 親クラスの終了
 	CObjectX::Uninit();
 }
@@ -168,6 +173,9 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 		if (pPlayer == nullptr) return;
 
 		m_pPlayer = pPlayer;		// ポインタ保存
+
+		// プレイヤー死亡後にポインタを保持し続けるのを防ぐため、監視
+		m_pPlayer->AddObserver(this);
 	}
 
 	if (m_pStage == nullptr)
@@ -282,4 +290,16 @@ void CSpring::Draw(const ManagerContext::RenderContext &context)
 		context.pDevice->SetRenderState(D3DRS_LIGHTING, lighting);
 		context.pDevice->SetRenderState(D3DRS_FILLMODE, fillMode);
 	}
+}
+
+//==================================================================================
+// --- 通知処理 ---
+//==================================================================================
+void CSpring::Notified(CObject *pObject, std::string_view message, const std::any &args)
+{ // ポインタがプレイヤーへのポインタでは無かったら、スキップ
+	if (pObject != m_pPlayer) return;
+	// 死亡メッセージでは無かったならスキップ
+	else if (message != NOTIFY_WHEN_DEATH) return;
+
+	m_pPlayer = nullptr;		// プレイヤーが死亡したため、ポインタをnullにする
 }
