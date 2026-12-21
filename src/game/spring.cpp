@@ -31,7 +31,6 @@ namespace
 	constexpr int SPAWN_FRAME = 90;		// 出現演出の合計フレーム
 	constexpr float SPAWN_LERP_SPD = 1.0f / SPAWN_FRAME;		// プレイヤー出現時の線形補間速度
 
-
 	// 出現時パーティクル
 	const Vector3 PARTICLE_POS_VARIATION = Vector3(100.0f, 0.0f, 100.0f);	// 発生位置のぶれ
 	const Vector3 PARTICLE_MOVE = VECTOR3_ONE * 0.1f;				// 移動量
@@ -153,6 +152,11 @@ void CSpring::Uninit(void)
 { // デバッグ処理の破棄
 	m_pDebugEntry.reset();
 
+	if (m_pPlayer != nullptr)
+	{ // プレイヤーの監視を終了する
+		m_pPlayer->RemoveObserver(this);
+	}
+
 	// 親クラスの終了
 	CObjectX::Uninit();
 }
@@ -162,12 +166,28 @@ void CSpring::Uninit(void)
 //==================================================================================
 void CSpring::Update(const ManagerContext::RenderContext &context)
 {
+	if (m_nCounterSpawn < SPAWN_FRAME)
+	{
+		if (m_bDespawn == false)
+		{ // プレイヤーを下から出現させる
+			UpdateSpawn();
+		}
+		else
+		{ // プレイヤーを下に消滅させる
+			UpdateDespawn();
+		}
+		return;
+	}
+
 	if (m_pPlayer == nullptr)
 	{ // null参照防止の為、ポインタを検索
 		CPlayer *pPlayer = CPlayer::Find();
 		if (pPlayer == nullptr) return;
 
 		m_pPlayer = pPlayer;		// ポインタ保存
+
+		// プレイヤー死亡後にポインタを保持し続けるのを防ぐため、監視
+		m_pPlayer->AddObserver(this);
 	}
 
 	if (m_pStage == nullptr)
@@ -176,37 +196,6 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 		if (pStage == nullptr) return;
 
 		m_pStage = pStage;		// ポインタ保存
-	}
-
-	if (m_nCounterSpawn < SPAWN_FRAME)
-	{ // プレイヤーを下から出現させる
-		if (m_nCounterSpawn == 0)
-		{ // まだ生成していなければパーティクルを生成
-			CParticle::Setting setting = {};
-			setting.pos = m_posSpawned;
-			setting.move = PARTICLE_MOVE;
-			setting.scale = PARTICLE_SCALE;
-			setting.color = PARTICLE_COLOR;
-			setting.nLife = PARTICLE_LIFE;
-			setting.nNumEffectFrame = 3;
-			setting.posVariation = PARTICLE_POS_VARIATION;
-			setting.moveVariation = PARTICLE_MOVE_VARIATION;
-
-			const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
-			CParticle *pParticle = CParticle::Create(setting);
-			pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
-			pParticle->SetParent(pMtxStage);
-			pParticle = CParticle::Create(setting);
-			pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect201.png"));
-			pParticle->SetParent(pMtxStage);
-		}
-
-		Vector3 pos;
-		float fTime = SPAWN_LERP_SPD * m_nCounterSpawn;
-		D3DXVec3Lerp(&pos, &m_posSpawn, &m_posSpawned, fTime);
-		SetPosition(pos);
-		m_nCounterSpawn++;
-		return;
 	}
 
 	Vector3 pos = *GetPosition();
@@ -281,5 +270,97 @@ void CSpring::Draw(const ManagerContext::RenderContext &context)
 	{ // レンダーステートを元に戻す
 		context.pDevice->SetRenderState(D3DRS_LIGHTING, lighting);
 		context.pDevice->SetRenderState(D3DRS_FILLMODE, fillMode);
+	}
+}
+
+//==================================================================================
+// --- 通知処理 ---
+//==================================================================================
+void CSpring::Notified(const CObject *pSender, std::string_view message, const std::any &args)
+{ // ポインタがプレイヤーへのポインタでは無かったら、スキップ
+	if (pSender != m_pPlayer) return;
+	// 死亡メッセージでは無かったならスキップ
+	else if (message != NOTIFY_WHEN_DEATH) return;
+
+	m_pPlayer = nullptr;		// プレイヤーが死亡したため、ポインタをnullにする
+}
+
+//==================================================================================
+// --- 消滅開始処理 ---
+//==================================================================================
+void CSpring::Despawn(void)
+{
+	m_bDespawn = true;
+	m_nCounterSpawn = 0;
+}
+
+//==================================================================================
+// --- 出現処理 ---
+//==================================================================================
+void CSpring::UpdateSpawn(void)
+{
+	if (m_nCounterSpawn == 0)
+	{ // まだ生成していなければパーティクルを生成
+		CParticle::Setting setting = {};
+		setting.pos = m_posSpawned;
+		setting.move = PARTICLE_MOVE;
+		setting.scale = PARTICLE_SCALE;
+		setting.color = PARTICLE_COLOR;
+		setting.nLife = PARTICLE_LIFE;
+		setting.nNumEffectFrame = 3;
+		setting.posVariation = PARTICLE_POS_VARIATION;
+		setting.moveVariation = PARTICLE_MOVE_VARIATION;
+
+		const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
+		CParticle *pParticle = CParticle::Create(setting);
+		pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
+		pParticle->SetParent(pMtxStage);
+		pParticle = CParticle::Create(setting);
+		pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect201.png"));
+		pParticle->SetParent(pMtxStage);
+	}
+
+	Vector3 pos;
+	float fTime = SPAWN_LERP_SPD * m_nCounterSpawn;
+	D3DXVec3Lerp(&pos, &m_posSpawn, &m_posSpawned, fTime);
+	SetPosition(pos);
+	m_nCounterSpawn++;
+}
+
+//==================================================================================
+// --- 消滅処理 ---
+//==================================================================================
+void CSpring::UpdateDespawn(void)
+{
+	if (m_nCounterSpawn == 0)
+	{ // まだ生成していなければパーティクルを生成
+		CParticle::Setting setting = {};
+		setting.pos = m_posSpawned;
+		setting.move = PARTICLE_MOVE;
+		setting.scale = PARTICLE_SCALE;
+		setting.color = PARTICLE_COLOR;
+		setting.nLife = PARTICLE_LIFE;
+		setting.nNumEffectFrame = 3;
+		setting.posVariation = PARTICLE_POS_VARIATION;
+		setting.moveVariation = PARTICLE_MOVE_VARIATION;
+
+		const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
+		CParticle *pParticle = CParticle::Create(setting);
+		pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
+		pParticle->SetParent(pMtxStage);
+		pParticle = CParticle::Create(setting);
+		pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect201.png"));
+		pParticle->SetParent(pMtxStage);
+	}
+
+	Vector3 pos;
+	float fTime = SPAWN_LERP_SPD * m_nCounterSpawn;
+	D3DXVec3Lerp(&pos, &m_posSpawned, &m_posSpawn, fTime);
+	SetPosition(pos);
+
+	m_nCounterSpawn++;
+	if (m_nCounterSpawn >= SPAWN_FRAME)
+	{ // プレイヤーを消す
+		Uninit();
 	}
 }

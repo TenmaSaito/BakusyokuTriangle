@@ -101,10 +101,10 @@ void CStage::Update(const ManagerContext::RenderContext &context)
 {
 	BindTexture(CServiceLocator::GetRenderer()->GetTargetTexture(static_cast<int>(CMRTManager::TARGET::LCD)));
 
-	if (m_nFrameInvalid != 0)
+	if (m_nFrameInvalid > 0)
 	{ // 無効フレーム数が0より大きければフレーム数を減らす
 		m_nFrameInvalid--;
-		if (m_nFrameInvalid > 0) return;
+		return;
 	}
 
 	Vector3 rot = *GetRotation();		// 現在の角度
@@ -146,9 +146,9 @@ void CStage::Draw(const ManagerContext::RenderContext &context)
 //==================================================================================
 // --- 通知処理 ---
 //==================================================================================
-void CStage::Notified(CObject *pObject, std::string_view message, const std::any &args)
+void CStage::Notified(const CObject *pSender, std::string_view message, const std::any &args)
 { // ポインタがプレイヤーへのポインタでは無かったら、スキップ
-	if (pObject != m_pPlayer) return;
+	if (pSender != m_pPlayer) return;
 	// 死亡メッセージでは無かったならスキップ
 	else if (message != NOTIFY_WHEN_DEATH) return;
 

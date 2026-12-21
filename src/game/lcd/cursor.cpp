@@ -71,7 +71,11 @@ HRESULT CCursor::Init(const CPlayer *pPlayer,
 
 	// 各引数保存
 	m_pPlayer = pPlayer;
+	if (m_pPlayer) m_pPlayer->AddObserver(this);
+
 	m_pMealManager = pMealManager;
+	if (m_pMealManager) m_pMealManager->AddObserver(this);
+
 	m_stageSize = stageSize;
 
 	// 親クラスの初期化
@@ -84,7 +88,7 @@ HRESULT CCursor::Init(const CPlayer *pPlayer,
 
 	// 破線を生成
 	m_pDashedLine = CDashedLine::Create(SCREEN_MIDDLE, VECTOR3_NULL, Vector2(10.0f, 10.0f));
-
+	if (m_pDashedLine) m_pDashedLine->AddObserver(this);
 	return hr;
 }
 
@@ -92,7 +96,23 @@ HRESULT CCursor::Init(const CPlayer *pPlayer,
 // --- 終了処理 ---
 //==================================================================================
 void CCursor::Uninit(void)
-{ // 親クラスの終了
+{ 
+	if (m_pPlayer != nullptr)
+	{ // プレイヤーの監視を終了する
+		m_pPlayer->RemoveObserver(this);
+	}
+
+	if (m_pMealManager != nullptr)
+	{ // 食べ物マネージャーの監視を終了する
+		m_pMealManager->RemoveObserver(this);
+	}
+
+	if (m_pDashedLine != nullptr)
+	{ // 破線の監視を終了する
+		m_pDashedLine->RemoveObserver(this);
+	}
+	
+	// 親クラスの終了
 	CObject2DLcd::Uninit();
 }
 
@@ -101,7 +121,7 @@ void CCursor::Uninit(void)
 //==================================================================================
 void CCursor::Update(const ManagerContext::RenderContext &context)
 { // null参照防止
-	if (Util::IsAnyNullptr(m_pPlayer, m_pMealManager)) return;
+	if (Util::IsAnyNullptr(m_pPlayer, m_pMealManager, m_pDashedLine)) return;
 
 	Vector3 posPlayer = *m_pPlayer->GetPosition();			// プレイヤーの座標
 
@@ -170,4 +190,16 @@ void CCursor::Update(const ManagerContext::RenderContext &context)
 void CCursor::Draw(const ManagerContext::RenderContext &context)
 { // 親クラスの描画
 	CObject2DLcd::Draw(context);
+}
+
+//==================================================================================
+// --- 通知処理 ---
+//==================================================================================
+void CCursor::Notified(const CObject *pSender, std::string_view message, const std::any &args)
+{ // 死亡以外だったらスキップ
+	if (message != NOTIFY_WHEN_DEATH) return;
+
+	if (pSender == m_pPlayer) m_pPlayer = nullptr;
+	else if (pSender == m_pMealManager) m_pMealManager = nullptr;
+	else if (pSender == m_pDashedLine) m_pDashedLine = nullptr;
 }

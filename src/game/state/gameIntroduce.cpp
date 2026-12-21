@@ -13,6 +13,8 @@
 #include "render/camera/cameraTransition.h"
 #include "game/state/gameIntroduceCamera.h"
 #include "game/player/player.h"
+#include "game/stage/stage.h"
+#include "game/spring.h"
 #include "game/lcd/book.h"
 #include "scene/game.h"
 
@@ -31,7 +33,7 @@ namespace
 	constexpr int CAMERA_TRANSITION_FIELD_TO_PLAYER = 60;		// フィールド -> プレイヤーカメラへの遷移フレーム
 	constexpr int CAMERA_TRANSITION_FRAME = 75;		// カメラの遷移時間
 	const Vector3 BOOK_SPAWN_POS = SCREEN_MIDDLE;	// 本の出現位置
-	const Vector2 BOOK_SIZE = Vector2(600.0f, 340.0f);		// 本の拡大後サイズ
+	const Vector2 BOOK_SIZE = Vector2(1000.0f, 640.0f);		// 本の拡大後サイズ
 }
 
 //==================================================================================
@@ -44,7 +46,7 @@ void CGameIntroduce::OnEnter(CGame *pGame)
 	pHolder->SetFocus(pCamera);
 
 	// 本を作成
-	m_pBook = CBook::Create(SCREEN_MIDDLE, VECTOR2_NULL);
+	m_pBook = CBook::Create(BOOK_SPAWN_POS, VECTOR2_NULL);
 }
 
 //==================================================================================
@@ -57,7 +59,8 @@ void CGameIntroduce::OnUpdate(CGame *pGame)
 	CCamera *pPlayerCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER));			// プレイヤーカメラ
 	CCamera *pFieldCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD));			// フィールドカメラ
 	CCamera *pIntroduceCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::INTRODUCE));	// イントロ用カメラ
-	CPlayer *pPlayer = GetPlayer(pGame);		// プレイヤー
+	CPlayer *pPlayer = GetPlayer(pGame);					// プレイヤー
+	std::span<CSpring*> vpSpring = GetSprings(pGame);		// バネ配列
 
 	if (m_nCounterFrame < BOOK_SCALING_FRAME)
 	{ // 本のサイズを徐々に拡大させる
@@ -83,6 +86,10 @@ void CGameIntroduce::OnUpdate(CGame *pGame)
 		else if (pPlayer->IsEnable() == false)
 		{ // プレイヤーがまだ無効だったら、有効にする
 			pPlayer->SetEnable(true);
+			for (CSpring *pSpring : vpSpring)
+			{ // バネがまだ無効な場合、有効にする
+				if (pSpring != nullptr) pSpring->SetEnable(true);
+			}
 		}
 		else if (m_nCounterAlphaFrame < BOOK_ALPHA_DECREASE_FRAME 
 			&& pFocus == pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD)))
@@ -101,6 +108,10 @@ void CGameIntroduce::OnUpdate(CGame *pGame)
 	if (pFocus == pPlayerCam)
 	{ // プレイヤーカメラに遷移し終わったら、インゲームに移行
 		m_pMachine->ChangeState(std::make_unique<CGameInGame>());
+	}
+	else if (CStage *pStage = GetStage(pGame))
+	{ // 遷移が終わっていないなら、ステージの傾き入力を無効にする
+		pStage->SetInvalidFrame(1);
 	}
 
 	m_nCounterFrame++;		// フレームカウント増加

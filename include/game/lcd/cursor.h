@@ -12,6 +12,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "object/2d/object2DLcd.h"
+#include "object/base/observer.h"
 
 //**********************************************************************************
 // *** 前方宣言 ***
@@ -23,7 +24,7 @@ class CDashedLine;
 //**********************************************************************************
 // *** カーソルクラス ***
 //**********************************************************************************
-class CCursor : public CObject2DLcd
+class CCursor : public CObject2DLcd, public IObserver
 {
 public:
 	CCursor(const int nPriority = CObject2D::GetDefaultPriority());
@@ -39,6 +40,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	void Notified(const CObject *pSender, std::string_view message, const std::any &args) override;
 
 private:
 	const CPlayer *m_pPlayer = nullptr;				// プレイヤー

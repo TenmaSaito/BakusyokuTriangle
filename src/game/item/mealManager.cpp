@@ -110,10 +110,11 @@ HRESULT CMealManager::Init(std::string_view sPath,
 // --- 終了処理 ---
 //==================================================================================
 void CMealManager::Uninit(void)
-{ // 残っているアイテムから監視を解除 (解放後に通知が来るのを防ぐ)
+{ // 残っているアイテムから監視を解除し終了 (解放後に通知が来るのを防ぐ)
 	for (auto &items : m_vItems)
 	{
 		items.second->RemoveObserver(this);
+		items.second->Uninit();
 	}
 	m_vItems.clear();
 
@@ -136,14 +137,14 @@ void CMealManager::Update(const ManagerContext::RenderContext &context)
 //==================================================================================
 // --- 通知処理 ---
 //==================================================================================
-void CMealManager::Notified(CObject *pObject,
+void CMealManager::Notified(const CObject *pSender,
 	std::string_view message,
 	const std::any &args)
 { // アイテムの死亡通知以外はスキップ
-	if (pObject->GetType() != TYPE::ITEM) return;
+	if (pSender->GetType() != TYPE::ITEM) return;
 	if (message != NOTIFY_WHEN_DEATH) return;
 
-	CItem *pItem = static_cast<CItem *>(pObject);		// アイテムへキャスト
+	const CItem *pItem = static_cast<const CItem *>(pSender);		// アイテムへキャスト
 
 	// 管理配列から削除
 	std::erase_if(m_vItems, [&pItem](const auto &items) { return pItem == items.second; });

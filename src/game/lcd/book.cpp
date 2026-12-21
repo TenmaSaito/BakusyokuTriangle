@@ -105,7 +105,6 @@ void CBook::Update(const ManagerContext::RenderContext &context)
 
 		if (m_nParttenAnim >= ANIM_PARTTERN)
 		{ // カウントが超えた場合、状態遷移
-			m_nParttenAnim = 0;		// アニメーションパターンをリセット
 			m_state = STATE::STAY;
 		}
 		break;
@@ -114,7 +113,21 @@ void CBook::Update(const ManagerContext::RenderContext &context)
 		break;
 
 	case CBook::STATE::CLOSE:		// 閉じるアニメーション
-		// NOT IMPL
+		if ((GetCounterFrame() - m_nStartFrame) % ANIM_FRAME_COUNT == 0)
+		{ // アニメーションが進むフレーム数に達した場合
+			// UV設定
+			SetUV(std::array{ Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)), (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL))),
+				Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)) + fAnimX, (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL))),
+				Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)), (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL)) + fAnimY),
+				Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)) + fAnimX, (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL)) + fAnimY) });
+
+			m_nParttenAnim--;
+		}
+
+		if (m_nParttenAnim < 0)
+		{ // カウントが超えた場合、状態遷移
+			m_state = STATE::STAY;
+		}
 		break;
 	}
 }
@@ -134,6 +147,7 @@ void CBook::Open(void)
 { // 状態設定
 	m_state = STATE::OPEN;
 	m_nStartFrame = GetCounterFrame();
+	m_nParttenAnim = 0;					// アニメーションパターンの先頭を指定
 }
 
 //==================================================================================
@@ -143,6 +157,7 @@ void CBook::Close(void)
 { // 状態設定
 	m_state = STATE::CLOSE;
 	m_nStartFrame = GetCounterFrame();
+	m_nParttenAnim = ANIM_PARTTERN - 1;		// アニメーションが逆再生の為、最後尾を指定
 }
 
 //==================================================================================

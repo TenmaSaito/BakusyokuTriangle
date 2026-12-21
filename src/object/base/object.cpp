@@ -9,6 +9,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "object/base/object.h"
+#include "object/base/observer.h"
 
 //==================================================================================
 // --- コンストラクタ ---
@@ -73,7 +74,7 @@ void CObject::SetRenderState(const LPDIRECT3DDEVICE9 pDevice, const bool bAfter)
 //==================================================================================
 void CObject::NotifyAll(std::string_view message, const std::any &args)
 {
-	std::vector<CObject*> vpSnapshot = m_vpObserver;	// Notify直前のポインタ配列のコピー
+	std::vector<IObserver*> vpSnapshot = m_vpObserver;	// Notify直前のポインタ配列のコピー
 	for (auto &pObserver : vpSnapshot)
 	{ // nullの場合スキップ
 		if (pObserver == nullptr) continue;
