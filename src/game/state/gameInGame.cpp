@@ -24,6 +24,8 @@
 #include "render/texture.h"
 #include "ui/timer.h"
 #include "game/state/inGameUILoader.h"
+#include "game/lcd/cursor.h"
+#include "game/lcd/dashedLine.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -90,10 +92,19 @@ void CGameInGame::OnExit(CGame *pGame)
 	// タイマーの参照を解除 (破棄はオブジェクト管理側で行う)
 	m_pTimer = nullptr;
 
-	// ゲームルールの破棄
 	if (m_pRule != nullptr)
-	{
+	{ // ゲームルールの破棄
 		m_pRule->Uninit(pGame);
 		m_pRule.reset();
+	}
+
+	if (CCursor *pCursor = CObject::FindAnyObjectByType<CCursor>(CCursor::GetDefaultPriority()))
+	{ // プレイヤーの矢印を破棄
+		pCursor->Uninit();
+	}
+
+	if (CDashedLine *pDashedLine = CObject::FindAnyObjectByType<CDashedLine>(CDashedLine::GetDefaultPriority()))
+	{ // プレイヤーの破線を破棄
+		pDashedLine->Uninit();
 	}
 }
