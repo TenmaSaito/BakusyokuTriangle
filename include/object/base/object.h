@@ -108,8 +108,8 @@ public:
 	int GetCounterFrame(void) const { return m_nCounterFrame; }
 	bool IsDeath(void) const { return m_bDeath; }
 	bool IsEnable(void) const { return m_bEnable; }
-	void AddObserver(CObject *pObserve) { m_vpObserver.push_back(pObserve); }
-	void RemoveObserver(CObject *pObserve) { m_vpObserver.erase(std::remove(m_vpObserver.begin(), m_vpObserver.end(), pObserve), m_vpObserver.end()); }
+	void AddObserver(CObject *pObserve) const { m_vpObserver.push_back(pObserve); }
+	void RemoveObserver(CObject *pObserve) const { m_vpObserver.erase(std::remove(m_vpObserver.begin(), m_vpObserver.end(), pObserve), m_vpObserver.end()); }
 	static CObject* GetTop(const int nPriority) { return m_apTop[nPriority]; }
 	CObject *GetNext(void) const { return m_pNext; }
 	static int GetNumAll(void) { return m_nNumAll; }
@@ -157,7 +157,7 @@ private:
 	inline static CObject *m_apCur[MAX_OBJPRIORITY] = { nullptr };		// 最後尾オブジェクトへのポインタ
 	inline static int m_nNumAll = 0;	// オブジェクトの総数
 	inline static std::vector<bool> m_vEnablePriority = std::vector<bool>(MAX_OBJPRIORITY, true);		// 各優先順位のフラグ
-	std::vector<CObject*> m_vpObserver = {};	// 自身を管理しているオブジェクトへのポインタ
+	mutable std::vector<CObject*> m_vpObserver = {};	// 自身を管理しているオブジェクトへのポインタ
 	CObject *m_pPrev = nullptr;			// 前のオブジェクトへのポインタ
 	CObject *m_pNext= nullptr;			// 次のオブジェクトへのポインタ
 	int m_nPriority = 0;			// 優先順位の位置
