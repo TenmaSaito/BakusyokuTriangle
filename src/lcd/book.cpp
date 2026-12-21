@@ -19,11 +19,13 @@
 //**********************************************************************************
 namespace
 {
-	constexpr std::string_view OPEN_ANIM_TEXTUREPATH = "data/TEXTURE/tablet/book/open_anim.dds";		// 本の開くアニメ―ションテクスチャ
+	constexpr std::string_view OPEN_ANIM_TEXTUREPATH = "data/TEXTURE/tablet/book/open_close_anim.dds";		// 本の開くアニメ―ションテクスチャ
 	constexpr int ANIM_FRAME_COUNT = CManager::SecToFrame(0.05f);		// アニメーションが進むフレームカウント
-	constexpr int ANIM_PARTTERN = 8;		// アニメーションの総数
 	constexpr int ANIM_HORIZONTAL = 4;		// アニメーションの横数
-	constexpr int ANIM_VERTICAL = 2;		// アニメーションの縦数
+	constexpr int ANIM_VERTICAL = 4;		// アニメーションの縦数
+	constexpr int OPEN_ANIM_PARTTERN = 8;	// 開くアニメーションの総数
+	constexpr int CLOSE_ANIM_PARTTERN = 7;	// 閉じるアニメーションの総数
+	constexpr int ANIM_PARTTERN_ALL = OPEN_ANIM_PARTTERN + CLOSE_ANIM_PARTTERN;			// アニメーションの総数
 }
 
 //==================================================================================
@@ -103,7 +105,7 @@ void CBook::Update(const ManagerContext::RenderContext &context)
 			m_nParttenAnim++;
 		}
 
-		if (m_nParttenAnim >= ANIM_PARTTERN)
+		if (m_nParttenAnim >= OPEN_ANIM_PARTTERN)
 		{ // カウントが超えた場合、状態遷移
 			m_state = STATE::STAY;
 		}
@@ -121,10 +123,10 @@ void CBook::Update(const ManagerContext::RenderContext &context)
 				Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)), (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL)) + fAnimY),
 				Vector2((fAnimX * (m_nParttenAnim % ANIM_HORIZONTAL)) + fAnimX, (fAnimY * (m_nParttenAnim / ANIM_HORIZONTAL)) + fAnimY) });
 
-			m_nParttenAnim--;
+			m_nParttenAnim++;
 		}
 
-		if (m_nParttenAnim < 0)
+		if (m_nParttenAnim >= ANIM_PARTTERN_ALL)
 		{ // カウントが超えた場合、状態遷移
 			m_state = STATE::STAY;
 		}
@@ -157,7 +159,7 @@ void CBook::Close(void)
 { // 状態設定
 	m_state = STATE::CLOSE;
 	m_nStartFrame = GetCounterFrame();
-	m_nParttenAnim = ANIM_PARTTERN - 1;		// アニメーションが逆再生の為、最後尾を指定
+	m_nParttenAnim = OPEN_ANIM_PARTTERN;		// アニメーションが逆再生の為、最後尾を指定
 }
 
 //==================================================================================
