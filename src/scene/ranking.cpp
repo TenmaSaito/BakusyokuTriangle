@@ -142,7 +142,7 @@ void CRanking::CreateRanking(const ManagerContext::SceneContext &sceneContext)
 	auto pRankingClient = std::make_unique<CRankingClient>();
 	if (SUCCEEDED(pRankingClient->Init(SERVER_IPADDRESS, SERVER_PORT)))
 	{ // ‰Šú‰»¬Œ÷Žž‚Ì‚ÝŽæ“¾
-		aScore = pRankingClient->Get();
+		pRankingClient->Get(&aScore);
 		pRankingClient->Uninit();
 	}
 

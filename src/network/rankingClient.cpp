@@ -53,15 +53,16 @@ void CRankingClient::Uninit(void)
 
 //==================================================================================
 // --- スコア送信処理 ---
+// 通信に成功したら true を返し、pRank に順位 (ランク外なら UNRANKING) を入れる
 //==================================================================================
-int CRankingClient::Send(const int nScore)
+bool CRankingClient::Send(const int nScore, int *pRank)
 {
 	std::unique_ptr pClient = std::make_unique<CTcpClient>();
-	if (pClient == nullptr) return UNRANKING;			// インスタンス生成失敗
+	if (pClient == nullptr) return false;				// インスタンス生成失敗
 
 	// サーバーと接続
 	int nResult = pClient->Init(m_sIPAddress.data(), m_nPortID);
-	if(CTcpClient::IsFailed(nResult)) return UNRANKING;	// サーバーとの接続に失敗
+	if(CTcpClient::IsFailed(nResult)) return false;		// サーバーとの接続に失敗
 
 	char aStr[sizeof(char) + sizeof(int)] = {};			// サーバーに送信する文字列
 	int nScoreEndian = htonl(nScore);		// エンディアン変換後のスコア
@@ -71,51 +72,72 @@ int CRankingClient::Send(const int nScore)
 	memcpy(&aStr[1], &nScoreEndian, sizeof(nScoreEndian));		// エンディアン変換後のスコアをバイトデータ化
 
 	// メッセージを送信
-	pClient->SendWithSize(aStr, sizeof(aStr));
-	
+	nResult = pClient->SendWithSize(aStr, sizeof(aStr));
+	if (CTcpClient::IsFailed(nResult))
+	{ // インスタンス破棄
+		SafeUniqueUninit(pClient);
+		return false;	// スコアの送信に失敗
+	}
+
 	// 順位を受信
 	int nByte = 0;	// サイズ
 	char cRank;		// 順位
 	nResult = pClient->RecvAll(&nByte, 1);
-	nResult = pClient->RecvAll(&cRank, 1);
+	if (CTcpClient::IsFailed(nResult) == false)
+	{ // サイズの受信に成功したら順位を受信
+		nResult = pClient->RecvAll(&cRank, 1);
+	}
+
 	if (CTcpClient::IsFailed(nResult))
 	{ // インスタンス破棄
 		SafeUniqueUninit(pClient);
-		return UNRANKING;	// 順位の受信に失敗
+		return false;	// 順位の受信に失敗
 	}
 
 	// インスタンス破棄
 	SafeUniqueUninit(pClient);
 
-	// 順位を返す
-	return static_cast<int>(cRank);
+	// 順位を設定
+	if(pRank) *pRank = static_cast<int>(cRank);
+	return true;
 }
 
 //==================================================================================
 // --- スコア受信処理 ---
+// 通信に成功したら true を返し、pScore に取得したスコアを入れる
 //==================================================================================
-std::array<int, MAX_RANKING> CRankingClient::Get(void)
+bool CRankingClient::Get(std::array<int, MAX_RANKING> *pScore)
 {
-	std::array<int, MAX_RANKING> aScore = {};		// 受け取った順位
+	if (pScore == nullptr) return false;			// 書き出し先が無効
+
+	std::array<int, MAX_RANKING> aScore = {};		// 受け取ったスコア
 	std::unique_ptr pClient = std::make_unique<CTcpClient>();
-	if (pClient == nullptr) return aScore;			// インスタンス生成失敗
+	if (pClient == nullptr) return false;			// インスタンス生成失敗
 
 	// サーバーと接続
 	int nResult = pClient->Init(m_sIPAddress.data(), m_nPortID);
-	if (CTcpClient::IsFailed(nResult)) return aScore;	// サーバーとの接続に失敗
+	if (CTcpClient::IsFailed(nResult)) return false;	// サーバーとの接続に失敗
 
 	// メッセージを送信
 	char cCommand = static_cast<char>(COMMAND_TYPE::GET_RANKING);	// ランキングの取得を指定
-	pClient->SendWithSize(&cCommand, 1);
+	nResult = pClient->SendWithSize(&cCommand, 1);
+	if (CTcpClient::IsFailed(nResult))
+	{ // 送信に失敗
+		// インスタンス破棄
+		SafeUniqueUninit(pClient);
+		return false;
+	}
 
 	// サイズを受信
 	int nByte = 0;				// 受信予定サイズ
 	nResult = pClient->RecvAll(&nByte, 1);
-	if (CTcpClient::IsFailed(nResult))
-	{ // サイズの受信に失敗
+	if (CTcpClient::IsFailed(nResult)
+		|| nByte <= 0
+		|| nByte > static_cast<int>(sizeof(aScore)))
+	{ // サイズの受信に失敗、またはサイズが不正
 		// インスタンス破棄
 		SafeUniqueUninit(pClient);
-		return aScore;
+		return false;
 	}
 
 	// データを受信
@@ -125,7 +147,7 @@ std::array<int, MAX_RANKING> CRankingClient::Get(void)
 	{ // 順位の受信に失敗
 		// インスタンス破棄
 		SafeUniqueUninit(pClient);
-		return aScore;
+		return false;
 	}
 
 	// インスタンス破棄
@@ -139,6 +161,7 @@ std::array<int, MAX_RANKING> CRankingClient::Get(void)
 		score = ntohl(score); 
 	}
 
-	// スコアを返す
-	return aScore;
+	// スコアを設定
+	*pScore = aScore;
+	return true;
 }

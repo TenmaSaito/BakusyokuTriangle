@@ -30,8 +30,8 @@ public:
 
 	HRESULT Init(std::string_view sIPAddress, const u_short nPortID);
 	void Uninit(void);
-	int Send(const int nScore);
-	std::array<int, MAX_RANKING> Get(void);
+	bool Send(const int nScore, int *pRank = nullptr);
+	bool Get(std::array<int, MAX_RANKING> *pScore);
 	
 private:
 	std::string m_sIPAddress;		// Ú‘±æ‚ÌIPƒAƒhƒŒƒX
