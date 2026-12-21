@@ -117,8 +117,7 @@ void CTitle::Start(const ManagerContext::SceneContext &sceneContext)
 	CCameraHolder *pCameraHolder = GetCameraHolder();
 
 	// マップ読み込み
-	auto pMapLoader = std::make_unique<CMapLoader>();		// マップ読み込みインスタンス
-	pMapLoader->BindTextureLoader(sceneContext.pRenderContext->pTexture);
+	auto pMapLoader = std::make_unique<CMapLoader>(sceneContext.pRenderContext->pTexture);		// マップ読み込みインスタンス
 	pMapLoader->Load("data/SCRIPT/title_system.ini");
 
 	// イントロ用カメラを設置 (フォーカスはイントロステートで行う)

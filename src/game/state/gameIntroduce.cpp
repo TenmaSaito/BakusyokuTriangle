@@ -10,8 +10,9 @@
 //**********************************************************************************
 #include "game/state/gameIntroduce.h"
 #include "game/state/gameInGame.h"
-#include "game/state/gameIntroduceCamera.h"
 #include "render/camera/cameraTransition.h"
+#include "game/state/gameIntroduceCamera.h"
+#include "game/player/player.h"
 #include "game/lcd/book.h"
 #include "scene/game.h"
 
@@ -52,10 +53,11 @@ void CGameIntroduce::OnEnter(CGame *pGame)
 void CGameIntroduce::OnUpdate(CGame *pGame)
 {
 	CCameraHolder *pHolder = pGame->GetCameraHolder();		// カメラホルダー
-	CCamera *pFocus = pHolder->GetFocus();		// フォーカス中のカメラ
+	CCamera *pFocus = pHolder->GetFocus();					// フォーカス中のカメラ
 	CCamera *pPlayerCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER));			// プレイヤーカメラ
 	CCamera *pFieldCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD));			// フィールドカメラ
 	CCamera *pIntroduceCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::INTRODUCE));	// イントロ用カメラ
+	CPlayer *pPlayer = GetPlayer(pGame);		// プレイヤー
 
 	if (m_nCounterFrame < BOOK_SCALING_FRAME)
 	{ // 本のサイズを徐々に拡大させる
@@ -77,6 +79,10 @@ void CGameIntroduce::OnUpdate(CGame *pGame)
 			// フィールドカメラの遷移を開始
 			CCameraTransition::Create(pHolder, pIntroduceCam, pFieldCam, CAMERA_TRANSITION_INTRO_TO_FIELD);
 			m_bWasTransitionToField = true;
+		}
+		else if (pPlayer->IsEnable() == false)
+		{ // プレイヤーがまだ無効だったら、有効にする
+			pPlayer->SetEnable(true);
 		}
 		else if (m_nCounterAlphaFrame < BOOK_ALPHA_DECREASE_FRAME 
 			&& pFocus == pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD)))

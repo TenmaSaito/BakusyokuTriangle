@@ -95,6 +95,7 @@ public:
 	virtual void Draw(const ManagerContext::RenderContext &context) {}
 	static constexpr int GetDefaultPriority(void) { return DEFAULT_OBJ_PRIORITY; }	// 既定の優先順位を取得
 	virtual void Notified(CObject *pObject, std::string_view message, const std::any &args = {}) {}
+	virtual void SetEnable(const bool bEnable) { m_bEnable = bEnable; }
 	virtual void OnLostDevice(void) {}
 	virtual void OnResetDevice(void) {}
 
@@ -106,6 +107,7 @@ public:
 	TYPE GetType(void) const { return m_type; }
 	int GetCounterFrame(void) const { return m_nCounterFrame; }
 	bool IsDeath(void) const { return m_bDeath; }
+	bool IsEnable(void) const { return m_bEnable; }
 	void AddObserver(CObject *pObserve) { m_vpObserver.push_back(pObserve); }
 	void RemoveObserver(CObject *pObserve) { m_vpObserver.erase(std::remove(m_vpObserver.begin(), m_vpObserver.end(), pObserve), m_vpObserver.end()); }
 	static CObject* GetTop(const int nPriority) { return m_apTop[nPriority]; }
@@ -163,6 +165,7 @@ private:
 	TYPE m_type = TYPE::NONE;		// オブジェクトタイプ
 	CMRTManager::TARGET m_target = CMRTManager::TARGET::SCENE;		// レンダーターゲット
 	bool m_bDeath = false;			// 死亡フラグ
+	bool m_bEnable = false;			// 有効フラグ
 	std::vector<std::pair<D3DRENDERSTATETYPE, DWORD>> m_vBeforeRenderState;		// 描画前に設定されるレンダーステートの種類
 	std::vector<std::pair<D3DRENDERSTATETYPE, DWORD>> m_vAfterRenderState;		// 描画後に設定されるレンダーステートの種類
 };
@@ -199,9 +202,12 @@ template<class T> T *CObject::FindAnyObjectByType(const int nPriority)
 	{ // オブジェクトへのポインタがnullではない間ループ
 		CObject *pObjectNext = pObject->GetNext();		// 次のオブジェクトへのポインタ
 
-		// タイプが同じだった場合、ループ終了
-		pCast = dynamic_cast<T*>(pObject);
-		if (pCast != nullptr) break;
+		if (pObject->IsEnable()
+			&& pObject->IsDeath() == false)
+		{ // タイプが同じだった場合、ループ終了
+			pCast = dynamic_cast<T *>(pObject);
+			if (pCast != nullptr) break;
+		}
 
 		pObject = pObjectNext;		// ポインタを進める
 	}
@@ -246,9 +252,12 @@ template<class T> std::vector<T*> CObject::FindObjectsByType(const int nPriority
 	{ // オブジェクトへのポインタがnullではない間ループ
 		CObject *pObjectNext = pObject->GetNext();		// 次のオブジェクトへのポインタ
 
-		// タイプが同じだった場合、ポインタを追加
-		T *pCast = dynamic_cast<T*>(pObject);
-		if (pCast != nullptr) vpObject.push_back(pCast);
+		if (pObject->IsEnable()
+			&& pObject->IsDeath() == false)
+		{ // タイプが同じだった場合、ポインタを追加
+			T *pCast = dynamic_cast<T *>(pObject);
+			if (pCast != nullptr) vpObject.push_back(pCast);
+		}
 
 		pObject = pObjectNext;		// ポインタを進める
 	}

@@ -150,6 +150,9 @@ HRESULT CTimer::Init(const Vector3 &pos,
 		}
 	}
 
+	// LCD‚É•`‰æ
+	SetRenderTarget(CMRTManager::TARGET::LCD);
+
 	// ‰Šú‰»Œ‹‰Ê‚ğ•Ô‚·
 	return S_OK;
 }

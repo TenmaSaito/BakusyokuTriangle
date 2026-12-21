@@ -19,6 +19,7 @@
 // *** 前方宣言 ***
 //**********************************************************************************
 class CGameSetting;
+class CPlayer;
 
 //**********************************************************************************
 // *** ゲームクラス ***
@@ -55,5 +56,6 @@ private:
 	std::unique_ptr<CGameSetting> m_pGameSetting;	// ゲーム設定
 	CStateMachine<CGame> m_stateMachine;		// ゲームの進行ステート
 	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
+	CPlayer *m_pPlayer = nullptr;		// プレイヤーへのポインタ
 };
 #endif

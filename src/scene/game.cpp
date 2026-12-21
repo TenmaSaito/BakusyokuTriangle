@@ -39,12 +39,8 @@ namespace
 {
 	constexpr std::string_view SERVER_IPADDRESS = "127.0.0.1";		// ランキングサーバーのIPアドレス
 	constexpr u_short SERVER_PORT = 22333;							// ランキングサーバーのポート番号
-	constexpr std::string_view NUMBER_TEXTURE = "data/TEXTURE/voltNumber003.png";	// 数値のテクスチャ
 	const Color DAMAGE_FLASH_COLOR = Color(1.0f, 0.0f, 0.0f, 0.0f);	// スクリーンエフェクトの色
 	constexpr float DAMAGE_FLASH_FRAME = 60.0f;		// スクリーンエフェクトの時間 (フレーム)
-	const Vector3 SCORE_POS = Vector3(SCREEN_MIDDLE.x * 1.35f, 30.0f, 0.0f);	// スコアの位置 (左上)
-	const Vector2 SCORE_SIZE = Vector2(350.0f, 70.0f);	// スコアの表示サイズ
-	constexpr int SCORE_DIGIT = 8;			// スコアの桁数
 	const Vector3 FIELD_CAMERA_POS = Vector3(0.0f, 1500.0f, -400.0f);	// フィールドカメラの視点
 	const Vector3 INTRODUCE_CAMERA_POS = Vector3(0.0f, 1086.4f, -0.1f);	// イントロ用カメラの初期視点
 }
@@ -176,12 +172,17 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 	pCameraHolder->Add(CCamera::Create(FIELD_CAMERA_POS, VECTOR3_NULL));
 
 	// マップ読み込み
-	auto pMapLoader = std::make_unique<CMapLoader>();		// マップ読み込みインスタンス
-	pMapLoader->BindTextureLoader(sceneContext.pRenderContext->pTexture);
+	auto pMapLoader = std::make_unique<CMapLoader>(sceneContext.pRenderContext->pTexture);		// マップ読み込みインスタンス
 	pMapLoader->Load("data/SCRIPT/system.ini");
 
+	m_pPlayer = CPlayer::Find();		// プレイヤーを取得
+	if (m_pPlayer != nullptr)
+	{ // 取得に成功していれば、プレイヤーを無効にする
+		m_pPlayer->SetEnable(false);
+	}
+
 	// プレイヤーカメラを設置してフォーカス
-	CPlayerCamera *pCamPlayer = pCameraHolder->Add(CPlayerCamera::Create(CObject::FindAnyObjectByType<CPlayer>()));
+	CPlayerCamera *pCamPlayer = pCameraHolder->Add(CPlayerCamera::Create(m_pPlayer));
 	if (pCamPlayer != nullptr) pCameraHolder->SetFocus(pCamPlayer);
 
 	// イントロ用カメラを設置 (フォーカスはイントロステートで行う)
@@ -189,12 +190,6 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 
 	// スクリーンエフェクト生成
 	CScreenEffect::Create(DAMAGE_FLASH_COLOR, DAMAGE_FLASH_FRAME);
-
-	// スコア表示生成
-	CScore::Create(sceneContext.pRenderContext->pTexture->Register(NUMBER_TEXTURE),
-		SCORE_POS,
-		SCORE_SIZE,
-		SCORE_DIGIT);
 
 	// ゲーム設定を保持 (ゲームルールの生成時に、インゲームステートが参照する)
 	const CGameSetting *pSetting = CSceneSetting::SettingCast<CGameSetting>(sceneContext.pSceneSetting);

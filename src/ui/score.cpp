@@ -19,14 +19,10 @@
 namespace
 {
 	constexpr int SCORE_ADD_STEP = 50;		// 1フレームで加算するスコア
+	constexpr int INIT_SCORE = 0;			// 初期スコア
+	const Vector3 INIT_POS = VECTOR3_NULL;		// 初期位置
+	const Vector2 INIT_SIZE = Vector2(50, 65);	// 初期サイズ
 }
-
-//**********************************************************************************
-// *** マクロ定義 ***
-//**********************************************************************************
-const Vector3 INIT_POS = VECTOR3_NULL;		// 初期位置
-const Vector2 INIT_SIZE = Vector2(50, 65);	// 初期サイズ
-constexpr int INIT_SCORE = 0;					// 初期スコア
 
 //==================================================================================
 // --- 生成処理 ---
@@ -144,6 +140,9 @@ HRESULT CScore::Init(const int nIdxTexture, const D3DXVECTOR3 &pos, const D3DXVE
 			return S_FALSE;
 		}
 	}
+
+	// LCDに描画
+	SetRenderTarget(CMRTManager::TARGET::LCD);
 
 	// 初期化結果を返す
 	return S_OK;

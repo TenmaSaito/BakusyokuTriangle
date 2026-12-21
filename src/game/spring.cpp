@@ -15,6 +15,7 @@
 #include "game/stage/stage.h"
 #include "scene/sceneContext.h"
 #include "game/lcd/lcdScreenEffect.h"
+#include "effect/particle.h"
 #include "render/texture.h"
 #include "render/camera/camera.h"
 #include "math/vec3math.h"
@@ -27,6 +28,19 @@
 //**********************************************************************************
 namespace
 {
+	constexpr int SPAWN_FRAME = 90;		// 出現演出の合計フレーム
+	constexpr float SPAWN_LERP_SPD = 1.0f / SPAWN_FRAME;		// プレイヤー出現時の線形補間速度
+
+
+	// 出現時パーティクル
+	const Vector3 PARTICLE_POS_VARIATION = Vector3(100.0f, 0.0f, 100.0f);	// 発生位置のぶれ
+	const Vector3 PARTICLE_MOVE = VECTOR3_ONE * 0.1f;				// 移動量
+	const Vector3 PARTICLE_MOVE_VARIATION = VECTOR3_ONE * 10.0f;	// 移動量のぶれ
+	const Vector2 PARTICLE_SCALE = Vector2(50.0f, 50.0f);		// 大きさ
+	const Color PARTICLE_COLOR = Color(1.0f, 1.0f, 0.7f, 0.5f);	// 色
+	constexpr int PARTICLE_LIFE = 120;			// 体力
+	constexpr int PARTICLE_NUM_PER_FRAME = 60;	// 1フレームの生成数
+
 	constexpr float MIN_BOUNCE_POWER = 0.1f;		// 跳ね返す力の最小値
 	constexpr int BOUNCE_UNCLAMP_FRAME = 5;		// 跳ね返した後、プレイヤーの最大速度制限を解除するフレーム数
 	constexpr int BOUNCE_STAGE_STOP_FRAME = 5;		// 跳ね返した後、ステージの更新(傾き)を止めるフレーム数
@@ -121,6 +135,12 @@ HRESULT CSpring::Init(const Vector3 &pos,
 	HRESULT hr = CObjectX::Init("data/MODEL/balanceball.x", pos, Vec3::VectorToRotation(vec));
 	m_fRadius = GetRadius();		// 半径取得
 
+	// 画面下に配置
+	m_posSpawned = pos;
+	m_posSpawn = m_posSpawned;
+	m_posSpawn.y = m_posSpawned.y - m_fRadius;
+	SetPosition(m_posSpawn);
+
 	// デバッグ処理の生成
 	m_pDebugEntry = std::make_unique<CDebugEntry>(*this);
 	return hr;
@@ -156,6 +176,37 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 		if (pStage == nullptr) return;
 
 		m_pStage = pStage;		// ポインタ保存
+	}
+
+	if (m_nCounterSpawn < SPAWN_FRAME)
+	{ // プレイヤーを下から出現させる
+		if (m_nCounterSpawn == 0)
+		{ // まだ生成していなければパーティクルを生成
+			CParticle::Setting setting = {};
+			setting.pos = m_posSpawned;
+			setting.move = PARTICLE_MOVE;
+			setting.scale = PARTICLE_SCALE;
+			setting.color = PARTICLE_COLOR;
+			setting.nLife = PARTICLE_LIFE;
+			setting.nNumEffectFrame = 3;
+			setting.posVariation = PARTICLE_POS_VARIATION;
+			setting.moveVariation = PARTICLE_MOVE_VARIATION;
+
+			const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
+			CParticle *pParticle = CParticle::Create(setting);
+			pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
+			pParticle->SetParent(pMtxStage);
+			pParticle = CParticle::Create(setting);
+			pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect201.png"));
+			pParticle->SetParent(pMtxStage);
+		}
+
+		Vector3 pos;
+		float fTime = SPAWN_LERP_SPD * m_nCounterSpawn;
+		D3DXVec3Lerp(&pos, &m_posSpawn, &m_posSpawned, fTime);
+		SetPosition(pos);
+		m_nCounterSpawn++;
+		return;
 	}
 
 	Vector3 pos = *GetPosition();
@@ -213,5 +264,22 @@ void CSpring::Update(const ManagerContext::RenderContext &context)
 //==================================================================================
 void CSpring::Draw(const ManagerContext::RenderContext &context)
 {
+	DWORD fillMode;		// 現在のフィルモード
+	DWORD lighting;		// 現在のライティングフラグ
+
+	if (m_nCounterSpawn < SPAWN_FRAME)
+	{ // 出現中はワイヤーフレームで、ライティングをオフにする
+		context.pDevice->GetRenderState(D3DRS_FILLMODE, &fillMode);
+		context.pDevice->GetRenderState(D3DRS_LIGHTING, &lighting);
+		context.pDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_WIREFRAME);
+		context.pDevice->SetRenderState(D3DRS_LIGHTING, FALSE);
+	}
+
 	CObjectX::Draw(context);
+
+	if (m_nCounterSpawn < SPAWN_FRAME)
+	{ // レンダーステートを元に戻す
+		context.pDevice->SetRenderState(D3DRS_LIGHTING, lighting);
+		context.pDevice->SetRenderState(D3DRS_FILLMODE, fillMode);
+	}
 }

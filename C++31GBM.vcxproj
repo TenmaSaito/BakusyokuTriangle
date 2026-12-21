@@ -187,6 +187,7 @@
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">core/pch.h</PrecompiledHeaderFile>
     </ClCompile>
     <ClCompile Include="src\core\resourceManager.cpp" />
+    <ClCompile Include="src\core\defaultScriptLoader.cpp" />
     <ClCompile Include="src\core\script.cpp" />
     <ClCompile Include="src\debug\debug.cpp" />
     <ClCompile Include="src\debug\debugproc.cpp" />
@@ -221,6 +222,13 @@
     <ClCompile Include="src\game\spring.cpp" />
     <ClCompile Include="src\game\stage\field.cpp" />
     <ClCompile Include="src\game\stage\foodBackground.cpp" />
+    <ClCompile Include="src\game\stage\blockHandler\fieldBlockHandler.cpp" />
+    <ClCompile Include="src\game\stage\blockHandler\playerBlockHandler.cpp" />
+    <ClCompile Include="src\game\stage\blockHandler\preloadBlockHandler.cpp" />
+    <ClCompile Include="src\game\stage\blockHandler\scoreBlockHandler.cpp" />
+    <ClCompile Include="src\game\stage\blockHandler\springBlockHandler.cpp" />
+    <ClCompile Include="src\game\stage\blockHandler\timerBlockHandler.cpp" />
+    <ClCompile Include="src\game\stage\blockHandler\wallBlockHandler.cpp" />
     <ClCompile Include="src\game\stage\mapLoader.cpp" />
     <ClCompile Include="src\game\stage\stage.cpp" />
     <ClCompile Include="src\game\stage\wall.cpp" />
@@ -228,6 +236,7 @@
     <ClCompile Include="src\game\state\gameIntroduceCamera.cpp" />
     <ClCompile Include="src\game\state\gameInGame.cpp" />
     <ClCompile Include="src\game\state\gameEnding.cpp" />
+    <ClCompile Include="src\game\state\gameState.cpp" />
     <ClCompile Include="src\input\input.cpp" />
     <ClCompile Include="src\input\inputKeyboard.cpp" />
     <ClCompile Include="src\input\inputMouse.cpp" />
@@ -316,7 +325,9 @@
     <ClInclude Include="include\core\pch.h" />
     <ClInclude Include="include\core\resourceable.h" />
     <ClInclude Include="include\core\resourceManager.h" />
+    <ClInclude Include="include\core\defaultScriptLoader.h" />
     <ClInclude Include="include\core\script.h" />
+    <ClInclude Include="include\core\scriptBlockHandler.h" />
     <ClInclude Include="include\core\singleton.h" />
     <ClInclude Include="include\debug\debugproc.h" />
     <ClInclude Include="include\debug\memdbg.h" />
@@ -343,6 +354,13 @@
     <ClInclude Include="include\game\spring.h" />
     <ClInclude Include="include\game\stage\field.h" />
     <ClInclude Include="include\game\stage\foodBackground.h" />
+    <ClInclude Include="include\game\stage\blockHandler\fieldBlockHandler.h" />
+    <ClInclude Include="include\game\stage\blockHandler\playerBlockHandler.h" />
+    <ClInclude Include="include\game\stage\blockHandler\preloadBlockHandler.h" />
+    <ClInclude Include="include\game\stage\blockHandler\scoreBlockHandler.h" />
+    <ClInclude Include="include\game\stage\blockHandler\springBlockHandler.h" />
+    <ClInclude Include="include\game\stage\blockHandler\timerBlockHandler.h" />
+    <ClInclude Include="include\game\stage\blockHandler\wallBlockHandler.h" />
     <ClInclude Include="include\game\stage\mapLoader.h" />
     <ClInclude Include="include\game\stage\stage.h" />
     <ClInclude Include="include\game\stage\wall.h" />

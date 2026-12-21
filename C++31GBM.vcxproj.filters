@@ -25,6 +25,9 @@
     <Filter Include="include\game\stage">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000008}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\game\stage\blockHandler">
+      <UniqueIdentifier>{74dd4154-a52f-4b92-a495-d17f58b612f9}</UniqueIdentifier>
+    </Filter>
     <Filter Include="include\input">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000009}</UniqueIdentifier>
     </Filter>
@@ -90,6 +93,9 @@
     </Filter>
     <Filter Include="src\game\stage">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-00000000001d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\stage\blockHandler">
+      <UniqueIdentifier>{d87e3571-9cb5-4cf5-a876-e6abc163ddff}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\input">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-00000000001e}</UniqueIdentifier>
@@ -210,6 +216,27 @@
     <ClCompile Include="src\game\stage\foodBackground.cpp">
       <Filter>src\game\stage</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\fieldBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\playerBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\preloadBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\scoreBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\springBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\timerBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\wallBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\stage\mapLoader.cpp">
       <Filter>src\game\stage</Filter>
     </ClCompile>
@@ -229,6 +256,9 @@
       <Filter>src\game\state</Filter>
     </ClCompile>
     <ClCompile Include="src\game\state\gameEnding.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\state\gameState.cpp">
       <Filter>src\game\state</Filter>
     </ClCompile>
     <ClCompile Include="src\input\input.cpp">
@@ -411,6 +441,9 @@
     <ClCompile Include="src\core\resourceManager.cpp">
       <Filter>src\core</Filter>
     </ClCompile>
+    <ClCompile Include="src\core\defaultScriptLoader.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
     <ClCompile Include="src\core\script.cpp">
       <Filter>src\core</Filter>
     </ClCompile>
@@ -559,6 +592,27 @@
     </ClInclude>
     <ClInclude Include="include\game\stage\foodBackground.h">
       <Filter>include\game\stage</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\fieldBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\playerBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\preloadBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\scoreBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\springBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\timerBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\wallBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
     </ClInclude>
     <ClInclude Include="include\game\stage\mapLoader.h">
       <Filter>include\game\stage</Filter>
@@ -791,7 +845,13 @@
     <ClInclude Include="include\util\stringUtil.h">
       <Filter>include\util</Filter>
     </ClInclude>
+    <ClInclude Include="include\core\defaultScriptLoader.h">
+      <Filter>include\core</Filter>
+    </ClInclude>
     <ClInclude Include="include\core\script.h">
+      <Filter>include\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\core\scriptBlockHandler.h">
       <Filter>include\core</Filter>
     </ClInclude>
     <ClInclude Include="include\render\camera\cameraTransition.h">

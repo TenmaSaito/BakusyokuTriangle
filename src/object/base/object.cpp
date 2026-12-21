@@ -21,8 +21,8 @@ CObject::CObject(const int nPriority)
 	// 自身をリストに追加
 	AddList();
 
-	// 総数増加
-	m_nNumAll++;
+	m_nNumAll++;			// 総数増加
+	m_bEnable = true;		// 有効フラグを立てる
 }
 
 //==================================================================================
@@ -127,8 +127,8 @@ void CObject::UpdateAll(const ManagerContext::RenderContext &context)
 			if (pObject->m_type == TYPE::NONE) __debugbreak();
 #endif
 #endif
-			// オブジェクトの更新 (生きている場合のみ)
-			if (pObject->IsDeath() == false)
+			// オブジェクトの更新 (生きている&&有効)
+			if (pObject->IsDeath() == false && pObject->IsEnable())
 			{
 				pObject->Update(context);
 				pObject->m_nCounterFrame++;		// フレームカウント増加
@@ -156,8 +156,13 @@ void CObject::DrawAll(const ManagerContext::RenderContext &context, const CMRTMa
 		{ // nullptrになるまで繰り返す
 			CObject* pObjectNext = pObject->m_pNext;	// 次のオブジェクトへのポインタ
 
-			// オブジェクトの描画 (生きている場合かつターゲットが同一な場合のみ)
-			if (pObject->m_target == target && pObject->IsDeath() == false) pObject->Draw(context);
+			// オブジェクトの描画 (生きている&&有効&&ターゲットが同一)
+			if (pObject->m_target == target
+				&& pObject->IsDeath() == false
+				&& pObject->IsEnable())
+			{
+				pObject->Draw(context);
+			}
 
 			pObject = pObjectNext;		// ポインタを次のオブジェクトへのポインタに変更
 		}
@@ -266,7 +271,9 @@ CObject *CObject::FindAnyObjectByType(const int nPriority, const TYPE type)
 		CObject *pObjectNext = pObject->GetNext();		// 次のオブジェクトへのポインタ
 
 		// タイプが同じだった場合、ループ終了
-		if (pObject->GetType() == type) break;
+		if (pObject->GetType() == type
+			&& pObject->IsEnable()
+			&& pObject->IsDeath() == false) break;
 
 		pObject = pObjectNext;		// ポインタを進める
 	}
@@ -312,7 +319,9 @@ std::vector<CObject*> CObject::FindObjectsByType(const int nPriority, const TYPE
 		CObject *pObjectNext = pObject->GetNext();		// 次のオブジェクトへのポインタ
 
 		// タイプが同じだった場合、ポインタを追加
-		if (pObject->GetType() == type) vpObject.push_back(pObject);
+		if (pObject->GetType() == type &&
+			pObject->IsEnable()
+			&& pObject->IsDeath() == false) vpObject.push_back(pObject);
 
 		pObject = pObjectNext;		// ポインタを進める
 	}
