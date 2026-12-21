@@ -78,6 +78,7 @@ public:
 		LCD_SCREENEFFECT,	// LCD用エフェクト
 		LCD_BOOK,			// LCD用の本
 		LCD_DASHEDLINE,		// LCD用点線
+		LCD_PUSHNOTIFICATION,	// LCD用プッシュ通知
 		MAX
 	};
 

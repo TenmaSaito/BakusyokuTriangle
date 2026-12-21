@@ -8,7 +8,7 @@
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
-#include "game/lcd/book.h"
+#include "lcd/book.h"
 #include "core/serviceLocator.h"
 #include "core/manager.h"
 #include "render/texture.h"

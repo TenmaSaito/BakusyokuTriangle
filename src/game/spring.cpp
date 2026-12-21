@@ -14,7 +14,7 @@
 #include "game/player/player.h"
 #include "game/stage/stage.h"
 #include "scene/sceneContext.h"
-#include "game/lcd/lcdScreenEffect.h"
+#include "lcd/lcdScreenEffect.h"
 #include "effect/particle.h"
 #include "render/texture.h"
 #include "render/camera/camera.h"

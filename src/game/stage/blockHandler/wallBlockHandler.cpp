@@ -11,7 +11,7 @@
 #include "util/stringUtil.h"
 #include "render/texture.h"
 #include "game/stage/wall.h"
-#include "game/lcd/lcdSideWall.h"
+#include "lcd/lcdSideWall.h"
 
 //**********************************************************************************
 // *** ’è”éŒ¾ ***

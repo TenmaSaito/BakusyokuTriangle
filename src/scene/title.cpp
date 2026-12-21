@@ -21,7 +21,7 @@
 #include "game/stage/foodBackground.h"
 #include "game/stage/mapLoader.h"
 #include "game/state/gameIntroduceCamera.h"
-#include "game/lcd/lcdBackground.h"
+#include "lcd/lcdBackground.h"
 #include "sound/sound.h"
 #include "util/util.h"
 

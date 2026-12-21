@@ -1,90 +1,85 @@
 //==================================================================================
 // 
-// LCD用エフェクトクラスのソースファイル [lcdScreenEffect.cpp]
+// LCD側面の壁クラスのソースファイル [lcdSideWall.cpp]
 // Author : TENMA SAITO
 // 
 //==================================================================================
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
-#include "game/lcd/lcdScreenEffect.h"
-#include "core/serviceLocator.h"
-#include "scene/sceneContext.h"
-#include "render/texture.h"
+#include "lcd/lcdSideWall.h"
+#include "game/item/mealManager.h"
+#include "game/item/item.h"
 #include "util/util.h"
+
+//**********************************************************************************
+// *** 定数宣言 ***
+//**********************************************************************************
+namespace
+{
+	constexpr float SCROLL_SPD = 0.025f;		// スクロール速度
+}
 
 //==================================================================================
 // --- 生成処理 ---
 //==================================================================================
-CLcdScreenEffect *CLcdScreenEffect::Create(const Vector3 &pos,
-	const Vector2 &size, 
-	const int nLife,
-	const float fSpeed)
+CLcdSideWall *CLcdSideWall::Create(const Vector3 &pos,
+	const Vector3 &rot,
+	const Vector2 &size,
+	const int nBlock)
 {
-	return Util::Create<CLcdScreenEffect>(pos, size, nLife, fSpeed);
+	return Util::Create<CLcdSideWall>(pos, rot, size, nBlock);
 }
 
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
-CLcdScreenEffect::CLcdScreenEffect(const int nPriority)
+CLcdSideWall::CLcdSideWall()
 { // タイプ指定
-	SetType(TYPE::LCD_SCREENEFFECT);
+	SetType(TYPE::LCD_SIDEWALL);
 }
 
 //==================================================================================
 // --- デストラクタ ---
 //==================================================================================
-CLcdScreenEffect::~CLcdScreenEffect()
+CLcdSideWall::~CLcdSideWall()
 {
 }
 
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
-HRESULT CLcdScreenEffect::Init(const Vector3 &pos,
+HRESULT CLcdSideWall::Init(const Vector3 &pos,
+	const Vector3 &rot,
 	const Vector2 &size,
-	const int nLife,
-	const float fSpeed)
+	const int nBlock)
 { // 親クラスの初期化
-	HRESULT hr = CObject2DLcd::Init(pos, size);
-
-	m_sizeDef = size;		// サイズ保存
-	m_nLife = nLife;		// 寿命保存
-	m_fSpeed = fSpeed;		// 速度保存
-	m_fCosFrame = HALF_PI / m_nLife;		// 一フレーム当たりの増加値計算
-	return hr;
+	m_nBlock = nBlock;
+	for (int nCntUV = 0; nCntUV < DEFAULT_VERTEX_NUM; nCntUV++) m_aUV[nCntUV] = Vector2(nBlock - (nBlock * ((nCntUV + 1) % 2)), nCntUV / 2);
+	return CWall::Init(pos, rot, size);
 }
 
 //==================================================================================
 // --- 終了処理 ---
 //==================================================================================
-void CLcdScreenEffect::Uninit(void)
-{ // 親クラスの終了
-	CObject2D::Uninit();
+void CLcdSideWall::Uninit(void)
+{ // 親クラスの終了処理
+	CWall::Uninit();
 }
 
 //==================================================================================
 // --- 更新処理 ---
 //==================================================================================
-void CLcdScreenEffect::Update(const ManagerContext::RenderContext &context)
-{
-	float fCosValue = cosf(m_fCosFrame * GetCounterFrame());		// コサインの値
-
-	// サイズを縮小し、透明する
-	SetSize(m_sizeDef * (1.0f + (m_fSpeed * GetCounterFrame())));
-	SetAlpha(fCosValue);
-
-	if (GetCounterFrame() + 1 >= m_nLife)
-	{ // 寿命になったら終了
-		Uninit();
-	}
+void CLcdSideWall::Update(const ManagerContext::RenderContext &context)
+{ // UV座標更新
+	for (auto &uv : m_aUV) uv.x += SCROLL_SPD;
+	SetUV(m_aUV);
 }
 
 //==================================================================================
 // --- 描画処理 ---
 //==================================================================================
-void CLcdScreenEffect::Draw(const ManagerContext::RenderContext &context)
-{ // 親クラスの描画
-	CObject2DLcd::Draw(context);
+void CLcdSideWall::Draw(const ManagerContext::RenderContext &context)
+{ // 親クラスの描画処理
+	CWall::Draw(context);
 }

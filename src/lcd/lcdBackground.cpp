@@ -1,85 +1,73 @@
 //==================================================================================
 // 
-// LCD側面の壁クラスのソースファイル [lcdSideWall.cpp]
+// LCD用背景クラスのソースファイル [lcdBackground.cpp]
 // Author : TENMA SAITO
+// Date   : 2026/12/14
 // 
 //==================================================================================
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
-#include "game/lcd/lcdSideWall.h"
-#include "game/item/mealManager.h"
-#include "game/item/item.h"
+#include "lcd/lcdBackground.h"
+#include "core/serviceLocator.h"
+#include "render/texture.h"
 #include "util/util.h"
 
-//**********************************************************************************
-// *** 定数宣言 ***
-//**********************************************************************************
-namespace
-{
-	constexpr float SCROLL_SPD = 0.025f;		// スクロール速度
-}
-
 //==================================================================================
-// --- 生成処理 ---
+// --- 生成処理 (テクスチャ指定) ---
 //==================================================================================
-CLcdSideWall *CLcdSideWall::Create(const Vector3 &pos,
-	const Vector3 &rot,
-	const Vector2 &size,
-	const int nBlock)
+CLcdBackground *CLcdBackground::Create(std::string_view texturePath)
 {
-	return Util::Create<CLcdSideWall>(pos, rot, size, nBlock);
+	return Util::Create<CLcdBackground>(texturePath);
 }
 
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
-CLcdSideWall::CLcdSideWall()
-{ // タイプ指定
-	SetType(TYPE::LCD_SIDEWALL);
+CLcdBackground::CLcdBackground(const int nPriority) : CObject2DLcd(nPriority)
+{
 }
 
 //==================================================================================
 // --- デストラクタ ---
 //==================================================================================
-CLcdSideWall::~CLcdSideWall()
+CLcdBackground::~CLcdBackground()
 {
 }
 
 //==================================================================================
-// --- 初期化処理 ---
+// --- 初期化処理 (テクスチャ指定) ---
 //==================================================================================
-HRESULT CLcdSideWall::Init(const Vector3 &pos,
-	const Vector3 &rot,
-	const Vector2 &size,
-	const int nBlock)
-{ // 親クラスの初期化
-	m_nBlock = nBlock;
-	for (int nCntUV = 0; nCntUV < DEFAULT_VERTEX_NUM; nCntUV++) m_aUV[nCntUV] = Vector2(nBlock - (nBlock * ((nCntUV + 1) % 2)), nCntUV / 2);
-	return CWall::Init(pos, rot, size);
+HRESULT CLcdBackground::Init(std::string_view texturePath)
+{ // 画面中央を基準に、LCD全体を覆うサイズで親クラスを初期化
+	HRESULT hr = CObject2DLcd::Init(Vector3(SCREEN_SIZE.x * 0.5f, SCREEN_SIZE.y * 0.5f, 0.0f), SCREEN_SIZE);
+	if (SUCCEEDED(hr))
+	{ // 初期化成功時、テクスチャを紐づけ
+		BindTexture(CServiceLocator::GetTexture()->Register(texturePath));
+	}
+	return hr;
 }
 
 //==================================================================================
 // --- 終了処理 ---
 //==================================================================================
-void CLcdSideWall::Uninit(void)
-{ // 親クラスの終了処理
-	CWall::Uninit();
+void CLcdBackground::Uninit(void)
+{ // 親クラスの終了
+	CObject2DLcd::Uninit();
 }
 
 //==================================================================================
 // --- 更新処理 ---
 //==================================================================================
-void CLcdSideWall::Update(const ManagerContext::RenderContext &context)
-{ // UV座標更新
-	for (auto &uv : m_aUV) uv.x += SCROLL_SPD;
-	SetUV(m_aUV);
+void CLcdBackground::Update(const ManagerContext::RenderContext &context)
+{ // 親クラスの更新
+	CObject2DLcd::Update(context);
 }
 
 //==================================================================================
 // --- 描画処理 ---
 //==================================================================================
-void CLcdSideWall::Draw(const ManagerContext::RenderContext &context)
-{ // 親クラスの描画処理
-	CWall::Draw(context);
+void CLcdBackground::Draw(const ManagerContext::RenderContext &context)
+{ // 親クラスの描画
+	CObject2DLcd::Draw(context);
 }

@@ -148,10 +148,10 @@
     <Filter Include="src\game\rule">
       <UniqueIdentifier>{9ef3753a-5e7e-4907-8de9-aba324cdc905}</UniqueIdentifier>
     </Filter>
-    <Filter Include="include\game\lcd">
+    <Filter Include="include\lcd">
       <UniqueIdentifier>{18605e6c-a054-45e0-806a-a40d420fe647}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src\game\lcd">
+    <Filter Include="src\lcd">
       <UniqueIdentifier>{e4ae8174-c4bf-45a4-9305-0fe3516b2da6}</UniqueIdentifier>
     </Filter>
     <Filter Include="include\game\state">
@@ -543,23 +543,26 @@
     <ClCompile Include="src\render\multiRenderingManager.cpp">
       <Filter>src\render</Filter>
     </ClCompile>
-    <ClCompile Include="src\game\lcd\cursor.cpp">
-      <Filter>src\game\lcd</Filter>
+    <ClCompile Include="src\lcd\cursor.cpp">
+      <Filter>src\lcd</Filter>
     </ClCompile>
-    <ClCompile Include="src\game\lcd\book.cpp">
-      <Filter>src\game\lcd</Filter>
+    <ClCompile Include="src\lcd\book.cpp">
+      <Filter>src\lcd</Filter>
     </ClCompile>
-    <ClCompile Include="src\game\lcd\lcdBackground.cpp">
-      <Filter>src\game\lcd</Filter>
+    <ClCompile Include="src\lcd\lcdBackground.cpp">
+      <Filter>src\lcd</Filter>
     </ClCompile>
-    <ClCompile Include="src\game\lcd\dashedLine.cpp">
-      <Filter>src\game\lcd</Filter>
+    <ClCompile Include="src\lcd\dashedLine.cpp">
+      <Filter>src\lcd</Filter>
     </ClCompile>
-    <ClCompile Include="src\game\lcd\lcdScreenEffect.cpp">
-      <Filter>src\game\lcd</Filter>
+    <ClCompile Include="src\lcd\pushNotification.cpp">
+      <Filter>src\lcd</Filter>
     </ClCompile>
-    <ClCompile Include="src\game\lcd\lcdSideWall.cpp">
-      <Filter>src\game\lcd</Filter>
+    <ClCompile Include="src\lcd\lcdScreenEffect.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\lcdSideWall.cpp">
+      <Filter>src\lcd</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -977,23 +980,26 @@
     <ClInclude Include="include\render\multiRenderingManager.h">
       <Filter>include\render</Filter>
     </ClInclude>
-    <ClInclude Include="include\game\lcd\cursor.h">
-      <Filter>include\game\lcd</Filter>
+    <ClInclude Include="include\lcd\cursor.h">
+      <Filter>include\lcd</Filter>
     </ClInclude>
-    <ClInclude Include="include\game\lcd\book.h">
-      <Filter>include\game\lcd</Filter>
+    <ClInclude Include="include\lcd\book.h">
+      <Filter>include\lcd</Filter>
     </ClInclude>
-    <ClInclude Include="include\game\lcd\lcdBackground.h">
-      <Filter>include\game\lcd</Filter>
+    <ClInclude Include="include\lcd\lcdBackground.h">
+      <Filter>include\lcd</Filter>
     </ClInclude>
-    <ClInclude Include="include\game\lcd\dashedLine.h">
-      <Filter>include\game\lcd</Filter>
+    <ClInclude Include="include\lcd\dashedLine.h">
+      <Filter>include\lcd</Filter>
     </ClInclude>
-    <ClInclude Include="include\game\lcd\lcdScreenEffect.h">
-      <Filter>include\game\lcd</Filter>
+    <ClInclude Include="include\lcd\pushNotification.h">
+      <Filter>include\lcd</Filter>
     </ClInclude>
-    <ClInclude Include="include\game\lcd\lcdSideWall.h">
-      <Filter>include\game\lcd</Filter>
+    <ClInclude Include="include\lcd\lcdScreenEffect.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\lcdSideWall.h">
+      <Filter>include\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\debug\debug.h">
       <Filter>include\debug</Filter>

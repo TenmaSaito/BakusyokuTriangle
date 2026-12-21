@@ -8,7 +8,7 @@
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
-#include "game/lcd/cursor.h"
+#include "lcd/cursor.h"
 #include "game/player/player.h"
 #include "game/item/mealManager.h"
 #include "game/item/item.h"
@@ -16,7 +16,7 @@
 #include "render/texture.h"
 #include "math/vec2math.h"
 #include "math/vec3math.h"
-#include "game/lcd/dashedLine.h"
+#include "lcd/dashedLine.h"
 #include "util/util.h"
 
 //**********************************************************************************

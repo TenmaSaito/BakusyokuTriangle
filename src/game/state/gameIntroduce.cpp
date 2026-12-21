@@ -15,7 +15,7 @@
 #include "game/player/player.h"
 #include "game/stage/stage.h"
 #include "game/spring.h"
-#include "game/lcd/book.h"
+#include "lcd/book.h"
 #include "scene/game.h"
 
 //**********************************************************************************

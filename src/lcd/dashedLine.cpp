@@ -8,7 +8,7 @@
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
-#include "game/lcd/dashedLine.h"
+#include "lcd/dashedLine.h"
 #include "core/serviceLocator.h"
 #include "render/texture.h"
 #include "math/vec3math.h"

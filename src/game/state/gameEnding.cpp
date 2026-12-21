@@ -11,7 +11,7 @@
 #include "game/state/gameEnding.h"
 #include "game/item/mealManager.h"
 #include "game/player/player.h"
-#include "game/lcd/book.h"
+#include "lcd/book.h"
 #include "game/stage/stage.h"
 #include "game/spring.h"
 #include "render/camera/cameraTransition.h"

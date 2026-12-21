@@ -8,7 +8,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/item/eatingDirector.h"
-#include "game/lcd/lcdSideWall.h"
+#include "lcd/lcdSideWall.h"
 #include "game/player/player.h"
 #include "game/stage/stage.h"
 #include "core/serviceLocator.h"

@@ -30,7 +30,7 @@
 #include "object/3d/objectBillboard3D.h"
 #include "game/player/speechBubble.h"
 #include "object/shadowSt.h"
-#include "game/lcd/lcdScreenEffect.h"
+#include "lcd/lcdScreenEffect.h"
 #include "effect/particle.h"
 #include "ui/pause.h"
 #include <bitset>

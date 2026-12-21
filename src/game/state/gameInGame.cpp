@@ -12,7 +12,7 @@
 #include "ui/score.h"
 #include "scene/gameSetting.h"
 #include "game/stage/stage.h"
-#include "game/lcd/cursor.h"
+#include "lcd/cursor.h"
 #include "game/item/mealManager.h"
 #include "game/player/player.h"
 #include "game/state/gameEnding.h"
@@ -24,8 +24,8 @@
 #include "render/texture.h"
 #include "ui/timer.h"
 #include "game/state/inGameUILoader.h"
-#include "game/lcd/cursor.h"
-#include "game/lcd/dashedLine.h"
+#include "lcd/cursor.h"
+#include "lcd/dashedLine.h"
 
 //**********************************************************************************
 // *** ’è”éŒ¾ ***
