@@ -39,6 +39,7 @@ namespace
 	constexpr std::string_view RANK_UNIT_TEXTURE = "data/TEXTURE/rank.png";		// 「位」文字のテクスチャ
 	const Vector2 RANK_UNIT_SIZE = Vector2(60.0f, 80.0f);			// 「位」文字の表示サイズ
 	const Color BACKGROUND_COLOR = Color(1.0f, 1.0f, 1.0f, 0.5f);	// 背景の色
+	const Vector3 CAMERA_POS_V = Vector3(0.0f, 1086.4f, -0.1f);		// カメラの視点
 }
 
 //==================================================================================
@@ -101,8 +102,8 @@ void CRanking::Draw(const ManagerContext::SceneContext &sceneContext)
 // --- 開始時処理 ---
 //==================================================================================
 void CRanking::Start(const ManagerContext::SceneContext &sceneContext)
-{ // カメラ設置
-	GetCameraHolder()->Add(CCamera::Create(VECTOR3_ONE, VECTOR3_NULL));
+{ // カメラを設置 (タイトルと同じ位置)
+	GetCameraHolder()->Add(CCamera::Create(CAMERA_POS_V, VECTOR3_NULL));
 
 	CObject2D::Info info = {};
 
