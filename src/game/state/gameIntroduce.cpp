@@ -14,6 +14,7 @@
 #include "game/state/gameIntroduceCamera.h"
 #include "game/player/player.h"
 #include "game/stage/stage.h"
+#include "game/spring.h"
 #include "game/lcd/book.h"
 #include "scene/game.h"
 
@@ -58,7 +59,8 @@ void CGameIntroduce::OnUpdate(CGame *pGame)
 	CCamera *pPlayerCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER));			// プレイヤーカメラ
 	CCamera *pFieldCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD));			// フィールドカメラ
 	CCamera *pIntroduceCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::INTRODUCE));	// イントロ用カメラ
-	CPlayer *pPlayer = GetPlayer(pGame);		// プレイヤー
+	CPlayer *pPlayer = GetPlayer(pGame);					// プレイヤー
+	std::span<CSpring*> vpSpring = GetSprings(pGame);		// バネ配列
 
 	if (m_nCounterFrame < BOOK_SCALING_FRAME)
 	{ // 本のサイズを徐々に拡大させる
@@ -84,6 +86,10 @@ void CGameIntroduce::OnUpdate(CGame *pGame)
 		else if (pPlayer->IsEnable() == false)
 		{ // プレイヤーがまだ無効だったら、有効にする
 			pPlayer->SetEnable(true);
+			for (CSpring *pSpring : vpSpring)
+			{ // バネがまだ無効な場合、有効にする
+				if (pSpring != nullptr) pSpring->SetEnable(true);
+			}
 		}
 		else if (m_nCounterAlphaFrame < BOOK_ALPHA_DECREASE_FRAME 
 			&& pFocus == pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD)))
