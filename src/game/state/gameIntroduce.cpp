@@ -91,13 +91,13 @@ void CGameIntroduce::OnUpdate(CGame *pGame)
 				if (pSpring != nullptr) pSpring->SetEnable(true);
 			}
 		}
-		else if (m_nCounterAlphaFrame < BOOK_ALPHA_DECREASE_FRAME 
+		else if (m_nCounterAlphaFrame <= BOOK_ALPHA_DECREASE_FRAME 
 			&& pFocus == pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD)))
 		{ // 本のα値を徐々に減らす
 			m_pBook->SetAlpha(1.0f - (BOOK_ALPHA_DECREASE_PER_FRAME * m_nCounterAlphaFrame));
 			m_nCounterAlphaFrame++;
 		}
-		else if (m_nCounterAlphaFrame >= BOOK_ALPHA_DECREASE_FRAME
+		else if (m_nCounterAlphaFrame > BOOK_ALPHA_DECREASE_FRAME
 			&& m_bWasTransitionToPlayer == false)
 		{ // プレイヤーカメラへ遷移
 			CCameraTransition::Create(pHolder, pFieldCam, pPlayerCam, CAMERA_TRANSITION_FIELD_TO_PLAYER);
