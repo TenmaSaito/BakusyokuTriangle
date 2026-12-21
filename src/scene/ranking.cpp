@@ -8,6 +8,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "scene/ranking.h"
+#include "scene/rankingSetting.h"
 #include "object/2d/object2D.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
@@ -18,7 +19,10 @@
 #include "render/camera/camera.h"
 #include "network/rankingClient.h"
 #include "ui/score.h"
+#include "game/stage/mapLoader.h"
 #include "game/stage/foodBackground.h"
+#include "lcd/lcdBackground.h"
+#include "ranking/state/rankingConnecting.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -69,7 +73,8 @@ HRESULT CRanking::Init(const ManagerContext::SceneContext &sceneContext)
 // --- 終了処理 ---
 //==================================================================================
 void CRanking::Uninit(void)
-{
+{ // 現在のステートを終了
+	m_stateMachine.Exit(this);
 }
 
 //==================================================================================
@@ -80,6 +85,9 @@ void CRanking::Update(const ManagerContext::SceneContext &sceneContext)
 	CManager *pManager = CManager::GetInstance();
 	CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();
 	CJoypad *pJoypad = CServiceLocator::GetJoypad();
+
+	// ステートの更新
+	m_stateMachine.Update(this);
 
 	if ((pKeyboard->GetTrigger(DIK_RETURN)
 		|| pJoypad->GetTrigger(CJoypad::KEY::A)
@@ -105,22 +113,24 @@ void CRanking::Start(const ManagerContext::SceneContext &sceneContext)
 { // カメラを設置 (タイトルと同じ位置)
 	GetCameraHolder()->Add(CCamera::Create(CAMERA_POS_V, VECTOR3_NULL));
 
-	CObject2D::Info info = {};
+	// マップ読み込み
+	auto pMapLoader = std::make_unique<CMapLoader>(sceneContext.pRenderContext->pTexture);		// マップ読み込みインスタンス
+	pMapLoader->Load("data/SCRIPT/title_system.ini");
 
-	info.pos = SCREEN_MIDDLE;
-	info.size = SCREEN_SIZE;
+	// ランキング設定を保持
+	const CRankingSetting *pSetting = CSceneSetting::SettingCast<CRankingSetting>(sceneContext.pSceneSetting);
+	if (pSetting != nullptr) m_pRankingSetting = std::make_unique<CRankingSetting>(*pSetting);
 
-	// 白半透明背景生成
-	CObject2D::Create(info)->SetColor(BACKGROUND_COLOR);
-
-	// バックの食べ物出現
-	CFoodBackground::Create();
-
-	// ランキングを表示
-	CreateRanking(sceneContext);
+	// タブレット画面の背景関連作成
+	CLcdBackground::Create("")->SetColor(COLOR_ONE);
+	CObject2DLcd::Create(Vector3(SCREEN_MIDDLE.x, 25.0f, 0.0f),
+		Vector2(SCREEN_SIZE.x, 50.0f))->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/status_aria.png"));
 
 	// BGM再生
 	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_RESULT);
+
+	// 接続中ステートを開始 (ランキング設定を参照するため、設定の保持後に行う)
+	m_stateMachine.ChangeState(std::make_unique<CRankingConnecting>());
 }
 
 //==================================================================================
@@ -152,13 +162,13 @@ void CRanking::CreateRanking(const ManagerContext::SceneContext &sceneContext)
 			nCntRank + 1);
 
 		// 「位」の文字を生成 (Object2Dは中心座標で配置)
-		CObject2D::Info rankUnit = {};
+		CObject2DLcd::Info rankUnit = {};
 		rankUnit.pos = Vector3(fLeft + RANK_SIZE.x + RANK_UNIT_SIZE.x * 0.5f,
 			fPosY + RANK_UNIT_SIZE.y * 0.5f,
 			0.0f);
 		rankUnit.size = RANK_UNIT_SIZE;
 		rankUnit.texturePath = RANK_UNIT_TEXTURE;
-		CObject2D::Create(rankUnit);
+		CObject2DLcd::Create(rankUnit);
 
 		// スコアを生成
 		CScore::Create(nIdxTexture,

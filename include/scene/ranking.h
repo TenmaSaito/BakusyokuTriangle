@@ -11,6 +11,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "scene/scene.h"
+#include "core/stateMachine.h"
 
 //**********************************************************************************
 // *** 前方宣言 ***
@@ -40,6 +41,7 @@ private:
 	void CreateRanking(const ManagerContext::SceneContext &sceneContext);
 
 	std::unique_ptr<CRankingSetting> m_pRankingSetting;		// ランキング設定
+	CStateMachine<CRanking> m_stateMachine;		// ランキングの進行ステート
 	int m_nRank = 0;		// ランキングの順位
 };
 #endif
