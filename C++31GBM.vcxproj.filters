@@ -255,6 +255,9 @@
     <ClCompile Include="src\game\state\gameInGame.cpp">
       <Filter>src\game\state</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\state\inGameUILoader.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\state\gameEnding.cpp">
       <Filter>src\game\state</Filter>
     </ClCompile>
@@ -633,6 +636,9 @@
       <Filter>include\game\state</Filter>
     </ClInclude>
     <ClInclude Include="include\game\state\gameInGame.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\inGameUILoader.h">
       <Filter>include\game\state</Filter>
     </ClInclude>
     <ClInclude Include="include\game\state\gameEnding.h">
