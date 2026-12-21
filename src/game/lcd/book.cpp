@@ -144,3 +144,11 @@ void CBook::Close(void)
 	m_state = STATE::CLOSE;
 	m_nStartFrame = GetCounterFrame();
 }
+
+//==================================================================================
+// --- åüçıèàóù ---
+//==================================================================================
+CBook *CBook::Find(void)
+{
+	return FindAnyObjectByType<CBook>(CObject2DLcd::GetDefaultPriority());
+}

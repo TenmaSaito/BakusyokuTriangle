@@ -41,6 +41,7 @@ public:
 	void Open(void);
 	void Close(void);
 	STATE GetState(void) const { return m_state; }
+	static CBook *Find(void);
 
 private:
 	STATE m_state = STATE::NONE;	// èÛë‘
