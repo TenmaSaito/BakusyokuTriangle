@@ -13,6 +13,7 @@
 //**********************************************************************************
 #include "scene/scene.h"
 #include "core/stateMachine.h"
+#include "object/base/observer.h"
 #include "game/rule/gamerule.h"
 
 //**********************************************************************************
@@ -21,11 +22,12 @@
 class CGameSetting;
 class CPlayer;
 class CStage;
+class CSpring;
 
 //**********************************************************************************
 // *** ゲームクラス ***
 //**********************************************************************************
-class CGame : public CSceneBase<CGame, CScene::MODE::GAME>
+class CGame : public CSceneBase<CGame, CScene::MODE::GAME>, public IObserver
 {
 	friend CGameRule;			// ゲームルールがゲームの内部を参照できるように
 	friend class CGameState;			// ゲームステートが参照できるように
@@ -47,6 +49,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::SceneContext &sceneContext) override;
 	void Draw(const ManagerContext::SceneContext &sceneContext) override;
+	void Notified(const CObject *pSender, std::string_view message, const std::any &args = {}) override;
 	const CGameSetting *GetGameSetting(void) const { return m_pGameSetting.get(); }
 
 private:
@@ -57,7 +60,8 @@ private:
 	std::unique_ptr<CGameSetting> m_pGameSetting;	// ゲーム設定
 	CStateMachine<CGame> m_stateMachine;		// ゲームの進行ステート
 	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
-	CPlayer *m_pPlayer = nullptr;		// プレイヤーへのポインタ
-	CStage *m_pStage = nullptr;			// ステージへのポインタ
+	CPlayer *m_pPlayer = nullptr;		// プレイヤー
+	CStage *m_pStage = nullptr;			// ステージ
+	std::vector<CSpring*> m_vpSpring;	// バネ
 };
 #endif

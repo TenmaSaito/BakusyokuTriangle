@@ -29,6 +29,7 @@
 #include "game/state/gameInGame.h"
 #include "game/state/gameIntroduce.h"
 #include "game/state/gameIntroduceCamera.h"
+#include "game/spring.h"
 #include "effect/screenEffect.h"
 #include "render/texture.h"
 #include "render/camera/camera.h"
@@ -168,6 +169,19 @@ void CGame::Draw(const ManagerContext::SceneContext &sceneContext)
 }
 
 //==================================================================================
+// --- 通知処理 ---
+//==================================================================================
+void CGame::Notified(const CObject *pSender, std::string_view message, const std::any &args)
+{ // 死亡メッセージではなければスキップ
+	if (CObject::IsDeathMessage(message) == false) return;
+
+	// 死んだ方のポインタをnull初期化
+	if (m_pPlayer == pSender) m_pPlayer = nullptr;
+	else if (m_pStage == pSender) m_pStage = nullptr;
+	else std::erase(m_vpSpring, pSender);
+}
+
+//==================================================================================
 // --- 開始時処理 ---
 //==================================================================================
 HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
@@ -181,11 +195,26 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 
 	m_pPlayer = CPlayer::Find();		// プレイヤーを取得
 	if (m_pPlayer != nullptr)
-	{ // 取得に成功していれば、プレイヤーを無効にする
+	{ // 取得に成功していれば、プレイヤーを無効にし監視登録
 		m_pPlayer->SetEnable(false);
+		m_pPlayer->AddObserver(this);
 	}
 
 	m_pStage = CStage::Find();		// ステージを取得
+	if (m_pStage != nullptr)
+	{ // 取得に成功していれば、監視登録
+		m_pStage->AddObserver(this);
+	}
+
+	m_vpSpring = CObject::FindObjectsByType<CSpring>(CSpring::GetDefaultPriority());
+	for (CSpring *pSpring : m_vpSpring)
+	{ 
+		if (pSpring != nullptr)
+		{ // 取得に成功していれば、監視登録 + 無効化
+			pSpring->AddObserver(this);
+			pSpring->SetEnable(false);
+		}
+	}
 
 	// プレイヤーカメラを設置してフォーカス
 	CPlayerCamera *pCamPlayer = pCameraHolder->Add(CPlayerCamera::Create(m_pPlayer));
