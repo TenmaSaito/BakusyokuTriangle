@@ -110,10 +110,11 @@ HRESULT CMealManager::Init(std::string_view sPath,
 // --- 終了処理 ---
 //==================================================================================
 void CMealManager::Uninit(void)
-{ // 残っているアイテムから監視を解除 (解放後に通知が来るのを防ぐ)
+{ // 残っているアイテムから監視を解除し終了 (解放後に通知が来るのを防ぐ)
 	for (auto &items : m_vItems)
 	{
 		items.second->RemoveObserver(this);
+		items.second->Uninit();
 	}
 	m_vItems.clear();
 
