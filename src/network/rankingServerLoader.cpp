@@ -24,3 +24,17 @@ CRankingServerLoader::CRankingServerLoader(std::unique_ptr<CRankingClient> &rpRa
 CRankingServerLoader::~CRankingServerLoader()
 {
 }
+
+//==================================================================================
+// --- 読み込み処理 ---
+//==================================================================================
+HRESULT CRankingServerLoader::Load(std::string_view path)
+{ // スクリプト読み込み
+	HRESULT hr = CDefaultScriptLoader::Load(path);
+	if (FAILED(hr) || m_rpRankingClient == nullptr)
+	{ // 読み込みか生成に失敗
+		return E_FAIL;
+	}
+
+	return S_OK;
+}

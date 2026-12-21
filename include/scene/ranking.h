@@ -12,6 +12,7 @@
 //**********************************************************************************
 #include "scene/scene.h"
 #include "core/stateMachine.h"
+#include "network/protocol_ranking.h"
 
 //**********************************************************************************
 // *** 前方宣言 ***
@@ -41,7 +42,8 @@ private:
 	void CreateRanking(const ManagerContext::SceneContext &sceneContext);
 
 	std::unique_ptr<CRankingSetting> m_pRankingSetting;		// ランキング設定
-	CStateMachine<CRanking> m_stateMachine;		// ランキングの進行ステート
+	CStateMachine<CRanking> m_stateMachine;			// ランキングの進行ステート
+	std::array<int, MAX_RANKING> m_aScore = {};		// 各順位のスコア
 	int m_nRank = 0;		// ランキングの順位
 };
 #endif

@@ -26,3 +26,19 @@ int CRankingState::GetRank(CRanking *pRanking) const
 {
 	return pRanking->m_nRank;
 }
+
+//==================================================================================
+// --- 各順位のスコア設定処理 ---
+//==================================================================================
+void CRankingState::SetScore(CRanking *pRanking, std::span<int, MAX_RANKING> aRanking)
+{
+	std::copy(pRanking->m_aScore.begin(), pRanking->m_aScore.end(), aRanking.begin());
+}
+
+//==================================================================================
+// --- 各順位のスコア取得処理 ---
+//==================================================================================
+std::span<const int, MAX_RANKING> CRankingState::GetScore(CRanking *pRanking) const
+{
+	return pRanking->m_aScore;
+}

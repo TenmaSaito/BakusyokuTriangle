@@ -12,6 +12,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "core/state.h"
+#include "network/protocol_ranking.h"
 
 //**********************************************************************************
 // *** 前方宣言 ***
@@ -36,5 +37,7 @@ public:
 
 	void SetRank(CRanking *pRanking, const int nRank);
 	int GetRank(CRanking *pRanking) const;
+	void SetScore(CRanking *pRanking, std::span<int, MAX_RANKING> aRanking);
+	std::span<const int, MAX_RANKING> GetScore(CRanking *pRanking) const;
 };
 #endif

@@ -14,6 +14,11 @@
 #include "ranking/state/rankingState.h"
 
 //**********************************************************************************
+// *** 前方宣言 ***
+//**********************************************************************************
+class CScore;
+
+//**********************************************************************************
 // *** ランキングの接続成功処理クラス ***
 //**********************************************************************************
 class CRankingConnectSuccess : public CRankingState
@@ -22,5 +27,9 @@ protected:
 	void OnEnter(CRanking *pRanking) override;
 	void OnUpdate(CRanking *pRanking) override;
 	void OnExit(CRanking *pRanking) override;
+
+private:
+	CScore *m_pUserScore = nullptr;			// ユーザーの順位のスコア
+	int m_nCounterFrame = 0;				// フレームカウント
 };
 #endif

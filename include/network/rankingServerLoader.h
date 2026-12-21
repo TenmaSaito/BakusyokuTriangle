@@ -24,6 +24,7 @@ public:
 	CRankingServerLoader(std::unique_ptr<CRankingClient> &rpRankingClient);
 	~CRankingServerLoader() override;
 
+	HRESULT Load(std::string_view path) override;
 private:
 	std::unique_ptr<CRankingClient> &m_rpRankingClient;		// 生成先のランキングクライアント
 };
