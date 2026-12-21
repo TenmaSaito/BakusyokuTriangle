@@ -20,15 +20,15 @@ namespace
 {
 	constexpr std::string_view NOTIFY_TEXTUREPATH[static_cast<int>(CPushNotification::NOTIFY::MAX)] =		// 各通知のテクスチャパス
 	{
-		"data/TEXTURE/tablet/WaitForServerConnect.png",		// 接続中
-		"data/TEXTURE/tablet/SuccessForConnected.png",		// 接続成功
-		"data/TEXTURE/tablet/ErrorForUnconnected.png"		// 接続失敗
+		"data/TEXTURE/tablet/notify/WaitForServerConnect.png",		// 接続中
+		"data/TEXTURE/tablet/notify/SuccessForConnected.png",		// 接続成功
+		"data/TEXTURE/tablet/notify/ErrorForUnconnected.png"		// 接続失敗
 	};
 
-	constexpr int NOTIFY_WAIT_FRAME = 60;			// 通知が待機するフレーム
-	constexpr int NOTIFY_MOVE_FRAME = 45;			// 通知が移動する合計フレーム
+	constexpr int NOTIFY_WAIT_FRAME = 90;			// 通知が待機するフレーム
+	constexpr int NOTIFY_MOVE_FRAME = 20;			// 通知が移動する合計フレーム
 	constexpr float NOTIFY_MOVE_PER_FRAME = 1.0f / NOTIFY_MOVE_FRAME;			// 1フレームに増減する割合
-	constexpr float POS_DOWN_LENGTH = 100.0f;		// 下に下がる大きさ
+	constexpr float POS_DOWN_LENGTH = 200.0f;		// 下に下がる大きさ
 }
 
 //==================================================================================
@@ -60,6 +60,7 @@ CPushNotification::~CPushNotification()
 HRESULT CPushNotification::Init(const NOTIFY notify, const Vector3 &pos, const Vector2 &size)
 { // 親クラスの初期化
 	HRESULT hr = CObject2DLcd::Init(pos, size);
+	m_posSpawn = pos;
 
 	// タイプ別でテクスチャを指定
 	BindTexture(CServiceLocator::GetTexture()->Register(NOTIFY_TEXTUREPATH[static_cast<int>(notify)]));
