@@ -19,6 +19,7 @@
 class CGame;
 class CPlayer;
 class CStage;
+class CSpring;
 
 //**********************************************************************************
 // *** ゲームステートの基底クラス ***
@@ -39,5 +40,6 @@ public:
 protected:
 	CPlayer *GetPlayer(CGame *pGame);
 	CStage *GetStage(CGame *pGame);
+	std::span<CSpring*> GetSprings(CGame *pGame);
 };
 #endif
