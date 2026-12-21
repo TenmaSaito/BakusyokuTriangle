@@ -41,7 +41,7 @@
 namespace
 {
 	constexpr int SPAWN_FRAME = 90;		// 出現演出の合計フレーム
-	constexpr float PLAYER_SPAWN_LERP_SPD = 1.0f / SPAWN_FRAME;		// プレイヤー出現時の線形補間速度
+	constexpr float SPAWN_LERP_SPD = 1.0f / SPAWN_FRAME;		// プレイヤー出現時の線形補間速度
 	constexpr float RESIST_POW = 0.75f;				// 摩擦
 	constexpr float ANGLE_DEST_ACCELE = 0.1f;		// 目標角度への移動速度
 	constexpr float VALUE_ROT = 0.005f;				// 回転速度
@@ -524,7 +524,7 @@ void CPlayer::UpdateSpawn(void)
 	}
 
 	Vector3 pos;
-	float fTime = PLAYER_SPAWN_LERP_SPD * m_nCounterSpawn;
+	float fTime = SPAWN_LERP_SPD * m_nCounterSpawn;
 	D3DXVec3Lerp(&pos, &m_posSpawn, &m_posSpawned, fTime);
 	SetPosition(pos);
 	m_nCounterSpawn++;
@@ -562,7 +562,7 @@ void CPlayer::UpdateDespawn(void)
 	}
 
 	Vector3 pos;
-	float fTime = PLAYER_SPAWN_LERP_SPD * m_nCounterSpawn;
+	float fTime = SPAWN_LERP_SPD * m_nCounterSpawn;
 	D3DXVec3Lerp(&pos, &m_posSpawned, &m_posSpawn, fTime);
 	SetPosition(pos);
 	
