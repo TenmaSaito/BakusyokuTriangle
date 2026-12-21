@@ -38,13 +38,18 @@ namespace
 void CGameEnding::OnEnter(CGame *pGame)
 {
 	CCameraHolder *pHolder = pGame->GetCameraHolder();		// カメラホルダー
-	CCamera *pFocus = pHolder->GetFocus();					// フォーカス中のカメラ
 	CCamera *pPlayerCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER));			// プレイヤーカメラ
 	CCamera *pFieldCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD));			// フィールドカメラ
+	CStage *pStage = GetStage(pGame);			// ステージ
 
 	if (CMealManager *pMealManager = CObject::FindAnyObjectByType<CMealManager>(CMealManager::GetDefaultPriority()))
 	{ // 食べ物関連の処理を終了
 		pMealManager->Uninit();
+	}
+
+	if (pStage)
+	{ // ステージをリセット
+		pStage->Reset();
 	}
 
 	// カメラをフィールドカメラに遷移
@@ -110,7 +115,7 @@ void CGameEnding::OnUpdate(CGame *pGame)
 
 			// 縮小し終わったら、ゲームを終了する
 			m_nCounterReductionFrame++;
-			if (m_nCounterReductionFrame >= BOOK_REDUCTION_FRAME)
+			if (m_nCounterReductionFrame > BOOK_REDUCTION_FRAME)
 			{ // 画面を遷移させる
 				CManager::GetInstance()->SetMode(CScene::MODE::RANKING);
 			}
