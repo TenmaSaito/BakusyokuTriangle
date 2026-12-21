@@ -32,7 +32,7 @@ int CRankingState::GetRank(CRanking *pRanking) const
 //==================================================================================
 void CRankingState::SetScore(CRanking *pRanking, std::span<int, MAX_RANKING> aRanking)
 {
-	std::copy(pRanking->m_aScore.begin(), pRanking->m_aScore.end(), aRanking.begin());
+	std::copy(aRanking.begin(), aRanking.end(), pRanking->m_aScore.begin());
 }
 
 //==================================================================================
