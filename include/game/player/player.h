@@ -45,16 +45,19 @@ public:
 	const Vector3 *GetMove(void) const { return &m_move; }
 	void Eat(void);
 	void Freeze(const int nFrame);
+	void Despawn(void);
+	bool IsDespawn(void) const { return m_bDespawn; }
 
 	static constexpr int GetDefaultPriority(void) { return PLAYER_PRIORITY; }	// 既定の優先順位を取得
 	static CPlayer *Find(void);	// シーン上のインスタンスを検索
 
 private:
+	void UpdateSpawn(void);
+	void UpdateDespawn(void);
+
 	class CDebugEntry;		// デバッグ処理クラス (定義はソースファイル)
 
 	static constexpr int PLAYER_PRIORITY = DEFAULT_OBJX_PRIORITY;		// プレイヤーの優先順位
-
-	void StatusChange(void);
 
 	CStage *m_pStage = nullptr;			// ステージへのポインタ
 	CShadowSt *m_pShadowSt = nullptr;	// ステンシルシャドウへのポインタ
@@ -75,6 +78,7 @@ private:
 	int m_nFrameUnclamp = 0;		// 回転速度が矯正されないフレーム数
 	int m_nFrameFreeze = 0;			// 更新を行わないフレーム数
 	int m_nCounterSpawn = 0;		// 出現演出用カウント
+	bool m_bDespawn = false;		// デスポーンフラグ
 	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
 };
 #endif

@@ -240,40 +240,18 @@ void CPlayer::Update(const ManagerContext::RenderContext &context)
 		return;
 	}
 
+	
 	if (m_nCounterSpawn < SPAWN_FRAME)
-	{ // プレイヤーを下から出現させる
-		if (m_nCounterSpawn == 0)
-		{ // まだ生成していなければパーティクルを生成
-			CParticle::Setting setting = {};
-			setting.pos = m_posSpawned;
-			setting.move = PARTICLE_MOVE;
-			setting.scale = PARTICLE_SCALE;
-			setting.color = PARTICLE_COLOR;
-			setting.nLife = PARTICLE_LIFE;
-			setting.nNumEffectFrame = 3;
-			setting.posVariation = PARTICLE_POS_VARIATION;
-			setting.moveVariation = PARTICLE_MOVE_VARIATION;
-
-			const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
-			CParticle *pParticle = CParticle::Create(setting);
-			pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
-			pParticle->SetParent(pMtxStage);
-			pParticle = CParticle::Create(setting);
-			pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect201.png"));
-			pParticle->SetParent(pMtxStage);
+	{ 
+		if (m_bDespawn == false)
+		{ // プレイヤーを下から出現させる
+			UpdateSpawn();
 		}
-
-		Vector3 pos;
-		float fTime = PLAYER_SPAWN_LERP_SPD * m_nCounterSpawn;
-		D3DXVec3Lerp(&pos, &m_posSpawn, &m_posSpawned, fTime);
-		SetPosition(pos);
-		m_pShadowSt->SetDisp(false);
-		m_nCounterSpawn++;
+		else
+		{ // プレイヤーを下に消滅させる
+			UpdateDespawn();
+		}
 		return;
-	}
-	else
-	{ // プレイヤーの影を出す
-		m_pShadowSt->SetDisp(true);
 	}
 
 	if (m_pStage == nullptr)
@@ -517,30 +495,87 @@ void CPlayer::Freeze(const int nFrame)
 }
 
 //==================================================================================
-// --- ステータス変更処理 ---
+// --- 消滅開始処理 ---
 //==================================================================================
-void CPlayer::StatusChange(void)
+void CPlayer::Despawn(void)
 {
-	CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();		// キーボードへのポインタ
-	const int nRepeatWait = DEBUG_REPEAT_WAIT;		// リピートの待機時間
+	m_bDespawn = true; 
+	m_nCounterSpawn = 0;
+}
 
-	// 拡大倍率
-	if (pKeyboard->GetRepeat(DIK_1, nRepeatWait, DEBUG_REPEAT_INTERVAL))
-	{ // 1を押したとき
-		m_fScaling += DEBUG_SCALE_STEP;
-	}
-	else if (pKeyboard->GetRepeat(DIK_2, nRepeatWait, DEBUG_REPEAT_INTERVAL))
-	{ // 2を押したとき
-		m_fScaling -= DEBUG_SCALE_STEP;
+//==================================================================================
+// --- 出現処理 ---
+//==================================================================================
+void CPlayer::UpdateSpawn(void)
+{
+	if (m_nCounterSpawn == 0)
+	{ // まだ生成していなければパーティクルを生成
+		CParticle::Setting setting = {};
+		setting.pos = m_posSpawned;
+		setting.move = PARTICLE_MOVE;
+		setting.scale = PARTICLE_SCALE;
+		setting.color = PARTICLE_COLOR;
+		setting.nLife = PARTICLE_LIFE;
+		setting.nNumEffectFrame = 3;
+		setting.posVariation = PARTICLE_POS_VARIATION;
+		setting.moveVariation = PARTICLE_MOVE_VARIATION;
+
+		const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
+		CParticle *pParticle = CParticle::Create(setting);
+		pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
+		pParticle->SetParent(pMtxStage);
+		pParticle = CParticle::Create(setting);
+		pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect201.png"));
+		pParticle->SetParent(pMtxStage);
+		m_pShadowSt->SetDisp(false);
 	}
 
-	// 回転速度
-	if (pKeyboard->GetRepeat(DIK_Y, nRepeatWait, DEBUG_REPEAT_INTERVAL))
-	{ // Yを押したとき
-		m_fRotSpeed += DEBUG_ROT_SPEED_STEP;
+	Vector3 pos;
+	float fTime = PLAYER_SPAWN_LERP_SPD * m_nCounterSpawn;
+	D3DXVec3Lerp(&pos, &m_posSpawn, &m_posSpawned, fTime);
+	SetPosition(pos);
+	m_nCounterSpawn++;
+	if (m_nCounterSpawn >= SPAWN_FRAME)
+	{ // プレイヤーの影を出す
+		m_pShadowSt->SetDisp(true);
 	}
-	else if (pKeyboard->GetRepeat(DIK_N, nRepeatWait, DEBUG_REPEAT_INTERVAL))
-	{ // Nを押したとき
-		m_fRotSpeed -= DEBUG_ROT_SPEED_STEP;
+}
+
+//==================================================================================
+// --- 消滅処理 ---
+//==================================================================================
+void CPlayer::UpdateDespawn(void)
+{
+	if (m_nCounterSpawn == 0)
+	{ // まだ生成していなければパーティクルを生成
+		CParticle::Setting setting = {};
+		setting.pos = m_posSpawned;
+		setting.move = PARTICLE_MOVE;
+		setting.scale = PARTICLE_SCALE;
+		setting.color = PARTICLE_COLOR;
+		setting.nLife = PARTICLE_LIFE;
+		setting.nNumEffectFrame = 3;
+		setting.posVariation = PARTICLE_POS_VARIATION;
+		setting.moveVariation = PARTICLE_MOVE_VARIATION;
+
+		const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
+		CParticle *pParticle = CParticle::Create(setting);
+		pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
+		pParticle->SetParent(pMtxStage);
+		pParticle = CParticle::Create(setting);
+		pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect201.png"));
+		pParticle->SetParent(pMtxStage);
+		m_pShadowSt->SetDisp(false);
+	}
+
+	Vector3 pos;
+	float fTime = PLAYER_SPAWN_LERP_SPD * m_nCounterSpawn;
+	D3DXVec3Lerp(&pos, &m_posSpawned, &m_posSpawn, fTime);
+	SetPosition(pos);
+	
+	m_nCounterSpawn++;
+	if (m_nCounterSpawn >= SPAWN_FRAME)
+	{ // プレイヤーを消す
+		Uninit();
 	}
 }
