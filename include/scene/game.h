@@ -20,6 +20,7 @@
 //**********************************************************************************
 class CGameSetting;
 class CPlayer;
+class CStage;
 
 //**********************************************************************************
 // *** ゲームクラス ***
@@ -57,5 +58,6 @@ private:
 	CStateMachine<CGame> m_stateMachine;		// ゲームの進行ステート
 	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
 	CPlayer *m_pPlayer = nullptr;		// プレイヤーへのポインタ
+	CStage *m_pStage = nullptr;			// ステージへのポインタ
 };
 #endif

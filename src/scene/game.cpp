@@ -23,6 +23,7 @@
 #include "game/player/player.h"
 #include "game/lcd/book.h"
 #include "game/player/playerCamera.h"
+#include "game/stage/stage.h"
 #include "game/stage/mapLoader.h"
 #include "game/stage/foodBackground.h"
 #include "game/state/gameInGame.h"
@@ -132,6 +133,7 @@ void CGame::Update(const ManagerContext::SceneContext &sceneContext)
 
 	// ステートの更新
 	m_stateMachine.Update(this);
+	return;
 
 	CTimer *pTimer = CTimer::Find();		// タイマー (インゲームに入るまでは生成されていない)
 	if (pTimer != nullptr
@@ -182,6 +184,8 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 	{ // 取得に成功していれば、プレイヤーを無効にする
 		m_pPlayer->SetEnable(false);
 	}
+
+	m_pStage = CStage::Find();		// ステージを取得
 
 	// プレイヤーカメラを設置してフォーカス
 	CPlayerCamera *pCamPlayer = pCameraHolder->Add(CPlayerCamera::Create(m_pPlayer));
