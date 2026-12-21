@@ -13,10 +13,18 @@
 #include "scene/scene.h"
 
 //**********************************************************************************
+// *** 前方宣言 ***
+//**********************************************************************************
+class CRankingSetting;
+class CRankingState;
+
+//**********************************************************************************
 // *** ランキングクラス ***
 //**********************************************************************************
 class CRanking : public CSceneBase<CRanking, CScene::MODE::RANKING>
 {
+	friend CRankingState;
+
 public:
 	CRanking();
 	~CRanking();
@@ -25,9 +33,13 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::SceneContext &sceneContext) override;
 	void Draw(const ManagerContext::SceneContext &sceneContext) override;
+	const CRankingSetting *GetRankingSetting(void) const { return m_pRankingSetting.get(); }
 
 private:
 	void Start(const ManagerContext::SceneContext &sceneContext);
 	void CreateRanking(const ManagerContext::SceneContext &sceneContext);
+
+	std::unique_ptr<CRankingSetting> m_pRankingSetting;		// ランキング設定
+	int m_nRank = 0;		// ランキングの順位
 };
 #endif
