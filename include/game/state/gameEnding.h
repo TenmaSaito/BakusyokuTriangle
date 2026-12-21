@@ -29,7 +29,9 @@ protected:
 	void OnExit(CGame *pGame) override;
 
 private:
-	int m_nCounterAlphaFrame = 0;	// α値減少用フレームカウント
+	int m_nCounterAlphaFrame = 0;			// α値減少用フレームカウント
+	int m_nCounterReductionFrame = 0;		// 縮小用フレームカウント
 	CBook *m_pBook = nullptr;		// 本
+	bool m_bWasBookClosed = false;	// 既に本を閉じたか
 };
 #endif
