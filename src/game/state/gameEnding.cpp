@@ -18,6 +18,9 @@
 #include "render/camera/cameraShot.h"
 #include "core/manager.h"
 #include "scene/game.h"
+#include "scene/ranking.h"
+#include "scene/rankingSetting.h"
+#include "ui/score.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -129,8 +132,16 @@ void CGameEnding::OnUpdate(CGame *pGame)
 			// 縮小し終わったら、ゲームを終了する
 			m_nCounterReductionFrame++;
 			if (m_nCounterReductionFrame > BOOK_REDUCTION_FRAME)
-			{ // 画面を遷移させる
-				CManager::GetInstance()->SetMode(CScene::MODE::RANKING);
+			{ // ステートを終了
+				CScore *pScore = CScore::Find();		// スコア表示
+				auto pSetting = std::make_unique<CRankingSetting>();		// ランキングの設定
+				if (pScore != nullptr)
+				{ // 送信するスコアを取得
+					pSetting->m_nScore = pScore->GetScore();
+				}
+
+				// モードをランキングに遷移
+				CManager::GetInstance()->SetMode(CScene::MODE::RANKING, std::move(pSetting));
 			}
 		}
 	}
