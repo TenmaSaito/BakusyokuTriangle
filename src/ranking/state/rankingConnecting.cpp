@@ -34,7 +34,7 @@ void CRankingConnecting::OnEnter(CRanking *pRanking)
 { // Ú‘±’†‚Ì’Ê’m‚ğ¶¬
 	CPushNotification::Create(CPushNotification::NOTIFY::CONNECTING,
 		Vector3(SCREEN_MIDDLE.x, -80.0f, 0.0f),
-		Vector2(800.0f, 160.0f),
+		Vector2(850.0f, 160.0f),
 		220.0f);
 
 	// Ú‘±’†‚ÍƒV[ƒ“‚ğØ‚è‘Ö‚¦‚ç‚ê‚È‚¢‚æ‚¤‚É‚·‚é
