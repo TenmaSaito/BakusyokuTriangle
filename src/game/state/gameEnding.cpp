@@ -15,6 +15,7 @@
 #include "game/stage/stage.h"
 #include "game/spring.h"
 #include "render/camera/cameraTransition.h"
+#include "render/camera/cameraShot.h"
 #include "core/manager.h"
 #include "scene/game.h"
 
@@ -50,6 +51,18 @@ void CGameEnding::OnEnter(CGame *pGame)
 	if (pStage)
 	{ // ステージをリセット
 		pStage->Reset();
+	}
+
+	auto vpTrans = CObject::FindObjectsByType<CCameraTransition>(CCameraTransition::GetDefaultPriority());
+	for (auto pTrans : vpTrans)
+	{ // 現存するカメラ遷移を終了
+		pTrans->Uninit();
+	}
+
+	auto vpShot = CObject::FindObjectsByType<CCameraShot>(CCameraShot::GetDefaultPriority());
+	for (auto pShot : vpShot)
+	{ // 現存するカメラ遷移を終了
+		pShot->Uninit();
 	}
 
 	// カメラをフィールドカメラに遷移
