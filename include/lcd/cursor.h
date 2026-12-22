@@ -27,7 +27,7 @@ class CDashedLine;
 class CCursor : public CObject2DLcd, public IObserver
 {
 public:
-	CCursor(const int nPriority = CObject2D::GetDefaultPriority());
+	CCursor(const int nPriority = CObject2DLcd::GetDefaultPriority());
 	~CCursor();
 
 	static CCursor *Create(const CPlayer *pPlayer, 

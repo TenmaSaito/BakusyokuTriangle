@@ -19,7 +19,7 @@
 class CLcdBackground : public CObject2DLcd
 {
 public:
-	CLcdBackground(const int nPriority = DEFAULT_BG_PRIORITY);
+	CLcdBackground(const int nPriority = LCD_BG_PRIORITY);
 	~CLcdBackground();
 
 	static CLcdBackground *Create(std::string_view texturePath);
@@ -28,6 +28,6 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
-	static constexpr int GetDefaultPriority(void) { return DEFAULT_BG_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
+	static constexpr int GetDefaultPriority(void) { return LCD_BG_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 };
 #endif

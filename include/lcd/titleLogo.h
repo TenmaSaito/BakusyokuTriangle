@@ -19,7 +19,7 @@
 class CTitleLogo : public CObject2DLcd
 {
 public:
-	CTitleLogo(const int nPriority = CObject2D::GetDefaultPriority());
+	CTitleLogo(const int nPriority = CObject2DLcd::GetDefaultPriority());
 	~CTitleLogo();
 
 	static CTitleLogo *Create(const Vector3 &pos, const Vector2 &size, const int nFrame);

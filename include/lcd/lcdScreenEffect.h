@@ -18,7 +18,7 @@
 class CLcdScreenEffect : public CObject2DLcd
 {
 public:
-	CLcdScreenEffect(const int nPriority = DEFAULT_EFFECT_PRIORITY);
+	CLcdScreenEffect(const int nPriority = LCD_OBJ_PRIORITY);
 	~CLcdScreenEffect();
 
 	static CLcdScreenEffect *Create(const Vector3 &pos,
@@ -33,7 +33,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
-	static constexpr int GetDefaultPriority(void) { return DEFAULT_EFFECT_PRIORITY; }	// 既定の優先順位を取得
+	static constexpr int GetDefaultPriority(void) { return LCD_OBJ_PRIORITY; }	// 既定の優先順位を取得
 
 private:
 	Vector2 m_sizeDef = VECTOR2_NULL;		// 出現時のサイズ

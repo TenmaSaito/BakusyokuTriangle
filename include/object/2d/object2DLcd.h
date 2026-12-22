@@ -19,7 +19,7 @@
 class CObject2DLcd : public CObject2D
 {
 public:
-	CObject2DLcd(const int nPriority = CObject2D::GetDefaultPriority());
+	CObject2DLcd(const int nPriority = LCD_OBJ_PRIORITY);
 	~CObject2DLcd();
 
 	static CObject2DLcd *Create(const Vector3 &pos, const Vector2 &size);
@@ -30,5 +30,13 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return LCD_OBJ_PRIORITY; }	// 既定の優先順位を取得
+
+protected:
+	// LCD内の優先順位 (下に行くほど手前に描画)
+	static constexpr int LCD_BG_PRIORITY = DEFAULT_BG_PRIORITY;			// 背景の優先順位
+	static constexpr int LCD_OBJ_PRIORITY = DEFAULT_2DUI_PRIORITY;		// 基本の優先順位
+	static constexpr int LCD_STATUSBAR_PRIORITY = FRONT_2DUI_PRIORITY;	// ステータスバーの優先順位
+	static constexpr int LCD_NOTIFY_PRIORITY = TOP_2DUI_PRIORITY;		// プッシュ通知の優先順位
 };
 #endif

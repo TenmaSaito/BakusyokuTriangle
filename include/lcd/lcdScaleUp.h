@@ -19,7 +19,7 @@
 class CLcdScaleUp : public CObject2DLcd
 {
 public:
-	CLcdScaleUp(const int nPriority = CObject2D::GetDefaultPriority());
+	CLcdScaleUp(const int nPriority = CObject2DLcd::GetDefaultPriority());
 	~CLcdScaleUp();
 
 	static CLcdScaleUp *Create(const Vector3 &pos, const Vector2 &targetSize, const int nFrame);

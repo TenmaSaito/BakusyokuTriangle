@@ -18,7 +18,7 @@
 class CDashedLine : public CObject2DLcd
 {
 public:
-	CDashedLine(const int nPriority = CObject2D::GetDefaultPriority());
+	CDashedLine(const int nPriority = CObject2DLcd::GetDefaultPriority());
 	~CDashedLine();
 
 	static CDashedLine *Create(const Vector3 &start, const Vector3 &end, const Vector2 &oneLineSize);

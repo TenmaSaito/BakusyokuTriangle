@@ -27,7 +27,7 @@ public:
 		MAX
 	};
 
-	CPushNotification(const int nPriority = CObject2D::GetDefaultPriority());
+	CPushNotification(const int nPriority = LCD_NOTIFY_PRIORITY);
 	~CPushNotification();
 
 	static CPushNotification *Create(const NOTIFY notify, 
@@ -42,6 +42,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return LCD_NOTIFY_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 
 private:
 	NOTIFY m_notify = NOTIFY::MAX;		// ’Ê’m‚Ìí—Ş

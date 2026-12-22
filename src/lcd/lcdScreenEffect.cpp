@@ -27,7 +27,7 @@ CLcdScreenEffect *CLcdScreenEffect::Create(const Vector3 &pos,
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
-CLcdScreenEffect::CLcdScreenEffect(const int nPriority)
+CLcdScreenEffect::CLcdScreenEffect(const int nPriority) : CObject2DLcd(nPriority)
 { // タイプ指定
 	SetType(TYPE::LCD_SCREENEFFECT);
 }

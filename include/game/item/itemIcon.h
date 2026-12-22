@@ -20,7 +20,7 @@
 class CItemIcon : public CObject2DLcd
 {
 public:
-	CItemIcon(const int nPriority = CObject2D::GetDefaultPriority());
+	CItemIcon(const int nPriority = CObject2DLcd::GetDefaultPriority());
 	~CItemIcon();
 
 	static CItemIcon *Create(const Vector3 &pos, CItem::TYPE type);

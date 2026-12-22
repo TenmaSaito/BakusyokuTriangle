@@ -145,15 +145,17 @@ protected:
 	static constexpr int DEFAULT_ADD_PRIORITY = 3;		// 加算合成関連の優先順位
 	static constexpr int DEFAULT_SHADOW_PRIORITY = 4;	// 影関連の優先順位
 	static constexpr int DEFAULT_3DUI_PRIORITY = 5;		// 3DUI関連の優先順位
-	static constexpr int DEFAULT_2DUI_PRIORITY = 6;		// 2DUI関連の優先順位
-	static constexpr int FINALLY_PRIORITY = 7;			// 全てのオブジェクトが更新・描画された後の最終優先順位
+	static constexpr int DEFAULT_2DUI_PRIORITY = 6;		// 2DUI関連の優先順位 (基本)
+	static constexpr int FRONT_2DUI_PRIORITY = 7;		// 2DUI関連の優先順位 (手前)
+	static constexpr int TOP_2DUI_PRIORITY = 8;			// 2DUI関連の優先順位 (最前面)
+	static constexpr int FINALLY_PRIORITY = 9;			// 全てのオブジェクトが更新・描画された後の最終優先順位 (描画物は置かない)
 	static constexpr std::string_view NOTIFY_WHEN_DEATH = "Death";			// 死んだ際に通知される文字列
 
 	void Release(void);
 	void SetRenderTarget(const CMRTManager::TARGET target) { m_target = target; }
 
 private:
-	static constexpr int MAX_OBJPRIORITY = 8;			// 優先順位の総数
+	static constexpr int MAX_OBJPRIORITY = FINALLY_PRIORITY + 1;	// 優先順位の総数
 
 	void AddList(void);
 	void RemoveList(void);

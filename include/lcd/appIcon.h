@@ -19,7 +19,7 @@
 class CAppIcon : public CObject2DLcd
 {
 public:
-	CAppIcon(const int nPriority = CObject2D::GetDefaultPriority());
+	CAppIcon(const int nPriority = CObject2DLcd::GetDefaultPriority());
 	~CAppIcon();
 
 	static CAppIcon *Create(const Vector3 &pos, const Vector2 &size);
