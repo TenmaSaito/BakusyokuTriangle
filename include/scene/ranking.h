@@ -45,5 +45,6 @@ private:
 	CStateMachine<CRanking> m_stateMachine;			// ランキングの進行ステート
 	std::array<int, MAX_RANKING> m_aScore = {};		// 各順位のスコア
 	int m_nRank = 0;		// ランキングの順位
+	bool m_bConnecting = false;		// サーバーに接続中か
 };
 #endif

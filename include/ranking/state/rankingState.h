@@ -39,5 +39,6 @@ public:
 	int GetRank(CRanking *pRanking) const;
 	void SetScore(CRanking *pRanking, std::span<int, MAX_RANKING> aRanking);
 	std::span<const int, MAX_RANKING> GetScore(CRanking *pRanking) const;
+	void SetConnecting(CRanking *pRanking, const bool bConnecting);
 };
 #endif

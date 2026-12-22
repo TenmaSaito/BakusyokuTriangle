@@ -42,3 +42,11 @@ std::span<const int, MAX_RANKING> CRankingState::GetScore(CRanking *pRanking) co
 {
 	return pRanking->m_aScore;
 }
+
+//==================================================================================
+// --- Ú‘±’†‚©‚Ç‚¤‚©‚ÌÝ’èˆ— ---
+//==================================================================================
+void CRankingState::SetConnecting(CRanking *pRanking, const bool bConnecting)
+{
+	pRanking->m_bConnecting = bConnecting;
+}

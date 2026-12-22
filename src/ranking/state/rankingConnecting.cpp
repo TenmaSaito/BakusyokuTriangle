@@ -37,6 +37,9 @@ void CRankingConnecting::OnEnter(CRanking *pRanking)
 		Vector2(800.0f, 160.0f),
 		220.0f);
 
+	// 接続中はシーンを切り替えられないようにする
+	SetConnecting(pRanking, true);
+
 	// サーバー接続開始
 	std::thread serverConnection(&CRankingConnecting::TryServerConnection, this, pRanking);
 	m_thServerConnection = std::move(serverConnection);
@@ -69,7 +72,11 @@ void CRankingConnecting::OnUpdate(CRanking *pRanking)
 // --- 接続中の終了処理 ---
 //==================================================================================
 void CRankingConnecting::OnExit(CRanking *pRanking)
-{
+{ // 接続中にシーンが切り替わった場合、スレッドの終了を待機 (待機せずに破棄するとabortするため)
+	if (m_thServerConnection.joinable()) m_thServerConnection.join();
+
+	// シーンを切り替えられるように戻す
+	SetConnecting(pRanking, false);
 }
 
 //==================================================================================
@@ -113,5 +120,6 @@ void CRankingConnecting::TryServerConnection(CRanking *pRanking)
 	// 各値を設定
 	SetRank(pRanking, nRank);
 	SetScore(pRanking, aScore);
+	m_bSuccessConnected.store(true);
 	return;
 }

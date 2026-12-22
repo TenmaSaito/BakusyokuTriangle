@@ -93,10 +93,11 @@ void CRanking::Update(const ManagerContext::SceneContext &sceneContext)
 	if ((pKeyboard->GetTrigger(DIK_RETURN)
 		|| pJoypad->GetTrigger(CJoypad::KEY::A)
 		|| pJoypad->GetTrigger(CJoypad::KEY::START))
-		&& pManager->IsTransition() == false)
-	{ // ‘JˆÚ’†‚Å‚È‚­AEnter‚ª‰Ÿ‚³‚ê‚½‚ç‘JˆÚ
+		&& pManager->IsTransition() == false
+		&& m_bConnecting == false)
+	{ // ‘JˆÚ’†‚Å‚àƒT[ƒo[‚ÉÚ‘±’†‚Å‚à‚È‚­AEnter‚ª‰Ÿ‚³‚ê‚½‚ç‘JˆÚ
 		CServiceLocator::GetSound()->Play(CSound::LABEL::SE_BITE);
-		pManager->SetTransition(MODE::TITLE);
+		pManager->SetMode(MODE::TITLE);
 	}
 }
 
