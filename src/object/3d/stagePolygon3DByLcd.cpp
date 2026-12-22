@@ -22,7 +22,10 @@
 //**********************************************************************************
 namespace
 {
+	constexpr int RISE_FRAME = 60;		// 浮かび上がるまでの時間 (フレーム)
 	constexpr int SINK_FRAME = 60;		// 沈みきるまでの時間 (フレーム)
+	constexpr float WAVE_HEIGHT = 5.0f;	// 上下に揺れる幅
+	constexpr float WAVE_SPEED = 0.04f;	// 上下に揺れる速さ
 
 	// 出現・消滅時パーティクル
 	const Vector3 PARTICLE_MOVE = VECTOR3_ONE * 0.1f;				// 移動量
@@ -69,7 +72,9 @@ HRESULT CStagePolygon3DByLcd::Init(const LCD &lcd,
 { // ステージありきのクラスの為、nullの場合失敗
 	if (pStage == nullptr) return E_FAIL;
 
-	Vector3 pos = Vector3(0.0f, fHeight, 0.0f);	// 3D空間上の座標
+	m_fHeight = fHeight;		// 浮かせる高さを保存
+
+	Vector3 pos = VECTOR3_NULL;					// 3D空間上の座標 (LCDの面から浮かび上がらせる)
 	Vector2 size = VECTOR2_NULL;				// 3D空間上のサイズ
 	const Vector3 &posOnLcd = lcd.pos;					// LCD上の座標
 	const Vector2 &sizeOnLcd = lcd.size;				// LCD上のサイズ
@@ -119,8 +124,16 @@ void CStagePolygon3DByLcd::Update(const ManagerContext::RenderContext &context)
 { // 親クラスの更新
 	CObject3D::Update(context);
 
-	// 消滅中なら沈ませる
-	if (m_bDespawn) UpdateDespawn();
+	if (m_bDespawn)
+	{ // 消滅中なら沈ませる
+		UpdateDespawn();
+		return;
+	}
+
+	// 高さを適用
+	Vector3 pos = *GetPosition();
+	pos.y = CalcHeight();
+	SetPosition(pos);
 }
 
 //==================================================================================
@@ -164,6 +177,22 @@ void CStagePolygon3DByLcd::CreateParticle(CStage *pStage) const
 	pParticle = CParticle::Create(setting);
 	pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect201.png"));
 	pParticle->SetParent(pMtxStage);
+}
+
+//==================================================================================
+// --- 高さの計算処理 ---
+//==================================================================================
+float CStagePolygon3DByLcd::CalcHeight(void) const
+{
+	const int nFrame = GetCounterFrame();		// 生成からのフレーム数
+	if (nFrame < RISE_FRAME)
+	{ // 一定の速さで浮かび上がる
+		const float fTime = static_cast<float>(nFrame) / RISE_FRAME;		// 経過の割合
+		return m_fHeight * fTime;
+	}
+
+	// ゆっくり上下に揺らす
+	return m_fHeight + sinf((nFrame - RISE_FRAME) * WAVE_SPEED) * WAVE_HEIGHT;
 }
 
 //==================================================================================

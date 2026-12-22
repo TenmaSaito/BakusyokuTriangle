@@ -55,9 +55,11 @@ public:
 
 private:
 	void UpdateDespawn(void);
+	float CalcHeight(void) const;
 	void CreateParticle(CStage *pStage) const;
 
 	CObject2DLcd *m_pShadow = nullptr;	// LCD側の影 (終了時に元の表示へ戻す)
+	float m_fHeight = 0.0f;			// 浮かせる高さ
 	float m_fDespawnHeight = 0.0f;	// 消滅開始時の高さ
 	float m_fSinkHeight = 0.0f;		// 沈みきる高さ (LCDの面より下)
 	int m_nCounterDespawn = 0;		// 消滅演出用カウント
