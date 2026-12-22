@@ -281,6 +281,8 @@
     <ClCompile Include="src\object\3d\meshRing.cpp" />
     <ClCompile Include="src\object\3d\number3D.cpp" />
     <ClCompile Include="src\object\3d\object3D.cpp" />
+    <ClCompile Include="src\object\3d\stageNumber3DByLcd.cpp" />
+    <ClCompile Include="src\object\3d\stagePolygon3DByLcd.cpp" />
     <ClCompile Include="src\object\3d\objectBillboard3D.cpp" />
     <ClCompile Include="src\object\3d\objectBillboard3DScaling.cpp" />
     <ClCompile Include="src\object\3d\objectLine.cpp" />
@@ -319,7 +321,9 @@
     <ClCompile Include="src\ui\nextInfo.cpp" />
     <ClCompile Include="src\ui\pause.cpp" />
     <ClCompile Include="src\ui\score.cpp" />
+    <ClCompile Include="src\ui\scoreFloat.cpp" />
     <ClCompile Include="src\ui\timer.cpp" />
+    <ClCompile Include="src\ui\timerFloat.cpp" />
     <ClCompile Include="src\util\filestream.cpp" />
     <ClCompile Include="src\util\stringUtil.cpp" />
     <ClCompile Include="src\util\util.cpp" />
@@ -438,6 +442,8 @@
     <ClInclude Include="include\object\3d\meshRing.h" />
     <ClInclude Include="include\object\3d\number3D.h" />
     <ClInclude Include="include\object\3d\object3D.h" />
+    <ClInclude Include="include\object\3d\stageNumber3DByLcd.h" />
+    <ClInclude Include="include\object\3d\stagePolygon3DByLcd.h" />
     <ClInclude Include="include\object\3d\objectBillboard3D.h" />
     <ClInclude Include="include\object\3d\objectBillboard3DScaling.h" />
     <ClInclude Include="include\object\3d\objectLine.h" />
@@ -480,7 +486,9 @@
     <ClInclude Include="include\ui\nextInfo.h" />
     <ClInclude Include="include\ui\pause.h" />
     <ClInclude Include="include\ui\score.h" />
+    <ClInclude Include="include\ui\scoreFloat.h" />
     <ClInclude Include="include\ui\timer.h" />
+    <ClInclude Include="include\ui\timerFloat.h" />
     <ClInclude Include="include\util\enumUtil.h" />
     <ClInclude Include="include\util\filestream.h" />
     <ClInclude Include="include\util\stringUtil.h" />

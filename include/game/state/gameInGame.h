@@ -18,6 +18,7 @@
 // *** 前方宣言 ***
 //**********************************************************************************
 class CTimer;
+class CStagePolygon3DByLcd;
 
 //**********************************************************************************
 // *** ゲームのインゲーム処理クラス ***
@@ -32,5 +33,6 @@ protected:
 private:
 	std::unique_ptr<CGameRule> m_pRule;		// ゲームルール
 	CTimer *m_pTimer = nullptr;		// タイマー
+	CStagePolygon3DByLcd *m_pKcalFloat = nullptr;	// 浮かび上がるkcal
 };
 #endif

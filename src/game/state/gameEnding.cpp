@@ -73,6 +73,11 @@ void CGameEnding::OnEnter(CGame *pGame)
 
 	// 本を検索
 	m_pBook = CBook::Find();
+
+	if (CScore *pScore = CScore::Find())
+	{ // 送信するスコアを控える (スコア表示は沈みきると破棄されるため、ここで取得)
+		m_nScore = pScore->GetTotalScore();
+	}
 }
 
 //==================================================================================
@@ -133,12 +138,8 @@ void CGameEnding::OnUpdate(CGame *pGame)
 			m_nCounterReductionFrame++;
 			if (m_nCounterReductionFrame > BOOK_REDUCTION_FRAME)
 			{ // ステートを終了
-				CScore *pScore = CScore::Find();		// スコア表示
 				auto pSetting = std::make_unique<CRankingSetting>();		// ランキングの設定
-				if (pScore != nullptr)
-				{ // 送信するスコアを取得
-					pSetting->m_nScore = pScore->GetScore();
-				}
+				pSetting->m_nScore = m_nScore;		// 控えておいたスコアを渡す
 
 				// モードをランキングに遷移
 				CManager::GetInstance()->SetMode(CScene::MODE::RANKING, std::move(pSetting));

@@ -33,5 +33,6 @@ private:
 	int m_nCounterReductionFrame = 0;		// 縮小用フレームカウント
 	CBook *m_pBook = nullptr;		// 本
 	bool m_bWasBookClosed = false;	// 既に本を閉じたか
+	int m_nScore = 0;		// ランキングに送信するスコア
 };
 #endif

@@ -48,6 +48,7 @@ public:
 		NONE = 0,		// 指定無し (アサーション対象)
 		OBJ_2D,		// Object2D
 		OBJ_3D,		// Object3D
+		STAGE_POLYGON_3D_BY_LCD,	// ステージ上のLCDから浮かび上がるポリゴン
 		OBJ_BILLBOARD_3D,	// Object3D[Billboard]
 		OBJ_X,				// ObjectX
 		OBJ_X_AFTERIMAGE,	// ObjectXの残像
@@ -64,6 +65,8 @@ public:
 		ITEM_MANAGER,	// アイテム統括管理
 		ITEM_GENERATOR,	// アイテム生成機
 		SCORE,			// スコア
+		SCORE_FLOAT,	// 浮かび上がるスコア
+		TIMER_FLOAT,	// 浮かび上がるタイマー
 		SCREEN_EFFECT,	// 画面エフェクト (閃光)
 		NEXTINFO,		// 次のアイテムの表示
 		MODEL_PARTICLE,	// モデルパーティクル

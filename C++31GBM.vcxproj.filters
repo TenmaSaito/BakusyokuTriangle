@@ -399,6 +399,12 @@
     <ClCompile Include="src\object\3d\object3D.cpp">
       <Filter>src\object\3d</Filter>
     </ClCompile>
+    <ClCompile Include="src\object\3d\stageNumber3DByLcd.cpp">
+      <Filter>src\object\3d</Filter>
+    </ClCompile>
+    <ClCompile Include="src\object\3d\stagePolygon3DByLcd.cpp">
+      <Filter>src\object\3d</Filter>
+    </ClCompile>
     <ClCompile Include="src\object\3d\objectBillboard3D.cpp">
       <Filter>src\object\3d</Filter>
     </ClCompile>
@@ -492,7 +498,13 @@
     <ClCompile Include="src\ui\score.cpp">
       <Filter>src\ui</Filter>
     </ClCompile>
+    <ClCompile Include="src\ui\scoreFloat.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
     <ClCompile Include="src\ui\timer.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\timerFloat.cpp">
       <Filter>src\ui</Filter>
     </ClCompile>
     <ClCompile Include="src\util\filestream.cpp">
@@ -848,6 +860,12 @@
     <ClInclude Include="include\object\3d\object3D.h">
       <Filter>include\object\3d</Filter>
     </ClInclude>
+    <ClInclude Include="include\object\3d\stageNumber3DByLcd.h">
+      <Filter>include\object\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\object\3d\stagePolygon3DByLcd.h">
+      <Filter>include\object\3d</Filter>
+    </ClInclude>
     <ClInclude Include="include\object\3d\objectBillboard3D.h">
       <Filter>include\object\3d</Filter>
     </ClInclude>
@@ -956,7 +974,13 @@
     <ClInclude Include="include\ui\score.h">
       <Filter>include\ui</Filter>
     </ClInclude>
+    <ClInclude Include="include\ui\scoreFloat.h">
+      <Filter>include\ui</Filter>
+    </ClInclude>
     <ClInclude Include="include\ui\timer.h">
+      <Filter>include\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ui\timerFloat.h">
       <Filter>include\ui</Filter>
     </ClInclude>
     <ClInclude Include="include\util\enumUtil.h">
