@@ -22,6 +22,7 @@
 #include "game/stage/mapLoader.h"
 #include "game/stage/foodBackground.h"
 #include "lcd/lcdBackground.h"
+#include "lcd/statusBar.h"
 #include "ranking/state/rankingConnecting.h"
 
 //**********************************************************************************
@@ -123,7 +124,7 @@ void CRanking::Start(const ManagerContext::SceneContext &sceneContext)
 
 	// タブレット画面の背景関連作成
 	CLcdBackground::Create("")->SetColor(COLOR_ONE);
-	CObject2DLcd::Create(Vector3(SCREEN_MIDDLE.x, 25.0f, 0.0f),
+	CStatusBar::Create(Vector3(SCREEN_MIDDLE.x, 25.0f, 0.0f),
 		Vector2(SCREEN_SIZE.x, 50.0f))->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/status_aria.png"));
 
 	// BGM再生
