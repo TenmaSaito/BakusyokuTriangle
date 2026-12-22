@@ -203,6 +203,10 @@
     <ClCompile Include="src\lcd\pushNotification.cpp" />
     <ClCompile Include="src\lcd\lcdScreenEffect.cpp" />
     <ClCompile Include="src\lcd\lcdSideWall.cpp" />
+    <ClCompile Include="src\lcd\appIcon.cpp" />
+    <ClCompile Include="src\lcd\lcdScaleUp.cpp" />
+    <ClCompile Include="src\lcd\statusBar.cpp" />
+    <ClCompile Include="src\lcd\titleLogo.cpp" />
     <ClCompile Include="src\game\rule\conveyor.cpp" />
     <ClCompile Include="src\game\rule\gamerule.cpp" />
     <ClCompile Include="src\game\rule\pool.cpp" />
@@ -227,6 +231,10 @@
     <ClCompile Include="src\game\stage\blockHandler\playerBlockHandler.cpp" />
     <ClCompile Include="src\game\stage\blockHandler\preloadBlockHandler.cpp" />
     <ClCompile Include="src\game\stage\blockHandler\scoreBlockHandler.cpp" />
+    <ClCompile Include="src\game\stage\blockHandler\lcdBackgroundBlockHandler.cpp" />
+    <ClCompile Include="src\game\stage\blockHandler\appIconBlockHandler.cpp" />
+    <ClCompile Include="src\game\stage\blockHandler\lcdObjectBlockHandler.cpp" />
+    <ClCompile Include="src\game\stage\blockHandler\statusBarBlockHandler.cpp" />
     <ClCompile Include="src\game\stage\blockHandler\springBlockHandler.cpp" />
     <ClCompile Include="src\game\stage\blockHandler\timerBlockHandler.cpp" />
     <ClCompile Include="src\game\stage\blockHandler\wallBlockHandler.cpp" />
@@ -243,6 +251,9 @@
     <ClCompile Include="src\ranking\state\rankingConnectSuccess.cpp" />
     <ClCompile Include="src\ranking\state\rankingConnectFailed.cpp" />
     <ClCompile Include="src\ranking\state\rankingReturnTitle.cpp" />
+    <ClCompile Include="src\title\state\titlePressEnter.cpp" />
+    <ClCompile Include="src\title\state\titleIntroduce.cpp" />
+    <ClCompile Include="src\title\titleUILoader.cpp" />
     <ClCompile Include="src\game\state\gameState.cpp" />
     <ClCompile Include="src\input\input.cpp" />
     <ClCompile Include="src\input\inputKeyboard.cpp" />
@@ -328,6 +339,10 @@
     <ClInclude Include="include\lcd\pushNotification.h" />
     <ClInclude Include="include\lcd\lcdScreenEffect.h" />
     <ClInclude Include="include\lcd\lcdSideWall.h" />
+    <ClInclude Include="include\lcd\appIcon.h" />
+    <ClInclude Include="include\lcd\lcdScaleUp.h" />
+    <ClInclude Include="include\lcd\statusBar.h" />
+    <ClInclude Include="include\lcd\titleLogo.h" />
     <ClInclude Include="include\object\base\observer.h" />
     <ClInclude Include="include\render\multiRenderingManager.h" />
     <ClInclude Include="include\render\renderTarget.h" />
@@ -369,6 +384,10 @@
     <ClInclude Include="include\game\stage\blockHandler\playerBlockHandler.h" />
     <ClInclude Include="include\game\stage\blockHandler\preloadBlockHandler.h" />
     <ClInclude Include="include\game\stage\blockHandler\scoreBlockHandler.h" />
+    <ClInclude Include="include\game\stage\blockHandler\lcdBackgroundBlockHandler.h" />
+    <ClInclude Include="include\game\stage\blockHandler\appIconBlockHandler.h" />
+    <ClInclude Include="include\game\stage\blockHandler\lcdObjectBlockHandler.h" />
+    <ClInclude Include="include\game\stage\blockHandler\statusBarBlockHandler.h" />
     <ClInclude Include="include\game\stage\blockHandler\springBlockHandler.h" />
     <ClInclude Include="include\game\stage\blockHandler\timerBlockHandler.h" />
     <ClInclude Include="include\game\stage\blockHandler\wallBlockHandler.h" />
@@ -386,6 +405,10 @@
     <ClInclude Include="include\ranking\state\rankingConnectSuccess.h" />
     <ClInclude Include="include\ranking\state\rankingConnectFailed.h" />
     <ClInclude Include="include\ranking\state\rankingReturnTitle.h" />
+    <ClInclude Include="include\title\state\titleState.h" />
+    <ClInclude Include="include\title\state\titlePressEnter.h" />
+    <ClInclude Include="include\title\state\titleIntroduce.h" />
+    <ClInclude Include="include\title\titleUILoader.h" />
     <ClInclude Include="include\input\input.h" />
     <ClInclude Include="include\input\inputKeyboard.h" />
     <ClInclude Include="include\input\inputMouse.h" />

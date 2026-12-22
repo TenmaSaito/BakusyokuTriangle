@@ -172,6 +172,18 @@
     <Filter Include="src\ranking\state">
       <UniqueIdentifier>{fc656c06-2370-49c2-bdc8-ff916ecb7537}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\title">
+      <UniqueIdentifier>{3b7e2c41-9a5d-4f18-b6c2-1e8d4a7f9c01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\title\state">
+      <UniqueIdentifier>{5c9a1f72-2d4e-4b83-a1f6-7e3b9d2c8a14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\title">
+      <UniqueIdentifier>{8e2d4b93-6f1a-4c57-9b3e-2a7c5d1f6e28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\title\state">
+      <UniqueIdentifier>{a4f6c8e1-3b2d-4e79-8c1a-5d9f2b7e4c36}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\core\directX.cpp">
@@ -240,6 +252,18 @@
     <ClCompile Include="src\game\stage\blockHandler\scoreBlockHandler.cpp">
       <Filter>src\game\stage\blockHandler</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\lcdBackgroundBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\appIconBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\lcdObjectBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\statusBarBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\stage\blockHandler\springBlockHandler.cpp">
       <Filter>src\game\stage\blockHandler</Filter>
     </ClCompile>
@@ -287,6 +311,15 @@
     </ClCompile>
     <ClCompile Include="src\ranking\state\rankingReturnTitle.cpp">
       <Filter>src\ranking\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\title\state\titlePressEnter.cpp">
+      <Filter>src\title\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\title\state\titleIntroduce.cpp">
+      <Filter>src\title\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\title\titleUILoader.cpp">
+      <Filter>src\title</Filter>
     </ClCompile>
     <ClCompile Include="src\game\state\gameState.cpp">
       <Filter>src\game\state</Filter>
@@ -567,6 +600,18 @@
     <ClCompile Include="src\lcd\lcdSideWall.cpp">
       <Filter>src\lcd</Filter>
     </ClCompile>
+    <ClCompile Include="src\lcd\appIcon.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\lcdScaleUp.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\statusBar.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\titleLogo.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\core\directX.h">
@@ -644,6 +689,18 @@
     <ClInclude Include="include\game\stage\blockHandler\scoreBlockHandler.h">
       <Filter>include\game\stage\blockHandler</Filter>
     </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\lcdBackgroundBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\appIconBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\lcdObjectBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\statusBarBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
     <ClInclude Include="include\game\stage\blockHandler\springBlockHandler.h">
       <Filter>include\game\stage\blockHandler</Filter>
     </ClInclude>
@@ -694,6 +751,18 @@
     </ClInclude>
     <ClInclude Include="include\ranking\state\rankingReturnTitle.h">
       <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\title\state\titleState.h">
+      <Filter>include\title\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\title\state\titlePressEnter.h">
+      <Filter>include\title\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\title\state\titleIntroduce.h">
+      <Filter>include\title\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\title\titleUILoader.h">
+      <Filter>include\title</Filter>
     </ClInclude>
     <ClInclude Include="include\input\input.h">
       <Filter>include\input</Filter>
@@ -1005,6 +1074,18 @@
       <Filter>include\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\lcd\lcdSideWall.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\appIcon.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\lcdScaleUp.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\statusBar.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\titleLogo.h">
       <Filter>include\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\debug\debug.h">

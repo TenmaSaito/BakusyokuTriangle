@@ -79,6 +79,10 @@ public:
 		LCD_BOOK,			// LCD用の本
 		LCD_DASHEDLINE,		// LCD用点線
 		LCD_PUSHNOTIFICATION,	// LCD用プッシュ通知
+		LCD_APPICON,		// LCD用アプリアイコン
+		LCD_SCALEUP,		// LCD用拡大オブジェクト
+		LCD_STATUSBAR,		// LCD用ステータスバー
+		LCD_TITLELOGO,		// LCD用タイトルロゴ
 		MAX
 	};
 
