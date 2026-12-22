@@ -37,7 +37,6 @@ public:
 	// こいつが行うのは、音声の再生やスコア加算の管理
 	// 画面全体に影響する演出の再生
 	void Play(const CEatingRule::EAT_RESULT result,
-		const CItem::TYPE next, 
 		const int nScore);
 	void BindSound(CSound *pSound) { m_pSound = pSound; }
 	void BindScore(CScore *pScore) { m_pScore = pScore; }

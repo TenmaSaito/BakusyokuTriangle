@@ -98,11 +98,6 @@ HRESULT CMealManager::Init(std::string_view sPath,
 	// 最初のウェーブのアイテムを生成
 	SpawnItems(m_pEatingRule->GetSpawnItem());
 
-	// 予告ポリゴンの生成
-	m_pEatingDirector->Play(CEatingRule::EAT_RESULT::INIT,
-		m_pEatingRule->GetNext(),
-		0);
-
 	return S_OK;
 }
 
@@ -152,7 +147,6 @@ void CMealManager::Notified(const CObject *pSender,
 	// 取得結果を判定し、演出担当に渡す
 	const CEatingRule::EAT_RESULT result = m_pEatingRule->OnEat(pItem->GetItemType());
 	m_pEatingDirector->Play(result,
-		m_pEatingRule->GetNext(),
 		m_pEatingRule->GetCurrentScore());
 
 	if (result == CEatingRule::EAT_RESULT::WRONG)

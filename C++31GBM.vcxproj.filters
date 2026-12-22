@@ -609,9 +609,6 @@
     <ClCompile Include="src\lcd\lcdScreenEffect.cpp">
       <Filter>src\lcd</Filter>
     </ClCompile>
-    <ClCompile Include="src\lcd\lcdSideWall.cpp">
-      <Filter>src\lcd</Filter>
-    </ClCompile>
     <ClCompile Include="src\lcd\appIcon.cpp">
       <Filter>src\lcd</Filter>
     </ClCompile>
@@ -1095,9 +1092,6 @@
       <Filter>include\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\lcd\lcdScreenEffect.h">
-      <Filter>include\lcd</Filter>
-    </ClInclude>
-    <ClInclude Include="include\lcd\lcdSideWall.h">
       <Filter>include\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\lcd\appIcon.h">

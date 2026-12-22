@@ -202,7 +202,6 @@
     <ClCompile Include="src\lcd\dashedLine.cpp" />
     <ClCompile Include="src\lcd\pushNotification.cpp" />
     <ClCompile Include="src\lcd\lcdScreenEffect.cpp" />
-    <ClCompile Include="src\lcd\lcdSideWall.cpp" />
     <ClCompile Include="src\lcd\appIcon.cpp" />
     <ClCompile Include="src\lcd\lcdScaleUp.cpp" />
     <ClCompile Include="src\lcd\statusBar.cpp" />
@@ -342,7 +341,6 @@
     <ClInclude Include="include\lcd\dashedLine.h" />
     <ClInclude Include="include\lcd\pushNotification.h" />
     <ClInclude Include="include\lcd\lcdScreenEffect.h" />
-    <ClInclude Include="include\lcd\lcdSideWall.h" />
     <ClInclude Include="include\lcd\appIcon.h" />
     <ClInclude Include="include\lcd\lcdScaleUp.h" />
     <ClInclude Include="include\lcd\statusBar.h" />

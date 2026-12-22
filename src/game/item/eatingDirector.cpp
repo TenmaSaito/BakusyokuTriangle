@@ -8,14 +8,11 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/item/eatingDirector.h"
-#include "lcd/lcdSideWall.h"
 #include "game/player/player.h"
 #include "game/stage/stage.h"
-#include "core/serviceLocator.h"
 #include "effect/screenEffect.h"
 #include "object/2d/object2D.h"
 #include "render/camera/cameraShot.h"
-#include "render/texture.h"
 #include "sound/sound.h"
 #include "ui/nextInfo.h"
 #include "ui/score.h"
@@ -30,12 +27,6 @@ namespace
 	constexpr float FLASH_ALPHA = 0.5f;			// フラッシュの強さ
 	const Color SUCCESS_COL = Color(1.0f, 1.0f, 0.0f, 1.0f);	// 成功時のフラッシュ色
 	const Color FAIL_COL = Color(1.0f, 0.0f, 0.0f, 1.0f);		// 失敗時のフラッシュ色
-	constexpr std::string_view FOOD_TEXPATHS[CItem::GetTypeMax()] =			// 各食べ物のテクスチャパス
-	{
-		"data/TEXTURE/foods/rice.png",			// ご飯
-		"data/TEXTURE/foods/hamburg.png",		// ハンバーグ
-		"data/TEXTURE/foods/miso_soup.png",		// みそ汁
-	};
 }
 
 //==================================================================================
@@ -56,7 +47,6 @@ CEatingDirector::~CEatingDirector()
 // --- 演出の再生 ---
 //==================================================================================
 void CEatingDirector::Play(const CEatingRule::EAT_RESULT result,
-	const CItem::TYPE next,
 	const int nScore)
 {
 	switch (result)
@@ -73,22 +63,9 @@ void CEatingDirector::Play(const CEatingRule::EAT_RESULT result,
 		WaveClear(nScore);
 		break;
 
-	case CEatingRule::EAT_RESULT::INIT:				// 初期化時
-		break;
-
 	default:
 		assert(!"ここを通る筈ありません。列挙型の範囲外です。");
 		return;
-	}
-
-	// 次に取得するアイテムを表示する為、壁を取得しテクスチャを置き換え
-	auto vpLcdSideWall = CObject::FindObjectsByType<CLcdSideWall>(CLcdSideWall::GetDefaultPriority());
-	if (vpLcdSideWall.empty() == true) return;
-
-	CTexture *pTexture = CServiceLocator::GetTexture();
-	for (auto &pLcdSideWall : vpLcdSideWall)
-	{ // テクスチャ置き換え
-		pLcdSideWall->BindTexture(pTexture->Register(FOOD_TEXPATHS[CItem::ConvertToArrayIndex(next)]));
 	}
 }
 

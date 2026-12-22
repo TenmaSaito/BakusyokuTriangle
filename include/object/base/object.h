@@ -55,7 +55,6 @@ public:
 		OBJ_LINE,		// ObjectLine
 		FIELD,			// 床
 		WALL,			// 壁
-		LCD_SIDEWALL,	// LCD画面下部の壁
 		PLAYER,			// プレイヤー
 		SHADOW,			// 影
 		ITEM,			// アイテム

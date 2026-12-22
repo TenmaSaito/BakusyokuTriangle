@@ -43,6 +43,5 @@ private:
 	Vector3 m_pos = VECTOR3_NULL;		// 位置
 	Vector3 m_rot = VECTOR3_NULL;		// 角度
 	Vector2 m_size = VECTOR2_NULL;		// サイズ
-	int m_nBlock = 0;					// 次のアイテムの表示数
 };
 #endif
