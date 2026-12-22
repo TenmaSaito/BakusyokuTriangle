@@ -285,6 +285,9 @@
     <ClCompile Include="src\game\state\gameIntroduce.cpp">
       <Filter>src\game\state</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\state\gameTutorial.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\state\gameIntroduceCamera.cpp">
       <Filter>src\game\state</Filter>
     </ClCompile>
@@ -735,6 +738,9 @@
       <Filter>include\game\state</Filter>
     </ClInclude>
     <ClInclude Include="include\game\state\gameIntroduce.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\gameTutorial.h">
       <Filter>include\game\state</Filter>
     </ClInclude>
     <ClInclude Include="include\game\state\gameIntroduceCamera.h">

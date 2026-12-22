@@ -242,6 +242,7 @@
     <ClCompile Include="src\game\stage\stage.cpp" />
     <ClCompile Include="src\game\stage\wall.cpp" />
     <ClCompile Include="src\game\state\gameIntroduce.cpp" />
+    <ClCompile Include="src\game\state\gameTutorial.cpp" />
     <ClCompile Include="src\game\state\gameIntroduceCamera.cpp" />
     <ClCompile Include="src\game\state\gameInGame.cpp" />
     <ClCompile Include="src\game\state\inGameUILoader.cpp" />
@@ -400,6 +401,7 @@
     <ClInclude Include="include\game\stage\wall.h" />
     <ClInclude Include="include\game\state\gameState.h" />
     <ClInclude Include="include\game\state\gameIntroduce.h" />
+    <ClInclude Include="include\game\state\gameTutorial.h" />
     <ClInclude Include="include\game\state\gameIntroduceCamera.h" />
     <ClInclude Include="include\game\state\gameInGame.h" />
     <ClInclude Include="include\game\state\inGameUILoader.h" />
