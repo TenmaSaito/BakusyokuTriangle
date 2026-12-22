@@ -31,6 +31,7 @@
 #include "game/player/speechBubble.h"
 #include "object/shadowSt.h"
 #include "lcd/lcdScreenEffect.h"
+#include "lcd/lcdSpeechBubble.h"
 #include "effect/particle.h"
 #include "ui/pause.h"
 #include <bitset>
@@ -206,6 +207,10 @@ HRESULT CPlayer::Init(const std::string_view pFilename,
 	m_pShadowSt = CShadowSt::Create(GetMatrix());
 	m_pShadowSt->SetScale(SHADOW_SCALE);
 
+	// 吹き出し生成
+	m_pSpeechBubble = CLcdSpeechBubble::Create(this, Vector3(0.0f, 75.0f, 0.0), Vector2(320.0f, 120.0f));
+	m_pSpeechBubble->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/tablet/speech_bubble.png"));
+
 	// デバッグ処理の生成
 	m_pDebugEntry = std::make_unique<CDebugEntry>(*this);
 	return S_OK;
@@ -219,11 +224,9 @@ void CPlayer::Uninit(void)
 	// デバッグ処理の破棄
 	m_pDebugEntry.reset();
 
-	if (m_pShadowSt != nullptr)
-	{ // 影を削除
-		m_pShadowSt->Uninit();
-		m_pShadowSt = nullptr;
-	}
+	// 各オブジェクト破棄
+	SafeUninit(m_pShadowSt);
+	SafeUninit(m_pSpeechBubble);
 
 	// 親クラスの終了処理
 	CObjectX::Uninit();

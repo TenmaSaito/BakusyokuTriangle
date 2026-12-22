@@ -17,6 +17,7 @@
 //**********************************************************************************
 class CStage;
 class CShadowSt;
+class CLcdSpeechBubble;
 
 //**********************************************************************************
 // *** プレイヤークラス ***
@@ -60,6 +61,7 @@ private:
 
 	CStage *m_pStage = nullptr;			// ステージへのポインタ
 	CShadowSt *m_pShadowSt = nullptr;	// ステンシルシャドウへのポインタ
+	CLcdSpeechBubble *m_pSpeechBubble = nullptr;		// 吹き出し
 	Vector3 m_posSpawn = VECTOR3_NULL;		// 出現時位置
 	Vector3 m_posSpawned = VECTOR3_NULL;	// 出現後最終位置
 	Vector3 m_move = VECTOR3_NULL;		// 移動量

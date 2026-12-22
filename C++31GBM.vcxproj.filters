@@ -606,6 +606,9 @@
     <ClCompile Include="src\lcd\pushNotification.cpp">
       <Filter>src\lcd</Filter>
     </ClCompile>
+    <ClCompile Include="src\lcd\lcdSpeechBubble.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
     <ClCompile Include="src\lcd\lcdScreenEffect.cpp">
       <Filter>src\lcd</Filter>
     </ClCompile>
@@ -1089,6 +1092,9 @@
       <Filter>include\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\lcd\pushNotification.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\lcdSpeechBubble.h">
       <Filter>include\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\lcd\lcdScreenEffect.h">

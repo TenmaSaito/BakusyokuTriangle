@@ -85,6 +85,7 @@ public:
 		LCD_SCALEUP,		// LCD用拡大オブジェクト
 		LCD_STATUSBAR,		// LCD用ステータスバー
 		LCD_TITLELOGO,		// LCD用タイトルロゴ
+		LCD_SPEECHBUBBLE,	// LCD用吹き出し
 		MAX
 	};
 
