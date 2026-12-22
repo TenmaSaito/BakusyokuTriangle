@@ -9,6 +9,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "ranking/state/rankingState.h"
+#include "object/2d/object2DLcd.h"
 #include "scene/ranking.h"
 
 //==================================================================================
@@ -49,4 +50,20 @@ std::span<const int, MAX_RANKING> CRankingState::GetScore(CRanking *pRanking) co
 void CRankingState::SetConnecting(CRanking *pRanking, const bool bConnecting)
 {
 	pRanking->m_bConnecting = bConnecting;
+}
+
+//==================================================================================
+// --- 背景の取得処理 ---
+//==================================================================================
+CObject2DLcd *CRankingState::GetBg(CRanking *pRanking)
+{
+	return pRanking->m_pBg;
+}
+
+//==================================================================================
+// --- タイトル画面の事前表示取得処理 ---
+//==================================================================================
+CObject2DLcd *CRankingState::GetPreTitle(CRanking *pRanking)
+{
+	return pRanking->m_pPreTitle;
 }

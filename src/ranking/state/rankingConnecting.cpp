@@ -64,6 +64,10 @@ void CRankingConnecting::OnUpdate(CRanking *pRanking)
 			m_pMachine->ChangeState(std::make_unique<CRankingConnectFailed>());
 		}
 	}
+	else if (CObject2DLcd *pBg = GetBg(pRanking); pBg != nullptr)
+	{ // ƒV[ƒ“‚Ì”wŒi‚Ìƒ¿’l‘‰Á (Ú‘±‚ª’·ˆø‚¢‚Ä‚à1.0f‚ð’´‚¦‚È‚¢‚æ‚¤‚É‚·‚é)
+		pBg->SetAlpha((std::min)(static_cast<float>(m_nCounterFrame + 1) / static_cast<float>(CONNECTION_WAIT_FRAME), 1.0f));
+	}
 
 	m_nCounterFrame++;
 }

@@ -13,8 +13,6 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "sound/sound.h"
-#include "input/inputKeyboard.h"
-#include "input/joypad.h"
 #include "render/texture.h"
 #include "render/camera/camera.h"
 #include "network/rankingClient.h"
@@ -83,22 +81,8 @@ void CRanking::Uninit(void)
 //==================================================================================
 void CRanking::Update(const ManagerContext::SceneContext &sceneContext)
 {
-	CManager *pManager = CManager::GetInstance();
-	CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();
-	CJoypad *pJoypad = CServiceLocator::GetJoypad();
-
 	// ステートの更新
 	m_stateMachine.Update(this);
-
-	if ((pKeyboard->GetTrigger(DIK_RETURN)
-		|| pJoypad->GetTrigger(CJoypad::KEY::A)
-		|| pJoypad->GetTrigger(CJoypad::KEY::START))
-		&& pManager->IsTransition() == false
-		&& m_bConnecting == false)
-	{ // 遷移中でもサーバーに接続中でもなく、Enterが押されたら遷移
-		CServiceLocator::GetSound()->Play(CSound::LABEL::SE_BITE);
-		pManager->SetMode(MODE::TITLE);
-	}
 }
 
 //==================================================================================
@@ -130,6 +114,15 @@ void CRanking::Start(const ManagerContext::SceneContext &sceneContext)
 
 	// BGM再生
 	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_RESULT);
+
+	// タイトル画面の事前表示を作成
+	m_pPreTitle = CObject2DLcd::Create(SCREEN_MIDDLE, SCREEN_SIZE);
+	m_pPreTitle->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/pretitle.png"));
+	m_pPreTitle->SetDisp(false);
+
+	// 背景ポリゴンを透明で生成 (接続中ステートで不透明にする)
+	m_pBg = CObject2DLcd::Create(SCREEN_MIDDLE, SCREEN_SIZE);
+	m_pBg->SetColor(Color(0.5f, 0.5f, 0.7f, 0.0f));
 
 	// 接続中ステートを開始 (ランキング設定を参照するため、設定の保持後に行う)
 	m_stateMachine.ChangeState(std::make_unique<CRankingConnecting>());

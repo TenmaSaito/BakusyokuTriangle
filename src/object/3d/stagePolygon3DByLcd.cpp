@@ -108,8 +108,8 @@ HRESULT CStagePolygon3DByLcd::Init(const LCD &lcd,
 void CStagePolygon3DByLcd::Uninit(void)
 {
 	if (m_pShadow != nullptr)
-	{ // LCD‘¤‚Ì•\Ž¦‚ðŒ³‚É–ß‚µA‰e‚ÌŽQÆ”jŠü
-		m_pShadow->SetAlpha(1.0f);
+	{ // LCD‘¤‚Ì‰e‚à”jŠü
+		m_pShadow->Uninit();
 		m_pShadow = nullptr;
 	}
 

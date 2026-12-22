@@ -315,6 +315,9 @@
     <ClCompile Include="src\ranking\state\rankingReturnTitle.cpp">
       <Filter>src\ranking\state</Filter>
     </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingEnding.cpp">
+      <Filter>src\ranking\state</Filter>
+    </ClCompile>
     <ClCompile Include="src\title\state\titlePressEnter.cpp">
       <Filter>src\title\state</Filter>
     </ClCompile>
@@ -457,6 +460,9 @@
       <Filter>src\scene</Filter>
     </ClCompile>
     <ClCompile Include="src\scene\ranking.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\result.cpp">
       <Filter>src\scene</Filter>
     </ClCompile>
     <ClCompile Include="src\scene\scene.cpp">
@@ -621,6 +627,9 @@
     <ClCompile Include="src\lcd\lcdScaleUp.cpp">
       <Filter>src\lcd</Filter>
     </ClCompile>
+    <ClCompile Include="src\lcd\lcdScaleDown.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
     <ClCompile Include="src\lcd\statusBar.cpp">
       <Filter>src\lcd</Filter>
     </ClCompile>
@@ -768,6 +777,9 @@
       <Filter>include\ranking\state</Filter>
     </ClInclude>
     <ClInclude Include="include\ranking\state\rankingReturnTitle.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingEnding.h">
       <Filter>include\ranking\state</Filter>
     </ClInclude>
     <ClInclude Include="include\title\state\titleState.h">
@@ -936,6 +948,9 @@
       <Filter>include\scene</Filter>
     </ClInclude>
     <ClInclude Include="include\scene\ranking.h">
+      <Filter>include\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="include\scene\result.h">
       <Filter>include\scene</Filter>
     </ClInclude>
     <ClInclude Include="include\scene\scene.h">
@@ -1110,6 +1125,9 @@
       <Filter>include\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\lcd\lcdScaleUp.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\lcdScaleDown.h">
       <Filter>include\lcd</Filter>
     </ClInclude>
     <ClInclude Include="include\lcd\statusBar.h">

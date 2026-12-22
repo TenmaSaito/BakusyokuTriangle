@@ -16,6 +16,7 @@
 //**********************************************************************************
 // *** 前方宣言 ***
 //**********************************************************************************
+class CObject;
 class CScore;
 class CObject2DLcd;
 
@@ -30,6 +31,7 @@ protected:
 	void OnExit(CRanking *pRanking) override;
 
 private:
+	std::vector<CObject*> m_vpDisplay;		// 生成したランキング表示 (終了時に破棄)
 	CScore *m_pUserScore = nullptr;			// ユーザーの順位のスコア
 	CObject2DLcd *m_pUserScoreUnit = nullptr;	// ユーザーの順位のスコアの単位
 	int m_nCounterFrame = 0;				// フレームカウント

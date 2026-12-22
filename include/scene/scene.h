@@ -38,6 +38,7 @@ public:
 		TITLE,			// タイトルシーン
 		GAME,			// ゲームシーン
 		RANKING,		// ランキングシーン
+		RESULT,			// リザルトシーン
 		MAX
 	};
 

@@ -9,6 +9,11 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "ranking/state/rankingConnectFailed.h"
+#include "ranking/state/rankingEnding.h"
+#include "core/manager.h"
+#include "core/serviceLocator.h"
+#include "input/inputKeyboard.h"
+#include "input/joypad.h"
 #include "scene/ranking.h"
 
 //==================================================================================
@@ -23,6 +28,16 @@ void CRankingConnectFailed::OnEnter(CRanking *pRanking)
 //==================================================================================
 void CRankingConnectFailed::OnUpdate(CRanking *pRanking)
 {
+	CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();
+	CJoypad *pJoypad = CServiceLocator::GetJoypad();
+
+	if ((pKeyboard->GetTrigger(DIK_RETURN)
+		|| pJoypad->GetTrigger(CJoypad::KEY::A)
+		|| pJoypad->GetTrigger(CJoypad::KEY::START))
+		&& CManager::GetInstance()->IsTransition() == false)
+	{ // 遷移中でなく、Enterが押されたら終了演出へ
+		m_pMachine->ChangeState(std::make_unique<CRankingEnding>());
+	}
 }
 
 //==================================================================================

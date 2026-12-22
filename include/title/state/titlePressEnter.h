@@ -29,8 +29,6 @@ protected:
 	void OnExit(CTitle *pTitle) override;
 
 private:
-	void StartGame(void);
-
 	CObject2DLcd *m_pPressEnter = nullptr;	// 点滅させる「PRESS ENTER」
 	CObject2DLcd *m_pGameBg = nullptr;		// ゲーム遷移用背景
 	float m_fBlinkCounter = 0.0f;			// 点滅用のカウンター

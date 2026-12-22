@@ -58,7 +58,7 @@ private:
 	float CalcHeight(void) const;
 	void CreateParticle(CStage *pStage) const;
 
-	CObject2DLcd *m_pShadow = nullptr;	// LCD側の影 (終了時に元の表示へ戻す)
+	CObject2DLcd *m_pShadow = nullptr;	// LCD側の影 (終了時に一緒に破棄する)
 	float m_fHeight = 0.0f;			// 浮かせる高さ
 	float m_fDespawnHeight = 0.0f;	// 消滅開始時の高さ
 	float m_fSinkHeight = 0.0f;		// 沈みきる高さ (LCDの面より下)

@@ -9,7 +9,11 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "ranking/state/rankingConnectSuccess.h"
+#include "ranking/state/rankingEnding.h"
+#include "core/manager.h"
 #include "core/serviceLocator.h"
+#include "input/inputKeyboard.h"
+#include "input/joypad.h"
 #include "object/2d/object2DLcd.h"
 #include "lcd/pushNotification.h"
 #include "render/texture.h"
@@ -28,11 +32,11 @@ namespace
 	const Vector2 SCORE_SIZE = Vector2(480.0f, 80.0f);		// スコアの表示サイズ
 	constexpr float RANK_SPACE = 40.0f;		// 順位とスコアの間隔
 	constexpr float LINE_SPACE = 110.0f;	// 各順位の行間
-	constexpr float TOP_POS_Y = 100.0f;		// 1位のY座標
+	constexpr float TOP_POS_Y = 150.0f;		// 1位のY座標
 	constexpr std::string_view RANK_UNIT_TEXTURE = "data/TEXTURE/rank.png";		// 「位」文字のテクスチャ
 	const Vector2 RANK_UNIT_SIZE = Vector2(60.0f, 80.0f);			// 「位」文字の表示サイズ
 	constexpr std::string_view SCORE_UNIT_TEXTURE = "data/TEXTURE/tablet/kcal.png";		// スコアの単位 (kcal) のテクスチャ
-	const Vector2 SCORE_UNIT_SIZE = Vector2(111.0f, 45.0f);			// スコアの単位の表示サイズ
+	const Vector2 SCORE_UNIT_SIZE = Vector2(111.0f, 61.0f);			// スコアの単位の表示サイズ
 	constexpr float SCORE_UNIT_SPACE = 10.0f;			// スコアと単位の間隔
 	constexpr float SCORE_UNIT_BOTTOM_MARGIN = 4.0f;	// 単位の下端の余白 (数字の下端に揃える)
 }
@@ -58,7 +62,7 @@ void CRankingConnectSuccess::OnEnter(CRanking *pRanking)
 		float fPosY = TOP_POS_Y + LINE_SPACE * nCntRank;		// 行のY座標 (上端)
 
 		// 順位を生成
-		CScore::Create(nIdxTexture,
+		CScore *pRank = CScore::Create(nIdxTexture,
 			Vector3(fLeft, fPosY, 0.0f),
 			RANK_SIZE,
 			RANK_DIGIT,
@@ -71,7 +75,7 @@ void CRankingConnectSuccess::OnEnter(CRanking *pRanking)
 			0.0f);
 		rankUnit.size = RANK_UNIT_SIZE;
 		rankUnit.texturePath = RANK_UNIT_TEXTURE;
-		CObject2DLcd::Create(rankUnit);
+		CObject2DLcd *pRankUnit = CObject2DLcd::Create(rankUnit);
 
 		// スコアを生成
 		CScore *pScore = CScore::Create(nIdxTexture,
@@ -88,6 +92,9 @@ void CRankingConnectSuccess::OnEnter(CRanking *pRanking)
 		scoreUnit.size = SCORE_UNIT_SIZE;
 		scoreUnit.texturePath = SCORE_UNIT_TEXTURE;
 		CObject2DLcd *pScoreUnit = CObject2DLcd::Create(scoreUnit);
+
+		// 終了時に破棄するため、ポインタを保存
+		m_vpDisplay.insert(m_vpDisplay.end(), { pRank, pRankUnit, pScore, pScoreUnit });
 
 		if (GetRank(pRanking) == nCntRank)
 		{ // ユーザーの順位のスコアだった場合、ポインタを保存
@@ -106,11 +113,29 @@ void CRankingConnectSuccess::OnUpdate(CRanking *pRanking)
 	if (m_pUserScore != nullptr) m_pUserScore->SetEnable(bVisible);
 	if (m_pUserScoreUnit != nullptr) m_pUserScoreUnit->SetEnable(bVisible);
 	m_nCounterFrame++;
+
+	CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();
+	CJoypad *pJoypad = CServiceLocator::GetJoypad();
+
+	if ((pKeyboard->GetTrigger(DIK_RETURN)
+		|| pJoypad->GetTrigger(CJoypad::KEY::A)
+		|| pJoypad->GetTrigger(CJoypad::KEY::START))
+		&& CManager::GetInstance()->IsTransition() == false)
+	{ // 遷移中でなく、Enterが押されたら終了演出へ
+		m_pMachine->ChangeState(std::make_unique<CRankingEnding>());
+	}
 }
 
 //==================================================================================
 // --- 接続成功の終了処理 ---
 //==================================================================================
 void CRankingConnectSuccess::OnExit(CRanking *pRanking)
-{
+{ // ランキング表示を破棄
+	for (CObject *&rpDisplay : m_vpDisplay)
+	{
+		CObject::SafeUninit(rpDisplay);
+	}
+	m_vpDisplay.clear();
+	m_pUserScore = nullptr;
+	m_pUserScoreUnit = nullptr;
 }

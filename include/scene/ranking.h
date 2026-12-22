@@ -19,6 +19,7 @@
 //**********************************************************************************
 class CRankingSetting;
 class CRankingState;
+class CObject2DLcd;
 
 //**********************************************************************************
 // *** ランキングクラス ***
@@ -44,6 +45,8 @@ private:
 	std::unique_ptr<CRankingSetting> m_pRankingSetting;		// ランキング設定
 	CStateMachine<CRanking> m_stateMachine;			// ランキングの進行ステート
 	std::array<int, MAX_RANKING> m_aScore = {};		// 各順位のスコア
+	CObject2DLcd *m_pBg = nullptr;			// 背景
+	CObject2DLcd *m_pPreTitle = nullptr;	// タイトル画面の事前表示
 	int m_nRank = 0;		// ランキングの順位
 	bool m_bConnecting = false;		// サーバーに接続中か
 };

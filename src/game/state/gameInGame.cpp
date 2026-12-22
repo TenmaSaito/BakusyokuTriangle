@@ -43,8 +43,8 @@ namespace
 	const Vector3 FIELD_CAMERA_POS = Vector3(0.0f, 1500.0f, -400.0f);	// フィールドカメラの視点
 	constexpr std::string_view UI_SCRIPT_PATH = "data/SCRIPT/inGameUIInLCD.ini";	// インゲームUIの配置ファイルのパス
 	constexpr std::string_view KCAL_TEXTURE = "data/TEXTURE/tablet/kcal.png";		// kcalのテクスチャ
-	const Vector3 KCAL_POS = Vector3(1113.0f, 98.0f, 0.0f);		// kcalのLCD上の位置 (中心)
-	const Vector2 KCAL_SIZE = Vector2(90.0f, 36.5f);			// kcalのLCD上のサイズ
+	const Vector3 KCAL_POS = Vector3(1113.0f, 91.5f, 0.0f);		// kcalのLCD上の位置 (中心)
+	const Vector2 KCAL_SIZE = Vector2(90.0f, 49.5f);			// kcalのLCD上のサイズ
 	const Vector3 KCAL_ROT = Vector3(-0.6f, 0.0f, 0.0f);		// 浮かせたkcalの角度 (プレイヤーカメラの正面を向く)
 	constexpr float KCAL_HEIGHT = 40.0f;			// kcalを浮かせる高さ
 	constexpr float KCAL_SHADOW_ALPHA = 0.3f;		// kcalの影のα値
@@ -143,7 +143,7 @@ void CGameInGame::OnExit(CGame *pGame)
 	}
 
 	if (m_pKcalFloat != nullptr)
-	{ // 浮かび上がるkcalを沈ませる (沈みきったらLCD側の表示に戻る)
+	{ // 浮かび上がるkcalを沈ませる (沈みきったらLCD側の影ごと消える)
 		m_pKcalFloat->Despawn();
 		m_pKcalFloat = nullptr;
 	}

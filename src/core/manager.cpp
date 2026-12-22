@@ -380,13 +380,16 @@ void CManager::Update(void)
 	CInputSystem::GetInstance()->Update();
 #endif
 
+	if (CInputSystem::GetInstance()->GetKeyboard()->GetTrigger(DIK_F1))
+	{ // F1キーでFPS表示切替
+		m_bPrintFPS = !m_bPrintFPS;
+	}
+
 	// デバッグ表示の更新処理
 	m_pDebugProc->Update();
 	
 	// デバッグ情報
-	m_pDebugProc->ForcePrint("======== デバッグ情報 ========\n");
-	m_pDebugProc->ForcePrint("FPS : ({})\n", m_nCountFPS);
-	m_pDebugProc->Print("リロード : ({}) [BackSpace]\n\n", m_nCountReload);
+	if(m_bPrintFPS) m_pDebugProc->ForcePrint("FPS : {}\n", m_nCountFPS);
 
 	// ライトの更新処理
 	m_pLight->Update();

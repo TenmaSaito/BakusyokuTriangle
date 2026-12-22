@@ -205,6 +205,7 @@
     <ClCompile Include="src\lcd\lcdScreenEffect.cpp" />
     <ClCompile Include="src\lcd\appIcon.cpp" />
     <ClCompile Include="src\lcd\lcdScaleUp.cpp" />
+    <ClCompile Include="src\lcd\lcdScaleDown.cpp" />
     <ClCompile Include="src\lcd\statusBar.cpp" />
     <ClCompile Include="src\lcd\titleLogo.cpp" />
     <ClCompile Include="src\game\rule\conveyor.cpp" />
@@ -252,6 +253,7 @@
     <ClCompile Include="src\ranking\state\rankingConnectSuccess.cpp" />
     <ClCompile Include="src\ranking\state\rankingConnectFailed.cpp" />
     <ClCompile Include="src\ranking\state\rankingReturnTitle.cpp" />
+    <ClCompile Include="src\ranking\state\rankingEnding.cpp" />
     <ClCompile Include="src\title\state\titlePressEnter.cpp" />
     <ClCompile Include="src\title\state\titleIntroduce.cpp" />
     <ClCompile Include="src\title\titleUILoader.cpp" />
@@ -308,6 +310,7 @@
     <ClCompile Include="src\render\xInfo.cpp" />
     <ClCompile Include="src\scene\game.cpp" />
     <ClCompile Include="src\scene\ranking.cpp" />
+    <ClCompile Include="src\scene\result.cpp" />
     <ClCompile Include="src\scene\scene.cpp" />
     <ClCompile Include="src\scene\sceneManager.cpp" />
     <ClCompile Include="src\scene\templateScene.cpp" />
@@ -346,6 +349,7 @@
     <ClInclude Include="include\lcd\lcdScreenEffect.h" />
     <ClInclude Include="include\lcd\appIcon.h" />
     <ClInclude Include="include\lcd\lcdScaleUp.h" />
+    <ClInclude Include="include\lcd\lcdScaleDown.h" />
     <ClInclude Include="include\lcd\statusBar.h" />
     <ClInclude Include="include\lcd\titleLogo.h" />
     <ClInclude Include="include\object\base\observer.h" />
@@ -411,6 +415,7 @@
     <ClInclude Include="include\ranking\state\rankingConnectSuccess.h" />
     <ClInclude Include="include\ranking\state\rankingConnectFailed.h" />
     <ClInclude Include="include\ranking\state\rankingReturnTitle.h" />
+    <ClInclude Include="include\ranking\state\rankingEnding.h" />
     <ClInclude Include="include\title\state\titleState.h" />
     <ClInclude Include="include\title\state\titlePressEnter.h" />
     <ClInclude Include="include\title\state\titleIntroduce.h" />
@@ -473,6 +478,7 @@
     <ClInclude Include="include\scene\gameSetting.h" />
     <ClInclude Include="include\scene\rankingSetting.h" />
     <ClInclude Include="include\scene\ranking.h" />
+    <ClInclude Include="include\scene\result.h" />
     <ClInclude Include="include\scene\scene.h" />
     <ClInclude Include="include\scene\sceneSetting.h" />
     <ClInclude Include="include\scene\sceneManager.h" />

@@ -65,9 +65,6 @@ void CLcdScaleUp::Update(const ManagerContext::RenderContext &context)
 		m_nCounter++;
 		SetSize(m_targetSize * (static_cast<float>(m_nCounter) / static_cast<float>(m_nFrame)));
 	}
-
-	// 親クラスの更新
-	CObject2DLcd::Update(context);
 }
 
 //==================================================================================

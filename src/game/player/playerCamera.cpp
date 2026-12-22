@@ -114,16 +114,6 @@ void CPlayerCamera::Update(void)
 	CCamera::SetPosR(posR);
 	CCamera::SetRotate(Vec3::FixedRotation(rot));
 	CCamera::SetVecU(Vec2::ToVector3(Vec2::Arc(1.0f, m_fPhi * QUARTER_PI)));
-
-//#ifdef _DEBUG
-	// プレイヤーの位置を表示
-	CDebugProc *pProc = CServiceLocator::GetDebugProc();		// デバッグ表示へのポインタ
-	pProc->ForcePrint("====== カメラ ======\n");
-	pProc->ForcePrint("視点   ({:.2f}/{:.2f}/{:.2f}) [Q/E]\n", PRINT_VECTOR3(*GetPosV()));
-	pProc->ForcePrint("注視点 ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(*GetPosR()));
-	pProc->ForcePrint("角度   ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(*GetRotate()));
-	pProc->ForcePrint("上方向 ({:.2f}/{:.2f}/{:.2f})\n\n", PRINT_VECTOR3(*GetVecU()));
-//#endif
 }
 
 //==================================================================================

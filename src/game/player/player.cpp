@@ -442,8 +442,6 @@ void CPlayer::AddForce(const float fRotDest, const float fValueRot)
 
 		SetRotation(Vector3(0.0f, Util::FixedRotation(GetRotation()->y + (fAngle * ANGLE_DEST_ACCELE)), 0.0f));
 	}
-
-	CServiceLocator::GetDebugProc()->ForcePrint("fValue {}\n", fValue);
 }
 
 //==================================================================================
@@ -480,6 +478,22 @@ void CPlayer::Eat(void)
 	m_fScaling *= EAT_SCALE_RATE;			// 拡大
 	m_fRotSpeed *= EAT_ROT_SPEED_RATE;		// 速度は少し落とす
 	m_fScalingSin = SCALING_SIN;		// 一定時間の間スケールを上下させる
+}
+
+//==================================================================================
+// --- 吹き出しの成功表示処理 ---
+//==================================================================================
+void CPlayer::SpeakSuccess(void)
+{
+	if (m_pSpeechBubble != nullptr) m_pSpeechBubble->Success();
+}
+
+//==================================================================================
+// --- 吹き出しの失敗表示処理 ---
+//==================================================================================
+void CPlayer::SpeakFailed(void)
+{
+	if (m_pSpeechBubble != nullptr) m_pSpeechBubble->Failed();
 }
 
 //==================================================================================

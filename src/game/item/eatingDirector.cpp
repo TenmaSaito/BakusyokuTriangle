@@ -76,6 +76,9 @@ void CEatingDirector::Success(const int nScore)
 { // 演出生成
 	SetDirection(static_cast<int>(CSound::LABEL::SE_SUCCESS), SUCCESS_COL);
 
+	// 吹き出しを成功表示にする
+	if (m_pPlayer != nullptr) m_pPlayer->SpeakSuccess();
+
 	if (m_pScore != nullptr)
 	{ // スコアを加算
 		m_pScore->AddScore(nScore);
@@ -88,6 +91,9 @@ void CEatingDirector::Success(const int nScore)
 void CEatingDirector::Fail(void)
 { // 演出生成
 	SetDirection(static_cast<int>(CSound::LABEL::SE_FAIL), FAIL_COL);
+
+	// 吹き出しを失敗表示にする
+	if (m_pPlayer != nullptr) m_pPlayer->SpeakFailed();
 
 	// カメラを往復遷移
 	CCameraShot::Create(m_pCameras,

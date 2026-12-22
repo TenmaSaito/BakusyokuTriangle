@@ -117,6 +117,7 @@ private:
 	int m_nCounterFrame = 0;	// フレームカウンター
 	int m_nCountReload = 0;		// リロードカウント
 	bool m_bPause = false;		// ポーズ状態
+	bool m_bPrintFPS = false;	// FPSの表示フラグ
 	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
 };
 

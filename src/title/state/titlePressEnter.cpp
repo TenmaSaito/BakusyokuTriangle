@@ -74,7 +74,19 @@ void CTitlePressEnter::OnUpdate(CTitle *pTitle)
 			m_fGameBgAlpha += BG_ALPHA_INCREASE_SPD;
 			if (m_pGameBg->GetAlpha() >= 1.0f)
 			{ // 背景が不透明になったら遷移
-				StartGame();
+				CServiceLocator::GetSound()->Play(CSound::LABEL::SE_BITE);
+
+				// ゲームシーンの設定を作成して遷移 (TODO : ルール選択の結果を反映する)
+				auto pSetting = std::make_unique<CGameSetting>();
+#ifdef _DEBUG
+				CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();
+				if (pKeyboard->GetPress(DIK_1)) pSetting->rule = CGameRule::RULE::CONVEYOR;
+				else if (pKeyboard->GetPress(DIK_2)) pSetting->rule = CGameRule::RULE::POOL;
+				else pSetting->rule = CGameRule::RULE::POOL;
+#else
+				pSetting->rule = CGameRule::RULE::POOL;
+#endif
+				CManager::GetInstance()->SetMode(CScene::MODE::GAME, std::move(pSetting));
 			}
 		}
 		return;
@@ -102,24 +114,4 @@ void CTitlePressEnter::OnUpdate(CTitle *pTitle)
 void CTitlePressEnter::OnExit(CTitle *pTitle)
 { // 「PRESS ENTER」を破棄
 	CObject::SafeUninit(m_pPressEnter);
-}
-
-//==================================================================================
-// --- ゲーム開始処理 ---
-//==================================================================================
-void CTitlePressEnter::StartGame(void)
-{
-	CServiceLocator::GetSound()->Play(CSound::LABEL::SE_BITE);
-
-	// ゲームシーンの設定を作成して遷移 (TODO : ルール選択の結果を反映する)
-	auto pSetting = std::make_unique<CGameSetting>();
-#ifdef _DEBUG
-	CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();
-	if (pKeyboard->GetPress(DIK_1)) pSetting->rule = CGameRule::RULE::CONVEYOR;
-	else if (pKeyboard->GetPress(DIK_2)) pSetting->rule = CGameRule::RULE::POOL;
-	else pSetting->rule = CGameRule::RULE::POOL;
-#else
-	pSetting->rule = CGameRule::RULE::CONVEYOR;
-#endif
-	CManager::GetInstance()->SetMode(CScene::MODE::GAME, std::move(pSetting));
 }

@@ -44,6 +44,8 @@ public:
 	float GetRadius(void) const { return m_fRadius * m_fScaling; }
 	const Vector3 *GetMove(void) const { return &m_move; }
 	void Eat(void);
+	void SpeakSuccess(void);	// 吹き出しを成功表示にする
+	void SpeakFailed(void);		// 吹き出しを失敗表示にする
 	void Freeze(const int nFrame);
 	void Despawn(void);
 	bool IsDespawn(void) const { return m_bDespawn; }

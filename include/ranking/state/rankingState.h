@@ -18,6 +18,7 @@
 // *** 前方宣言 ***
 //**********************************************************************************
 class CRanking;
+class CObject2DLcd;
 
 //**********************************************************************************
 // *** ランキングステートの基底クラス ***
@@ -40,5 +41,7 @@ public:
 	void SetScore(CRanking *pRanking, std::span<int, MAX_RANKING> aRanking);
 	std::span<const int, MAX_RANKING> GetScore(CRanking *pRanking) const;
 	void SetConnecting(CRanking *pRanking, const bool bConnecting);
+	CObject2DLcd *GetBg(CRanking *pRanking);
+	CObject2DLcd *GetPreTitle(CRanking *pRanking);
 };
 #endif
