@@ -285,6 +285,9 @@
     <ClCompile Include="src\ranking\state\rankingConnectFailed.cpp">
       <Filter>src\ranking\state</Filter>
     </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingReturnTitle.cpp">
+      <Filter>src\ranking\state</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\state\gameState.cpp">
       <Filter>src\game\state</Filter>
     </ClCompile>
@@ -687,6 +690,9 @@
       <Filter>include\ranking\state</Filter>
     </ClInclude>
     <ClInclude Include="include\ranking\state\rankingConnectFailed.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingReturnTitle.h">
       <Filter>include\ranking\state</Filter>
     </ClInclude>
     <ClInclude Include="include\input\input.h">
