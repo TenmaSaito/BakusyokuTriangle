@@ -77,6 +77,24 @@ namespace Util
 	}
 
 	//******************************************************************************
+	// *** スコープ終了時処理 ***
+	//******************************************************************************
+	template<class F> class CScopeExit
+	{
+	public:
+		CScopeExit(F func) : m_func(func) {}
+		~CScopeExit() { m_func(); }
+
+		CScopeExit(const CScopeExit &) = delete;
+		CScopeExit &operator=(const CScopeExit &) = delete;
+		CScopeExit(CScopeExit &&) = delete;
+		CScopeExit &operator=(CScopeExit &&) = delete;
+
+	private:
+		F m_func;		// 処理
+	};
+
+	//******************************************************************************
 	// *** 型が指定したうちのどれかであることを要求するコンセプト ***
 	//******************************************************************************
 	template<class T, class... Types>

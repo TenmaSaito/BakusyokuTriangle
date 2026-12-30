@@ -9,14 +9,16 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/state/gameIntroduce.h"
-#include "game/state/gameInGame.h"
+#include "game/state/gameTutorial.h"
 #include "render/camera/cameraTransition.h"
 #include "game/state/gameIntroduceCamera.h"
 #include "game/player/player.h"
 #include "game/stage/stage.h"
 #include "game/spring.h"
-#include "game/lcd/book.h"
+#include "lcd/book.h"
 #include "scene/game.h"
+#include "core/serviceLocator.h"
+#include "sound/sound.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -47,6 +49,9 @@ void CGameIntroduce::OnEnter(CGame *pGame)
 
 	// 本を作成
 	m_pBook = CBook::Create(BOOK_SPAWN_POS, VECTOR2_NULL);
+
+	// BGM再生 (チュートリアルの終了時に停止する)
+	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_TUTORIAL);
 }
 
 //==================================================================================
@@ -91,13 +96,13 @@ void CGameIntroduce::OnUpdate(CGame *pGame)
 				if (pSpring != nullptr) pSpring->SetEnable(true);
 			}
 		}
-		else if (m_nCounterAlphaFrame < BOOK_ALPHA_DECREASE_FRAME 
+		else if (m_nCounterAlphaFrame <= BOOK_ALPHA_DECREASE_FRAME 
 			&& pFocus == pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD)))
 		{ // 本のα値を徐々に減らす
 			m_pBook->SetAlpha(1.0f - (BOOK_ALPHA_DECREASE_PER_FRAME * m_nCounterAlphaFrame));
 			m_nCounterAlphaFrame++;
 		}
-		else if (m_nCounterAlphaFrame >= BOOK_ALPHA_DECREASE_FRAME
+		else if (m_nCounterAlphaFrame > BOOK_ALPHA_DECREASE_FRAME
 			&& m_bWasTransitionToPlayer == false)
 		{ // プレイヤーカメラへ遷移
 			CCameraTransition::Create(pHolder, pFieldCam, pPlayerCam, CAMERA_TRANSITION_FIELD_TO_PLAYER);
@@ -107,7 +112,7 @@ void CGameIntroduce::OnUpdate(CGame *pGame)
 
 	if (pFocus == pPlayerCam)
 	{ // プレイヤーカメラに遷移し終わったら、インゲームに移行
-		m_pMachine->ChangeState(std::make_unique<CGameInGame>());
+		m_pMachine->ChangeState(std::make_unique<CGameTutorial>());
 	}
 	else if (CStage *pStage = GetStage(pGame))
 	{ // 遷移が終わっていないなら、ステージの傾き入力を無効にする

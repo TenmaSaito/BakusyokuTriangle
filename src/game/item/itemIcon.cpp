@@ -12,7 +12,7 @@
 #include "core/serviceLocator.h"
 #include "core/manager.h"
 #include "render/texture.h"
-#include "game/lcd/lcdScreenEffect.h"
+#include "lcd/lcdScreenEffect.h"
 #include "util/util.h"
 
 //**********************************************************************************

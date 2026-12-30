@@ -10,6 +10,7 @@
 #include "game/rule/gamerule.h"
 #include "game/rule/conveyor.h"
 #include "game/rule/pool.h"
+#include "game/rule/tutorial.h"
 #include "scene/game.h"
 
 //==================================================================================
@@ -31,6 +32,10 @@ CGameRule *CGameRule::Create(CGame *pGame,
 
 	case RULE::POOL:		// プール式
 		pRule = new CPool;
+		break;
+
+	case RULE::TUTORIAL:	// チュートリアル用
+		pRule = new CTutorial;
 		break;
 
 	default:

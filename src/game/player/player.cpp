@@ -30,9 +30,11 @@
 #include "object/3d/objectBillboard3D.h"
 #include "game/player/speechBubble.h"
 #include "object/shadowSt.h"
-#include "game/lcd/lcdScreenEffect.h"
+#include "lcd/lcdScreenEffect.h"
+#include "lcd/lcdSpeechBubble.h"
 #include "effect/particle.h"
 #include "ui/pause.h"
+#include "sound/sound.h"
 #include <bitset>
 
 //**********************************************************************************
@@ -64,8 +66,8 @@ namespace
 	constexpr int PARTICLE_LIFE = 120;			// 体力
 	constexpr int PARTICLE_NUM_PER_FRAME = 60;	// 1フレームの生成数
 
-	constexpr float INSTANT_TURN_ANGLE = PI * 0.75f;	// これ以上向きが変わると即時に振り向く角度
-	constexpr float INSTANT_DOWN_ANGLE = PI * 0.5f;		// これ以上向きが変わると速度が減速する角度
+	constexpr float INSTANT_TURN_ANGLE = PI * 1.0f;	// これ以上向きが変わると即時に振り向く角度
+	constexpr float INSTANT_DOWN_ANGLE = PI * 0.45f;		// これ以上向きが変わると速度が減速する角度
 	constexpr int AFTERIMAGE_LIFE = 15;				// 残像の寿命
 	constexpr float AFTERIMAGE_START_ALPHA = 0.5f;		// 残像の開始α値
 	constexpr float EAT_SCALE_RATE = 1.01f;			// アイテムを食べた時の拡大率
@@ -206,6 +208,10 @@ HRESULT CPlayer::Init(const std::string_view pFilename,
 	m_pShadowSt = CShadowSt::Create(GetMatrix());
 	m_pShadowSt->SetScale(SHADOW_SCALE);
 
+	// 吹き出し生成
+	m_pSpeechBubble = CLcdSpeechBubble::Create(this, Vector3(0.0f, 75.0f, 0.0), Vector2(320.0f, 120.0f));
+	m_pSpeechBubble->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/tablet/speech_bubble.png"));
+
 	// デバッグ処理の生成
 	m_pDebugEntry = std::make_unique<CDebugEntry>(*this);
 	return S_OK;
@@ -219,11 +225,9 @@ void CPlayer::Uninit(void)
 	// デバッグ処理の破棄
 	m_pDebugEntry.reset();
 
-	if (m_pShadowSt != nullptr)
-	{ // 影を削除
-		m_pShadowSt->Uninit();
-		m_pShadowSt = nullptr;
-	}
+	// 各オブジェクト破棄
+	SafeUninit(m_pShadowSt);
+	SafeUninit(m_pSpeechBubble);
 
 	// 親クラスの終了処理
 	CObjectX::Uninit();
@@ -239,7 +243,6 @@ void CPlayer::Update(const ManagerContext::RenderContext &context)
 		m_nFrameFreeze--;
 		return;
 	}
-
 	
 	if (m_nCounterSpawn < SPAWN_FRAME)
 	{ 
@@ -406,7 +409,7 @@ void CPlayer::AddForce(const float fRotDest, const float fValueRot)
 	m_fAngle = m_rotDest.y;
 
 	if (m_fValueRot <= FLT_MIN && m_fValueRot > -FLT_MIN)
-	{ // 回転速度が0.0f以下の場合、角度を目標角度に強制
+	{ // 回転速度がとても小さい場合、角度を目標角度に強制
 		SetRotation(Vector3(0.0f, Util::FixedRotation(m_rotDest.y), 0.0f));
 	}
 
@@ -439,8 +442,6 @@ void CPlayer::AddForce(const float fRotDest, const float fValueRot)
 
 		SetRotation(Vector3(0.0f, Util::FixedRotation(GetRotation()->y + (fAngle * ANGLE_DEST_ACCELE)), 0.0f));
 	}
-
-	CServiceLocator::GetDebugProc()->ForcePrint("fValue {}\n", fValue);
 }
 
 //==================================================================================
@@ -480,6 +481,22 @@ void CPlayer::Eat(void)
 }
 
 //==================================================================================
+// --- 吹き出しの成功表示処理 ---
+//==================================================================================
+void CPlayer::SpeakSuccess(void)
+{
+	if (m_pSpeechBubble != nullptr) m_pSpeechBubble->Success();
+}
+
+//==================================================================================
+// --- 吹き出しの失敗表示処理 ---
+//==================================================================================
+void CPlayer::SpeakFailed(void)
+{
+	if (m_pSpeechBubble != nullptr) m_pSpeechBubble->Failed();
+}
+
+//==================================================================================
 // --- 更新一時停止処理 ---
 //==================================================================================
 void CPlayer::Freeze(const int nFrame)
@@ -494,6 +511,7 @@ void CPlayer::Despawn(void)
 {
 	m_bDespawn = true; 
 	m_nCounterSpawn = 0;
+	m_posSpawned = *GetPosition();
 }
 
 //==================================================================================
@@ -503,6 +521,8 @@ void CPlayer::UpdateSpawn(void)
 {
 	if (m_nCounterSpawn == 0)
 	{ // まだ生成していなければパーティクルを生成
+		CServiceLocator::GetSound()->Play(CSound::LABEL::SE_SPAWN);
+
 		CParticle::Setting setting = {};
 		setting.pos = m_posSpawned;
 		setting.move = PARTICLE_MOVE;
@@ -551,7 +571,7 @@ void CPlayer::UpdateDespawn(void)
 		setting.posVariation = PARTICLE_POS_VARIATION;
 		setting.moveVariation = PARTICLE_MOVE_VARIATION;
 
-		const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();
+		const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();		// プレイヤーより長く残るため、親はステージにする
 		CParticle *pParticle = CParticle::Create(setting);
 		pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
 		pParticle->SetParent(pMtxStage);

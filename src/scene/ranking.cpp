@@ -8,17 +8,20 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "scene/ranking.h"
+#include "scene/rankingSetting.h"
 #include "object/2d/object2D.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "sound/sound.h"
-#include "input/inputKeyboard.h"
-#include "input/joypad.h"
 #include "render/texture.h"
 #include "render/camera/camera.h"
 #include "network/rankingClient.h"
 #include "ui/score.h"
+#include "game/stage/mapLoader.h"
 #include "game/stage/foodBackground.h"
+#include "lcd/lcdBackground.h"
+#include "lcd/statusBar.h"
+#include "ranking/state/rankingConnecting.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -39,6 +42,7 @@ namespace
 	constexpr std::string_view RANK_UNIT_TEXTURE = "data/TEXTURE/rank.png";		// 「位」文字のテクスチャ
 	const Vector2 RANK_UNIT_SIZE = Vector2(60.0f, 80.0f);			// 「位」文字の表示サイズ
 	const Color BACKGROUND_COLOR = Color(1.0f, 1.0f, 1.0f, 0.5f);	// 背景の色
+	const Vector3 CAMERA_POS_V = Vector3(0.0f, 1086.4f, -0.1f);		// カメラの視点
 }
 
 //==================================================================================
@@ -68,7 +72,8 @@ HRESULT CRanking::Init(const ManagerContext::SceneContext &sceneContext)
 // --- 終了処理 ---
 //==================================================================================
 void CRanking::Uninit(void)
-{
+{ // 現在のステートを終了
+	m_stateMachine.Exit(this);
 }
 
 //==================================================================================
@@ -76,18 +81,8 @@ void CRanking::Uninit(void)
 //==================================================================================
 void CRanking::Update(const ManagerContext::SceneContext &sceneContext)
 {
-	CManager *pManager = CManager::GetInstance();
-	CInputKeyboard *pKeyboard = CServiceLocator::GetInputKeyboard();
-	CJoypad *pJoypad = CServiceLocator::GetJoypad();
-
-	if ((pKeyboard->GetTrigger(DIK_RETURN)
-		|| pJoypad->GetTrigger(CJoypad::KEY::A)
-		|| pJoypad->GetTrigger(CJoypad::KEY::START))
-		&& pManager->IsTransition() == false)
-	{ // 遷移中でなく、Enterが押されたら遷移
-		CServiceLocator::GetSound()->Play(CSound::LABEL::SE_BITE);
-		pManager->SetTransition(MODE::TITLE);
-	}
+	// ステートの更新
+	m_stateMachine.Update(this);
 }
 
 //==================================================================================
@@ -101,25 +96,39 @@ void CRanking::Draw(const ManagerContext::SceneContext &sceneContext)
 // --- 開始時処理 ---
 //==================================================================================
 void CRanking::Start(const ManagerContext::SceneContext &sceneContext)
-{ // カメラ設置
-	GetCameraHolder()->Add(CCamera::Create(VECTOR3_ONE, VECTOR3_NULL));
+{ // カメラを設置 (タイトルと同じ位置)
+	GetCameraHolder()->Add(CCamera::Create(CAMERA_POS_V, VECTOR3_NULL));
 
-	CObject2D::Info info = {};
+	// マップ読み込み
+	auto pMapLoader = std::make_unique<CMapLoader>(sceneContext.pRenderContext->pTexture);		// マップ読み込みインスタンス
+	pMapLoader->Load("data/SCRIPT/title_system.ini");
 
-	info.pos = SCREEN_MIDDLE;
-	info.size = SCREEN_SIZE;
+	// ランキング設定を保持
+	const CRankingSetting *pSetting = CSceneSetting::SettingCast<CRankingSetting>(sceneContext.pSceneSetting);
+	if (pSetting != nullptr) m_pRankingSetting = std::make_unique<CRankingSetting>(*pSetting);
 
-	// 白半透明背景生成
-	CObject2D::Create(info)->SetColor(BACKGROUND_COLOR);
-
-	// バックの食べ物出現
-	CFoodBackground::Create();
-
-	// ランキングを表示
-	CreateRanking(sceneContext);
+	// タブレット画面の背景関連作成
+	CLcdBackground::Create("")->SetColor(COLOR_ONE);
+	CStatusBar::Create(Vector3(SCREEN_MIDDLE.x, 25.0f, 0.0f),
+		Vector2(SCREEN_SIZE.x, 50.0f))->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/status_aria.png"));
 
 	// BGM再生
 	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_RESULT);
+
+	// リザルトでの決定音を再生 (シーン切り替え時に全ての音が止まるため、遷移後に鳴らす)
+	CServiceLocator::GetSound()->Play(CSound::LABEL::SE_UI_DECIDE);
+
+	// タイトル画面の事前表示を作成
+	m_pPreTitle = CObject2DLcd::Create(SCREEN_MIDDLE, SCREEN_SIZE);
+	m_pPreTitle->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/pretitle.png"));
+	m_pPreTitle->SetDisp(false);
+
+	// 背景ポリゴンを生成 (リザルトで不透明になった状態から引き継ぐ)
+	m_pBg = CObject2DLcd::Create(SCREEN_MIDDLE, SCREEN_SIZE);
+	m_pBg->SetColor(Color(0.5f, 0.5f, 0.7f, 1.0f));
+
+	// 接続中ステートを開始 (ランキング設定を参照するため、設定の保持後に行う)
+	m_stateMachine.ChangeState(std::make_unique<CRankingConnecting>());
 }
 
 //==================================================================================
@@ -131,7 +140,7 @@ void CRanking::CreateRanking(const ManagerContext::SceneContext &sceneContext)
 	auto pRankingClient = std::make_unique<CRankingClient>();
 	if (SUCCEEDED(pRankingClient->Init(SERVER_IPADDRESS, SERVER_PORT)))
 	{ // 初期化成功時のみ取得
-		aScore = pRankingClient->Get();
+		pRankingClient->Get(&aScore);
 		pRankingClient->Uninit();
 	}
 
@@ -151,13 +160,13 @@ void CRanking::CreateRanking(const ManagerContext::SceneContext &sceneContext)
 			nCntRank + 1);
 
 		// 「位」の文字を生成 (Object2Dは中心座標で配置)
-		CObject2D::Info rankUnit = {};
+		CObject2DLcd::Info rankUnit = {};
 		rankUnit.pos = Vector3(fLeft + RANK_SIZE.x + RANK_UNIT_SIZE.x * 0.5f,
 			fPosY + RANK_UNIT_SIZE.y * 0.5f,
 			0.0f);
 		rankUnit.size = RANK_UNIT_SIZE;
 		rankUnit.texturePath = RANK_UNIT_TEXTURE;
-		CObject2D::Create(rankUnit);
+		CObject2DLcd::Create(rankUnit);
 
 		// スコアを生成
 		CScore::Create(nIdxTexture,

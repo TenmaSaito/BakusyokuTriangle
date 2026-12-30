@@ -111,6 +111,9 @@ HRESULT CTimer::Init(const Vector3 &pos,
 	Vector2 numSize;	// 数値1個当たりのサイズ
 
 	// 引数を保存
+	m_pos = pos;
+	m_size = size;
+	m_nIdxTexture = nIdxTexture;
 	m_nTime = nTime;
 	m_nNumTime = nNumNumber;
 
@@ -266,4 +269,56 @@ void CTimer::AddTimer(const int nValue)
 int CTimer::GetTimer(void) const
 {
 	return m_nTime;
+}
+
+//==================================================================================
+// --- 色設定処理 ---
+//==================================================================================
+void CTimer::SetColor(const Color &col)
+{
+	for (auto &pNumber : m_apNumber)
+	{ // 各桁の数値オブジェクトに適用
+		if (pNumber != nullptr) pNumber->SetColor(col);
+	}
+}
+
+//==================================================================================
+// --- 各桁の余白の取得処理 ---
+//==================================================================================
+float CTimer::GetNumberMargin(void) const
+{
+	return NUMBER_MARGIN;
+}
+
+//==================================================================================
+// --- 指定した桁の位置の取得処理 ---
+//==================================================================================
+const Vector3 *CTimer::GetNumberPosition(const int nDigit) const
+{ // 範囲外、または生成されていない桁の場合、nullを返す
+	if (nDigit < 0 || nDigit >= m_nNumTime) return nullptr;
+	if (m_apNumber.at(nDigit) == nullptr) return nullptr;
+
+	return m_apNumber.at(nDigit)->GetPosition();
+}
+
+//==================================================================================
+// --- 指定した桁のサイズの取得処理 ---
+//==================================================================================
+const Vector2 *CTimer::GetNumberSize(const int nDigit) const
+{ // 範囲外、または生成されていない桁の場合、nullを返す
+	if (nDigit < 0 || nDigit >= m_nNumTime) return nullptr;
+	if (m_apNumber.at(nDigit) == nullptr) return nullptr;
+
+	return m_apNumber.at(nDigit)->GetSize();
+}
+
+//==================================================================================
+// --- 指定した桁の値の取得処理 ---
+//==================================================================================
+int CTimer::GetNumberValue(const int nDigit) const
+{ // 範囲外、または生成されていない桁の場合、0を返す
+	if (nDigit < 0 || nDigit >= m_nNumTime) return 0;
+	if (m_apNumber.at(nDigit) == nullptr) return 0;
+
+	return m_apNumber.at(nDigit)->GetNumber();
 }

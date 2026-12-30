@@ -10,6 +10,7 @@
 //**********************************************************************************
 // *** インクルードファイル ***
 //**********************************************************************************
+#include "object/base/observer.h"
 #include "render/camera/camera.h"
 
 //**********************************************************************************
@@ -20,7 +21,7 @@ class CPlayer;
 //**********************************************************************************
 // *** プレイヤーカメラクラス ***
 //**********************************************************************************
-class CPlayerCamera : public CCamera
+class CPlayerCamera : public CCamera, public IObserver
 {
 public:
 	CPlayerCamera();
@@ -31,6 +32,7 @@ public:
 	void Init(CPlayer *pPlayer);
 	void Update(void) override;
 	void SetCamera(void) override;
+	void Notified(const CObject *pSender, std::string_view message, const std::any &args) override;
 
 private:
 	CPlayer *m_pPlayer = nullptr;		// プレイヤーへのポインタ

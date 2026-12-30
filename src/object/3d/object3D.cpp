@@ -86,7 +86,7 @@ HRESULT CObject3D::Init(const Vector3 &pos,
 	if (bXYPlane == false)
 	{ // XZïΩñ ÇÃèÍçá
 		Vertex3D::SetRectXZ(pVtx, m_size);
-		Vertex3D::SetNormal(pVtx, Vector3(0.0f, -1.0f, 0.0f));
+		Vertex3D::SetNormal(pVtx, Vector3(0.0f, 1.0f, 0.0f));
 	}
 	else
 	{ // XYïΩñ ÇÃèÍçá

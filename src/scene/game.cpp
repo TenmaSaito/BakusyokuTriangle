@@ -19,9 +19,10 @@
 #include "ui/timer.h"
 #include "util/filestream.h"
 #include "debug/debug.h"
-#include "game/lcd/lcdBackground.h"
+#include "lcd/lcdBackground.h"
+#include "lcd/statusBar.h"
 #include "game/player/player.h"
-#include "game/lcd/book.h"
+#include "lcd/book.h"
 #include "game/player/playerCamera.h"
 #include "game/stage/stage.h"
 #include "game/stage/mapLoader.h"
@@ -33,6 +34,7 @@
 #include "effect/screenEffect.h"
 #include "render/texture.h"
 #include "render/camera/camera.h"
+#include "sound/sound.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -130,35 +132,11 @@ void CGame::Update(const ManagerContext::SceneContext &sceneContext)
 		&& pManager->IsTransition() == false)
 	{
 		pManager->SetEnablePause(!pManager->GetEnablePause());
+		if (pManager->GetEnablePause() == true) CServiceLocator::GetSound()->Play(CSound::LABEL::SE_UI_PAUSE);
 	}
 
 	// ステートの更新
 	m_stateMachine.Update(this);
-	return;
-
-	CTimer *pTimer = CTimer::Find();		// タイマー (インゲームに入るまでは生成されていない)
-	if (pTimer != nullptr
-		&& pTimer->GetTimer() <= 0
-		&& CManager::GetInstance()->IsTransition() == false)
-	{
-		auto pRankingClient = std::make_unique<CRankingClient>();
-		auto pScore = CObject::FindAnyObjectByType<CScore>();
-		if (SUCCEEDED(pRankingClient->Init(SERVER_IPADDRESS, SERVER_PORT)))
-		{ // 初期化成功時のみ送信
-			pRankingClient->Send(pScore->GetScore());
-			pRankingClient->Uninit();
-		}
-
-		auto pFile = std::make_unique<CFileStream>();
-		if (pFile->Open("data/bin/current.bin", CFileStream::MODE::WRITE, true))
-		{ // ファイルに書き出し
-			pFile->WriteType(pScore->GetScore());
-			pFile->Close();
-		}
-
-		// 画面を遷移させる
-		CManager::GetInstance()->SetTransition(MODE::RANKING);
-	}
 }
 
 //==================================================================================
@@ -235,7 +213,7 @@ HRESULT CGame::Start(const ManagerContext::SceneContext &sceneContext)
 
 	// タブレット画面の背景関連作成
 	CLcdBackground::Create("")->SetColor(COLOR_ONE);
-	CObject2DLcd::Create(Vector3(SCREEN_MIDDLE.x, 25.0f, 0.0f),
+	CStatusBar::Create(Vector3(SCREEN_MIDDLE.x, 25.0f, 0.0f),
 		Vector2(SCREEN_SIZE.x, 50.0f))->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/status_aria.png"));
 
 	// インゲームステートを開始 (カメラやプレイヤー等を参照するため、最後に行う)

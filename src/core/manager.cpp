@@ -380,13 +380,23 @@ void CManager::Update(void)
 	CInputSystem::GetInstance()->Update();
 #endif
 
+	if (CInputSystem::GetInstance()->GetKeyboard()->GetTrigger(DIK_F1))
+	{ // F1キーでFPS表示切替
+		m_bPrintFPS = !m_bPrintFPS;
+	}
+	else if ((CInputSystem::GetInstance()->GetKeyboard()->GetPress(DIK_LSHIFT)
+		&& CInputSystem::GetInstance()->GetKeyboard()->GetTrigger(DIK_F11))
+		&& IsTransition() == false
+		&& GetEnablePause() == true)
+	{
+		SetEnableDebugPause(!GetEnableDebugPause());
+	}
+
 	// デバッグ表示の更新処理
 	m_pDebugProc->Update();
 	
 	// デバッグ情報
-	m_pDebugProc->ForcePrint("======== デバッグ情報 ========\n");
-	m_pDebugProc->ForcePrint("FPS : ({})\n", m_nCountFPS);
-	m_pDebugProc->Print("リロード : ({}) [BackSpace]\n\n", m_nCountReload);
+	if(m_bPrintFPS) m_pDebugProc->ForcePrint("FPS : {}\n", m_nCountFPS);
 
 	// ライトの更新処理
 	m_pLight->Update();
@@ -445,11 +455,27 @@ void CManager::SetEnablePause(const bool bEnable)
 }
 
 //==================================================================================
+// --- デバッグポーズ状態設定処理 ---
+//==================================================================================
+void CManager::SetEnableDebugPause(const bool bEnable)
+{
+	m_pPause->SetDebugDisp(bEnable);
+}
+
+//==================================================================================
 // --- ポーズ状態取得処理 ---
 //==================================================================================
-bool CManager::GetEnablePause(void)
+bool CManager::GetEnablePause(void) const
 {
 	return m_pPause->GetDisp();
+}
+
+//==================================================================================
+// --- デバッグポーズ状態取得処理 ---
+//==================================================================================
+bool CManager::GetEnableDebugPause(void) const
+{
+	return m_pPause->GetDebugDisp();
 }
 
 //==================================================================================

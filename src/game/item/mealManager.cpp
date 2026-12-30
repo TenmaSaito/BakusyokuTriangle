@@ -10,6 +10,7 @@
 #include "game/item/mealManager.h"
 #include "game/item/itemSpawner.h"
 #include "game/item/poolEatingRule.h"
+#include "game/item/tutorialEatingRule.h"
 #include "game/item/conveyorEatingRule.h"
 #include "game/item/eatingDirector.h"
 #include "game/item/itemLoader.h"
@@ -85,6 +86,10 @@ HRESULT CMealManager::Init(std::string_view sPath,
 	{ // プール式の場合
 		m_pEatingRule = std::make_unique<CPoolEatingRule>();
 	}
+	else if (rule == CGameRule::RULE::TUTORIAL)
+	{ // チュートリアル用の場合
+		m_pEatingRule = std::make_unique<CTutorialEatingRule>();
+	}
 
 	// スクリプトを読み込み、スポナーとルールに反映
 	CItemLoader loader;
@@ -97,11 +102,6 @@ HRESULT CMealManager::Init(std::string_view sPath,
 
 	// 最初のウェーブのアイテムを生成
 	SpawnItems(m_pEatingRule->GetSpawnItem());
-
-	// 予告ポリゴンの生成
-	m_pEatingDirector->Play(CEatingRule::EAT_RESULT::INIT,
-		m_pEatingRule->GetNext(),
-		0);
 
 	return S_OK;
 }
@@ -152,7 +152,6 @@ void CMealManager::Notified(const CObject *pSender,
 	// 取得結果を判定し、演出担当に渡す
 	const CEatingRule::EAT_RESULT result = m_pEatingRule->OnEat(pItem->GetItemType());
 	m_pEatingDirector->Play(result,
-		m_pEatingRule->GetNext(),
 		m_pEatingRule->GetCurrentScore());
 
 	if (result == CEatingRule::EAT_RESULT::WRONG)

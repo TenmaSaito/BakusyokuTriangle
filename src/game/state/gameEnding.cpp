@@ -11,12 +11,15 @@
 #include "game/state/gameEnding.h"
 #include "game/item/mealManager.h"
 #include "game/player/player.h"
-#include "game/lcd/book.h"
+#include "lcd/book.h"
 #include "game/stage/stage.h"
 #include "game/spring.h"
 #include "render/camera/cameraTransition.h"
+#include "render/camera/cameraShot.h"
 #include "core/manager.h"
 #include "scene/game.h"
+#include "scene/resultSetting.h"
+#include "ui/score.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -38,13 +41,30 @@ namespace
 void CGameEnding::OnEnter(CGame *pGame)
 {
 	CCameraHolder *pHolder = pGame->GetCameraHolder();		// カメラホルダー
-	CCamera *pFocus = pHolder->GetFocus();					// フォーカス中のカメラ
 	CCamera *pPlayerCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER));			// プレイヤーカメラ
 	CCamera *pFieldCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::FIELD));			// フィールドカメラ
+	CStage *pStage = GetStage(pGame);			// ステージ
 
 	if (CMealManager *pMealManager = CObject::FindAnyObjectByType<CMealManager>(CMealManager::GetDefaultPriority()))
 	{ // 食べ物関連の処理を終了
 		pMealManager->Uninit();
+	}
+
+	if (pStage)
+	{ // ステージをリセット
+		pStage->Reset();
+	}
+
+	auto vpTrans = CObject::FindObjectsByType<CCameraTransition>(CCameraTransition::GetDefaultPriority());
+	for (auto pTrans : vpTrans)
+	{ // 現存するカメラ遷移を終了
+		pTrans->Uninit();
+	}
+
+	auto vpShot = CObject::FindObjectsByType<CCameraShot>(CCameraShot::GetDefaultPriority());
+	for (auto pShot : vpShot)
+	{ // 現存するカメラ遷移を終了
+		pShot->Uninit();
 	}
 
 	// カメラをフィールドカメラに遷移
@@ -52,6 +72,11 @@ void CGameEnding::OnEnter(CGame *pGame)
 
 	// 本を検索
 	m_pBook = CBook::Find();
+
+	if (CScore *pScore = CScore::Find())
+	{ // 送信するスコアを控える (スコア表示は沈みきると破棄されるため、ここで取得)
+		m_nScore = pScore->GetTotalScore();
+	}
 }
 
 //==================================================================================
@@ -110,9 +135,13 @@ void CGameEnding::OnUpdate(CGame *pGame)
 
 			// 縮小し終わったら、ゲームを終了する
 			m_nCounterReductionFrame++;
-			if (m_nCounterReductionFrame >= BOOK_REDUCTION_FRAME)
-			{ // 画面を遷移させる
-				CManager::GetInstance()->SetMode(CScene::MODE::RANKING);
+			if (m_nCounterReductionFrame > BOOK_REDUCTION_FRAME)
+			{ // ステートを終了
+				auto pSetting = std::make_unique<CResultSetting>();		// リザルトの設定
+				pSetting->m_nScore = m_nScore;		// 控えておいたスコアを渡す
+
+				// モードをリザルトに遷移
+				CManager::GetInstance()->SetMode(CScene::MODE::RESULT, std::move(pSetting));
 			}
 		}
 	}

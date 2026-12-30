@@ -39,6 +39,7 @@ public:
 	void Draw(const ManagerContext::RenderContext &context) override;
 	static constexpr int GetDefaultPriority(void) { return STAGE_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	void Notified(const CObject *pSender, std::string_view message, const std::any &args) override;
+	void Reset(void);
 	void SetInvalidFrame(const int nFrame) { m_nFrameInvalid = nFrame; }
 	bool IsLeanInput(void) const { return m_bLeanInput; }
 

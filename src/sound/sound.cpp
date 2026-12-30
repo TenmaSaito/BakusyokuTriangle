@@ -30,9 +30,17 @@ namespace
 		{"data/SOUND/BGM/fancy_pop_title.wav", -1},	// タイトル画面のBGM
 		{"data/SOUND/BGM/bright_pop_80.wav", -1},	// ゲーム画面のBGM
 		{"data/SOUND/BGM/enjoy_meal_result.wav", -1},	// リザルト画面のBGM
+		{"data/SOUND/BGM/tutorial.wav", -1},		// イントロからチュートリアル中のBGM
 		{"data/SOUND/SE/bite.wav", 0},				// 咀嚼音
 		{"data/SOUND/SE/correct_175.wav", 0},		// 成功音
 		{"data/SOUND/SE/incorrect_175.wav", 0},		// 失敗音
+		{"data/SOUND/SE/enter.wav", 0},		// PRESS ENTERの決定音
+		{"data/SOUND/SE/select.wav", 0},		// 項目の選択音
+		{"data/SOUND/SE/select.wav", 0},		// 決定音
+		{"data/SOUND/SE/select.wav", 0},		// ポーズを開く音
+		{"data/SOUND/SE/walkStep.wav", 0},		// 跳ね返る音
+		{"data/SOUND/SE/spawn.wav", 0},		// 出現音
+		{"data/SOUND/SE/select.wav", 0},		// 通知音
 	};
 }
 

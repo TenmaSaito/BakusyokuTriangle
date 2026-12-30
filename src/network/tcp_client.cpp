@@ -9,6 +9,14 @@
 //**********************************************************************************
 #include "network/tcp_client.h"
 
+//**********************************************************************************
+// *** 定数宣言 ***
+//**********************************************************************************
+namespace
+{
+	constexpr DWORD RECV_TIMEOUT_MSEC = 5000;		// 受信のタイムアウト時間 (ミリ秒)
+}
+
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
@@ -49,6 +57,16 @@ int CTcpClient::Init(const char *pIPAddress, const u_short nPortID)
 	m_sock = socket(AF_INET, SOCK_STREAM, 0);
 	if (m_sock == INVALID_SOCKET)
 	{ // ソケット作成失敗
+		return CLIENT_E_INVALID_SOCKET;
+	}
+
+	// 受信のタイムアウトを設定 (サーバーから返事が来ない場合に、待ち続けるのを防ぐ)
+	if (setsockopt(m_sock, SOL_SOCKET, SO_RCVTIMEO,
+		reinterpret_cast<const char*>(&RECV_TIMEOUT_MSEC), sizeof(RECV_TIMEOUT_MSEC)) != 0)
+	{ // 設定失敗時
+		// ソケットを閉じる
+		CloseSocket();
+
 		return CLIENT_E_INVALID_SOCKET;
 	}
 

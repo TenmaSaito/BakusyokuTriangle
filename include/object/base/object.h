@@ -48,13 +48,13 @@ public:
 		NONE = 0,		// 指定無し (アサーション対象)
 		OBJ_2D,		// Object2D
 		OBJ_3D,		// Object3D
+		STAGE_POLYGON_3D_BY_LCD,	// ステージ上のLCDから浮かび上がるポリゴン
 		OBJ_BILLBOARD_3D,	// Object3D[Billboard]
 		OBJ_X,				// ObjectX
 		OBJ_X_AFTERIMAGE,	// ObjectXの残像
 		OBJ_LINE,		// ObjectLine
 		FIELD,			// 床
 		WALL,			// 壁
-		LCD_SIDEWALL,	// LCD画面下部の壁
 		PLAYER,			// プレイヤー
 		SHADOW,			// 影
 		ITEM,			// アイテム
@@ -64,6 +64,8 @@ public:
 		ITEM_MANAGER,	// アイテム統括管理
 		ITEM_GENERATOR,	// アイテム生成機
 		SCORE,			// スコア
+		SCORE_FLOAT,	// 浮かび上がるスコア
+		TIMER_FLOAT,	// 浮かび上がるタイマー
 		SCREEN_EFFECT,	// 画面エフェクト (閃光)
 		NEXTINFO,		// 次のアイテムの表示
 		MODEL_PARTICLE,	// モデルパーティクル
@@ -78,6 +80,13 @@ public:
 		LCD_SCREENEFFECT,	// LCD用エフェクト
 		LCD_BOOK,			// LCD用の本
 		LCD_DASHEDLINE,		// LCD用点線
+		LCD_PUSHNOTIFICATION,	// LCD用プッシュ通知
+		LCD_APPICON,		// LCD用アプリアイコン
+		LCD_SCALEUP,		// LCD用拡大オブジェクト
+		LCD_STATUSBAR,		// LCD用ステータスバー
+		LCD_TITLELOGO,		// LCD用タイトルロゴ
+		LCD_SPEECHBUBBLE,	// LCD用吹き出し
+		LCD_SCALEDOWN,		// LCD用縮小オブジェクト
 		MAX
 	};
 
@@ -140,15 +149,17 @@ protected:
 	static constexpr int DEFAULT_ADD_PRIORITY = 3;		// 加算合成関連の優先順位
 	static constexpr int DEFAULT_SHADOW_PRIORITY = 4;	// 影関連の優先順位
 	static constexpr int DEFAULT_3DUI_PRIORITY = 5;		// 3DUI関連の優先順位
-	static constexpr int DEFAULT_2DUI_PRIORITY = 6;		// 2DUI関連の優先順位
-	static constexpr int FINALLY_PRIORITY = 7;			// 全てのオブジェクトが更新・描画された後の最終優先順位
+	static constexpr int DEFAULT_2DUI_PRIORITY = 6;		// 2DUI関連の優先順位 (基本)
+	static constexpr int FRONT_2DUI_PRIORITY = 7;		// 2DUI関連の優先順位 (手前)
+	static constexpr int TOP_2DUI_PRIORITY = 8;			// 2DUI関連の優先順位 (最前面)
+	static constexpr int FINALLY_PRIORITY = 9;			// 全てのオブジェクトが更新・描画された後の最終優先順位 (描画物は置かない)
 	static constexpr std::string_view NOTIFY_WHEN_DEATH = "Death";			// 死んだ際に通知される文字列
 
 	void Release(void);
 	void SetRenderTarget(const CMRTManager::TARGET target) { m_target = target; }
 
 private:
-	static constexpr int MAX_OBJPRIORITY = 8;			// 優先順位の総数
+	static constexpr int MAX_OBJPRIORITY = FINALLY_PRIORITY + 1;	// 優先順位の総数
 
 	void AddList(void);
 	void RemoveList(void);

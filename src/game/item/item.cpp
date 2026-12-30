@@ -122,6 +122,9 @@ HRESULT CItem::Init(const Vector3 &pos,
 	m_type = type;				// タイプ保存
 	m_fTime = 1.0f / 60.0f;		// 線形補間の速度設定
 
+	// 出現音を再生
+	CServiceLocator::GetSound()->Play(CSound::LABEL::SE_SPAWN);
+
 	// パーティクルを生成
 	CParticle::Setting setting = {};
 	setting.pos = m_posSpawned;

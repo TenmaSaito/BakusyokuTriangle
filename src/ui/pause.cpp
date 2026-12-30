@@ -150,7 +150,7 @@ void CPause::Update(void)
 //==================================================================================
 void CPause::Draw(void)
 { // 描画フラグが降りている場合、スキップ
-	if (m_bDisp != true) return;
+	if (m_bDisp != true || m_bDebugDisp != true) return;
 
 	// 背景ポリゴンを先に描画
 	if(m_pBack != nullptr) m_pBack->Draw();
@@ -161,6 +161,15 @@ void CPause::Draw(void)
 
 		pPoly->Draw();
 	}
+}
+
+//==================================================================================
+// --- 描画フラグ設定処理 ---
+//==================================================================================
+void CPause::SetDisp(const bool bDisp)
+{
+	m_bDisp = bDisp;
+	if (m_bDisp == false) m_type = CPause::TYPE::CONTINUE;
 }
 
 //==================================================================================
@@ -186,6 +195,7 @@ void CPause::UpdateInput(void)
 	{ // ユーザーが右入力をした際、タイプを進める
 		m_type = EnumUtil::AddEnum(m_type, 1);
 		if (m_type >= TYPE::MAX) m_type = TYPE::CONTINUE;
+		pSound->Play(CSound::LABEL::SE_UI_SELECT);
 	}
 	else if (pKeyboard->GetTrigger(DIK_A)
 		|| pJoypad->GetTrigger(CJoypad::KEY::LEFT)
@@ -196,6 +206,7 @@ void CPause::UpdateInput(void)
 	{ // ユーザーが左入力をした際、タイプを戻す
 		m_type = EnumUtil::AddEnum(m_type, -1);
 		if (m_type < TYPE::CONTINUE) m_type = TYPE::EXIT;
+		pSound->Play(CSound::LABEL::SE_UI_SELECT);
 	}
 	else if (pKeyboard->GetTrigger(DIK_RETURN)
 		|| pJoypad->GetTrigger(CJoypad::KEY::A)
