@@ -10,6 +10,7 @@
 #include "game/item/mealManager.h"
 #include "game/item/itemSpawner.h"
 #include "game/item/poolEatingRule.h"
+#include "game/item/tutorialEatingRule.h"
 #include "game/item/conveyorEatingRule.h"
 #include "game/item/eatingDirector.h"
 #include "game/item/itemLoader.h"
@@ -84,6 +85,10 @@ HRESULT CMealManager::Init(std::string_view sPath,
 	else if (rule == CGameRule::RULE::POOL)
 	{ // プール式の場合
 		m_pEatingRule = std::make_unique<CPoolEatingRule>();
+	}
+	else if (rule == CGameRule::RULE::TUTORIAL)
+	{ // チュートリアル用の場合
+		m_pEatingRule = std::make_unique<CTutorialEatingRule>();
 	}
 
 	// スクリプトを読み込み、スポナーとルールに反映

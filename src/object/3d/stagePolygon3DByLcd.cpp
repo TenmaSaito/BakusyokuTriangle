@@ -14,6 +14,7 @@
 #include "scene/sceneContext.h"
 #include "effect/particle.h"
 #include "core/serviceLocator.h"
+#include "sound/sound.h"
 #include "render/texture.h"
 #include "util/util.h"
 
@@ -99,6 +100,9 @@ HRESULT CStagePolygon3DByLcd::Init(const LCD &lcd,
 
 	// 出現時のパーティクルを生成
 	CreateParticle(pStage);
+
+	// 出現音を再生
+	CServiceLocator::GetSound()->Play(CSound::LABEL::SE_SPAWN);
 	return hr;
 }
 
@@ -121,9 +125,7 @@ void CStagePolygon3DByLcd::Uninit(void)
 // --- 更新処理 ---
 //==================================================================================
 void CStagePolygon3DByLcd::Update(const ManagerContext::RenderContext &context)
-{ // 親クラスの更新
-	CObject3D::Update(context);
-
+{
 	if (m_bDespawn)
 	{ // 消滅中なら沈ませる
 		UpdateDespawn();

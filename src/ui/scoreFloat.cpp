@@ -15,6 +15,7 @@
 #include "object/3d/stageNumber3DByLcd.h"
 #include "effect/particle.h"
 #include "core/serviceLocator.h"
+#include "sound/sound.h"
 #include "render/texture.h"
 #include "render/renderer.h"
 #include "util/util.h"
@@ -110,6 +111,9 @@ HRESULT CScoreFloat::Init(CScore *pScore, CStage *pStage)
 
 	// 出現時のパーティクルを生成
 	CreateParticle();
+
+	// 出現音を再生
+	CServiceLocator::GetSound()->Play(CSound::LABEL::SE_SPAWN);
 	return S_OK;
 }
 

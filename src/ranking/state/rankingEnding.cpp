@@ -27,8 +27,8 @@ namespace
 // --- 終了演出の開始処理 ---
 //==================================================================================
 void CRankingEnding::OnEnter(CRanking *pRanking)
-{
-	CServiceLocator::GetSound()->Play(CSound::LABEL::SE_BITE);
+{ // BGM停止
+	CServiceLocator::GetSound()->Stop(CSound::LABEL::BGM_RESULT);
 
 	CObject2DLcd *pBg = GetBg(pRanking);				// シーンの背景
 	CObject2DLcd *pPreTitle = GetPreTitle(pRanking);	// タイトル画面の事前表示

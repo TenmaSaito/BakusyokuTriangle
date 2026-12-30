@@ -54,6 +54,10 @@ CPlayerCamera::CPlayerCamera()
 //==================================================================================
 CPlayerCamera::~CPlayerCamera()
 {
+	if (m_pPlayer != nullptr)
+	{ // プレイヤーの監視を終了する
+		m_pPlayer->RemoveObserver(this);
+	}
 }
 
 //==================================================================================
@@ -62,6 +66,9 @@ CPlayerCamera::~CPlayerCamera()
 void CPlayerCamera::Init(CPlayer *pPlayer)
 { // 引数を保存
 	m_pPlayer = pPlayer;
+
+	// プレイヤー死亡後にポインタを保持し続けるのを防ぐため、監視
+	m_pPlayer->AddObserver(this);
 
 	Vector3 posV = *CCamera::GetPosV();		// 視点座標
 	Vector3 posR = *CCamera::GetPosR();		// 注視点座標
@@ -122,4 +129,16 @@ void CPlayerCamera::Update(void)
 void CPlayerCamera::SetCamera(void)
 { // カメラの設置
 	CCamera::SetCamera();
+}
+
+//==================================================================================
+// --- 通知処理 ---
+//==================================================================================
+void CPlayerCamera::Notified(const CObject *pSender, std::string_view message, const std::any &args)
+{ // ポインタがプレイヤーへのポインタでは無かったら、スキップ
+	if (pSender != m_pPlayer) return;
+	// 死亡メッセージでは無かったならスキップ
+	else if (CObject::IsDeathMessage(message) == false) return;
+
+	m_pPlayer = nullptr;		// プレイヤーが死亡したため、ポインタをnullにする
 }

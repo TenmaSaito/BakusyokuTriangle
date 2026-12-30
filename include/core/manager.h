@@ -61,7 +61,9 @@ public:
 	void SetFPS(const int nFPS) { m_nCountFPS = nFPS; }
 	int GetFPS(void) { return m_nCountFPS; }
 	void SetEnablePause(const bool bEnable);
-	bool GetEnablePause(void);
+	void SetEnableDebugPause(const bool bEnable);
+	bool GetEnablePause(void) const;
+	bool GetEnableDebugPause(void) const;
 	HRESULT SetMode(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting = nullptr);
 	CScene::MODE GetMode(void) const { return m_pSceneManager->GetMode(); }
 	void SetTransition(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting = nullptr);

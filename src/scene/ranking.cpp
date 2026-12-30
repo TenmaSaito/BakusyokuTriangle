@@ -115,14 +115,17 @@ void CRanking::Start(const ManagerContext::SceneContext &sceneContext)
 	// BGM再生
 	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_RESULT);
 
+	// リザルトでの決定音を再生 (シーン切り替え時に全ての音が止まるため、遷移後に鳴らす)
+	CServiceLocator::GetSound()->Play(CSound::LABEL::SE_UI_DECIDE);
+
 	// タイトル画面の事前表示を作成
 	m_pPreTitle = CObject2DLcd::Create(SCREEN_MIDDLE, SCREEN_SIZE);
 	m_pPreTitle->BindTexture(sceneContext.pRenderContext->pTexture->Register("data/TEXTURE/tablet/pretitle.png"));
 	m_pPreTitle->SetDisp(false);
 
-	// 背景ポリゴンを透明で生成 (接続中ステートで不透明にする)
+	// 背景ポリゴンを生成 (リザルトで不透明になった状態から引き継ぐ)
 	m_pBg = CObject2DLcd::Create(SCREEN_MIDDLE, SCREEN_SIZE);
-	m_pBg->SetColor(Color(0.5f, 0.5f, 0.7f, 0.0f));
+	m_pBg->SetColor(Color(0.5f, 0.5f, 0.7f, 1.0f));
 
 	// 接続中ステートを開始 (ランキング設定を参照するため、設定の保持後に行う)
 	m_stateMachine.ChangeState(std::make_unique<CRankingConnecting>());

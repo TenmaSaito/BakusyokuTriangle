@@ -21,7 +21,6 @@
 #include "game/stage/foodBackground.h"
 #include "game/stage/mapLoader.h"
 #include "game/state/gameIntroduceCamera.h"
-#include "sound/sound.h"
 #include "util/util.h"
 #include "lcd/appIcon.h"
 #include "title/state/titlePressEnter.h"
@@ -105,9 +104,6 @@ void CTitle::Start(const ManagerContext::SceneContext &sceneContext)
 	// タブレット画面のUIを配置
 	auto pUILoader = std::make_unique<CTitleUILoader>(sceneContext.pRenderContext->pTexture);		// タイトルUI読み込みインスタンス
 	pUILoader->Load(UI_SCRIPT_PATH);
-
-	// BGM再生
-	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_TITLE);
 
 	// 入力待ちステートを開始
 	m_stateMachine.ChangeState(std::make_unique<CTitleIntroduce>());

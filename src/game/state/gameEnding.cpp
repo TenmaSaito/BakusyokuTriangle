@@ -18,8 +18,7 @@
 #include "render/camera/cameraShot.h"
 #include "core/manager.h"
 #include "scene/game.h"
-#include "scene/ranking.h"
-#include "scene/rankingSetting.h"
+#include "scene/resultSetting.h"
 #include "ui/score.h"
 
 //**********************************************************************************
@@ -138,11 +137,11 @@ void CGameEnding::OnUpdate(CGame *pGame)
 			m_nCounterReductionFrame++;
 			if (m_nCounterReductionFrame > BOOK_REDUCTION_FRAME)
 			{ // ステートを終了
-				auto pSetting = std::make_unique<CRankingSetting>();		// ランキングの設定
+				auto pSetting = std::make_unique<CResultSetting>();		// リザルトの設定
 				pSetting->m_nScore = m_nScore;		// 控えておいたスコアを渡す
 
-				// モードをランキングに遷移
-				CManager::GetInstance()->SetMode(CScene::MODE::RANKING, std::move(pSetting));
+				// モードをリザルトに遷移
+				CManager::GetInstance()->SetMode(CScene::MODE::RESULT, std::move(pSetting));
 			}
 		}
 	}

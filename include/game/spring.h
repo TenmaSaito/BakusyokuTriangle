@@ -59,6 +59,7 @@ private:
 	float m_fRadius = 0.0f;		// 当たり判定の半径
 	int m_nCounterSpawn = 0;	// 出現演出用カウント
 	bool m_bDespawn = false;	// デスポーンフラグ
+	bool m_bContact = false;	// 前フレームでプレイヤーと接触していたか
 	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
 };
 #endif

@@ -100,16 +100,20 @@ void CCursor::Uninit(void)
 	if (m_pPlayer != nullptr)
 	{ // プレイヤーの監視を終了する
 		m_pPlayer->RemoveObserver(this);
+		m_pPlayer = nullptr;
 	}
 
 	if (m_pMealManager != nullptr)
 	{ // 食べ物マネージャーの監視を終了する
 		m_pMealManager->RemoveObserver(this);
+		m_pMealManager = nullptr;
 	}
 
 	if (m_pDashedLine != nullptr)
 	{ // 破線の監視を終了する
 		m_pDashedLine->RemoveObserver(this);
+		m_pDashedLine->Uninit();
+		m_pDashedLine = nullptr;
 	}
 	
 	// 親クラスの終了

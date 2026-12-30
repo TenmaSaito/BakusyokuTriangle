@@ -34,6 +34,7 @@
 #include "lcd/lcdSpeechBubble.h"
 #include "effect/particle.h"
 #include "ui/pause.h"
+#include "sound/sound.h"
 #include <bitset>
 
 //**********************************************************************************
@@ -65,8 +66,8 @@ namespace
 	constexpr int PARTICLE_LIFE = 120;			// 体力
 	constexpr int PARTICLE_NUM_PER_FRAME = 60;	// 1フレームの生成数
 
-	constexpr float INSTANT_TURN_ANGLE = PI * 0.75f;	// これ以上向きが変わると即時に振り向く角度
-	constexpr float INSTANT_DOWN_ANGLE = PI * 0.5f;		// これ以上向きが変わると速度が減速する角度
+	constexpr float INSTANT_TURN_ANGLE = PI * 1.0f;	// これ以上向きが変わると即時に振り向く角度
+	constexpr float INSTANT_DOWN_ANGLE = PI * 0.45f;		// これ以上向きが変わると速度が減速する角度
 	constexpr int AFTERIMAGE_LIFE = 15;				// 残像の寿命
 	constexpr float AFTERIMAGE_START_ALPHA = 0.5f;		// 残像の開始α値
 	constexpr float EAT_SCALE_RATE = 1.01f;			// アイテムを食べた時の拡大率
@@ -242,7 +243,6 @@ void CPlayer::Update(const ManagerContext::RenderContext &context)
 		m_nFrameFreeze--;
 		return;
 	}
-
 	
 	if (m_nCounterSpawn < SPAWN_FRAME)
 	{ 
@@ -409,7 +409,7 @@ void CPlayer::AddForce(const float fRotDest, const float fValueRot)
 	m_fAngle = m_rotDest.y;
 
 	if (m_fValueRot <= FLT_MIN && m_fValueRot > -FLT_MIN)
-	{ // 回転速度が0.0f以下の場合、角度を目標角度に強制
+	{ // 回転速度がとても小さい場合、角度を目標角度に強制
 		SetRotation(Vector3(0.0f, Util::FixedRotation(m_rotDest.y), 0.0f));
 	}
 
@@ -521,6 +521,8 @@ void CPlayer::UpdateSpawn(void)
 {
 	if (m_nCounterSpawn == 0)
 	{ // まだ生成していなければパーティクルを生成
+		CServiceLocator::GetSound()->Play(CSound::LABEL::SE_SPAWN);
+
 		CParticle::Setting setting = {};
 		setting.pos = m_posSpawned;
 		setting.move = PARTICLE_MOVE;
@@ -560,7 +562,7 @@ void CPlayer::UpdateDespawn(void)
 	if (m_nCounterSpawn == 0)
 	{ // まだ生成していなければパーティクルを生成
 		CParticle::Setting setting = {};
-		setting.pos = VECTOR3_NULL;
+		setting.pos = m_posSpawned;
 		setting.move = PARTICLE_MOVE;
 		setting.scale = PARTICLE_SCALE;
 		setting.color = PARTICLE_COLOR;
@@ -569,7 +571,7 @@ void CPlayer::UpdateDespawn(void)
 		setting.posVariation = PARTICLE_POS_VARIATION;
 		setting.moveVariation = PARTICLE_MOVE_VARIATION;
 
-		const Matrix *pMtxStage = GetMatrix();
+		const Matrix *pMtxStage = FindAnyObjectByType<CStage>()->GetMatrix();		// プレイヤーより長く残るため、親はステージにする
 		CParticle *pParticle = CParticle::Create(setting);
 		pParticle->BindTexture(CServiceLocator::GetTexture()->Register("data/TEXTURE/effect/effect200.png"));
 		pParticle->SetParent(pMtxStage);

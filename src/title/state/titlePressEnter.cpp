@@ -41,7 +41,10 @@ namespace
 // --- 入力待ちの開始処理 ---
 //==================================================================================
 void CTitlePressEnter::OnEnter(CTitle *pTitle)
-{ // タイトルロゴをタブレット画面に表示
+{ // BGM再生
+	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_TITLE);
+
+	// タイトルロゴをタブレット画面に表示
 	CTitleLogo::Create(TITLE_LOGO_POS, TITLE_LOGO_SIZE, TITLE_LOGO_FADE_FRAME)->BindTexture(CServiceLocator::GetTexture()->Register(TITLE_LOGO_PATH));
 
 	// 「PRESS ENTER」をタブレット画面に表示
@@ -104,6 +107,7 @@ void CTitlePressEnter::OnUpdate(CTitle *pTitle)
 		|| pJoypad->GetTrigger(CJoypad::KEY::START))
 		&& CManager::GetInstance()->IsTransition() == false)
 	{ // 遷移中でなく、Enterを押されたらゲームを開始
+		CServiceLocator::GetSound()->Play(CSound::LABEL::SE_ENTER);
 		m_bWasEnter = true;
 	}
 }

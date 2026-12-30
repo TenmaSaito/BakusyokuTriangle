@@ -24,6 +24,8 @@
 #include "sound/sound.h"
 #include "scene/game.h"
 #include "render/texture.h"
+#include "render/camera/cameraTransition.h"
+#include "render/camera/cameraShot.h"
 #include "ui/timer.h"
 #include "game/state/inGameUILoader.h"
 #include "lcd/cursor.h"
@@ -48,6 +50,7 @@ namespace
 	const Vector3 KCAL_ROT = Vector3(-0.6f, 0.0f, 0.0f);		// 浮かせたkcalの角度 (プレイヤーカメラの正面を向く)
 	constexpr float KCAL_HEIGHT = 40.0f;			// kcalを浮かせる高さ
 	constexpr float KCAL_SHADOW_ALPHA = 0.3f;		// kcalの影のα値
+	constexpr int CAMERA_TRANSITION_FOCUS_TO_PLAYER = 120;		// フォーカス -> プレイヤーカメラへの遷移フレーム
 }
 
 //==================================================================================
@@ -100,6 +103,27 @@ void CGameInGame::OnEnter(CGame *pGame)
 	CCursor::Create(CObject::FindAnyObjectByType<CPlayer>(),
 		CObject::FindAnyObjectByType<CMealManager>(),
 		*CObject::FindAnyObjectByType<CStage>()->GetSize());
+
+	auto vpTrans = CObject::FindObjectsByType<CCameraTransition>(CCameraTransition::GetDefaultPriority());
+	for (auto pTrans : vpTrans)
+	{ // 現存するカメラ遷移を終了
+		pTrans->Uninit();
+	}
+
+	auto vpShot = CObject::FindObjectsByType<CCameraShot>(CCameraShot::GetDefaultPriority());
+	for (auto pShot : vpShot)
+	{ // 現存するカメラ遷移を終了
+		pShot->Uninit();
+	}
+
+	CCameraHolder *pHolder = pGame->GetCameraHolder();		// カメラホルダー
+	CCamera *pFocus = pHolder->GetFocus();					// フォーカス中のカメラ
+	CCamera *pPlayerCam = pHolder->GetCamera(static_cast<int>(CGame::CAMERA::PLAYER));		// プレイヤーカメラ
+
+	if (pFocus != pPlayerCam)
+	{ // フォーカスがプレイヤーカメラでなければ、フォーカスを移す
+		CCameraTransition::Create(pHolder, pFocus, pPlayerCam, CAMERA_TRANSITION_FOCUS_TO_PLAYER);
+	}
 
 	// BGM再生
 	CServiceLocator::GetSound()->Play(CSound::LABEL::BGM_INGAME);

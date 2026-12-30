@@ -25,14 +25,17 @@
 //**********************************************************************************
 namespace
 {
+	constexpr std::string_view HEADER_TEXTURE = "data/TEXTURE/tablet/ranking/info.png";	// 見出しのテクスチャ
+	const Vector3 HEADER_POS = Vector3(640.0f, 135.0f, 0.0f);		// 見出しの位置
+	const Vector2 HEADER_SIZE = Vector2(800.0f, 133.0f);			// 見出しの表示サイズ
 	constexpr std::string_view NUMBER_TEXTURE = "data/TEXTURE/voltNumber003.png";	// 数値のテクスチャ
 	constexpr int RANK_DIGIT = 1;			// 順位の桁数
 	constexpr int SCORE_DIGIT = 8;			// スコアの桁数
 	const Vector2 RANK_SIZE = Vector2(60.0f, 80.0f);		// 順位の表示サイズ
 	const Vector2 SCORE_SIZE = Vector2(480.0f, 80.0f);		// スコアの表示サイズ
 	constexpr float RANK_SPACE = 40.0f;		// 順位とスコアの間隔
-	constexpr float LINE_SPACE = 110.0f;	// 各順位の行間
-	constexpr float TOP_POS_Y = 150.0f;		// 1位のY座標
+	constexpr float LINE_SPACE = 98.0f;	// 各順位の行間
+	constexpr float TOP_POS_Y = 215.0f;		// 1位のY座標
 	constexpr std::string_view RANK_UNIT_TEXTURE = "data/TEXTURE/rank.png";		// 「位」文字のテクスチャ
 	const Vector2 RANK_UNIT_SIZE = Vector2(60.0f, 80.0f);			// 「位」文字の表示サイズ
 	constexpr std::string_view SCORE_UNIT_TEXTURE = "data/TEXTURE/tablet/kcal.png";		// スコアの単位 (kcal) のテクスチャ
@@ -56,6 +59,9 @@ void CRankingConnectSuccess::OnEnter(CRanking *pRanking)
 		Vector3(SCREEN_MIDDLE.x, -80.0f, 0.0f),
 		Vector2(850.0f, 160.0f),
 		220.0f);
+
+	// 見出しを生成 (終了時に破棄するため、ポインタを保存)
+	m_vpDisplay.push_back(CObject2DLcd::Create(CObject2DLcd::Info{ HEADER_POS, HEADER_SIZE, HEADER_TEXTURE }));
 
 	for (int nCntRank = 0; nCntRank < MAX_RANKING; nCntRank++)
 	{

@@ -11,6 +11,7 @@
 #include "lcd/pushNotification.h"
 #include "core/serviceLocator.h"
 #include "render/texture.h"
+#include "sound/sound.h"
 #include "util/util.h"
 
 //**********************************************************************************
@@ -72,6 +73,9 @@ HRESULT CPushNotification::Init(const NOTIFY notify,
 	// タイプ別でテクスチャを指定
 	BindTexture(CServiceLocator::GetTexture()->Register(NOTIFY_TEXTUREPATH[static_cast<int>(notify)]));
 	SetAlpha(0.0f);
+
+	// 通知音を再生
+	CServiceLocator::GetSound()->Play(CSound::LABEL::SE_NOTIFY);
 	return hr;
 }
 
