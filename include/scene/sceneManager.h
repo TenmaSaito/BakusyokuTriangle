@@ -14,6 +14,7 @@
 #include "core/main.h"
 #include "scene/sceneContext.h"
 #include "scene/scene.h"
+#include "scene/sceneSetting.h"
 
 //**********************************************************************************
 // *** ‘O•ûéŒ¾ ***

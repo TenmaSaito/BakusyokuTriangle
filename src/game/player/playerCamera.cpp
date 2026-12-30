@@ -11,7 +11,7 @@
 #include "game/player/player.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "input/input.h"
+#include "input/inputKeyboard.h"
 #include "debug/debugproc.h"
 #include "math/vec2math.h"
 #include "math/vec3math.h"
@@ -24,7 +24,7 @@ namespace
 	constexpr float LENGTH_PLAYER = 500.0f;		// カメラとプレイヤーの距離
 	constexpr float ROTATE_SPD = 0.04f;			// カメラの回転速度
 	constexpr float POSITION_DEST_ACCELE = 0.95f;	// カメラの目標位置への移動速度
-	constexpr float CAMERA_ROT_Z = -0.4f;		// カメラの見下ろし角度
+	constexpr float CAMERA_ROT_Z = -0.6f;		// カメラの見下ろし角度
 }
 
 //==================================================================================
@@ -54,6 +54,10 @@ CPlayerCamera::CPlayerCamera()
 //==================================================================================
 CPlayerCamera::~CPlayerCamera()
 {
+	if (m_pPlayer != nullptr)
+	{ // プレイヤーの監視を終了する
+		m_pPlayer->RemoveObserver(this);
+	}
 }
 
 //==================================================================================
@@ -62,6 +66,9 @@ CPlayerCamera::~CPlayerCamera()
 void CPlayerCamera::Init(CPlayer *pPlayer)
 { // 引数を保存
 	m_pPlayer = pPlayer;
+
+	// プレイヤー死亡後にポインタを保持し続けるのを防ぐため、監視
+	m_pPlayer->AddObserver(this);
 
 	Vector3 posV = *CCamera::GetPosV();		// 視点座標
 	Vector3 posR = *CCamera::GetPosR();		// 注視点座標
@@ -114,16 +121,6 @@ void CPlayerCamera::Update(void)
 	CCamera::SetPosR(posR);
 	CCamera::SetRotate(Vec3::FixedRotation(rot));
 	CCamera::SetVecU(Vec2::ToVector3(Vec2::Arc(1.0f, m_fPhi * QUARTER_PI)));
-
-//#ifdef _DEBUG
-	// プレイヤーの位置を表示
-	CDebugProc *pProc = CServiceLocator::GetDebugProc();		// デバッグ表示へのポインタ
-	pProc->ForcePrint("====== カメラ ======\n");
-	pProc->ForcePrint("視点   ({:.2f}/{:.2f}/{:.2f}) [Q/E]\n", PRINT_VECTOR3(*GetPosV()));
-	pProc->ForcePrint("注視点 ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(*GetPosR()));
-	pProc->ForcePrint("角度   ({:.2f}/{:.2f}/{:.2f})\n", PRINT_VECTOR3(*GetRotate()));
-	pProc->ForcePrint("上方向 ({:.2f}/{:.2f}/{:.2f})\n\n", PRINT_VECTOR3(*GetVecU()));
-//#endif
 }
 
 //==================================================================================
@@ -132,4 +129,16 @@ void CPlayerCamera::Update(void)
 void CPlayerCamera::SetCamera(void)
 { // カメラの設置
 	CCamera::SetCamera();
+}
+
+//==================================================================================
+// --- 通知処理 ---
+//==================================================================================
+void CPlayerCamera::Notified(const CObject *pSender, std::string_view message, const std::any &args)
+{ // ポインタがプレイヤーへのポインタでは無かったら、スキップ
+	if (pSender != m_pPlayer) return;
+	// 死亡メッセージでは無かったならスキップ
+	else if (CObject::IsDeathMessage(message) == false) return;
+
+	m_pPlayer = nullptr;		// プレイヤーが死亡したため、ポインタをnullにする
 }

@@ -58,7 +58,7 @@ HRESULT CObject3D::Init(const Vector3 &pos,
 {
 	CRenderer *pRenderer = CServiceLocator::GetRenderer();			// レンダラーへのポインタ
 	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();			// デバイスへのポインタ
-	HRESULT hr;						// テクスチャ読み込みの判定
+	HRESULT hr;						// 頂点バッファ生成の判定
 	VERTEX_3D *pVtx = nullptr;		// 頂点情報へのポインタ
 
 	// 頂点バッファ作成
@@ -86,7 +86,7 @@ HRESULT CObject3D::Init(const Vector3 &pos,
 	if (bXYPlane == false)
 	{ // XZ平面の場合
 		Vertex3D::SetRectXZ(pVtx, m_size);
-		Vertex3D::SetNormal(pVtx, Vector3(0.0f, -1.0f, 0.0f));
+		Vertex3D::SetNormal(pVtx, Vector3(0.0f, 1.0f, 0.0f));
 	}
 	else
 	{ // XY平面の場合
@@ -144,7 +144,8 @@ void CObject3D::Draw(const ManagerContext::RenderContext &context)
 	pDevice->SetStreamSource(0, m_pVtxBuff, 0, sizeof(VERTEX_3D));
 
 	// テクスチャ設定
-	pDevice->SetTexture(0, pTexture->GetAddress(m_nIdxTexture));
+	if(std::holds_alternative<int>(m_texture)) pDevice->SetTexture(0, pTexture->GetAddress(std::get<int>(m_texture)));
+	else pDevice->SetTexture(0, std::get<LPDIRECT3DTEXTURE9>(m_texture));
 
 	// 頂点フォーマット設定
 	pDevice->SetFVF(FVF_VERTEX_3D);
@@ -159,7 +160,7 @@ void CObject3D::Draw(const ManagerContext::RenderContext &context)
 // --- 位置の変更処理 ---
 //==================================================================================
 void CObject3D::SetPosition(const Vector3 &position)
-{ // 位置の変更及び変更フラグを立てる
+{ // 位置を変更
 	m_pos = position;
 }
 
@@ -167,7 +168,7 @@ void CObject3D::SetPosition(const Vector3 &position)
 // --- 角度の変更処理 ---
 //==================================================================================
 void CObject3D::SetRotation(const Vector3 &rotation)
-{ // 角度の変更及び変更フラグを立てる
+{ // 角度を変更
 	m_rot = rotation;
 }
 
@@ -175,7 +176,7 @@ void CObject3D::SetRotation(const Vector3 &rotation)
 // --- サイズの変更処理 ---
 //==================================================================================
 void CObject3D::SetSize(const Vector2& size)
-{ // サイズの変更及び変更フラグを立てる
+{ // サイズを変更し、頂点に反映
 	VERTEX_3D *pVtx = nullptr;		// 頂点情報へのポインタ
 
 	m_size = size;		// サイズを保存
@@ -192,6 +193,28 @@ void CObject3D::SetSize(const Vector2& size)
 	{ // XY平面の場合
 		Vertex3D::SetRectXY(pVtx, m_size);
 	}
+
+	// 頂点バッファをアンロック
+	m_pVtxBuff->Unlock();
+}
+
+//==================================================================================
+// --- UV座標の設定処理 ---
+//==================================================================================
+void CObject3D::SetUV(std::span<const Vector2> uv)
+{ // 情報なしもしくは数が一致しない場合、範囲がアクセスになる可能性ありの為スキップ
+	if (uv.empty() == true || uv.size() != DEFAULT_VERTEX_NUM) return;
+
+	VERTEX_3D *pVtx = nullptr;		// 頂点情報へのポインタ
+
+	// 頂点バッファをロック
+	m_pVtxBuff->Lock(0, 0, (void **)&pVtx, 0);
+
+	// UV座標設定
+	pVtx[0].tex = uv[0];
+	pVtx[1].tex = uv[1];
+	pVtx[2].tex = uv[2];
+	pVtx[3].tex = uv[3];
 
 	// 頂点バッファをアンロック
 	m_pVtxBuff->Unlock();
@@ -222,7 +245,7 @@ void CObject3D::SetColor(const Color &col)
 	// 頂点バッファをロック
 	m_pVtxBuff->Lock(0, 0, (void **)&pVtx, 0);
 
-	// 頂点座標設定
+	// 頂点カラー設定
 	Vertex3D::SetColor(pVtx, col);
 
 	// 頂点バッファをアンロック

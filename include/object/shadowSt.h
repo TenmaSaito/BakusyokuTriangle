@@ -34,6 +34,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_SHADOW_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	void SetOffset(const Vector3 &offset) { m_offset = offset; }
 
 private:

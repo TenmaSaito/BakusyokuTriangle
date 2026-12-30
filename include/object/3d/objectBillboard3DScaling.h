@@ -34,11 +34,11 @@ public:
 	void Uninit(void);
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_ADD_PRIORITY; }	// 既定の優先順位を取得
 
 private:
 	Vector2 m_defSize = VECTOR2_NULL;		// 基準サイズ
 	float m_fScalingVal = 0.0f;	// 一フレームに加算されるスケーリング倍率
 	int m_nDefLife = 0;			// 基準体力
-	int m_nCounterFrame = 0;	// フレームカウンター
 };
 #endif

@@ -36,6 +36,7 @@ public:
 	void Uninit(void);
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_OBJ_PRIORITY; }	// 既定の優先順位を取得
 	void BindTexture(const int nIdxTexture) { m_nIdxTexture = nIdxTexture; }
 	void SetPosition(const Vector3 &position) { m_pos = position; }
 	const Vector3 *GetPosition(void) const { return &m_pos; }
@@ -57,7 +58,7 @@ public:
 	void SetStateFunctionAfterDraw(std::function<void(LPDIRECT3DDEVICE9)> after) { m_afterDraw = after; }
 
 protected:
-	static constexpr ConstVector2 DEFAULT_OBJBILL_SIZE = ConstVector2(100.0f, 100.0f);		// obj3Dの基本サイズ
+	inline static const Vector2 DEFAULT_OBJBILL_SIZE = Vector2(100.0f, 100.0f);		// ビルボードの基本サイズ
 
 private:
 	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff = nullptr;	// 頂点バッファへのポインタ

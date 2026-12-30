@@ -274,7 +274,7 @@ void CPolygon2D::SetUV(const std::array<Vector2, DEFAULT_VERTEX_NUM> aUV)
 	// 頂点バッファをロック
 	m_pVtxBuff->Lock(0, 0, (void **)&pVtx, 0);
 
-	// 頂点カラー設定
+	// テクスチャ座標設定
 	pVtx[0].tex = aUV[0];
 	pVtx[1].tex = aUV[1];
 	pVtx[2].tex = aUV[2];

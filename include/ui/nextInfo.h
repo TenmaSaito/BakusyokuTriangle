@@ -31,6 +31,7 @@ public:
 	HRESULT Init(void);
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return NEXTINFO_PRIORITY; }	// 既定の優先順位を取得
 	void SetNext(CObject2D *pNext);
 	void Angry(const int nAngryFrame = ANGRY_FRAME);
 
@@ -42,7 +43,7 @@ private:
 	static constexpr int ANGRY_FRAME = 90;		// 怒るフレーム数
 	CObject2D *m_pBase = nullptr;		// 一番下に表示されるコメント
 	CObject2D *m_pNext = nullptr;		// 次に取得すべきアイテム
-	bool m_bIsAngry = true;		// 次に取得すべきアイテムを表示するか
+	bool m_bIsAngry = true;		// 怒り状態か
 	int m_nAngryCount = 0;		// 怒ったフレーム数
 	int m_nCountWaitAlphaDecrease = 0;	// α値減少待機フレーム数
 	float m_fAlpha = 0.0f;		// α値

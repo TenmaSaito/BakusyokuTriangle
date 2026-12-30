@@ -123,7 +123,7 @@ UINT CTexture::PreRegister(std::string_view path)
 }
 
 //==================================================================================
-// --- 読み込んだテクスチャの読み込み処理 ---
+// --- 読み込んだテクスチャの取得処理 ---
 //==================================================================================
 LPDIRECT3DTEXTURE9 CTexture::GetAddress(const UINT uIdx)
 { // 無効なインデックスならnullptrを返す
@@ -138,7 +138,7 @@ LPDIRECT3DTEXTURE9 CTexture::GetAddress(const UINT uIdx)
 //==================================================================================
 UINT CTexture::Load(std::string_view path)
 {
-	LPDIRECT3DDEVICE9 pDevice = CServiceLocator::GetDevice();	// テクスチャの読み込み
+	LPDIRECT3DDEVICE9 pDevice = CServiceLocator::GetDevice();	// デバイスへのポインタ
 	UINT uIdxTex = m_vTexBuff.size();		// テクスチャのインデックス
 	HRESULT hr = S_OK;			// 処理結果
 	Buffer texbuf = {};			// テクスチャのバッファ

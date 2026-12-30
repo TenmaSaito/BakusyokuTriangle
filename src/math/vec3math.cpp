@@ -486,12 +486,12 @@ Vector3 Vec3::VectorToRotation(const Vector3 &vec)
 	const float fHorizontal = sqrtf(vec.x * vec.x + vec.z * vec.z);		// XZ平面のベクトルの長さ
 
 	rot.y = atan2f(vecXZ.x, vecXZ.y);		// 角度を直してY軸回転に代入
-	rot.x = atan2f(fHorizontal, vec.y);		// 角度を直してY軸回転に代入
+	rot.x = atan2f(fHorizontal, vec.y);		// 角度を直してX軸回転に代入
 	return rot;
 }
 
 //==================================================================================
-// --- VECTOR2への変換処理処理 ---
+// --- VECTOR2への変換処理 ---
 //==================================================================================
 Vector2 Vec3::ToVector2(const Vector3 &vec, const Axis less)
 {

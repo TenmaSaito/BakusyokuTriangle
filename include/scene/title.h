@@ -11,6 +11,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "scene/scene.h"
+#include "core/stateMachine.h"
 
 //**********************************************************************************
 // *** 前方宣言 ***
@@ -35,5 +36,6 @@ private:
 	void Start(const ManagerContext::SceneContext &sceneContext);
 
 	CObjectX *m_pCharacter = nullptr;		// タイトルで回転するキャラクター
+	CStateMachine<CTitle> m_stateMachine;		// タイトルの進行ステート
 };
 #endif

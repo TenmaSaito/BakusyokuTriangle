@@ -15,7 +15,7 @@
 //**********************************************************************************
 namespace
 {
-	constexpr int DEFAULT_CAPACITY = 64;		// インスタンス生成時確保するTEX_BUFFERの初期サイズ
+	constexpr int DEFAULT_CAPACITY = 64;		// インスタンス生成時に確保するシェーダーバッファの初期サイズ
 }
 
 //==================================================================================
@@ -50,7 +50,7 @@ void CShader::Load(void)
 void CShader::Unload(void)
 {
 	for (auto &shaderbuf : m_vShader)
-	{ // 読み込んだテクスチャの解放
+	{ // 読み込んだシェーダーの解放
 		SafeRelease(shaderbuf.pShader);
 
 		// ファイル名をクリア
@@ -116,7 +116,7 @@ LPD3DXEFFECT CShader::GetAddress(const UINT uIdx)
 //==================================================================================
 UINT CShader::Load(std::string_view path)
 {
-	LPDIRECT3DDEVICE9 pDevice = CServiceLocator::GetDevice();	// テクスチャの読み込み
+	LPDIRECT3DDEVICE9 pDevice = CServiceLocator::GetDevice();	// デバイスへのポインタ
 	UINT uIdxTex = m_vShader.size();		// シェーダーのインデックス
 	LPD3DXBUFFER *ppError = nullptr;	// エラー文取得の分岐用ポインタ
 	HRESULT hr = S_OK;			// 処理結果

@@ -11,9 +11,11 @@
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "render/renderer.h"
-#include "input/input.h"
+#include "input/inputKeyboard.h"
+#include "input/inputMouse.h"
 #include "input/joypad.h"
 #include "debug/debugproc.h"
+#include "debug/debug.h"
 #include "sound/sound.h"
 #include "sound/audioLoader.h"
 #include "object/base/object.h"
@@ -35,6 +37,30 @@ namespace
 	constexpr int TRANSITION_FRAME = CManager::SecToFrame(1);	// 遷移にかかる時間
 	constexpr float MOVE_AXIS_PRESS_POINT = 0.1f;	// 移動軸の入力を押下とみなすしきい値
 	constexpr std::string_view AUDIO_SETTING_PATH = "data/SCRIPT/audioSetting.txt";	// サウンド設定スクリプトのパス
+}
+
+//**********************************************************************************
+// *** マネージャのデバッグ処理クラス ***
+//**********************************************************************************
+class CManager::CDebugEntry : public IDebugEntry
+{
+public:
+	explicit CDebugEntry(CManager &owner) : m_owner(owner) {}
+	void Update(const ManagerContext::RenderContext &context) override;
+
+private:
+	CManager &m_owner;		// 所有者
+};
+
+//==================================================================================
+// --- デバッグ処理の更新 ---
+//==================================================================================
+void CManager::CDebugEntry::Update(const ManagerContext::RenderContext &)
+{
+	if (m_owner.GetInputKeyboard()->GetTrigger(DIK_F1))
+	{ // ワイヤーフレーム有効化
+		m_owner.m_pRenderer->SetEnableWireFrame(!m_owner.m_pRenderer->GetEnableWireFrame());
+	}
 }
 
 //==================================================================================
@@ -215,6 +241,9 @@ HRESULT CManager::Init(const HINSTANCE hInstance, const HWND hWnd, const BOOL bW
 		CServiceLocator::Provide(m_pDebugProc.get());
 	}
 
+	// デバッグ処理の生成
+	m_pDebugEntry = std::make_unique<CDebugEntry>(*this);
+
 	// 音声の生成
 	if (m_pSound == nullptr)
 	{ // もしまだ生成されていないなら
@@ -238,7 +267,7 @@ HRESULT CManager::Init(const HINSTANCE hInstance, const HWND hWnd, const BOOL bW
 		// サウンドの初期化
 		hr = m_pSound->Init(hWnd);
 		if (FAILED(hr))
-		{ // デバッグ表示の初期化失敗
+		{ // サウンドの初期化失敗
 			MessageBox(hWnd, "サウンドの初期化に失敗しました！", "Failed", MB_ICONERROR);
 			return E_FAIL;
 		}
@@ -305,6 +334,9 @@ void CManager::Uninit(void)
 	// サウンドオブジェクトの破棄
 	SafeUniqueUninit(m_pSound);
 
+	// デバッグ処理の破棄
+	m_pDebugEntry.reset();
+
 	// デバッグ表示オブジェクトの破棄
 	SafeUniqueUninit(m_pDebugProc);
 
@@ -348,24 +380,29 @@ void CManager::Update(void)
 	CInputSystem::GetInstance()->Update();
 #endif
 
+	if (CInputSystem::GetInstance()->GetKeyboard()->GetTrigger(DIK_F1))
+	{ // F1キーでFPS表示切替
+		m_bPrintFPS = !m_bPrintFPS;
+	}
+	else if ((CInputSystem::GetInstance()->GetKeyboard()->GetPress(DIK_LSHIFT)
+		&& CInputSystem::GetInstance()->GetKeyboard()->GetTrigger(DIK_F11))
+		&& IsTransition() == false
+		&& GetEnablePause() == true)
+	{
+		SetEnableDebugPause(!GetEnableDebugPause());
+	}
+
 	// デバッグ表示の更新処理
 	m_pDebugProc->Update();
 	
 	// デバッグ情報
-	m_pDebugProc->ForcePrint("======== デバッグ情報 ========\n");
-	m_pDebugProc->ForcePrint("FPS : ({})\n", m_nCountFPS);
-#ifdef _DEBUG
-	m_pDebugProc->Print("リロード : ({}) [BackSpace]\n\n", m_nCountReload);
-#endif
+	if(m_bPrintFPS) m_pDebugProc->ForcePrint("FPS : {}\n", m_nCountFPS);
 
 	// ライトの更新処理
 	m_pLight->Update();
 
-	if (GetInputKeyboard()->GetTrigger(DIK_BACK))
-	{ // リセット
-		SetTransition(CScene::MODE::RANKING);
-		m_nCountReload++;
-	}
+	// デバッグ処理の更新 (レイがオブジェクトの更新で寿命を減らせるよう、レンダラー更新より前に行う)
+	CDebug::Update(CreateRenderContext());
 
 	// ポーズの更新
 	m_pPause->Update();
@@ -418,11 +455,27 @@ void CManager::SetEnablePause(const bool bEnable)
 }
 
 //==================================================================================
+// --- デバッグポーズ状態設定処理 ---
+//==================================================================================
+void CManager::SetEnableDebugPause(const bool bEnable)
+{
+	m_pPause->SetDebugDisp(bEnable);
+}
+
+//==================================================================================
 // --- ポーズ状態取得処理 ---
 //==================================================================================
-bool CManager::GetEnablePause(void)
+bool CManager::GetEnablePause(void) const
 {
 	return m_pPause->GetDisp();
+}
+
+//==================================================================================
+// --- デバッグポーズ状態取得処理 ---
+//==================================================================================
+bool CManager::GetEnableDebugPause(void) const
+{
+	return m_pPause->GetDebugDisp();
 }
 
 //==================================================================================

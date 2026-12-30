@@ -34,6 +34,7 @@ public:
 	void Uninit(void);
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_OBJ_PRIORITY; }	// 既定の優先順位を取得
 	void SetPoint(const Vector3 &start, const Vector3 &end);
 	const Vector3 *GetStart(void) const { return &m_start; }
 	const Vector3 *GetEnd(void) const { return &m_end; }
@@ -54,9 +55,9 @@ private:
 
 	LPDIRECT3DVERTEXBUFFER9 m_pVtxBuff = nullptr;		// 頂点バッファ
 	Vector3 m_start = VECTOR3_NULL, m_end = VECTOR3_NULL;			// 始点、終点
-	Vector3 m_vec = VECTOR3_NULL;			// 始点と方向ベクトル
+	Vector3 m_vec = VECTOR3_NULL;			// 方向ベクトル
 	float m_fLength = 0.0f;		// ベクトルの長さ
-	Color m_color = ConstColor(1.0f, 1.0f, 1.0f, 1.0f);			// 色
+	Color m_color = Color(1.0f, 1.0f, 1.0f, 1.0f);			// 色
 	int m_nLife = 0;			// 寿命
 	bool m_bDisp = true;			// 描画するか
 };

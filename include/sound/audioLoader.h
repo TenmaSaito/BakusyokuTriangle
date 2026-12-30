@@ -31,6 +31,6 @@ public:
 
 private:
 
-	CSound *m_pSound = nullptr;		// アイテムスポナー
+	CSound *m_pSound = nullptr;		// サウンド
 };
 #endif

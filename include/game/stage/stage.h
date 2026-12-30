@@ -11,6 +11,7 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/stage/field.h"
+#include "object/base/observer.h"
 
 //**********************************************************************************
 // *** 前方宣言 ***
@@ -20,7 +21,7 @@ class CPlayer;
 //**********************************************************************************
 // *** ステージクラス ***
 //**********************************************************************************
-class CStage : public CField
+class CStage : public CField, public IObserver
 {
 public:
 	CStage(const int nPriority = STAGE_PRIORITY);
@@ -36,7 +37,9 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
-	void Notified(CObject *pObject, std::string_view message, const std::any &args) override;
+	static constexpr int GetDefaultPriority(void) { return STAGE_PRIORITY; }	// 既定の優先順位を取得
+	void Notified(const CObject *pSender, std::string_view message, const std::any &args) override;
+	void Reset(void);
 	void SetInvalidFrame(const int nFrame) { m_nFrameInvalid = nFrame; }
 	bool IsLeanInput(void) const { return m_bLeanInput; }
 

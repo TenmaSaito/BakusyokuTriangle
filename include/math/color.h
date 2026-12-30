@@ -138,7 +138,7 @@ namespace Colors
 		POWDERBLUE,						// パウダーブルー（おしろいの青）
 		PURPLE,							// 紫
 		RED,							// 赤
-		ROSYBROWN,						// ロージーブラン（バラ色の茶色）
+		ROSYBROWN,						// ロージーブラウン（バラ色の茶色）
 		ROYALBLUE,						// ロイヤルブルー（英国王室の青）
 		SADDLEBROWN,					// サドルブラウン（革の鞍の茶色）
 		SALMON,							// サーモン（鮭色）

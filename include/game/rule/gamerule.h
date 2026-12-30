@@ -15,14 +15,10 @@
 //**********************************************************************************
 // *** 前方宣言 ***
 //**********************************************************************************
-namespace ManagerContext
-{
-	struct SceneContext;
-}
 class CGame;
 
 //**********************************************************************************
-// *** プールルールクラス ***
+// *** ゲームルールクラス (基底) ***
 //**********************************************************************************
 class CGameRule
 {
@@ -33,6 +29,7 @@ public:
 		NONE = 0,		// 無し
 		CONVEYOR,		// ベルトコンベア式 (一つとるとアイテムが新しく補充される)
 		POOL,			// プール式 (全てのアイテムが一括で出現)
+		TUTORIAL,		// チュートリアル用 (プール式と同じで、スコアは加算されない)
 		MAX
 	};
 
@@ -40,13 +37,10 @@ public:
 	virtual ~CGameRule();
 
 	static CGameRule *Create(CGame *pGame, 
-		const RULE rule, 
-		const ManagerContext::SceneContext &sceneContext);
+		const RULE rule);
 
-	virtual HRESULT Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext) = 0;
+	virtual HRESULT Init(CGame *pGame) = 0;
 	virtual void Uninit(CGame *pGame) = 0;
-	virtual void Update(CGame *pGame, const ManagerContext::SceneContext &sceneContext) = 0;
-	virtual void Draw(CGame *pGame, const ManagerContext::SceneContext &sceneContext) = 0;
 	RULE GetRule(void) const { return m_rule; }
 
 private:

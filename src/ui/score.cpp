@@ -19,14 +19,10 @@
 namespace
 {
 	constexpr int SCORE_ADD_STEP = 50;		// 1フレームで加算するスコア
+	constexpr int INIT_SCORE = 0;			// 初期スコア
+	const Vector3 INIT_POS = VECTOR3_NULL;		// 初期位置
+	const Vector2 INIT_SIZE = Vector2(50, 65);	// 初期サイズ
 }
-
-//**********************************************************************************
-// *** マクロ定義 ***
-//**********************************************************************************
-constexpr ConstVector3 INIT_POS = VECTOR3_NULL;		// 初期位置
-constexpr ConstVector2 INIT_SIZE = ConstVector2(50, 65);	// 初期サイズ
-constexpr int INIT_SCORE = 0;					// 初期スコア
 
 //==================================================================================
 // --- 生成処理 ---
@@ -106,6 +102,9 @@ HRESULT CScore::Init(const int nIdxTexture, const D3DXVECTOR3 &pos, const D3DXVE
 	D3DXVECTOR2 numSize;	// 数値1個当たりのサイズ
 
 	// 引数を保存
+	m_pos = pos;
+	m_size = size;
+	m_nIdxTexture = nIdxTexture;
 	m_nScore = nScore;
 	m_nNumScore = nNumNumber;
 
@@ -145,6 +144,9 @@ HRESULT CScore::Init(const int nIdxTexture, const D3DXVECTOR3 &pos, const D3DXVE
 		}
 	}
 
+	// LCDに描画
+	SetRenderTarget(CMRTManager::TARGET::LCD);
+
 	// 初期化結果を返す
 	return S_OK;
 }
@@ -174,7 +176,7 @@ void CScore::Uninit(void)
 void CScore::Update(const ManagerContext::RenderContext &context)
 {
 	if (m_nAdditionalScore > 0)
-	{ // 追加予定スコアがまだ残っていたら5足す
+	{ // 追加予定スコアがまだ残っていたらSCORE_ADD_STEP分足す
 		SetScore(m_nScore + SCORE_ADD_STEP);
 		m_nAdditionalScore -= SCORE_ADD_STEP;
 		if (m_nAdditionalScore < 0)
@@ -186,7 +188,7 @@ void CScore::Update(const ManagerContext::RenderContext &context)
 	for (int nCntNumber = 0; nCntNumber < MAX_SCORENUM; nCntNumber++)
 	{ // スコアが生成した数値オブジェクトを更新
 		if (m_apNumber[nCntNumber] != nullptr)
-		{ // NULLではなかった場合、破棄 + 終了処理
+		{ // NULLではなかった場合、更新処理
 			m_apNumber[nCntNumber]->Update();
 		}
 	}
@@ -198,9 +200,9 @@ void CScore::Update(const ManagerContext::RenderContext &context)
 void CScore::Draw(const ManagerContext::RenderContext &context)
 {
 	for (int nCntNumber = 0; nCntNumber < MAX_SCORENUM; nCntNumber++)
-	{ // スコアが生成した数値オブジェクトを更新
+	{ // スコアが生成した数値オブジェクトを描画
 		if (m_apNumber[nCntNumber] != nullptr)
-		{ // NULLではなかった場合、破棄 + 終了処理
+		{ // NULLではなかった場合、描画処理
 			m_apNumber[nCntNumber]->Draw(context);
 		}
 	}
@@ -238,4 +240,56 @@ void CScore::AddScore(const int nValue)
 int CScore::GetScore(void) const
 {
 	return m_nScore;
+}
+
+//==================================================================================
+// --- 加算待ちの分も含めたスコアの取得処理 ---
+//==================================================================================
+int CScore::GetTotalScore(void) const
+{
+	return m_nScore + (std::max)(m_nAdditionalScore, 0);
+}
+
+//==================================================================================
+// --- 色設定処理 ---
+//==================================================================================
+void CScore::SetColor(const Color &col)
+{
+	for (CNumber *pNumber : m_apNumber)
+	{ // 各桁の数値オブジェクトに適用
+		if (pNumber != nullptr) pNumber->SetColor(col);
+	}
+}
+
+//==================================================================================
+// --- 指定した桁の位置の取得処理 ---
+//==================================================================================
+const Vector3 *CScore::GetNumberPosition(const int nDigit) const
+{ // 範囲外、または生成されていない桁の場合、nullを返す
+	if (nDigit < 0 || nDigit >= m_nNumScore) return nullptr;
+	if (m_apNumber[nDigit] == nullptr) return nullptr;
+
+	return m_apNumber[nDigit]->GetPosition();
+}
+
+//==================================================================================
+// --- 指定した桁のサイズの取得処理 ---
+//==================================================================================
+const Vector2 *CScore::GetNumberSize(const int nDigit) const
+{ // 範囲外、または生成されていない桁の場合、nullを返す
+	if (nDigit < 0 || nDigit >= m_nNumScore) return nullptr;
+	if (m_apNumber[nDigit] == nullptr) return nullptr;
+
+	return m_apNumber[nDigit]->GetSize();
+}
+
+//==================================================================================
+// --- 指定した桁の値の取得処理 ---
+//==================================================================================
+int CScore::GetNumberValue(const int nDigit) const
+{ // 範囲外、または生成されていない桁の場合、0を返す
+	if (nDigit < 0 || nDigit >= m_nNumScore) return 0;
+	if (m_apNumber[nDigit] == nullptr) return 0;
+
+	return m_apNumber[nDigit]->GetNumber();
 }

@@ -12,6 +12,7 @@
 #include "scene/title.h"
 #include "scene/game.h"
 #include "scene/ranking.h"
+#include "scene/result.h"
 #include "core/manager.h"
 
 //==================================================================================
@@ -37,6 +38,10 @@ CScene *CScene::Create(const ManagerContext::SceneContext &sceneContext,
 	case MODE::RANKING:	// ランキングシーンを生成
 		pScene = new CRanking;
 		break;
+
+	case MODE::RESULT:	// リザルトシーンを生成
+		pScene = new CResult;
+		break;
 	}
 
 	// ポインタ設定
@@ -56,6 +61,7 @@ CScene *CScene::Create(const ManagerContext::SceneContext &sceneContext,
 CScene::CScene(const MODE mode)
 { // メンバ変数のクリア
 	m_mode = mode;
+	m_pCameraHolder = std::make_unique<CCameraHolder>();
 }
 
 //==================================================================================

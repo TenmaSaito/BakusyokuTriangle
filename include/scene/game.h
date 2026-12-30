@@ -12,16 +12,36 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "scene/scene.h"
+#include "core/stateMachine.h"
+#include "object/base/observer.h"
 #include "game/rule/gamerule.h"
 
 //**********************************************************************************
-// *** タイトルクラス ***
+// *** 前方宣言 ***
 //**********************************************************************************
-class CGame : public CSceneBase<CGame, CScene::MODE::GAME>
+class CGameSetting;
+class CPlayer;
+class CStage;
+class CSpring;
+
+//**********************************************************************************
+// *** ゲームクラス ***
+//**********************************************************************************
+class CGame : public CSceneBase<CGame, CScene::MODE::GAME>, public IObserver
 {
-	friend CGameRule;		// ゲームルールがゲームの内部を参照できるように
+	friend CGameRule;			// ゲームルールがゲームの内部を参照できるように
+	friend class CGameState;			// ゲームステートが参照できるように
 
 public:
+	// カメラの番号 (Startでの追加順)
+	enum class CAMERA
+	{
+		FIELD = 0,	// フィールドカメラ
+		PLAYER,		// プレイヤーカメラ
+		INTRODUCE,	// ゲーム前のイントロ用カメラ
+		MAX
+	};
+
 	CGame();
 	~CGame();
 
@@ -29,19 +49,19 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::SceneContext &sceneContext) override;
 	void Draw(const ManagerContext::SceneContext &sceneContext) override;
+	void Notified(const CObject *pSender, std::string_view message, const std::any &args = {}) override;
+	const CGameSetting *GetGameSetting(void) const { return m_pGameSetting.get(); }
 
 private:
-	void Start(const ManagerContext::SceneContext &sceneContext);
+	class CDebugEntry;		// デバッグ処理クラス (定義はソースファイル)
 
-	std::unique_ptr<CGameRule> m_pRule;		// ゲームルール
-};
+	HRESULT Start(const ManagerContext::SceneContext &sceneContext);
 
-//**********************************************************************************
-// *** ゲームシーンの設定クラス ***
-//**********************************************************************************
-class CGameSetting : public CSceneSettingBase<CGame>
-{
-public:
-	CGameRule::RULE rule = CGameRule::RULE::POOL;		// 使用するゲームルール
+	std::unique_ptr<CGameSetting> m_pGameSetting;	// ゲーム設定
+	CStateMachine<CGame> m_stateMachine;		// ゲームの進行ステート
+	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
+	CPlayer *m_pPlayer = nullptr;		// プレイヤー
+	CStage *m_pStage = nullptr;			// ステージ
+	std::vector<CSpring*> m_vpSpring;	// バネ
 };
 #endif

@@ -248,9 +248,9 @@ void CModelParticle::Draw(const ManagerContext::RenderContext &context)
 //==================================================================================
 // --- 通知処理 ---
 //==================================================================================
-void CModelParticle::Notified(CObject *pObject, std::string_view message, const std::any &args)
+void CModelParticle::Notified(const CObject *pSender, std::string_view message, const std::any &args)
 { // ポインタがステージへのポインタでは無かったら、スキップ
-	if (pObject != m_pStage) return;
+	if (pSender != m_pStage) return;
 	// 死亡メッセージでは無かったならスキップ
 	else if (message != NOTIFY_WHEN_DEATH) return;
 

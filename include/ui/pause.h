@@ -49,8 +49,10 @@ public:
 	virtual void Uninit(void);
 	virtual void Update(void);
 	virtual void Draw(void);
-	void SetDisp(const bool bDisp) { m_bDisp = bDisp; }
+	void SetDisp(const bool bDisp);
+	void SetDebugDisp(const bool bDisp) { m_bDebugDisp = bDisp; }
 	bool GetDisp(void) const { return m_bDisp; }
+	bool GetDebugDisp(void) const { return m_bDebugDisp; }
 	TYPE GetType(void) const { return m_type; }
 
 protected:
@@ -65,5 +67,6 @@ private:
 	std::unique_ptr<CPolygon2D> m_pBack;		// 背景ポリゴン
 	TYPE m_type = TYPE::CONTINUE;		// 現在のタイプ
 	bool m_bDisp = false;		// 描画フラグ
+	bool m_bDebugDisp = true;	// ポーズを維持した描画スキップフラグ
 };
 #endif

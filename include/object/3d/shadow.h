@@ -32,6 +32,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return SHADOW_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 
 private:
 	static constexpr int SHADOW_PRIORITY = DEFAULT_ADD_PRIORITY;		// ‰e‚Ì—Dæ‡ˆÊ

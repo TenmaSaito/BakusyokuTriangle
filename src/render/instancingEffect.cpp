@@ -14,26 +14,6 @@
 #include "render/shader.h"
 #include <algorithm>
 
-const class {
-public:
-	// 任意のポインタ型への変換演算子
-	template <class T>
-	operator T *() const
-	{
-		return 0;
-	}
-
-	// 任意のメンバポインタ型への変換演算子
-	template <class C, class T>
-	operator T C:: *() const
-	{
-		return 0;
-	}
-
-private:
-	void operator&() const = delete; // アドレスは取得できない
-} null = {};
-
 //==================================================================================
 // --- 生成処理 ---
 //==================================================================================
@@ -73,7 +53,6 @@ HRESULT CInstancingEffect::Init(const float fRadiusDecrease,
 {
 	LPDIRECT3DDEVICE9 pDevice = CServiceLocator::GetDevice();		// デバイス
 	HRESULT hr = S_OK;		// 処理結果
-	m_pInstBuff = null;
 
 	// デバイスから、インスタンシングが使えるかを確認
 	D3DCAPS9 caps;
@@ -96,7 +75,7 @@ HRESULT CInstancingEffect::Init(const float fRadiusDecrease,
 	m_vNewData.reserve(static_cast<size_t>(MAX_ONCESET));
 
 	// 共有頂点バッファを生成
-	hr = pDevice->CreateVertexBuffer(sizeof(VERTEX_GEOMETRY) * 3,
+	hr = pDevice->CreateVertexBuffer(sizeof(VERTEX_GEOMETRY) * NUM_GEOMETRY_VERTEX,
 		D3DUSAGE_WRITEONLY,
 		NULL,
 		D3DPOOL_MANAGED,
@@ -160,7 +139,7 @@ HRESULT CInstancingEffect::Init(const float fRadiusDecrease,
 	}
 
 	// インデックスバッファ生成
-	hr = pDevice->CreateIndexBuffer(sizeof(WORD) * 3,
+	hr = pDevice->CreateIndexBuffer(sizeof(WORD) * NUM_GEOMETRY_VERTEX,
 		0,
 		D3DFMT_INDEX16,
 		D3DPOOL_MANAGED,
@@ -374,7 +353,7 @@ void CInstancingEffect::Draw(const ManagerContext::RenderContext &context)
 		pDevice->DrawIndexedPrimitive(D3DPT_TRIANGLELIST,
 			0,
 			0,
-			3,
+			NUM_GEOMETRY_VERTEX,
 			0,
 			1);
 	}
@@ -384,7 +363,7 @@ void CInstancingEffect::Draw(const ManagerContext::RenderContext &context)
 	pDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
 	pDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
 
-	// Zテストを無効にする
+	// Zテストの設定を元に戻す
 	pDevice->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
 	pDevice->SetRenderState(D3DRS_ZWRITEENABLE, TRUE);
 
@@ -454,7 +433,7 @@ void CInstancingEffect::FlushInstance(void)
 }
 
 //==================================================================================
-// --- インデックスバッファへの書き込み処理 ---
+// --- インスタンスバッファへの書き込み処理 ---
 //==================================================================================
 void CInstancingEffect::WriteRange(const UINT dstIdx,
 	const UINT srcIdx,

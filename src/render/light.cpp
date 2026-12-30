@@ -1,6 +1,6 @@
 //==================================================================================
 // 
-// ライトクラスのソースファイル [camera.cpp]
+// ライトクラスのソースファイル [light.cpp]
 // Author : TENMA SAITO
 // Date   : 2026/6/1
 // 
@@ -11,8 +11,9 @@
 #include "render/light.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "input/input.h"			// LIGHT_OPERABLE 有効時に使用
+#include "input/inputKeyboard.h"			// LIGHT_OPERABLE 有効時に使用
 #include "debug/debugproc.h"
+#include "debug/debug.h"
 #include "math/vec3math.h"
 
 //**********************************************************************************
@@ -26,22 +27,46 @@
 namespace
 {
 	constexpr float DEFAULT_FOVY = 45.0f;	// 視野角
-	constexpr float DEFAULT_ZN = 0.0f;		// 視野角
-	constexpr float DEFAULT_ZF = 10000.0f;	// 視野角
+	constexpr float DEFAULT_ZN = 0.0f;		// 描画の最短距離
+	constexpr float DEFAULT_ZF = 10000.0f;	// 描画の最長距離
 
-	constexpr ConstColor LIGHT_DIFFUSE[] =		// 各ライトの拡散光
+	const Color LIGHT_DIFFUSE[] =		// 各ライトの拡散光
 	{
-		ConstColor(1.0f, 1.0f, 1.0f, 1.0f),
-		ConstColor(0.7f, 0.7f, 0.7f, 1.0f),
-		ConstColor(0.3f, 0.3f, 0.3f, 1.0f),
+		Color(1.0f, 1.0f, 1.0f, 1.0f),
+		Color(0.7f, 0.7f, 0.7f, 1.0f),
+		Color(0.3f, 0.3f, 0.3f, 1.0f),
 	};
-	constexpr ConstVector3 LIGHT_DIRECTION[] =	// 各ライトの方向 (正規化前)
+	const Vector3 LIGHT_DIRECTION[] =	// 各ライトの方向 (正規化前)
 	{
-		ConstVector3(0.0f, -0.5f, -0.4f),
-		ConstVector3(-0.3f, 0.4f, 0.5f),
-		ConstVector3(0.2f, 0.1f, 0.1f),
+		Vector3(0.0f, -1.0f, 0.0f),
+		Vector3(-0.3f, 0.4f, 0.5f),
+		Vector3(0.2f, 0.1f, 0.1f),
 	};
 	constexpr float LIGHT_ROT_SPEED = 0.05f;	// デバッグ操作時のライトの回転速度
+}
+
+//**********************************************************************************
+// *** ライトのデバッグ処理クラス ***
+//**********************************************************************************
+class CLight::CDebugEntry : public IDebugEntry
+{
+public:
+	explicit CDebugEntry(const CLight &owner) : m_owner(owner) {}
+	void Update(const ManagerContext::RenderContext &context) override;
+
+private:
+	const CLight &m_owner;		// 所有者 (読み取り専用)
+};
+
+//==================================================================================
+// --- デバッグ処理の更新 ---
+//==================================================================================
+void CLight::CDebugEntry::Update(const ManagerContext::RenderContext &)
+{
+	auto pProc = CServiceLocator::GetDebugProc();		// デバッグ表示へのポインタ
+	pProc->Print("====== ライト ======\n");
+	pProc->Print("垂直回転 ({:.2f}) [I/K]\n", m_owner.m_rot.z);
+	pProc->Print("水平回転 ({:.2f}) [J/L]\n\n", m_owner.m_rot.y);
 }
 
 //==================================================================================
@@ -68,53 +93,43 @@ void CLight::Init(void)
 	static_assert(std::size(LIGHT_DIRECTION) == DEFAULT_LIGHT_NUM);
 
 	LPDIRECT3DDEVICE9 pDevice = CServiceLocator::GetDevice();		// デバイスへのポインタ
-	Vector3 vecDir[DEFAULT_LIGHT_NUM];			// ライトの方向ベクトル
 
 	// ライトの情報を初期化
 	memset(&m_aLight[0], 0, sizeof(m_aLight));
 
-	// ライトの種類を設定
-	m_aLight[0].Type = D3DLIGHT_DIRECTIONAL;
-	m_aLight[1].Type = D3DLIGHT_DIRECTIONAL;
-	m_aLight[2].Type = D3DLIGHT_DIRECTIONAL;
+	for (int nCntLight = 0; nCntLight < DEFAULT_LIGHT_NUM; nCntLight++)
+	{ // ライトの数分設定
+		D3DLIGHT9 &light = m_aLight[nCntLight];		// 設定するライト
 
-	// ライトの拡散光を設定
-	m_aLight[0].Diffuse = Color(LIGHT_DIFFUSE[0]);
-	m_aLight[1].Diffuse = Color(LIGHT_DIFFUSE[1]);
-	m_aLight[2].Diffuse = Color(LIGHT_DIFFUSE[2]);
+		// ライトの種類を設定
+		light.Type = D3DLIGHT_DIRECTIONAL;
 
-	// ライトの方向を設定
-	vecDir[0] = LIGHT_DIRECTION[0];
-	D3DXVec3Normalize(&vecDir[0], &vecDir[0]);
-	m_aLight[0].Direction = vecDir[0];
+		// ライトの拡散光を設定
+		light.Diffuse = Color(LIGHT_DIFFUSE[nCntLight]);
 
-	vecDir[1] = LIGHT_DIRECTION[1];
-	D3DXVec3Normalize(&vecDir[1], &vecDir[1]);
-	m_aLight[1].Direction = vecDir[1];
+		// ライトの方向を設定
+		Vector3 vecDir = LIGHT_DIRECTION[nCntLight];		// ライトの方向ベクトル
+		D3DXVec3Normalize(&vecDir, &vecDir);
+		light.Direction = vecDir;
 
-	vecDir[2] = LIGHT_DIRECTION[2];
-	D3DXVec3Normalize(&vecDir[2], &vecDir[2]);
-	m_aLight[2].Direction = vecDir[2];
-
-	// ライトを設定する
-	pDevice->SetLight(0, &m_aLight[0]);
-	pDevice->SetLight(1, &m_aLight[1]);
-	pDevice->SetLight(2, &m_aLight[2]);
-
-	// ライトを有効にする
-	pDevice->LightEnable(0, TRUE);
-	pDevice->LightEnable(1, TRUE);
-	pDevice->LightEnable(2, TRUE);
+		// ライトを設定して有効にする
+		pDevice->SetLight(nCntLight, &light);
+		pDevice->LightEnable(nCntLight, TRUE);
+	}
 
 	// 操作するライトのインデックスを指定
 	m_nIdxLight = 0;
+
+	// デバッグ処理の生成
+	m_pDebugEntry = std::make_unique<CDebugEntry>(*this);
 }
 
 //==================================================================================
 // --- 終了処理 ---
 //==================================================================================
 void CLight::Uninit(void)
-{
+{ // デバッグ処理の破棄
+	m_pDebugEntry.reset();
 }
 
 //==================================================================================
@@ -156,12 +171,5 @@ void CLight::Update(void)
 
 	// ライトを再設定
 	pDevice->SetLight(m_nIdxLight, &m_aLight[m_nIdxLight]);
-#endif
-
-#ifdef _DEBUG
-	auto pProc = CServiceLocator::GetDebugProc();		// デバッグ表示へのポインタ
-	pProc->Print("====== ライト ======\n");
-	pProc->Print("垂直回転 ({:.2f}) [I/K]\n", m_rot.z);
-	pProc->Print("水平回転 ({:.2f}) [J/L]\n\n", m_rot.y);
 #endif
 }

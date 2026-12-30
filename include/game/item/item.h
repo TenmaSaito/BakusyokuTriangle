@@ -31,6 +31,7 @@
 class CPlayer;
 class CParticle;
 class CNumber3D;
+class CObject2DLcd;
 class CScore;
 class CShadowSt;
 class CMeshRing;
@@ -85,6 +86,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return ITEM_PRIORITY; }	// 既定の優先順位を取得
 	bool IsEqualType(const TYPE type) const { return m_type == type; }
 	TYPE GetItemType(void) const { return m_type; }		// CObject::GetType を隠さないよう別名にする
 	static constexpr int GetTypeMax(void) { return static_cast<int>(TYPE::MAX) - 1; }
@@ -92,14 +94,21 @@ public:
 
 private:
 	static constexpr int ITEM_PRIORITY = DEFAULT_OBJ_PRIORITY;		// アイテムの優先順位
+	static constexpr int FREEZE_FRAME = 20;			// 生成直後に更新を遅延させるフレーム数
+
+	int GetSpawnFrame(void) const { return GetCounterFrame() - FREEZE_FRAME; }	// 出現開始からの経過フレーム数 (停止中は負)
 
 	CShadowSt *m_pShadowSt = nullptr;	// ステンシルシャドウへのポインタ
 	CPlayer *m_pPlayer = nullptr;		// プレイヤーへのポインタ
 	CParticle *m_pParticle = nullptr;	// パーティクルへのポインタ
 	CMeshRing *m_pRing = nullptr;		// メッシュリング
+	CObject2DLcd *m_pIcon = nullptr;	// アプリアイコン
 	Vector3 m_move = VECTOR3_NULL;	// 加速度
+	Vector3 m_posSpawn = VECTOR3_NULL;		// 出現時位置
+	Vector3 m_posSpawned = VECTOR3_NULL;	// 出現後最終位置
 	float m_fRadius = 0.0f;			// モデルの獲得半径
 	float m_fRotate = 0.0f;			// 回転角度
+	float m_fTime = 0.0f;			// 出現時アニメーションの線形補間の割合
 	int m_nLife = 0;				// 体力
 	TYPE m_type = TYPE::NONE;		// 自身のタイプ
 };

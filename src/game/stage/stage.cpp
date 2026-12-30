@@ -10,7 +10,8 @@
 #include "game/stage/stage.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
-#include "input/input.h"
+#include "render/renderer.h"
+#include "render/multiRenderingManager.h"
 #include "input/joypad.h"
 #include "input/inputSystem.h"
 #include "input/inputAction.h"
@@ -98,10 +99,12 @@ void CStage::Uninit(void)
 //==================================================================================
 void CStage::Update(const ManagerContext::RenderContext &context)
 {
-	if (m_nFrameInvalid != 0)
+	BindTexture(CServiceLocator::GetRenderer()->GetTargetTexture(static_cast<int>(CMRTManager::TARGET::LCD)));
+
+	if (m_nFrameInvalid > 0)
 	{ // 無効フレーム数が0より大きければフレーム数を減らす
 		m_nFrameInvalid--;
-		if (m_nFrameInvalid > 0) return;
+		return;
 	}
 
 	Vector3 rot = *GetRotation();		// 現在の角度
@@ -110,6 +113,7 @@ void CStage::Update(const ManagerContext::RenderContext &context)
 	if (m_pPlayer == nullptr)
 	{ // プレイヤーを傾けるため、ポインタがnullなら取得
 		m_pPlayer = FindAnyObjectByType<CPlayer>();
+		if (m_pPlayer == nullptr) return;		// 取得失敗時、終了
 
 		// プレイヤー死亡後にポインタを保持し続けるのを防ぐため、監視
 		m_pPlayer->AddObserver(this);
@@ -142,13 +146,21 @@ void CStage::Draw(const ManagerContext::RenderContext &context)
 //==================================================================================
 // --- 通知処理 ---
 //==================================================================================
-void CStage::Notified(CObject *pObject, std::string_view message, const std::any &args)
+void CStage::Notified(const CObject *pSender, std::string_view message, const std::any &args)
 { // ポインタがプレイヤーへのポインタでは無かったら、スキップ
-	if (pObject != m_pPlayer) return;
+	if (pSender != m_pPlayer) return;
 	// 死亡メッセージでは無かったならスキップ
 	else if (message != NOTIFY_WHEN_DEATH) return;
 
 	m_pPlayer = nullptr;		// プレイヤーが死亡したため、ポインタをnullにする
+}
+
+//==================================================================================
+// --- リセット処理 ---
+//==================================================================================
+void CStage::Reset(void)
+{ // 傾きを元に戻す
+	SetRotation(VECTOR3_NULL);
 }
 
 //==================================================================================

@@ -10,7 +10,8 @@
 #include "input/inputSystem.h"
 #include "input/inputActionMap.h"
 #include "input/inputControl.h"
-#include "input/input.h"
+#include "input/inputKeyboard.h"
+#include "input/inputMouse.h"
 #include "input/joypad.h"
 
 //==================================================================================

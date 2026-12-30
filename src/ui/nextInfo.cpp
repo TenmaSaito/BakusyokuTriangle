@@ -19,7 +19,7 @@
 namespace
 {
 	constexpr std::string_view NORMAL_BASE = "data/TEXTURE/selfs/next.png";		// 通常のBaseテクスチャ
-	constexpr std::string_view ANGRY_BASE = "data/TEXTURE/selfs/angry.png";		// 通常のAngryテクスチャ
+	constexpr std::string_view ANGRY_BASE = "data/TEXTURE/selfs/angry.png";		// 怒り時のBaseテクスチャ
 	constexpr int WAIT_ALPHA_DECREASE_FRAME = 30;		// α値減少待機フレーム
 	constexpr float MIN_ALPHA = 0.3f;		// α値の最小値
 	constexpr float BASE_POS_Y_RATE = 0.85f;		// ベースUIのY座標 (画面の高さに対する割合)
@@ -28,7 +28,7 @@ namespace
 	constexpr float ALPHA_DECREASE = 0.01f;		// 1フレームあたりのα値の減少量
 	constexpr float NEXT_POS_X_RATE = 0.94f;		// 次のアイテムのX座標 (画面中央に対する割合)
 	constexpr float NEXT_POS_Y_RATE = 0.82f;		// 次のアイテムのY座標 (画面の高さに対する割合)
-	constexpr ConstVector2 NEXT_SIZE = ConstVector2(150.0f, 150.0f);	// 次のアイテムの表示サイズ
+	const Vector2 NEXT_SIZE = Vector2(150.0f, 150.0f);	// 次のアイテムの表示サイズ
 }
 
 //==================================================================================
@@ -157,7 +157,7 @@ void CNextInfo::SetNext(CObject2D *pNext)
 	pNext->SetPosition(Vector3(SCREEN_MIDDLE.x * NEXT_POS_X_RATE, SCREEN_SIZE.y * NEXT_POS_Y_RATE, 0.0f));
 	pNext->SetSize(NEXT_SIZE);
 
-	// もし起こっている最中なら描画フラグを下ろす
+	// もし怒っている最中なら描画フラグを下ろす
 	if (m_nAngryCount > 0) pNext->SetDisp(false);
 
 	m_fAlpha = 1.0f;	// α値を元に戻す

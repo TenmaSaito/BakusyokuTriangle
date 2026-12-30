@@ -1,6 +1,6 @@
 //==================================================================================
 // 
-// アイテム取得時演出の管理クラスのソースファイル [item.cpp]
+// アイテム取得時演出の管理クラスのソースファイル [eatingDirector.cpp]
 // Author : TENMA SAITO
 // 
 //==================================================================================
@@ -8,9 +8,11 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "game/item/eatingDirector.h"
+#include "game/player/player.h"
+#include "game/stage/stage.h"
 #include "effect/screenEffect.h"
 #include "object/2d/object2D.h"
-#include "render/cameraShot.h"
+#include "render/camera/cameraShot.h"
 #include "sound/sound.h"
 #include "ui/nextInfo.h"
 #include "ui/score.h"
@@ -20,25 +22,18 @@
 //**********************************************************************************
 namespace
 {
-	constexpr int CAMERA_TRANS_FRAME = 10;		// カメラの各遷移時間
-	constexpr int CAMERA_TRANS_WAIT_FRAME = 20;	// カメラの遷移後の待機時間
+	constexpr int CAMERA_TRANS_FRAME = 7;		// カメラの各遷移時間
+	constexpr int CAMERA_TRANS_WAIT_FRAME = 85;	// カメラの遷移後の待機時間
 	constexpr float FLASH_ALPHA = 0.5f;			// フラッシュの強さ
-	constexpr ConstColor SUCCESS_COL = ConstColor(1.0f, 1.0f, 0.0f, 1.0f);	// 成功時のフラッシュ色
-	constexpr ConstColor FAIL_COL = ConstColor(1.0f, 0.0f, 0.0f, 1.0f);		// 失敗時のフラッシュ色
-	constexpr std::string_view FOOD_TEXPATHS[CItem::GetTypeMax()] =			// 各食べ物のテクスチャパス
-	{
-		"data/TEXTURE/foods/rice.png",			// ご飯
-		"data/TEXTURE/foods/hamburg.png",		// ハンバーグ
-		"data/TEXTURE/foods/miso_soup.png",		// みそ汁
-	};
+	const Color SUCCESS_COL = Color(1.0f, 1.0f, 0.0f, 1.0f);	// 成功時のフラッシュ色
+	const Color FAIL_COL = Color(1.0f, 0.0f, 0.0f, 1.0f);		// 失敗時のフラッシュ色
 }
 
 //==================================================================================
 // --- コンストラクタ ---
 //==================================================================================
 CEatingDirector::CEatingDirector()
-{ // 次回予告用インスタンス生成
-	m_pNextInfo = CNextInfo::Create();
+{
 }
 
 //==================================================================================
@@ -52,15 +47,8 @@ CEatingDirector::~CEatingDirector()
 // --- 演出の再生 ---
 //==================================================================================
 void CEatingDirector::Play(const CEatingRule::EAT_RESULT result,
-	const CItem::TYPE next,
 	const int nScore)
 {
-	if (m_pNextInfo != nullptr)
-	{ // 次に表示するポリゴンを作成
-		CObject2D::Info info{ .texturePath = FOOD_TEXPATHS[CItem::ConvertToArrayIndex(next)] };
-		m_pNextInfo->SetNext(CObject2D::Create(info));
-	}
-
 	switch (result)
 	{
 	case CEatingRule::EAT_RESULT::SUCCESS:			// 成功時
@@ -75,12 +63,9 @@ void CEatingDirector::Play(const CEatingRule::EAT_RESULT result,
 		WaveClear(nScore);
 		break;
 
-	case CEatingRule::EAT_RESULT::INIT:				// 初期化時
-		break;
-
 	default:
 		assert(!"ここを通る筈ありません。列挙型の範囲外です。");
-		break;
+		return;
 	}
 }
 
@@ -90,6 +75,9 @@ void CEatingDirector::Play(const CEatingRule::EAT_RESULT result,
 void CEatingDirector::Success(const int nScore)
 { // 演出生成
 	SetDirection(static_cast<int>(CSound::LABEL::SE_SUCCESS), SUCCESS_COL);
+
+	// 吹き出しを成功表示にする
+	if (m_pPlayer != nullptr) m_pPlayer->SpeakSuccess();
 
 	if (m_pScore != nullptr)
 	{ // スコアを加算
@@ -104,10 +92,20 @@ void CEatingDirector::Fail(void)
 { // 演出生成
 	SetDirection(static_cast<int>(CSound::LABEL::SE_FAIL), FAIL_COL);
 
-	if (m_pNextInfo != nullptr)
-	{ // 怒り演出
-		m_pNextInfo->Angry();
-	}
+	// 吹き出しを失敗表示にする
+	if (m_pPlayer != nullptr) m_pPlayer->SpeakFailed();
+
+	// カメラを往復遷移
+	CCameraShot::Create(m_pCameras,
+		m_pCamPlayer,
+		m_pCamField,
+		CAMERA_TRANS_FRAME,
+		CAMERA_TRANS_FRAME,
+		CAMERA_TRANS_WAIT_FRAME);
+
+	// カメラ遷移中は停止
+	if (m_pPlayer != nullptr) m_pPlayer->Freeze((CAMERA_TRANS_FRAME * 2) + CAMERA_TRANS_WAIT_FRAME);
+	if (m_pStage != nullptr) m_pStage->SetInvalidFrame((CAMERA_TRANS_FRAME * 2) + CAMERA_TRANS_WAIT_FRAME);
 }
 
 //==================================================================================
@@ -124,6 +122,10 @@ void CEatingDirector::WaveClear(const int nScore)
 		CAMERA_TRANS_FRAME,
 		CAMERA_TRANS_FRAME,
 		CAMERA_TRANS_WAIT_FRAME);
+
+	// カメラ遷移中は停止
+	if (m_pPlayer != nullptr) m_pPlayer->Freeze((CAMERA_TRANS_FRAME * 2) + CAMERA_TRANS_WAIT_FRAME);
+	if (m_pStage != nullptr) m_pStage->SetInvalidFrame((CAMERA_TRANS_FRAME * 2) + CAMERA_TRANS_WAIT_FRAME);
 }
 
 //==================================================================================
@@ -132,12 +134,12 @@ void CEatingDirector::WaveClear(const int nScore)
 void CEatingDirector::SetDirection(const int nSoundType, const Color col)
 {
 	if (m_pSound != nullptr)
-	{ // 失敗音再生
+	{ // 効果音再生
 		m_pSound->Play(static_cast<CSound::LABEL>(nSoundType));
 	}
 
 	if (m_pScreenEffect != nullptr)
-	{ // 赤いフラッシュ演出
+	{ // 指定色のフラッシュ演出
 		m_pScreenEffect->SetColor(col);
 		m_pScreenEffect->Flash(FLASH_ALPHA);
 	}

@@ -15,7 +15,7 @@
 //**********************************************************************************
 // *** プール式のアイテム取得ルールクラス ***
 //**********************************************************************************
-class CPoolEatingRule final : public CEatingRule
+class CPoolEatingRule : public CEatingRule
 {
 public:
 	CPoolEatingRule();

@@ -28,7 +28,7 @@ namespace
 	constexpr int ITEM_LIFE = 1;		// アイテムの体力
 	constexpr int DIVIDE_HORIZONTAL = 5;	// フィールド分割(横)
 	constexpr int DIVIDE_VERTICAL = 4;		// フィールド分割(縦)
-	constexpr ConstVector2 START_OFFSET = ConstVector2(75.0f, -50.0f);		// 設置開始位置のオフセット
+	const Vector2 START_OFFSET = Vector2(75.0f, -50.0f);		// 設置開始位置のオフセット
 }
 
 //==================================================================================
@@ -69,6 +69,30 @@ std::vector<std::pair<int, CItem *>> CItemSpawner::Generate(const int nNumItem,
 	boader.z = pField->GetPosition()->y - (fieldSize.y * 0.5f) + m_fSpawnFieldMargin;		// 下端
 	boader.w = pField->GetPosition()->x - (fieldSize.x * 0.5f) + m_fSpawnFieldMargin;		// 左端
 
+	// 指定のマスに既にアイテムが存在するか
+	auto isUsed = [&](const int nIdxTest) -> bool
+	{
+		auto isSame = [nIdxTest](const auto &items) { return nIdxTest == items.first; };
+		return std::ranges::any_of(vAlreadySpawnItem, isSame) || std::ranges::any_of(vItems, isSame);
+	};
+
+	// 指定のマスが設置できない場所か (一番下の行かつ、列が奇数)
+	auto isOutside = [](const int nIdxHorizontal, const int nIdxVertical) -> bool
+	{
+		return nIdxVertical == DIVIDE_VERTICAL - 1 && nIdxHorizontal % 2 != 0;
+	};
+
+	// 指定のマスの位置を計算
+	auto calcPosition = [&](const int nIdxHorizontal, const int nIdxVertical) -> Vector3
+	{
+		Vector3 spawnPosition = Vec2::ToVector3(startPosition);
+		std::swap(spawnPosition.y, spawnPosition.z);		// YZを逆にする
+		spawnPosition.x += blockSize.x * nIdxHorizontal;
+		spawnPosition.z -= blockSize.y * nIdxVertical;
+		if (nIdxHorizontal % 2 != 0) spawnPosition.z -= blockSize.y * 0.5f;		// 列が奇数の場合、半マス下げる
+		return spawnPosition;
+	};
+
 	// アイテムの数分サイズを確保
 	vItems.reserve(nNumItem);
 
@@ -78,6 +102,7 @@ std::vector<std::pair<int, CItem *>> CItemSpawner::Generate(const int nNumItem,
 		Vector3 pos;		// 生成位置
 		int nCntTry = 0;	// 試行回数
 		int nIdx = 0;		// 出現するインデックス
+		bool bSuccess = false;		// 位置を決められたか
 
 		while (nCntTry < m_nTryIfFailed)
 		{ // 指定の回数失敗するまで繰り返し
@@ -86,59 +111,44 @@ std::vector<std::pair<int, CItem *>> CItemSpawner::Generate(const int nNumItem,
 			int nIdxHorizontal = pRand->Generate(0, DIVIDE_HORIZONTAL - 1);		// 右から何番目か
 			int nIdxVertical = pRand->Generate(0, DIVIDE_VERTICAL - 1);			// 上から何番目か
 			int nIdxTest = nIdxHorizontal + (nIdxVertical * DIVIDE_HORIZONTAL);		// 検証用インデックス
-			bool bSuccess = true;		// テスト結果
-			Vector3 spawnPosition = Vec2::ToVector3(startPosition);
-			std::swap(spawnPosition.y, spawnPosition.z);		// YZを逆にする
 
-			for (const auto &items : vAlreadySpawnItem)
-			{ 
-				if (nIdxTest == items.first)
-				{ // 既にそのインデックスにアイテムが存在するならスキップ
-					bSuccess = false;
-					break;
-				}
-			}
-
-			for (const auto &items : vItems)
-			{
-				if (nIdxTest == items.first)
-				{ // 既にそのインデックスにアイテムが存在するならスキップ
-					bSuccess = false;
-					break;
-				}
-			}
-
-			// 検証に失敗していた場合やり直し
-			if (bSuccess == false) continue;
+			// 設置できない場所か、既にアイテムが存在する場合はやり直し
+			if (isOutside(nIdxHorizontal, nIdxVertical) || isUsed(nIdxTest)) continue;
 
 			// 位置決め
-			spawnPosition.x += blockSize.x * nIdxHorizontal;
-
-			if (nIdxVertical == DIVIDE_VERTICAL - 1 && nIdxHorizontal % 2 != 0)
-			{ // 一番下の行かつ、列が奇数なら
-				continue;
-			}
-			else if(nIdxHorizontal % 2 != 0)
-			{ // 一番下の行ではなく、列が奇数の場合
-				spawnPosition.z -= blockSize.y * 0.5f;
-				spawnPosition.z -= blockSize.y * nIdxVertical;
-			}
-			else
-			{ // 一番下の行ではなく、列が偶数の場合
-				spawnPosition.z -= blockSize.y * nIdxVertical;
-			}
-
-			pos = spawnPosition;
+			pos = calcPosition(nIdxHorizontal, nIdxVertical);
 
 			// プレイヤーと近すぎた場合はやり直し
 			if (Vec3::Length(pos, posPlayer) < m_fDistanceFromPlayer) continue;
 
-			nIdx = nIdxHorizontal + (nIdxVertical * DIVIDE_HORIZONTAL);
+			nIdx = nIdxTest;
+			bSuccess = true;
 			break;
 		}
 
-		// 位置の計算に失敗し続けた場合、スキップ
-		if (nCntItem > m_nTryIfFailed) continue;
+		if (bSuccess == false)
+		{ // 位置の計算に失敗し続けた場合、空いているマスの中でプレイヤーから一番遠い場所に設置
+			float fLengthMax = -1.0f;		// 一番遠いマスとの距離
+			for (int nCntBlock = 0; nCntBlock < DIVIDE_HORIZONTAL * DIVIDE_VERTICAL; nCntBlock++)
+			{
+				const int nIdxHorizontal = nCntBlock % DIVIDE_HORIZONTAL;		// 右から何番目か
+				const int nIdxVertical = nCntBlock / DIVIDE_HORIZONTAL;			// 上から何番目か
+				if (isOutside(nIdxHorizontal, nIdxVertical) || isUsed(nCntBlock)) continue;
+
+				const Vector3 posTest = calcPosition(nIdxHorizontal, nIdxVertical);		// 検証用の位置
+				const float fLength = Vec3::Length(posTest, posPlayer);					// プレイヤーとの距離
+				if (fLength <= fLengthMax) continue;
+
+				// より遠いマスを保存
+				fLengthMax = fLength;
+				pos = posTest;
+				nIdx = nCntBlock;
+				bSuccess = true;
+			}
+		}
+
+		// 空いているマスが一つも無い場合、これ以上設置できないため終了
+		if (bSuccess == false) break;
 
 		// アイテムを生成
 		CItem *pItem = CItem::Create(pos,
@@ -154,7 +164,7 @@ std::vector<std::pair<int, CItem *>> CItemSpawner::Generate(const int nNumItem,
 
 		nextType = EnumUtil::AddEnum(nextType, 1);		// 次に取得する食事の番号を更新
 		if (nextType >= CItem::TYPE::MAX)
-		{ // 最後まで言った場合は、最初に戻る
+		{ // 最後まで行った場合は、最初に戻る
 			nextType = EnumUtil::AddEnum(CItem::TYPE::NONE, 1);
 		}
 	}

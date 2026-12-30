@@ -10,6 +10,7 @@
 #include "core/main.h"
 #include "core/directX.h"
 #include <thread>
+#include "debug/debug.h"
 
 //**********************************************************************************
 // *** マクロ定義 ***
@@ -79,6 +80,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hInstancePrev, LPSTR lpCmdLine
 	// IMEを無効化 (マルチスレッドだとここが原因でコード1を吐く)
 	ImmDisableIME(0);
 
+	// コンソール画面を表示 (デバッグ時のみ)
+	CDebug::SetEnableConsole(true);
+
 	// DirectXの処理を別スレッドにて開始
 	std::unique_ptr pDirectX = std::make_unique<CDirectX>();
 	std::thread DirectXThread(&CDirectX::DirectXProc, pDirectX.get(), hInstance, hWnd, ENABLE_WINDOW, nCmdShow);
@@ -105,6 +109,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hInstancePrev, LPSTR lpCmdLine
 
 	// DirectXスレッド終了を待機
 	DirectXThread.join();
+
+	// コンソール画面を解放 (デバッグ時のみ)
+	CDebug::SetEnableConsole(false);
 
 	// ウィンドウクラスの登録解除
 	UnregisterClass(CLASS_NAME.data(), wcex.hInstance);

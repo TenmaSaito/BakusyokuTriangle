@@ -10,13 +10,14 @@
 #include "game/item/mealManager.h"
 #include "game/item/itemSpawner.h"
 #include "game/item/poolEatingRule.h"
+#include "game/item/tutorialEatingRule.h"
 #include "game/item/conveyorEatingRule.h"
 #include "game/item/eatingDirector.h"
 #include "game/item/itemLoader.h"
 #include "game/item/item.h"
 #include "game/player/player.h"
 #include "game/stage/stage.h"
-#include "render/camera.h"
+#include "render/camera/camera.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "ui/score.h"
@@ -42,7 +43,7 @@ CMealManager *CMealManager::Create(std::string_view sPath,
 //==================================================================================
 CMealManager::CMealManager() : CObject(MEAL_MANAGER_PRIORITY)
 { // タイプ指定
-	SetType(TYPE::CAMERA_SHOT);
+	SetType(TYPE::ITEM_MANAGER);
 }
 
 //==================================================================================
@@ -85,6 +86,10 @@ HRESULT CMealManager::Init(std::string_view sPath,
 	{ // プール式の場合
 		m_pEatingRule = std::make_unique<CPoolEatingRule>();
 	}
+	else if (rule == CGameRule::RULE::TUTORIAL)
+	{ // チュートリアル用の場合
+		m_pEatingRule = std::make_unique<CTutorialEatingRule>();
+	}
 
 	// スクリプトを読み込み、スポナーとルールに反映
 	CItemLoader loader;
@@ -98,11 +103,6 @@ HRESULT CMealManager::Init(std::string_view sPath,
 	// 最初のウェーブのアイテムを生成
 	SpawnItems(m_pEatingRule->GetSpawnItem());
 
-	// 予告ポリゴンの生成
-	m_pEatingDirector->Play(CEatingRule::EAT_RESULT::INIT,
-		m_pEatingRule->GetNext(),
-		0);
-
 	return S_OK;
 }
 
@@ -110,10 +110,11 @@ HRESULT CMealManager::Init(std::string_view sPath,
 // --- 終了処理 ---
 //==================================================================================
 void CMealManager::Uninit(void)
-{ // 残っているアイテムから監視を解除 (解放後に通知が来るのを防ぐ)
+{ // 残っているアイテムから監視を解除し終了 (解放後に通知が来るのを防ぐ)
 	for (auto &items : m_vItems)
 	{
 		items.second->RemoveObserver(this);
+		items.second->Uninit();
 	}
 	m_vItems.clear();
 
@@ -136,14 +137,14 @@ void CMealManager::Update(const ManagerContext::RenderContext &context)
 //==================================================================================
 // --- 通知処理 ---
 //==================================================================================
-void CMealManager::Notified(CObject *pObject,
+void CMealManager::Notified(const CObject *pSender,
 	std::string_view message,
 	const std::any &args)
 { // アイテムの死亡通知以外はスキップ
-	if (pObject->GetType() != TYPE::ITEM) return;
+	if (pSender->GetType() != TYPE::ITEM) return;
 	if (message != NOTIFY_WHEN_DEATH) return;
 
-	CItem *pItem = static_cast<CItem *>(pObject);		// アイテムへキャスト
+	const CItem *pItem = static_cast<const CItem *>(pSender);		// アイテムへキャスト
 
 	// 管理配列から削除
 	std::erase_if(m_vItems, [&pItem](const auto &items) { return pItem == items.second; });
@@ -151,13 +152,36 @@ void CMealManager::Notified(CObject *pObject,
 	// 取得結果を判定し、演出担当に渡す
 	const CEatingRule::EAT_RESULT result = m_pEatingRule->OnEat(pItem->GetItemType());
 	m_pEatingDirector->Play(result,
-		m_pEatingRule->GetNext(),
 		m_pEatingRule->GetCurrentScore());
 
 	if (result == CEatingRule::EAT_RESULT::WRONG)
 	{ // 誤食時、残りのアイテムを全て消す (再生成はルールのスポーンフラグに従う)
 		DestroyAllItems();
 	}
+}
+
+//==================================================================================
+// --- 次に取得するべきアイテムのタイプ取得処理 ---
+//==================================================================================
+int CMealManager::GetNextType(void) const
+{
+	return static_cast<int>(m_pEatingRule->GetNext());
+}
+
+//==================================================================================
+// --- 現存するアイテムの取得処理 ---
+//==================================================================================
+const std::vector<const CItem*> CMealManager::GetItems(void) const
+{
+	std::vector<const CItem*> ret;
+
+	// 配列事前確保
+	ret.reserve(m_vItems.size());
+	for (const auto &items : m_vItems)
+	{ // アイテムのポインタのみ抜き出し
+		ret.push_back(items.second);
+	}
+	return ret;
 }
 
 //==================================================================================
@@ -182,6 +206,8 @@ void CMealManager::SetupDirector(void)
 	m_pEatingDirector->BindScore(CObject::FindAnyObjectByType<CScore>());
 	m_pEatingDirector->BindScreenEffect(CObject::FindAnyObjectByType<CScreenEffect>());
 	m_pEatingDirector->BindSound(CServiceLocator::GetSound());
+	m_pEatingDirector->BindPlayer(m_pPlayer);
+	m_pEatingDirector->BindStage(m_pStage);
 }
 
 //==================================================================================

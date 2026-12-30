@@ -75,7 +75,7 @@ public:
     Vector3 ReadValue2D(const CInputSystem &inputSystem) const;
 
 private:
-	static constexpr int PATH_MAX_COUNT = 4;	// 紐ずけられる入力の最大数
+	static constexpr int PATH_MAX_COUNT = 4;	// 紐づけられる入力の最大数
 	TYPE m_type = TYPE::NONE;					// 読み取り(合成)方法の種類
 	std::array<INPUT_CONTROL_PATH, PATH_MAX_COUNT> m_aPath = {};	// SINGLE:[0] / 1D:負,正 / 2D:上,下,左,右
     std::vector<std::unique_ptr<IInputProcessor>> m_vpProcessor;	// 読み取った値に順に適用する加工処理

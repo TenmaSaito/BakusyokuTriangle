@@ -1,6 +1,6 @@
 //==================================================================================
 // 
-// ユーティリティ関数をまとめたヘッダーファイル [vec2math.h]
+// ユーティリティ関数をまとめたヘッダーファイル [util.h]
 // Author : TENMA SAITO
 // Date   : 2026/6/22
 // 
@@ -57,6 +57,42 @@ namespace Util
 
 		return nValue % (nDivisor * DECIMAL_BASE) / nDivisor;
 	}
+
+	//******************************************************************************
+	// *** nullptr確認処理 ***
+	//******************************************************************************
+	template<class... Args> requires (std::equality_comparable_with<Args, std::nullptr_t> && ...)
+		bool IsAnyNullptr(Args&&... args)
+	{
+		return ((args == nullptr) || ...);
+	}
+
+	//******************************************************************************
+	// *** nullptr確認処理 ***
+	//******************************************************************************
+	template<class... Args> requires (std::equality_comparable_with<Args, std::nullptr_t> && ...)
+		bool IsAllNullptr(Args&&... args)
+	{
+		return ((args == nullptr) && ...);
+	}
+
+	//******************************************************************************
+	// *** スコープ終了時処理 ***
+	//******************************************************************************
+	template<class F> class CScopeExit
+	{
+	public:
+		CScopeExit(F func) : m_func(func) {}
+		~CScopeExit() { m_func(); }
+
+		CScopeExit(const CScopeExit &) = delete;
+		CScopeExit &operator=(const CScopeExit &) = delete;
+		CScopeExit(CScopeExit &&) = delete;
+		CScopeExit &operator=(CScopeExit &&) = delete;
+
+	private:
+		F m_func;		// 処理
+	};
 
 	//******************************************************************************
 	// *** 型が指定したうちのどれかであることを要求するコンセプト ***

@@ -13,6 +13,7 @@
 //**********************************************************************************
 #include "core/main.h"
 #include "scene/scene.h"
+#include "scene/sceneSetting.h"
 #include "scene/sceneContext.h"
 #include "scene/sceneManager.h"
 #define ENABLE_INPUT_SYSTEM
@@ -60,7 +61,9 @@ public:
 	void SetFPS(const int nFPS) { m_nCountFPS = nFPS; }
 	int GetFPS(void) { return m_nCountFPS; }
 	void SetEnablePause(const bool bEnable);
-	bool GetEnablePause(void);
+	void SetEnableDebugPause(const bool bEnable);
+	bool GetEnablePause(void) const;
+	bool GetEnableDebugPause(void) const;
 	HRESULT SetMode(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting = nullptr);
 	CScene::MODE GetMode(void) const { return m_pSceneManager->GetMode(); }
 	void SetTransition(const CScene::MODE modeNext, std::unique_ptr<CSceneSetting> pSetting = nullptr);
@@ -78,6 +81,8 @@ public:
 	static constexpr float RatioToFrame(const float fT) { return 1.0f / fT ; }
 
 private:
+	class CDebugEntry;		// デバッグ処理クラス (定義はソースファイル)
+
 	// 入力デバイスの取得 (外部からは CServiceLocator 経由で取得する)
 #ifndef ENABLE_INPUT_SYSTEM
 	CInputKeyboard *GetInputKeyboard(void) const { return m_pInputKeyboard.get(); }
@@ -114,6 +119,8 @@ private:
 	int m_nCounterFrame = 0;	// フレームカウンター
 	int m_nCountReload = 0;		// リロードカウント
 	bool m_bPause = false;		// ポーズ状態
+	bool m_bPrintFPS = false;	// FPSの表示フラグ
+	std::unique_ptr<CDebugEntry> m_pDebugEntry;	// デバッグ処理
 };
 
 //==================================================================================

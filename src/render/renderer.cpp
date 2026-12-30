@@ -9,13 +9,16 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "render/renderer.h"
+#include "render/multiRenderingManager.h"
+#include "render/renderTarget.h"
 #include "core/manager.h"
 #include "core/serviceLocator.h"
 #include "debug/debugproc.h"
 #include "object/base/object.h"
-#include "render/camera.h"
+#include "render/camera/camera.h"
 #include "scene/transition/sceneTransition.h"
 #include "ui/pause.h"
+#include "render/vertex2D.h"
 
 //**********************************************************************************
 // *** 定数宣言 ***
@@ -26,13 +29,9 @@ namespace
 	constexpr float MT_FOVY = 45.0f;		// マルチターゲット描画時の視野角 (度)
 	constexpr float MT_ZNEAR = 1.0f;		// マルチターゲット描画時の手前の描画距離
 	constexpr float MT_ZFAR = 10000.0f;	// マルチターゲット描画時の奥の描画距離
+	constexpr float FEEDBACK_SIZE = 8.0f;		// フィードバック用ポリゴンの差分
+	constexpr float FEEDBACK_ALPHA = 0.80f;		// フィードバック用ポリゴンのα値
 }
-
-//**********************************************************************************
-// *** マクロ定義 ***
-//**********************************************************************************
-constexpr float FEEDBACK_SIZE = 8.0f;		// フィードバック用ポリゴンの差分
-constexpr float FEEDBACK_ALPHA = 0.80f;		// フィードバック用ポリゴンのα値
 
 //==================================================================================
 // --- コンストラクタ ---
@@ -49,7 +48,7 @@ CRenderer::CRenderer()
 CRenderer::~CRenderer()
 {
 }
-
+CCamera cam;
 //==================================================================================
 // --- 初期化処理 ---
 //==================================================================================
@@ -152,7 +151,7 @@ HRESULT CRenderer::Init(HWND hWnd, BOOL bWindow)
 	}
 
 #ifdef ENABLE_FEEDBACK_EFFECT
-	for (int nCntMulti = 0; nCntMulti < 2; nCntMulti++)
+	for (int nCntMulti = 0; nCntMulti < FEEDBACK_TEX_NUM; nCntMulti++)
 	{
 		// レンダリングターゲット用テクスチャ作成
 		if (FAILED(m_pD3DDevice->CreateTexture(SCREEN_WIDTH,
@@ -271,6 +270,31 @@ HRESULT CRenderer::Init(HWND hWnd, BOOL bWindow)
 	m_pD3DDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
 	m_pD3DDevice->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_CURRENT);
 
+	// マルチレンダリングターゲットマネージャーを作成
+	m_pMRTManager = std::make_unique<CMRTManager>();
+
+	CRenderTarget::Desc desc = {};		// レンダリングターゲット作成情報
+	std::unique_ptr pSceneRenderer = std::make_unique<CRenderTarget>();
+
+	// ベースとなるレンダリングターゲットを作成し、登録
+	desc.uWidth = SCREEN_WIDTH;
+	desc.uHeight = SCREEN_HEIGHT;
+	desc.dwClearCol = CLEAR_COLOR;
+	pSceneRenderer->Init(desc, m_pD3DDevice);
+	m_pMRTManager->Register(std::move(pSceneRenderer), CMRTManager::TARGET::SCENE);
+
+	std::unique_ptr pLcdRenderer = std::make_unique<CRenderTarget>();
+	desc = {};
+
+	// スマホの画面となるレンダリングターゲットを作成し、登録
+	desc.uWidth = SCREEN_WIDTH;
+	desc.uHeight = SCREEN_HEIGHT;
+	desc.dwClearCol = Color(0.0f, 0.0f, 0.0f, 1.0f);
+	desc.texFormat = D3DFMT_X8R8G8B8;
+	pLcdRenderer->Init(desc, m_pD3DDevice);
+	m_pMRTManager->Register(std::move(pLcdRenderer), CMRTManager::TARGET::LCD);
+	cam.Init(VECTOR3_ONE, VECTOR3_NULL);
+
 	// 初期化成功
 	return S_OK;
 }
@@ -298,6 +322,10 @@ void CRenderer::Uninit(void)
 
 	// テクスチャZバッファの破棄
 	SafeRelease(m_pZBuffMT);
+
+	// レンダリングターゲットを破棄
+	m_pMRTManager->UnRegisterAll();
+	m_pMRTManager.reset();
 
 	// Direct3Dデバイスの破棄
 	SafeRelease(m_pD3DDevice);
@@ -332,25 +360,22 @@ void CRenderer::Draw(const ManagerContext::RenderContext &context)
 	{// 描画開始が成功した場合
 		// カメラの設置
 		CCamera *pCurrentCamera = context.pFocus;		// 現在のシーンのフォーカス中カメラ
-		if (pCurrentCamera != nullptr)
-		{ // カメラが生成済みなら設置してビューポート変更
-			pCurrentCamera->Begin();
+		CCamera *pLcdCamera = context.pLcd;			// 現在のシーンのスマホ画面用カメラ
 
-			// レンダリングターゲット変更
-			ChangeTarget(pCurrentCamera);
+		if (SUCCEEDED(m_pMRTManager->Begin(CMRTManager::TARGET::LCD, m_pD3DDevice, &cam)))
+		{ // スマホ画面上の全てのオブジェクトを描画
+			CObject::DrawAll(context, CMRTManager::TARGET::LCD);
+			m_pMRTManager->End(m_pD3DDevice, &cam);
 		}
 
-		// 画面クリア(バックバッファとZバッファのクリア)
-		m_pD3DDevice->Clear(0, NULL,
-			(D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER | D3DCLEAR_STENCIL),
-			CLEAR_COLOR, 1.0f, 0);
+		if (SUCCEEDED(m_pMRTManager->Begin(CMRTManager::TARGET::SCENE, m_pD3DDevice, pCurrentCamera)))
+		{ // シーン上の全てのオブジェクトを描画
+			CObject::DrawAll(context, CMRTManager::TARGET::SCENE);
+			m_pMRTManager->End(m_pD3DDevice, pCurrentCamera);
+		}
 
-		// 全てのオブジェクトを描画
-		CObject::DrawAll(context);
-
-		// カメラの設置終了
-		if (pCurrentCamera != nullptr) pCurrentCamera->End();
-
+		// ワイヤーフレームを一時的にオフ
+		if(m_bEnableWireFrame) m_pD3DDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_SOLID);
 #ifdef ENABLE_MULTI_TARGET_RENDERING
 		if (m_bEnableFeedBack == true)
 		{ // フィードバック用ポリゴンにテクスチャ1を張り付けて描画
@@ -372,12 +397,12 @@ void CRenderer::Draw(const ManagerContext::RenderContext &context)
 		// デバッグ表示の描画
 		pDebugProc->Draw();
 
+		// ワイヤーフレーム一時的にオン
+		if (m_bEnableWireFrame) m_pD3DDevice->SetRenderState(D3DRS_FILLMODE, D3DFILL_WIREFRAME);
+
 		// 描画終了
 		m_pD3DDevice->EndScene();
 	}
-
-	// テクスチャの入れ替え
-	SwapTarget();
 
 	// バックバッファとフロントバッファの入れ替え
 	m_pD3DDevice->Present(NULL, NULL, NULL, NULL);
@@ -500,6 +525,23 @@ void CRenderer::ChangeTarget(const CCamera *pFocus)
 }
 
 //==================================================================================
+// --- MRTのテクスチャ取得処理 ---
+//==================================================================================
+LPDIRECT3DTEXTURE9 CRenderer::GetTargetTexture(const int nIdxTarget) const
+{
+	return (m_pMRTManager != nullptr) ? m_pMRTManager->GetFrontTexture(static_cast<CMRTManager::TARGET>(nIdxTarget)) : nullptr;
+}
+
+//==================================================================================
+// --- ワイヤーフレーム描画設定処理 ---
+//==================================================================================
+void CRenderer::SetEnableWireFrame(const bool bEnable)
+{
+	m_bEnableWireFrame = bEnable;
+	m_pD3DDevice->SetRenderState(D3DRS_FILLMODE, (m_bEnableWireFrame) ? D3DFILL_WIREFRAME : D3DFILL_SOLID);
+}
+
+//==================================================================================
 // --- フィードバック用ポリゴン描画処理 ---
 //==================================================================================
 void CRenderer::DrawFeedBack(void)
@@ -509,10 +551,10 @@ void CRenderer::DrawFeedBack(void)
 	// 頂点バッファをロック
 	m_pVtxBuffMT->Lock(0, 0, (void**)&pVtx, 0);
 
-	pVtx[0].pos = Vector3(-FEEDBACK_SIZE, -FEEDBACK_SIZE, 0.0f);
-	pVtx[1].pos = Vector3(SCREEN_WIDTH + FEEDBACK_SIZE, -FEEDBACK_SIZE, 0.0f);
-	pVtx[2].pos = Vector3(-FEEDBACK_SIZE, SCREEN_HEIGHT + FEEDBACK_SIZE, 0.0f);
-	pVtx[3].pos = Vector3(SCREEN_WIDTH + FEEDBACK_SIZE, SCREEN_HEIGHT + FEEDBACK_SIZE, 0.0f);
+	// 頂点座標設定
+	float fLength = sqrtf(powf(SCREEN_WIDTH, 2) + powf(SCREEN_HEIGHT, 2)) * 0.5f;
+	float fAngle = atan2f(SCREEN_WIDTH, SCREEN_HEIGHT);
+	Vertex2D::SetPosition(pVtx, Vector3(SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f, 0.0f), fAngle, fLength);
 
 	// 頂点バッファをアンロック
 	m_pVtxBuffMT->Unlock();
@@ -521,7 +563,7 @@ void CRenderer::DrawFeedBack(void)
 	m_pD3DDevice->SetStreamSource(0, m_pVtxBuffMT, 0, sizeof(VERTEX_2D));
 
 	// テクスチャ0を設定
-	m_pD3DDevice->SetTexture(0, m_apTextureMT[1]);
+	m_pD3DDevice->SetTexture(0, m_pMRTManager->GetBackTexture(CMRTManager::TARGET::SCENE));
 
 	// 頂点フォーマット設定
 	m_pD3DDevice->SetFVF(FVF_VERTEX_2D);
@@ -542,11 +584,11 @@ void CRenderer::DrawScreen(void)
 	// 頂点バッファをロック
 	m_pVtxBuffMT->Lock(0, 0, (void**)&pVtx, 0);
 
-	pVtx[0].pos = Vector3(0.0f, 0.0f, 0.0f);
-	pVtx[1].pos = Vector3(SCREEN_WIDTH, 0.0f, 0.0f);
-	pVtx[2].pos = Vector3(0.0f, SCREEN_HEIGHT, 0.0f);
-	pVtx[3].pos = Vector3(SCREEN_WIDTH, SCREEN_HEIGHT, 0.0f);
-
+	// 頂点座標設定
+	float fLength = sqrtf(powf(SCREEN_WIDTH, 2) + powf(SCREEN_HEIGHT, 2)) * 0.5f;
+	float fAngle = atan2f(SCREEN_WIDTH, SCREEN_HEIGHT);
+	Vertex2D::SetPosition(pVtx, Vector3(SCREEN_WIDTH * 0.5f, SCREEN_HEIGHT * 0.5f, 0.0f), fAngle, fLength);
+	
 	// 頂点バッファをアンロック
 	m_pVtxBuffMT->Unlock();
 
@@ -557,7 +599,7 @@ void CRenderer::DrawScreen(void)
 	m_pD3DDevice->SetStreamSource(0, m_pVtxBuffMT, 0, sizeof(VERTEX_2D));
 
 	// テクスチャ0を設定
-	m_pD3DDevice->SetTexture(0, m_apTextureMT[0]);
+	m_pD3DDevice->SetTexture(0, m_pMRTManager->GetFrontTexture(CMRTManager::TARGET::SCENE));
 
 	// 頂点フォーマット設定
 	m_pD3DDevice->SetFVF(FVF_VERTEX_2D);

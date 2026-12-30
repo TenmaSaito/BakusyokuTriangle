@@ -25,8 +25,8 @@ namespace
 //**********************************************************************************
 // *** マクロ定義 ***
 //**********************************************************************************
-constexpr ConstVector3 INIT_POS = VECTOR3_NULL;		// 初期位置
-constexpr ConstVector2 INIT_SIZE = ConstVector2(50, 65);		// 初期サイズ
+const Vector3 INIT_POS = VECTOR3_NULL;		// 初期位置
+const Vector2 INIT_SIZE = Vector2(50, 65);		// 初期サイズ
 constexpr int INIT_TIME = 0;					// 初期タイマー
 constexpr float NUMBER_MARGIN = 6.5f;				// 各桁の余裕
 
@@ -111,6 +111,9 @@ HRESULT CTimer::Init(const Vector3 &pos,
 	Vector2 numSize;	// 数値1個当たりのサイズ
 
 	// 引数を保存
+	m_pos = pos;
+	m_size = size;
+	m_nIdxTexture = nIdxTexture;
 	m_nTime = nTime;
 	m_nNumTime = nNumNumber;
 
@@ -150,6 +153,9 @@ HRESULT CTimer::Init(const Vector3 &pos,
 		}
 	}
 
+	// LCDに描画
+	SetRenderTarget(CMRTManager::TARGET::LCD);
+
 	// 初期化結果を返す
 	return S_OK;
 }
@@ -173,8 +179,8 @@ void CTimer::Uninit(void)
 //==================================================================================
 void CTimer::Update(const ManagerContext::RenderContext &context)
 {
-	if (m_nTime > 0 && m_nCounter % COUNTDOWN_FRAME == 0 && m_bUpdate == true)
-	{ // 0秒より大きい且つ60秒経ったらカウントダウン
+	if (m_nTime > 0 && GetCounterFrame() % COUNTDOWN_FRAME == 0 && m_bUpdate == true)
+	{ // 0秒より大きい且つCOUNTDOWN_FRAME経ったらカウントダウン
 		AddTimer(-1);
 	}
 
@@ -185,9 +191,6 @@ void CTimer::Update(const ManagerContext::RenderContext &context)
 			pNumber->Update();
 		}
 	}
-
-	// フレームカウント増加
-	m_nCounter++;
 }
 
 //==================================================================================
@@ -266,4 +269,56 @@ void CTimer::AddTimer(const int nValue)
 int CTimer::GetTimer(void) const
 {
 	return m_nTime;
+}
+
+//==================================================================================
+// --- 色設定処理 ---
+//==================================================================================
+void CTimer::SetColor(const Color &col)
+{
+	for (auto &pNumber : m_apNumber)
+	{ // 各桁の数値オブジェクトに適用
+		if (pNumber != nullptr) pNumber->SetColor(col);
+	}
+}
+
+//==================================================================================
+// --- 各桁の余白の取得処理 ---
+//==================================================================================
+float CTimer::GetNumberMargin(void) const
+{
+	return NUMBER_MARGIN;
+}
+
+//==================================================================================
+// --- 指定した桁の位置の取得処理 ---
+//==================================================================================
+const Vector3 *CTimer::GetNumberPosition(const int nDigit) const
+{ // 範囲外、または生成されていない桁の場合、nullを返す
+	if (nDigit < 0 || nDigit >= m_nNumTime) return nullptr;
+	if (m_apNumber.at(nDigit) == nullptr) return nullptr;
+
+	return m_apNumber.at(nDigit)->GetPosition();
+}
+
+//==================================================================================
+// --- 指定した桁のサイズの取得処理 ---
+//==================================================================================
+const Vector2 *CTimer::GetNumberSize(const int nDigit) const
+{ // 範囲外、または生成されていない桁の場合、nullを返す
+	if (nDigit < 0 || nDigit >= m_nNumTime) return nullptr;
+	if (m_apNumber.at(nDigit) == nullptr) return nullptr;
+
+	return m_apNumber.at(nDigit)->GetSize();
+}
+
+//==================================================================================
+// --- 指定した桁の値の取得処理 ---
+//==================================================================================
+int CTimer::GetNumberValue(const int nDigit) const
+{ // 範囲外、または生成されていない桁の場合、0を返す
+	if (nDigit < 0 || nDigit >= m_nNumTime) return 0;
+	if (m_apNumber.at(nDigit) == nullptr) return 0;
+
+	return m_apNumber.at(nDigit)->GetNumber();
 }

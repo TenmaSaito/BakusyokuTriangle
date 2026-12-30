@@ -45,12 +45,12 @@ public:
 
 private:
 	LPD3DXFONT m_pFont = nullptr;		// フォントへのポインタ
-	Color m_colFont = ConstColor(1.0f, 1.0f, 1.0f, 1.0f);		// フォントカラー
+	Color m_colFont = Color(1.0f, 1.0f, 1.0f, 1.0f);		// フォントカラー
 	std::string m_sProc;	// 表示する文字列
 };
 
 //==================================================================================
-// --- デバッグ表示の追加処理 (デバッグ時無効) ---
+// --- デバッグ表示の追加処理 (デバッグ時のみ有効) ---
 //==================================================================================
 template<class... Args> void CDebugProc::Print(std::_Fmt_string<Args...> format, Args ...args)
 {

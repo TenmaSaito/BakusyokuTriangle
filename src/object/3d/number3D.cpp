@@ -61,7 +61,7 @@ HRESULT CNumber3D::Init(const Vector3 &pos,
 	const Vector2 &size,
 	const int nNumber)
 {
-	HRESULT hr;						// テクスチャ読み込みの判定
+	HRESULT hr;						// 頂点バッファ生成の判定
 	VERTEX_3D *pVtx = nullptr;		// 頂点情報へのポインタ
 	CRenderer *pRenderer = CServiceLocator::GetRenderer();			// レンダラーへのポインタ
 	LPDIRECT3DDEVICE9 pDevice = pRenderer->GetDevice();		// デバイスへのポインタ

@@ -37,6 +37,7 @@ public:
 	void Uninit(void) override;
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return MESH_RING_PRIORITY; }	// Šù’è‚Ì—Dæ‡ˆÊ‚ğæ“¾
 	void BindTexture(const int nIdxTexture) { m_nIdxTexture = nIdxTexture; }
 	void SetParent(const Matrix *pMtxParent = nullptr) { m_pMtxParent = pMtxParent; }
 	const Matrix *GetParent(void) const { return m_pMtxParent; }

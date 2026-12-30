@@ -25,8 +25,8 @@
     <Filter Include="include\game\stage">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000008}</UniqueIdentifier>
     </Filter>
-    <Filter Include="include\foundation">
-      <UniqueIdentifier>{7c1f0000-0000-4000-8000-00000000002b}</UniqueIdentifier>
+    <Filter Include="include\game\stage\blockHandler">
+      <UniqueIdentifier>{74dd4154-a52f-4b92-a495-d17f58b612f9}</UniqueIdentifier>
     </Filter>
     <Filter Include="include\input">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000009}</UniqueIdentifier>
@@ -51,6 +51,9 @@
     </Filter>
     <Filter Include="include\render">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000010}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\render\camera">
+      <UniqueIdentifier>{3b2f6c1e-8a4d-4e7b-9c21-5d0a7e6f1a01}</UniqueIdentifier>
     </Filter>
     <Filter Include="include\scene">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000011}</UniqueIdentifier>
@@ -91,6 +94,9 @@
     <Filter Include="src\game\stage">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-00000000001d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\game\stage\blockHandler">
+      <UniqueIdentifier>{d87e3571-9cb5-4cf5-a876-e6abc163ddff}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src\input">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-00000000001e}</UniqueIdentifier>
     </Filter>
@@ -114,6 +120,9 @@
     </Filter>
     <Filter Include="src\render">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000025}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\render\camera">
+      <UniqueIdentifier>{3b2f6c1e-8a4d-4e7b-9c21-5d0a7e6f1a02}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\scene">
       <UniqueIdentifier>{7c1f0000-0000-4000-8000-000000000026}</UniqueIdentifier>
@@ -139,6 +148,42 @@
     <Filter Include="src\game\rule">
       <UniqueIdentifier>{9ef3753a-5e7e-4907-8de9-aba324cdc905}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\lcd">
+      <UniqueIdentifier>{18605e6c-a054-45e0-806a-a40d420fe647}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\lcd">
+      <UniqueIdentifier>{e4ae8174-c4bf-45a4-9305-0fe3516b2da6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\game\state">
+      <UniqueIdentifier>{b3d0c1a2-6f47-4e0b-9a35-2c8e71d4f506}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\game\state">
+      <UniqueIdentifier>{5e92a7f4-18cb-4d63-8f0e-a94b36c7d218}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ranking">
+      <UniqueIdentifier>{beb32a24-57a3-4e6c-9dd0-6df1374088dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ranking\state">
+      <UniqueIdentifier>{d6c1694b-ed78-4fdc-9841-d877c52ddc06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ranking">
+      <UniqueIdentifier>{d80081f1-78e0-47ce-9792-75f1dead6752}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ranking\state">
+      <UniqueIdentifier>{fc656c06-2370-49c2-bdc8-ff916ecb7537}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\title">
+      <UniqueIdentifier>{3b7e2c41-9a5d-4f18-b6c2-1e8d4a7f9c01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\title\state">
+      <UniqueIdentifier>{5c9a1f72-2d4e-4b83-a1f6-7e3b9d2c8a14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\title">
+      <UniqueIdentifier>{8e2d4b93-6f1a-4c57-9b3e-2a7c5d1f6e28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\title\state">
+      <UniqueIdentifier>{a4f6c8e1-3b2d-4e79-8c1a-5d9f2b7e4c36}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\core\directX.cpp">
@@ -155,6 +200,9 @@
     </ClCompile>
     <ClCompile Include="src\core\pch.cpp">
       <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\debug\debug.cpp">
+      <Filter>src\debug</Filter>
     </ClCompile>
     <ClCompile Include="src\debug\debugproc.cpp">
       <Filter>src\debug</Filter>
@@ -177,6 +225,9 @@
     <ClCompile Include="src\game\item\item.cpp">
       <Filter>src\game\item</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\item\itemIcon.cpp">
+      <Filter>src\game\item</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\player\player.cpp">
       <Filter>src\game\player</Filter>
     </ClCompile>
@@ -189,6 +240,39 @@
     <ClCompile Include="src\game\stage\foodBackground.cpp">
       <Filter>src\game\stage</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\fieldBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\playerBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\preloadBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\scoreBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\lcdBackgroundBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\appIconBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\lcdObjectBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\statusBarBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\springBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\timerBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\stage\blockHandler\wallBlockHandler.cpp">
+      <Filter>src\game\stage\blockHandler</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\stage\mapLoader.cpp">
       <Filter>src\game\stage</Filter>
     </ClCompile>
@@ -198,7 +282,61 @@
     <ClCompile Include="src\game\stage\wall.cpp">
       <Filter>src\game\stage</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\state\gameIntroduce.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\state\gameTutorial.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\state\gameIntroduceCamera.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\state\gameInGame.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\state\inGameUILoader.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\state\gameEnding.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingConnecting.cpp">
+      <Filter>src\ranking\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingState.cpp">
+      <Filter>src\ranking\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingConnectSuccess.cpp">
+      <Filter>src\ranking\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingConnectFailed.cpp">
+      <Filter>src\ranking\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingReturnTitle.cpp">
+      <Filter>src\ranking\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ranking\state\rankingEnding.cpp">
+      <Filter>src\ranking\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\title\state\titlePressEnter.cpp">
+      <Filter>src\title\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\title\state\titleIntroduce.cpp">
+      <Filter>src\title\state</Filter>
+    </ClCompile>
+    <ClCompile Include="src\title\titleUILoader.cpp">
+      <Filter>src\title</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game\state\gameState.cpp">
+      <Filter>src\game\state</Filter>
+    </ClCompile>
     <ClCompile Include="src\input\input.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\input\inputKeyboard.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\input\inputMouse.cpp">
       <Filter>src\input</Filter>
     </ClCompile>
     <ClCompile Include="src\input\inputAction.cpp">
@@ -240,6 +378,12 @@
     <ClCompile Include="src\network\rankingClient.cpp">
       <Filter>src\network</Filter>
     </ClCompile>
+    <ClCompile Include="src\network\rankingServerLoader.cpp">
+      <Filter>src\network</Filter>
+    </ClCompile>
+    <ClCompile Include="src\network\serverBlockHandler.cpp">
+      <Filter>src\network</Filter>
+    </ClCompile>
     <ClCompile Include="src\network\tcp_client.cpp">
       <Filter>src\network</Filter>
     </ClCompile>
@@ -249,6 +393,9 @@
     <ClCompile Include="src\object\2d\object2D.cpp">
       <Filter>src\object\2d</Filter>
     </ClCompile>
+    <ClCompile Include="src\object\2d\object2DLcd.cpp">
+      <Filter>src\object\2d</Filter>
+    </ClCompile>
     <ClCompile Include="src\object\2d\polygon2D.cpp">
       <Filter>src\object\2d</Filter>
     </ClCompile>
@@ -256,6 +403,12 @@
       <Filter>src\object\3d</Filter>
     </ClCompile>
     <ClCompile Include="src\object\3d\object3D.cpp">
+      <Filter>src\object\3d</Filter>
+    </ClCompile>
+    <ClCompile Include="src\object\3d\stageNumber3DByLcd.cpp">
+      <Filter>src\object\3d</Filter>
+    </ClCompile>
+    <ClCompile Include="src\object\3d\stagePolygon3DByLcd.cpp">
       <Filter>src\object\3d</Filter>
     </ClCompile>
     <ClCompile Include="src\object\3d\objectBillboard3D.cpp">
@@ -279,11 +432,11 @@
     <ClCompile Include="src\object\base\object.cpp">
       <Filter>src\object\base</Filter>
     </ClCompile>
-    <ClCompile Include="src\render\camera.cpp">
-      <Filter>src\render</Filter>
+    <ClCompile Include="src\render\camera\camera.cpp">
+      <Filter>src\render\camera</Filter>
     </ClCompile>
-    <ClCompile Include="src\render\cameraHolder.cpp">
-      <Filter>src\render</Filter>
+    <ClCompile Include="src\render\camera\cameraHolder.cpp">
+      <Filter>src\render\camera</Filter>
     </ClCompile>
     <ClCompile Include="src\render\light.cpp">
       <Filter>src\render</Filter>
@@ -300,10 +453,16 @@
     <ClCompile Include="src\render\xfile.cpp">
       <Filter>src\render</Filter>
     </ClCompile>
+    <ClCompile Include="src\render\xInfo.cpp">
+      <Filter>src\render</Filter>
+    </ClCompile>
     <ClCompile Include="src\scene\game.cpp">
       <Filter>src\scene</Filter>
     </ClCompile>
     <ClCompile Include="src\scene\ranking.cpp">
+      <Filter>src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\result.cpp">
       <Filter>src\scene</Filter>
     </ClCompile>
     <ClCompile Include="src\scene\scene.cpp">
@@ -333,6 +492,9 @@
     <ClCompile Include="src\sound\sound.cpp">
       <Filter>src\sound</Filter>
     </ClCompile>
+    <ClCompile Include="src\sound\soundCallbacker.cpp">
+      <Filter>src\sound</Filter>
+    </ClCompile>
     <ClCompile Include="src\ui\bitePause.cpp">
       <Filter>src\ui</Filter>
     </ClCompile>
@@ -345,7 +507,13 @@
     <ClCompile Include="src\ui\score.cpp">
       <Filter>src\ui</Filter>
     </ClCompile>
+    <ClCompile Include="src\ui\scoreFloat.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
     <ClCompile Include="src\ui\timer.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\timerFloat.cpp">
       <Filter>src\ui</Filter>
     </ClCompile>
     <ClCompile Include="src\util\filestream.cpp">
@@ -363,11 +531,14 @@
     <ClCompile Include="src\core\resourceManager.cpp">
       <Filter>src\core</Filter>
     </ClCompile>
+    <ClCompile Include="src\core\defaultScriptLoader.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
     <ClCompile Include="src\core\script.cpp">
       <Filter>src\core</Filter>
     </ClCompile>
-    <ClCompile Include="src\render\cameraTransition.cpp">
-      <Filter>src\render</Filter>
+    <ClCompile Include="src\render\camera\cameraTransition.cpp">
+      <Filter>src\render\camera</Filter>
     </ClCompile>
     <ClCompile Include="src\game\item\itemSpawner.cpp">
       <Filter>src\game\item</Filter>
@@ -378,11 +549,17 @@
     <ClCompile Include="src\game\item\poolEatingRule.cpp">
       <Filter>src\game\item</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\item\tutorialEatingRule.cpp">
+      <Filter>src\game\item</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\item\eatingDirector.cpp">
       <Filter>src\game\item</Filter>
     </ClCompile>
-    <ClCompile Include="src\render\cameraShot.cpp">
-      <Filter>src\render</Filter>
+    <ClCompile Include="src\render\camera\cameraPunchIn.cpp">
+      <Filter>src\render\camera</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\camera\cameraShot.cpp">
+      <Filter>src\render\camera</Filter>
     </ClCompile>
     <ClCompile Include="src\game\item\mealManager.cpp">
       <Filter>src\game\item</Filter>
@@ -417,8 +594,53 @@
     <ClCompile Include="src\game\rule\pool.cpp">
       <Filter>src\game\rule</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\rule\tutorial.cpp">
+      <Filter>src\game\rule</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\item\conveyorEatingRule.cpp">
       <Filter>src\game\item</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\renderTarget.cpp">
+      <Filter>src\render</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\multiRenderingManager.cpp">
+      <Filter>src\render</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\cursor.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\book.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\lcdBackground.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\dashedLine.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\pushNotification.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\lcdSpeechBubble.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\lcdScreenEffect.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\appIcon.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\lcdScaleUp.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\lcdScaleDown.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\statusBar.cpp">
+      <Filter>src\lcd</Filter>
+    </ClCompile>
+    <ClCompile Include="src\lcd\titleLogo.cpp">
+      <Filter>src\lcd</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -429,6 +651,12 @@
       <Filter>include\core</Filter>
     </ClInclude>
     <ClInclude Include="include\core\manager.h">
+      <Filter>include\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\core\state.h">
+      <Filter>include\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\core\stateMachine.h">
       <Filter>include\core</Filter>
     </ClInclude>
     <ClInclude Include="include\scene\sceneContext.h">
@@ -464,6 +692,9 @@
     <ClInclude Include="include\game\item\item.h">
       <Filter>include\game\item</Filter>
     </ClInclude>
+    <ClInclude Include="include\game\item\itemIcon.h">
+      <Filter>include\game\item</Filter>
+    </ClInclude>
     <ClInclude Include="include\game\player\player.h">
       <Filter>include\game\player</Filter>
     </ClInclude>
@@ -476,6 +707,39 @@
     <ClInclude Include="include\game\stage\foodBackground.h">
       <Filter>include\game\stage</Filter>
     </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\fieldBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\playerBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\preloadBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\scoreBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\lcdBackgroundBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\appIconBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\lcdObjectBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\statusBarBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\springBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\timerBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\stage\blockHandler\wallBlockHandler.h">
+      <Filter>include\game\stage\blockHandler</Filter>
+    </ClInclude>
     <ClInclude Include="include\game\stage\mapLoader.h">
       <Filter>include\game\stage</Filter>
     </ClInclude>
@@ -485,7 +749,64 @@
     <ClInclude Include="include\game\stage\wall.h">
       <Filter>include\game\stage</Filter>
     </ClInclude>
+    <ClInclude Include="include\game\state\gameState.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\gameIntroduce.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\gameTutorial.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\gameIntroduceCamera.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\gameInGame.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\inGameUILoader.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\game\state\gameEnding.h">
+      <Filter>include\game\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingState.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingConnecting.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingConnectSuccess.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingConnectFailed.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingReturnTitle.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ranking\state\rankingEnding.h">
+      <Filter>include\ranking\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\title\state\titleState.h">
+      <Filter>include\title\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\title\state\titlePressEnter.h">
+      <Filter>include\title\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\title\state\titleIntroduce.h">
+      <Filter>include\title\state</Filter>
+    </ClInclude>
+    <ClInclude Include="include\title\titleUILoader.h">
+      <Filter>include\title</Filter>
+    </ClInclude>
     <ClInclude Include="include\input\input.h">
+      <Filter>include\input</Filter>
+    </ClInclude>
+    <ClInclude Include="include\input\inputKeyboard.h">
+      <Filter>include\input</Filter>
+    </ClInclude>
+    <ClInclude Include="include\input\inputMouse.h">
       <Filter>include\input</Filter>
     </ClInclude>
     <ClInclude Include="include\input\inputAction.h">
@@ -512,12 +833,6 @@
     <ClInclude Include="include\input\joypad.h">
       <Filter>include\input</Filter>
     </ClInclude>
-    <ClInclude Include="include\foundation\constMatrix.h">
-      <Filter>include\foundation</Filter>
-    </ClInclude>
-    <ClInclude Include="include\foundation\constVector.h">
-      <Filter>include\foundation</Filter>
-    </ClInclude>
     <ClInclude Include="include\math\color.h">
       <Filter>include\math</Filter>
     </ClInclude>
@@ -542,6 +857,12 @@
     <ClInclude Include="include\network\rankingClient.h">
       <Filter>include\network</Filter>
     </ClInclude>
+    <ClInclude Include="include\network\rankingServerLoader.h">
+      <Filter>include\network</Filter>
+    </ClInclude>
+    <ClInclude Include="include\network\serverBlockHandler.h">
+      <Filter>include\network</Filter>
+    </ClInclude>
     <ClInclude Include="include\network\tcp_client.h">
       <Filter>include\network</Filter>
     </ClInclude>
@@ -551,6 +872,9 @@
     <ClInclude Include="include\object\2d\object2D.h">
       <Filter>include\object\2d</Filter>
     </ClInclude>
+    <ClInclude Include="include\object\2d\object2DLcd.h">
+      <Filter>include\object\2d</Filter>
+    </ClInclude>
     <ClInclude Include="include\object\2d\polygon2D.h">
       <Filter>include\object\2d</Filter>
     </ClInclude>
@@ -558,6 +882,12 @@
       <Filter>include\object\3d</Filter>
     </ClInclude>
     <ClInclude Include="include\object\3d\object3D.h">
+      <Filter>include\object\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\object\3d\stageNumber3DByLcd.h">
+      <Filter>include\object\3d</Filter>
+    </ClInclude>
+    <ClInclude Include="include\object\3d\stagePolygon3DByLcd.h">
       <Filter>include\object\3d</Filter>
     </ClInclude>
     <ClInclude Include="include\object\3d\objectBillboard3D.h">
@@ -584,11 +914,11 @@
     <ClInclude Include="include\object\base\parentable.h">
       <Filter>include\object\base</Filter>
     </ClInclude>
-    <ClInclude Include="include\render\camera.h">
-      <Filter>include\render</Filter>
+    <ClInclude Include="include\render\camera\camera.h">
+      <Filter>include\render\camera</Filter>
     </ClInclude>
-    <ClInclude Include="include\render\cameraHolder.h">
-      <Filter>include\render</Filter>
+    <ClInclude Include="include\render\camera\cameraHolder.h">
+      <Filter>include\render\camera</Filter>
     </ClInclude>
     <ClInclude Include="include\render\light.h">
       <Filter>include\render</Filter>
@@ -611,13 +941,31 @@
     <ClInclude Include="include\render\xfile.h">
       <Filter>include\render</Filter>
     </ClInclude>
+    <ClInclude Include="include\render\xInfo.h">
+      <Filter>include\render</Filter>
+    </ClInclude>
     <ClInclude Include="include\scene\game.h">
+      <Filter>include\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="include\scene\gameSetting.h">
+      <Filter>include\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="include\scene\resultSetting.h">
+      <Filter>include\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="include\scene\rankingSetting.h">
       <Filter>include\scene</Filter>
     </ClInclude>
     <ClInclude Include="include\scene\ranking.h">
       <Filter>include\scene</Filter>
     </ClInclude>
+    <ClInclude Include="include\scene\result.h">
+      <Filter>include\scene</Filter>
+    </ClInclude>
     <ClInclude Include="include\scene\scene.h">
+      <Filter>include\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="include\scene\sceneSetting.h">
       <Filter>include\scene</Filter>
     </ClInclude>
     <ClInclude Include="include\scene\sceneManager.h">
@@ -641,6 +989,9 @@
     <ClInclude Include="include\sound\sound.h">
       <Filter>include\sound</Filter>
     </ClInclude>
+    <ClInclude Include="include\sound\soundCallbacker.h">
+      <Filter>include\sound</Filter>
+    </ClInclude>
     <ClInclude Include="include\ui\bitePause.h">
       <Filter>include\ui</Filter>
     </ClInclude>
@@ -653,7 +1004,13 @@
     <ClInclude Include="include\ui\score.h">
       <Filter>include\ui</Filter>
     </ClInclude>
+    <ClInclude Include="include\ui\scoreFloat.h">
+      <Filter>include\ui</Filter>
+    </ClInclude>
     <ClInclude Include="include\ui\timer.h">
+      <Filter>include\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ui\timerFloat.h">
       <Filter>include\ui</Filter>
     </ClInclude>
     <ClInclude Include="include\util\enumUtil.h">
@@ -677,11 +1034,17 @@
     <ClInclude Include="include\util\stringUtil.h">
       <Filter>include\util</Filter>
     </ClInclude>
+    <ClInclude Include="include\core\defaultScriptLoader.h">
+      <Filter>include\core</Filter>
+    </ClInclude>
     <ClInclude Include="include\core\script.h">
       <Filter>include\core</Filter>
     </ClInclude>
-    <ClInclude Include="include\render\cameraTransition.h">
-      <Filter>include\render</Filter>
+    <ClInclude Include="include\core\scriptBlockHandler.h">
+      <Filter>include\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\render\camera\cameraTransition.h">
+      <Filter>include\render\camera</Filter>
     </ClInclude>
     <ClInclude Include="include\game\item\itemSpawner.h">
       <Filter>include\game\item</Filter>
@@ -692,11 +1055,17 @@
     <ClInclude Include="include\game\item\poolEatingRule.h">
       <Filter>include\game\item</Filter>
     </ClInclude>
+    <ClInclude Include="include\game\item\tutorialEatingRule.h">
+      <Filter>include\game\item</Filter>
+    </ClInclude>
     <ClInclude Include="include\game\item\eatingDirector.h">
       <Filter>include\game\item</Filter>
     </ClInclude>
-    <ClInclude Include="include\render\cameraShot.h">
-      <Filter>include\render</Filter>
+    <ClInclude Include="include\render\camera\cameraPunchIn.h">
+      <Filter>include\render\camera</Filter>
+    </ClInclude>
+    <ClInclude Include="include\render\camera\cameraShot.h">
+      <Filter>include\render\camera</Filter>
     </ClInclude>
     <ClInclude Include="include\game\item\mealManager.h">
       <Filter>include\game\item</Filter>
@@ -728,6 +1097,9 @@
     <ClInclude Include="include\game\rule\pool.h">
       <Filter>include\game\rule</Filter>
     </ClInclude>
+    <ClInclude Include="include\game\rule\tutorial.h">
+      <Filter>include\game\rule</Filter>
+    </ClInclude>
     <ClInclude Include="include\game\rule\gamerule.h">
       <Filter>include\game\rule</Filter>
     </ClInclude>
@@ -736,6 +1108,54 @@
     </ClInclude>
     <ClInclude Include="include\game\item\conveyorEatingRule.h">
       <Filter>include\game\item</Filter>
+    </ClInclude>
+    <ClInclude Include="include\render\renderTarget.h">
+      <Filter>include\render</Filter>
+    </ClInclude>
+    <ClInclude Include="include\render\multiRenderingManager.h">
+      <Filter>include\render</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\cursor.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\book.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\lcdBackground.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\dashedLine.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\pushNotification.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\lcdSpeechBubble.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\lcdScreenEffect.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\appIcon.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\lcdScaleUp.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\lcdScaleDown.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\statusBar.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\lcd\titleLogo.h">
+      <Filter>include\lcd</Filter>
+    </ClInclude>
+    <ClInclude Include="include\debug\debug.h">
+      <Filter>include\debug</Filter>
+    </ClInclude>
+    <ClInclude Include="include\object\base\observer.h">
+      <Filter>include\object\base</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

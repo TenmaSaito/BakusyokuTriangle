@@ -37,6 +37,7 @@ public:
 		int nNumEffectVariation = 0;	// 発生するエフェクトのぶれの範囲 (X >= 0)
 		int nEffectLifeMax = 0;			// エフェクトの体力の最大値 (X < nLife)
 		int nPercent = 0;				// エフェクトの発生する確率 (X > 0 && X <= 100)
+		float fRadiusDecrease = 0.0f;	// 半径の減少係数
 	};
 
 	CParticle(const int nPriority = DEFAULT_EFFECT_PRIORITY);
@@ -48,6 +49,7 @@ public:
 	void Uninit(void);
 	void Update(const ManagerContext::RenderContext &context) override;
 	void Draw(const ManagerContext::RenderContext &context) override;
+	static constexpr int GetDefaultPriority(void) { return DEFAULT_EFFECT_PRIORITY; }	// 既定の優先順位を取得
 	void SetParent(const Matrix *pMtxParent) { m_pMtxParent = pMtxParent; }
 	const Matrix *GetParent(void) const { return &m_mtxWorld; }
 	void BindTexture(const int nIdxTexture) { m_nIdxTexture = nIdxTexture; }

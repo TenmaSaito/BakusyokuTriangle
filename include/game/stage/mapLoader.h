@@ -11,26 +11,28 @@
 // *** インクルードファイル ***
 //**********************************************************************************
 #include "core/main.h"
-#include "core/script.h"
+#include "core/defaultScriptLoader.h"
 
 //**********************************************************************************
 // *** 前方宣言 ***
 //**********************************************************************************
 class CTexture;
+class CStage;
+struct IParentable;
 
 //**********************************************************************************
 // *** マップスクリプト読み込みクラス ***
 //**********************************************************************************
-class CMapLoader : public CScript
+class CMapLoader : public CDefaultScriptLoader
 {
 public:
-	CMapLoader();
-	~CMapLoader();
+	CMapLoader(CTexture *pTexture);
+	~CMapLoader() override;
 
 	HRESULT Load(std::string_view path) override;
-	void BindTextureLoader(CTexture *pTexture) { m_pTexture = pTexture; }
 
 private:
-	CTexture *m_pTexture = nullptr;		// テクスチャ管理クラス
+	std::vector<IParentable*> m_vpParentable;		// 親マトリックスの設定可能なオブジェクト
+	CStage *m_pStage = nullptr;						// ステージへのポインタ
 };
 #endif

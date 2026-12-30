@@ -21,10 +21,8 @@ public:
 	CPool();
 	~CPool();
 
-	HRESULT Init(CGame *pGame, const ManagerContext::SceneContext &sceneContext) override;
+	HRESULT Init(CGame *pGame) override;
 	void Uninit(CGame *pGame) override;
-	void Update(CGame *pGame, const ManagerContext::SceneContext &sceneContext) override;
-	void Draw(CGame *pGame, const ManagerContext::SceneContext &sceneContext) override;
 
 private:
 };
