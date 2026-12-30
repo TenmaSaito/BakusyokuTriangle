@@ -38,9 +38,17 @@ public:
 		BGM_TITLE = 0,	// タイトル画面のBGM
 		BGM_INGAME,		// ゲーム画面のBGM
 		BGM_RESULT,		// リザルト画面のBGM
+		BGM_TUTORIAL,	// イントロからチュートリアル中のBGM
 		SE_BITE,		// 咀嚼音
 		SE_SUCCESS,	// 成功音
 		SE_FAIL,		// 失敗音
+		SE_ENTER,		// PRESS ENTERの決定音
+		SE_UI_SELECT,	// 項目の選択音
+		SE_UI_DECIDE,	// 決定音
+		SE_UI_PAUSE,	// ポーズを開く音
+		SE_BOUNCE,	// 跳ね返る音
+		SE_SPAWN,		// 出現音
+		SE_NOTIFY,	// 通知音
 		MAX
 	};
 
